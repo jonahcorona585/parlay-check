@@ -32,6 +32,7 @@ jobs:
           node-version: 20
       - run: npm install
       - run: node --check scripts/engine.mjs
+      - run: node --check scripts/espn-model.mjs
       - run: node --check scripts/quickdraw.mjs
       - run: node --check scripts/smoke-test.mjs
       - run: npm run build
