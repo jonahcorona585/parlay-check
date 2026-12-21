@@ -42,6 +42,8 @@ for(const sport of sports){
   diagnostics.push({bookmakers:plan.bookmakers,markets:plan.markets,rows:pageRows.length,hasMore:pageHasMore,truncated:pageTruncated,degraded:degraded||null,hint:response.headers.get("x-result-truncated-hint")??null});
   console.log(sport.label+" ParlayAPI query "+plan.bookmakers.join(",")+" rows="+pageRows.length+" hasMore="+pageHasMore+" truncated="+pageTruncated+" degraded="+(degraded||"none")+" hint="+(response.headers.get("x-result-truncated-hint")??"none"));
  }
+ const rawMarketCounts={};
+ for(const row of rows){const market=String(row.market_key??"unknown");rawMarketCounts[market]=(rawMarketCounts[market]??0)+1;}
  const grouped=new Map();
  for(const row of rows){
   const book=String(row.bookmaker??"").toLowerCase(),age=Number(row.age_seconds),period=String(row.period??"").toUpperCase();
@@ -69,7 +71,7 @@ for(const sport of sports){
   const bestOver=[...g.quotes].sort((a,b)=>decimal(b.overPrice)-decimal(a.overPrice))[0];
   const bestUnder=[...g.quotes].sort((a,b)=>decimal(b.underPrice)-decimal(a.underPrice))[0];
   const best=side==="Over"?bestOver:bestUnder;
-  props.push({id:[g.eventId,g.player,g.market,g.line].join(":"),sportKey:sport.key,sportLabel:sport.label,eventId:g.eventId,player:g.player,market:g.market,period:g.period,point:g.line,side,price:best[side==="Over"?"overPrice":"underPrice"],bookmaker:best.book,probability:Number(probability.toFixed(4)),bestOverPrice:bestOver.overPrice,bestOverBook:bestOver.book,bestUnderPrice:bestUnder.underPrice,bestUnderBook:bestUnder.book,bookCount:g.quotes.length,books:g.quotes.map(q=>q.book),maxAgeSeconds:Math.max(...g.quotes.map(q=>q.ageSeconds)),commenceTime:g.commenceTime,homeTeam:g.homeTeam,awayTeam:g.awayTeam,lastUpdate:g.lastUpdate,probabilitySource:"average no-vig sportsbook consensus; not an independent player projection"});
+  props.push({id:[g.eventId,g.player,g.market,g.line].join(":"),sportKey:sport.key,sportLabel:sport.label,eventId:g.eventId,player:g.player,market:g.market,period:g.period,point:g.line,side,price:best[side==="Over"?"overPrice":"underPrice"],bookmaker:best.book,probability:Number(probability.toFixed(4)),bestOverPrice:bestOver.overPrice,bestOverBook:bestOver.book,bestUnderPrice:bestUnder.underPrice,bestUnderBook:bestUnder.book,bookCount:g.quotes.length,books:g.quotes.map(q=>q.book),maxAgeSeconds:Math.max(...g.quotes.map(q=>q.ageSeconds)),commenceTime:g.commenceTime,homeTeam:g.homeTeam,awayTeam:g.awayTeam,lastUpdate:g.lastUpdate,probabilitySource:g.quotes.length>=2?"average no-vig sportsbook consensus; not an independent player projection":"single-book no-vig estimate; not cross-book consensus"});
  }
  sportsOut[sport.key]={status:truncated?"incomplete":"fresh",rowsReceived:rows.length,qualifiedProps:props.length,truncated,hasMore,queryDiagnostics:diagnostics,rawMarketCounts,props:props.sort((a,b)=>b.probability-a.probability)};
 }
