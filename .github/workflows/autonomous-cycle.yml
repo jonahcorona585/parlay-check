@@ -66,8 +66,20 @@ jobs:
           git add public/data/ledger.json public/data/quickdraw.json
           if ! git diff --cached --quiet; then
             git commit -m "Update autonomous paper picks and Quick Draw frequency data"
-            git pull --rebase origin main
-            git push
+            pushed=false
+            for attempt in 1 2 3 4 5; do
+              git pull --rebase origin main
+              if git push; then
+                pushed=true
+                break
+              fi
+              echo "Push raced with another update; retrying after rebase (attempt $attempt)."
+              sleep $((attempt * 2))
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "Could not persist the research ledger after five rebased attempts."
+              exit 1
+            fi
           fi
       - name: Build dashboard
         run: npm run build
