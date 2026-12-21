@@ -6,6 +6,7 @@ const CACHE_FILE="public/data/player-game-logs.json";
 const MAX_PLAYERS_PER_SPORT=30;
 const CACHE_TTL_MS=24*60*60*1000;
 const CONCURRENCY=6;
+const FORCE_REFRESH=process.env.ESPN_FORCE_REFRESH==="1";
 const now=()=>new Date().toISOString();
 const norm=value=>String(value??"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const sportConfig={
@@ -55,10 +56,10 @@ function category(game,name){
  const target=norm(name);
  return Object.entries(game.categories??{}).find(([key])=>key===target||key.startsWith(target))?.[1]??{};
 }
-function statFor(game,sportKey,marketRaw){
+function statFor(game,sportKey,marketRaw,position=""){
  const market=marketAliases[marketRaw]??marketRaw;
  if(sportKey==="basketball_nba"){
-  const s=category(game,"general");
+  const s=Object.assign({},...Object.values(game.categories??{}));
   const get=(...keys)=>{for(const key of keys){const value=s[norm(key)];if(Number.isFinite(value))return value;}return null;};
   if(market==="player_points")return get("PTS","points");
   if(market==="player_rebounds")return get("REB","rebounds");
@@ -77,20 +78,18 @@ function statFor(game,sportKey,marketRaw){
   }
   return null;
  }
- const passing=category(game,"passing"),rushing=category(game,"rushing"),receiving=category(game,"receiving");
- const get=(obj,...keys)=>{for(const key of keys){const value=obj[norm(key)];if(Number.isFinite(value))return value;}return null;};
- if(market==="player_pass_yds")return get(passing,"YDS","PASS YDS","PASSING YARDS");
- if(market==="player_pass_tds")return get(passing,"TD","TDS","PASS TD");
- if(market==="player_pass_completions")return get(passing,"CMP","COMP","COMPLETIONS","C/ATT");
- if(market==="player_rush_yds")return get(rushing,"YDS","RUSH YDS","RUSHING YARDS");
- if(market==="player_rec_yds")return get(receiving,"YDS","REC YDS","RECEIVING YARDS");
- if(market==="player_receptions")return get(receiving,"REC","RECEPTIONS");
- if(market==="player_anytime_td"){
-  const r=get(rushing,"TD","TDS"),c=get(receiving,"TD","TDS");
-  return r===null&&c===null?null:(r??0)+(c??0);
- }
- if(market==="player_interceptions")return get(passing,"INT","INTS","INTERCEPTIONS");
- if(market==="player_longest_rec")return get(receiving,"LONG","LONG REC","LONGEST","LONGEST RECEPTION");
+ const stats=Object.assign({},...Object.values(game.categories??{}));
+ const get=(...keys)=>{for(const key of keys){const value=stats[norm(key)];if(Number.isFinite(value))return value;}return null;};
+ const pos=String(position??"").toUpperCase();
+ if(market==="player_pass_yds")return get("PASSYDS","PASSINGYARDS","PASSYARDS")??(pos==="QB"?get("YDS"):null);
+ if(market==="player_pass_tds")return get("PASSTD","PASSINGTD","PASSINGTOUCHDOWNS")??(pos==="QB"?get("TD","TDS"):null);
+ if(market==="player_pass_completions")return get("CMP","COMP","COMPLETIONS","C/ATT");
+ if(market==="player_rush_yds")return get("RUSHYDS","RUSHINGYARDS")??(["RB","FB"].includes(pos)?get("YDS"):get("RUSHYDS"));
+ if(market==="player_rec_yds")return get("RECYDS","RECEIVINGYARDS")??(["WR","TE"].includes(pos)?get("YDS"):null);
+ if(market==="player_receptions")return get("REC","RECEPTIONS");
+ if(market==="player_anytime_td")return get("RUSHTD","RECEIVINGTD","TOTALTD")??(["RB","FB","WR","TE"].includes(pos)?get("TD","TDS"):null);
+ if(market==="player_interceptions")return get("INT","INTS","INTERCEPTIONS");
+ if(market==="player_longest_rec")return get("LONGREC","LONGESTRECEPTION")??(["WR","TE"].includes(pos)?get("LNG","LONG"):null);
  return null;
 }
 function weightedMean(values){
@@ -148,7 +147,7 @@ async function main(){
   let fetched=0,failed=0;
   const pending=selected.filter(({roster})=>{
    const saved=bucket[String(roster.espn_athlete_id)];
-   return !saved?.fetchedAt||Date.now()-Date.parse(saved.fetchedAt)>=CACHE_TTL_MS;
+   return FORCE_REFRESH||!saved?.fetchedAt||Date.now()-Date.parse(saved.fetchedAt)>=CACHE_TTL_MS;
   });
   for(let i=0;i<pending.length;i+=CONCURRENCY){
    const batch=await Promise.allSettled(pending.slice(i,i+CONCURRENCY).map(async({roster})=>{
@@ -158,7 +157,9 @@ async function main(){
     if(!response.ok)throw new Error("ESPN gamelog HTTP "+response.status);
     const payload=await response.json();
     const games=parseGameLog(payload);
-    bucket[id]={playerName:roster.name,team:roster.team,athleteId:id,fetchedAt:now(),games,error:games.length?null:"No parsed completed game rows"};
+    bucket[id]={playerName:roster.name,team:roster.team,position:roster.position??"",athleteId:id,fetchedAt:now(),games,error:games.length?null:"No parsed completed game rows"};
+    if(!cache.diagnostics)cache.diagnostics={};
+    if(!cache.diagnostics[sportKey])cache.diagnostics[sportKey]={payloadKeys:Object.keys(payload),rootLabels:payload.labels??null,rootCategories:payload.categories??null,seasonTypes:(payload.seasonTypes??[]).map(st=>({displayName:st.displayName,categories:(st.categories??[]).map(cat=>({name:cat.name,displayName:cat.displayName,labels:cat.labels??null,sampleStats:cat.events?.[0]?.stats??null,sampleRowKeys:cat.events?.[0]?Object.keys(cat.events[0]):[]}))}))};
     return games.length;
    }));
    batch.forEach(result=>{if(result.status==="fulfilled"){fetched++;}else{failed++;}});
@@ -168,7 +169,7 @@ async function main(){
    const roster=rosterByName.get(norm(prop.player));
    const saved=roster?bucket[String(roster.espn_athlete_id)]:null;
    if(!saved?.games?.length)continue;
-   const projection=modelProjection(saved.games,sportKey,prop.market,Number(prop.point));
+   const projection=modelProjection(saved.games,sportKey,prop.market,Number(prop.point),saved.position);
    if(!projection)continue;
    const price=projection.side==="Over"?prop.bestOverPrice:prop.bestUnderPrice;
    const bookmaker=projection.side==="Over"?prop.bestOverBook:prop.bestUnderBook;
