@@ -37,6 +37,9 @@ try {
   if (!engine.includes("slice(0,10)!==utcDate")) fail("Sports provider quota pause does not reset on the next UTC day.");
   if (!engine.includes("MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN=30")) fail("Player-history research budget is too small to build a multi-leg candidate pool.");
   if (!engine.includes("MAX_PROPLINE_REQUESTS_PER_RUN=40") || !engine.includes("MAX_PROPLINE_REQUESTS_PER_DAY=100")) fail("Sports provider safety budgets are not configured as expected.");
+  if (!appBundle.includes("LAST 30 DAYS") || !appBundle.includes("TOP 5 NUMBERS ONLY") || appBundle.includes("365-DAY DRAW HISTORY")) fail("Quick Draw tab is not restricted to its 30-day top-five view.");
+  if (!appBundle.includes("Automatic player-cost estimates") || !appBundle.includes("recent DraftKings fantasy-point history")) fail("Captain Mode does not explain its history-based salary estimates.");
+  if (!appBundle.includes("history-estimated parlay")) fail("Player-prop parlay builder is missing the historical projection mode.");
   if (!engine.includes("providerUsedReported") || !engine.includes("providerResetAt")) fail("Provider quota diagnostics are not persisted.");
   if (!engine.includes("availableLegs.length<10") || !engine.includes("defaultLegCount:10")) fail("Pregame/live engines are not enforcing the ten-leg default.");
   const appBundle = js ? await readFile(join("dist/assets", js), "utf8") : "";
@@ -56,8 +59,10 @@ try {
       console.warn("Automatic " + sport + " research is awaiting its first complete schedule refresh.");
     }
   }
-  if (!Array.isArray(quick.leaders)) fail("Quick Draw JSON is missing its leaders array.");
-  if (!Array.isArray(quick.latestDraws) || quick.latestDraws.length < 10) fail("Quick Draw is missing the ten latest published results.");
+  if (quick.windowDays !== 30) fail("Quick Draw frequency analysis must cover the trailing 30 days.");
+  if (!Array.isArray(quick.leaders) || quick.leaders.length !== 5) fail("Quick Draw must publish exactly five frequency leaders.");
+  if (quick.leaders.some((row,i) => !Number.isInteger(row.number) || row.number < 1 || row.number > 80 || !Number.isFinite(Number(row.draws)) || (i > 0 && Number(quick.leaders[i-1].draws) < Number(row.draws)))) fail("Quick Draw top-five rankings are malformed or not sorted by appearance count.");
+  if (!Array.isArray(quick.latestDraws) || quick.latestDraws.length < 10) fail("Quick Draw source snapshot is missing the ten latest published results.");
   if (!playerLogs.players || !playerLogs.players.basketball_nba || !playerLogs.players.football_nfl) fail("ESPN player game-log cache is missing sport buckets.");
   let modeledProps = 0;
   const historyPropCounts = {};
