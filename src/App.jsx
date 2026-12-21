@@ -129,7 +129,7 @@ export default function App(){
    <div className="intro-tags"><span>LIVE + UPCOMING</span><span>FREE DATA</span><span>PAPER TRACKING</span></div>
   </section>
   <section className="quick-panel">
-   <div className="panel-title"><div><div className="eyebrow">NEW YORK QUICK DRAW</div><h2>Most frequent numbers</h2><p>Trailing {quickDraw?.windowDays??365}-day historical frequency · refreshed every 15 minutes</p></div><span className="updated">{quickDraw?.updatedAt?"UPDATED "+new Date(quickDraw.updatedAt).toLocaleString():"AWAITING DATA"}</span></div>
+   <div className="panel-title"><div><div className="eyebrow">NEW YORK QUICK DRAW</div><h2>Most frequent numbers</h2><p>Trailing {quickDraw?.windowDays??365}-day historical frequency · refresh checked every 30 minutes</p></div><span className="updated">{quickDraw?.updatedAt?"UPDATED "+new Date(quickDraw.updatedAt).toLocaleString():"AWAITING DATA"}</span></div>
    <div className="quick-grid">{quickNumbers.length?quickNumbers.slice(0,4).map((n,i)=><div className="quick-ball" key={n.number}><small>TOP {i+1}</small><strong>{String(n.number).padStart(2,"0")}</strong><span>{n.frequencyPercent}% of draws</span></div>):<div className="muted">Waiting for the first New York State data refresh.</div>}</div>
    <p className="note">{(quickDraw?.totalDraws??0).toLocaleString()} draws analyzed. Historical frequency is descriptive only and does not improve the odds of a future random draw. <a href="https://data.ny.gov/Government-Finance/Lottery-Quick-Draw-Winning-Numbers-Beginning-2013/7sqk-ycpk" target="_blank" rel="noreferrer">Source: NY Open Data</a>.</p>
   </section>
