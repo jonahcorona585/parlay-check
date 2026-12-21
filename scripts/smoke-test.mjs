@@ -25,10 +25,11 @@ try {
     if (!styles.includes("#39e75f")) fail("Bright-green live card styling is missing from the production CSS.");
   }
 
-  const [ledger, dfs, quick, engine] = await Promise.all([
+  const [ledger, dfs, quick, props, engine] = await Promise.all([
     readJson("dist/data/ledger.json"),
     readJson("dist/data/dfs-projections.json"),
     readJson("dist/data/quickdraw.json"),
+    readJson("dist/data/player-props.json"),
     readFile("scripts/engine.mjs", "utf8")
   ]);
   if (!engine.includes("quotaBlockedToday") || !engine.includes("!sport.skipped")) fail("Quota history does not distinguish real provider 429s from synthetic pause records.");
@@ -50,7 +51,8 @@ try {
       console.warn("Automatic " + sport + " research is awaiting its first complete schedule refresh.");
     }
   }
-  if (!Array.isArray(quick.leaders)) fail("Quick Draw JSON is missing its leaders array.");\n  for (const sport of ["basketball_nba", "football_nfl"]) {\n    if (!Array.isArray(props.sports?.[sport]?.props)) fail("ParlayAPI snapshot is missing " + sport + " props.");\n    for (const prop of props.sports[sport].props) {\n      if (prop.bookCount < 2 || Math.abs(prop.price) > 500 || prop.maxAgeSeconds > 900) fail("Market props include a single-book, extreme-price, or stale quote.");\n    }\n  }
+  if (!Array.isArray(quick.leaders)) fail("Quick Draw JSON is missing its leaders array.");
+  for (const sport of ["basketball_nba", "football_nfl"]) {\n    if (!Array.isArray(props.sports?.[sport]?.props)) fail("ParlayAPI snapshot is missing " + sport + " props.");\n    for (const prop of props.sports[sport].props) {\n      if (prop.bookCount < 2 || Math.abs(prop.price) > 500 || prop.maxAgeSeconds > 900) fail("Market props include a single-book, extreme-price, or stale quote.");\n    }\n  }
   console.log("Production smoke test passed:", {
     jsBundle: js, cssBundle: css,
     pregameBets: ledger.bets.length, liveBets: ledger.liveBets.length,
@@ -58,7 +60,10 @@ try {
     nflProjections: dfs.sports.football_nfl.length,
     nbaGames: dfs.research?.sports?.basketball_nba?.events?.length ?? 0,
     nflGames: dfs.research?.sports?.football_nfl?.events?.length ?? 0,
-    quickDrawLeaders: quick.leaders.length
+    quickDrawLeaders: quick.leaders.length,
+    nbaMarketProps: props.sports.basketball_nba.props.length,
+    nflMarketProps: props.sports.football_nfl.props.length,
+    nflMarketStatus: props.sports.football_nfl.status
   });
 } catch (error) {
   fail(error.message);
