@@ -450,6 +450,15 @@ async function run(){
   const previousQuotaBlock=previousRunErrors.some(error=>/daily_limit_exceeded|daily request limit reached/i.test(String(error)));
   const nextUtcReset=Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth(),new Date().getUTCDate()+1);
   const pauseSportsUntilReset=previousQuotaBlock&&Date.now()<nextUtcReset;
+  if(pauseSportsUntilReset){
+    ledger.staleBets??=[];
+    for(const bet of ledger.bets.filter(b=>b.status==="open"&&Date.parse(b.commenceTime)>Date.now())){
+      bet.status="stale";bet.staleAt=now();bet.stake=0;
+      bet.reason="Archived from active picks because fresh sportsbook prices could not be verified after the provider quota was reached.";
+      ledger.staleBets.push({...bet});
+    }
+    ledger.staleBets=ledger.staleBets.slice(-200);
+  }
   for(const [sportKey,cfg] of Object.entries(SPORT_CONFIG)){
     if(pauseSportsUntilReset){runRecord.sports[cfg.label]={error:"PropLine daily_limit_exceeded; sports requests paused until the next UTC reset.",skipped:true};continue;}
     try{
