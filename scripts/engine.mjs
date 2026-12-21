@@ -200,7 +200,7 @@ async function fetchDfsResearch(key,cache,remainingQuota=0){
  }
  return {fetchedAt:now(),provider:"PropLine free research feeds",sports};
 }
-function buildDfsProjectionSnapshot(cache,research=null){
+function buildDfsProjectionSnapshot(cache,research=null,previous=null){
  const sports={};
  for(const sportKey of Object.keys(SPORT_CONFIG)){
   const players=[];
@@ -214,9 +214,19 @@ function buildDfsProjectionSnapshot(cache,research=null){
    const projection=.5*a5+.3*a10+.2*a20;
    players.push({name:entry.playerName??rows[0].game.player_name??cacheKey.slice(sportKey.length+1),team:rows[0].game.player_team??null,opponent:rows[0].game.opponent??null,projection:Number(projection.toFixed(2)),last5:Number(a5.toFixed(2)),last10:Number(a10.toFixed(2)),last20:Number(a20.toFixed(2)),sampleSize:rows.length,confidence:rows.length>=15?"medium":"low",updatedAt:entry.fetchedAt??null,method:"DK scoring applied to official PropLine game logs"});
   }
-  sports[sportKey]=players;
+  const merged=new Map();
+  for(const player of previous?.sports?.[sportKey]??[]){
+   const age=Date.now()-Date.parse(player.updatedAt??"");
+   if(player.name&&Number.isFinite(Number(player.projection))&&Number.isFinite(age)&&age>=0&&age<=14*24*60*60*1000)merged.set(normalize(player.name),player);
+  }
+  for(const player of players)merged.set(normalize(player.name),player);
+  const rosterByName=new Map((research?.sports?.[sportKey]?.rosters??[]).map(p=>[normalize(p.name),p]));
+  sports[sportKey]=[...merged.values()].map(player=>{
+   const roster=rosterByName.get(normalize(player.name));
+   return roster?.team?{...player,team:roster.team,teamAbbr:roster.team_abbr??player.teamAbbr}:player;
+  }).sort((a,b)=>Number(b.updatedAt?Date.parse(b.updatedAt):0)-Number(a.updatedAt?Date.parse(a.updatedAt):0));
  }
- return {generatedAt:now(),source:"PropLine player game logs; DraftKings scoring rules",scoringVersion:"draftkings-showdown-v1",research,sports};
+ return {generatedAt:now(),source:"PropLine player game logs; DraftKings scoring rules; recent verified snapshot retained during provider outages",scoringVersion:"draftkings-showdown-v1",research,sports};
 }
 
 async function api(path,key){
@@ -513,8 +523,10 @@ async function run(){
   ledger.updatedAt=now();
   await fs.writeFile("public/data/ledger.json",JSON.stringify(ledger,null,2)+"\n");
   const remainingQuota=Math.min(Number(runRecord.sports?.NBA?.quotaRemaining??0),Number(runRecord.sports?.NFL?.quotaRemaining??0));
+  let previousDfs=null;
+  try{previousDfs=JSON.parse(await fs.readFile("public/data/dfs-projections.json","utf8"));}catch{}
   const dfsResearch=await fetchDfsResearch(key,ledger.playerGameCache,remainingQuota);
-  await fs.writeFile("public/data/dfs-projections.json",JSON.stringify(buildDfsProjectionSnapshot(ledger.playerGameCache,dfsResearch),null,2)+"\n");
+  await fs.writeFile("public/data/dfs-projections.json",JSON.stringify(buildDfsProjectionSnapshot(ledger.playerGameCache,dfsResearch,previousDfs),null,2)+"\n");
   console.log(JSON.stringify({model:ledger.model.version,sports:runRecord.sports,errors:runRecord.errors,bets:ledger.bets.length,cachedPlayers:Object.keys(ledger.playerGameCache).length},null,2));
 }
 run().catch(e=>{console.error(e);process.exit(1);});
