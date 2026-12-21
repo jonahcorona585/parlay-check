@@ -57,6 +57,7 @@ try {
     }
   }
   if (!Array.isArray(quick.leaders)) fail("Quick Draw JSON is missing its leaders array.");
+  if (!Array.isArray(quick.latestDraws) || quick.latestDraws.length < 10) fail("Quick Draw is missing the ten latest published results.");
   if (!playerLogs.players || !playerLogs.players.basketball_nba || !playerLogs.players.football_nfl) fail("ESPN player game-log cache is missing sport buckets.");
   let modeledProps = 0;
   for (const sport of ["basketball_nba", "football_nfl"]) {
