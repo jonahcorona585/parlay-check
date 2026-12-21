@@ -18,11 +18,17 @@ const TEAM_ALIASES={
 const teamKey=value=>TEAM_ALIASES[norm(value)]??norm(value);
 const sameTeam=(a,b)=>teamKey(a)===teamKey(b);
 
+function playerKey(value){
+ const tokens=String(value??"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().split(/\s+/).filter(Boolean);
+ while(tokens.length&&/^(jr|sr|ii|iii|iv|v|2nd|3rd|4th|5th)$/.test(tokens[tokens.length-1]))tokens.pop();
+ if(tokens.length>1&&tokens[tokens.length-2]==="the"&&/^(ii|iii|iv|2nd|3rd|4th)$/.test(tokens[tokens.length-1]))tokens.splice(-2);
+ return tokens.join("");
+}
 function playerIdentity(player){
- return norm(player?.name)||String(player?.id??"");
+ return playerKey(player?.name??player?.player_name)||String(player?.id??"");
 }
 function bestProjectionLineups(pool,count=3){
- // Collapse duplicate source rows before choosing slots; identity is the normalized player name.
+ // Collapse duplicate source rows using suffix-insensitive canonical player identity.
  const uniquePlayers=new Map();
  for(const player of pool){
   const identity=playerIdentity(player);
@@ -106,13 +112,13 @@ export default function ShowdownOptimizer(){
  const research=projectionData?.research?.sports?.[sportKey]??{};
  const projectionRows=projectionData?.sports?.[sportKey]??[];
  const injuryRows=research.injuries??[];
- const injuryMap=useMemo(()=>new Map(injuryRows.map(p=>[norm(p.player_name),p])),[injuryRows]);
- const projectionMap=useMemo(()=>new Map(projectionRows.map(p=>[norm(p.name),p])),[projectionRows]);
+ const injuryMap=useMemo(()=>new Map(injuryRows.map(p=>[playerKey(p.player_name),p])),[injuryRows]);
+ const projectionMap=useMemo(()=>new Map(projectionRows.map(p=>[playerKey(p.name),p])),[projectionRows]);
  const playerNames=useMemo(()=>{
   const names=new Map();
-  for(const bet of [...(ledgerData?.bets??[]),...(ledgerData?.liveBets??[])])for(const leg of bet.legs??[])if(leg.player)names.set(norm(leg.player),leg.player);
-  for(const player of research.rosters??[])if(player.name)names.set(norm(player.name),player.name);
-  for(const game of research.lineups??[])for(const team of game.teams??[])for(const player of team.players??[])if(player.player_name)names.set(norm(player.player_name),player.player_name);
+  for(const bet of [...(ledgerData?.bets??[]),...(ledgerData?.liveBets??[])])for(const leg of bet.legs??[])if(leg.player)names.set(playerKey(leg.player),leg.player);
+  for(const player of research.rosters??[])if(player.name)names.set(playerKey(player.name),player.name);
+  for(const game of research.lineups??[])for(const team of game.teams??[])for(const player of team.players??[])if(player.player_name)names.set(playerKey(player.player_name),player.player_name);
   return names;
  },[ledgerData,research.rosters,research.lineups]);
  const games=useMemo(()=>{
@@ -135,15 +141,15 @@ export default function ShowdownOptimizer(){
     return names.has(norm(event.home_team))&&names.has(norm(event.away_team));
    });
    const market=summarizeMarket(marketMap.get(String(event.id))),pool=[],lineupPlayers=new Map();
-   for(const team of lineupGame?.teams??[])for(const player of team.players??[])lineupPlayers.set(norm(player.player_name),{...player,team_abbr:team.team_abbr});
+   for(const team of lineupGame?.teams??[])for(const player of team.players??[])lineupPlayers.set(playerKey(player.player_name),{...player,team_abbr:team.team_abbr});
    const rosterPool=(research.rosters??[]).filter(p=>[event.home_team,event.away_team].some(name=>sameTeam(name,p.team)));
    const historicalPool=projectionRows.filter(p=>[event.home_team,event.away_team].some(name=>sameTeam(name,p.team)));
    const candidates=[...rosterPool];
-   for(const model of historicalPool)if(!candidates.some(p=>norm(p.name??p.player_name)===norm(model.name)))candidates.push({name:playerNames.get(playerKey(model.name))??model.name,team:model.team,position:"",source:"recent-game-history"});
-   for(const team of lineupGame?.teams??[])for(const player of team.players??[])if(!candidates.some(p=>norm(p.name??p.player_name)===norm(player.player_name)))candidates.push({...player,name:player.player_name,team:team.team,team_abbr:team.team_abbr});
+   for(const model of historicalPool)if(!candidates.some(p=>playerKey(p.name??p.player_name)===playerKey(model.name)))candidates.push({name:playerNames.get(playerKey(model.name))??model.name,team:model.team,position:"",source:"recent-game-history"});
+   for(const team of lineupGame?.teams??[])for(const player of team.players??[])if(!candidates.some(p=>playerKey(p.name??p.player_name)===playerKey(player.player_name)))candidates.push({...player,name:player.player_name,team:team.team,team_abbr:team.team_abbr});
    for(const candidate of candidates){
-    const name=candidate.name??candidate.player_name,model=projectionMap.get(norm(name));if(!model)continue;
-    const lineup=lineupPlayers.get(norm(name)),injury=injuryMap.get(norm(name))??null;
+    const name=candidate.name??candidate.player_name,model=projectionMap.get(playerKey(name));if(!model)continue;
+    const lineup=lineupPlayers.get(playerKey(name)),injury=injuryMap.get(playerKey(name))??null;
     const status=String(injury?.official_status??injury?.status??"").toLowerCase();
     const lineupStatus=String(lineup?.status??"").toLowerCase(),role=String(lineup?.role??"").toLowerCase();
     if(["out","inactive","suspended"].includes(status)||lineupStatus==="inactive"||role==="inactive")continue;
