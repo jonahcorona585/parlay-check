@@ -5,3 +5,22 @@
 
 .refresh{display:flex;align-items:center;gap:8px;border:1px solid #2b4655;background:#142631;color:#9edbd4;border-radius:8px;padding:9px 12px;font:10px 'DM Mono',monospace;cursor:pointer}.bet-list{display:grid;gap:13px}.bet-card{border:1px solid #2b4050;background:#111c28;border-radius:13px;padding:19px}.bet-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.bet-head h3{font-size:17px;margin:7px 0 0}.bet-head h3 span{color:#71869a;font-weight:400}.status{font:9px 'DM Mono',monospace;padding:7px 9px;border-radius:6px;letter-spacing:.08em}.status.open{background:#193c3a;color:#70d4b5}.status.settled{background:#203447;color:#a9c7e0}.status.no_bet{background:#3c3022;color:#e3bd80}.bet-meta{display:flex;flex-wrap:wrap;gap:10px 20px;margin:17px 0;color:#8397a9;font:10px 'DM Mono',monospace}.bet-meta b{color:#dbe5ed;font-weight:500}.legs{border-top:1px solid #2a3a48}.leg{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #243543}.leg-num{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#1a343d;color:#6bd0c8;font:10px 'DM Mono',monospace}.leg-main{display:grid;gap:3px;min-width:0;flex:1}.leg-main b{font-size:12px}.leg-main small,.leg-price small{font-size:9px;color:#8499aa;text-transform:capitalize}.leg-price{text-align:right;display:grid;gap:3px}.leg-price b{font:12px 'DM Mono',monospace}.leg-result{font:9px 'DM Mono',monospace;text-transform:uppercase}.leg-result.won{color:#6dd6a8}.leg-result.lost{color:#e78b83}.leg-result.push{color:#e2bc7b}.settlement{padding:12px 0 0;color:#91a6b7;font-size:11px}.settlement b{color:#70d4b5}.disclaimer{font-size:9px;line-height:1.5;color:#74899b;margin:12px 0 0}.sport-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:13px}.sport-summary>div{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #283b4b;background:#111c28;border-radius:10px}.sport-summary b{color:#70d0c5}.sport-summary span{font:10px 'DM Mono',monospace;color:#8fa3b5;flex:1}.sport-summary strong{font:11px 'DM Mono',monospace}.warning-note{margin-top:19px;padding:14px 16px;border:1px solid #54452e;background:#211d18;border-radius:9px;color:#c7ad84;font-size:10px;line-height:1.7}.muted{color:#899baa;font-size:11px;line-height:1.6}
 @media(max-width:700px){.bet-meta{display:grid;grid-template-columns:repeat(2,1fr)}.sport-summary{grid-template-columns:1fr}.sport-summary>div{flex-wrap:wrap}.bet-head h3{font-size:14px}}
+
+.quickdraw-panel{margin:22px 0 6px;padding:20px 22px;border:1px solid #35505c;border-radius:14px;background:linear-gradient(120deg,#132631,#111d29)}
+.quickdraw-heading{display:flex;align-items:start;justify-content:space-between;gap:16px}
+.quickdraw-heading h2{font-size:19px;letter-spacing:-.04em;margin:6px 0 3px}
+.quickdraw-heading p{font-size:11px;color:#9aabba;margin:0}
+.quickdraw-updated{font:9px 'DM Mono',monospace;color:#8fa3b6;text-align:right}
+.quickdraw-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 12px}
+.quickdraw-number{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid #304754;background:#0e1a25;border-radius:10px;padding:12px 8px}
+.quickdraw-number span{font:9px 'DM Mono',monospace;color:#74cfc7}
+.quickdraw-number strong{font-size:28px;letter-spacing:-.05em;color:#f0f6fa}
+.quickdraw-number small{font:9px 'DM Mono',monospace;color:#91a4b6}
+.quickdraw-note{font-size:10px;line-height:1.65;color:#91a4b6;margin:0}
+.quickdraw-note a{color:#70d1c8;text-decoration:none}
+.live-bet-card{border-color:#38615f}
+.live-score{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:11px 13px;margin:0 0 12px;border-radius:9px;background:#102a2c;border:1px solid #24504e}
+.live-score strong{font-size:21px;letter-spacing:-.04em;color:#78d6c9}
+.live-score span{font:11px 'DM Mono',monospace;color:#b4c6d0}
+.live-score small{font:9px 'DM Mono',monospace;color:#7895a3;margin-left:auto}
+@media(max-width:650px){.quickdraw-panel{padding:16px}.quickdraw-heading{display:block}.quickdraw-updated{text-align:left;margin-top:10px}.quickdraw-numbers{gap:6px}.quickdraw-number{padding:10px 4px}.quickdraw-number strong{font-size:24px}.live-score small{margin-left:0;width:100%}}
