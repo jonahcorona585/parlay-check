@@ -75,7 +75,9 @@ try {
     quickDrawLeaders: quick.leaders.length,
     nbaMarketProps: props.sports.basketball_nba.props.length,
     nflMarketProps: props.sports.football_nfl.props.length,
-    nflMarketStatus: props.sports.football_nfl.status
+    nflMarketStatus: props.sports.football_nfl.status,
+    modeledProps,
+    cachedEspnPlayers: Object.values(playerLogs.players).reduce((sum, bucket) => sum + Object.keys(bucket).length, 0)
   });
 } catch (error) {
   fail(error.message);
