@@ -56,7 +56,7 @@ async function run(){
       windowStart:start,
       totalDraws,
       leaders,
-      note:"Top four numbers by count of draws containing each number in the trailing 365-day window. Historical frequency is descriptive and does not improve the odds of a future random draw. The source dataset is updated daily; this calculation refreshes hourly."
+      note:"Top four numbers by count of draws containing each number in the trailing 365-day window. Historical frequency is descriptive and does not improve the odds of a future random draw. The source dataset is updated daily; the refresh workflow checks it every 30 minutes."
     };
     await fs.writeFile(OUT,JSON.stringify(result,null,2)+"\n");
     console.log(JSON.stringify({totalDraws,leaders,updatedAt:result.updatedAt},null,2));
