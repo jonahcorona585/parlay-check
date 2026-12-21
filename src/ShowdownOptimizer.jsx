@@ -26,12 +26,14 @@ function playerKey(value){
 function playerIdentity(player){
  return playerKey(player?.name??player?.player_name)||String(player?.id??"");
 }
+const SHOWDOWN_SALARY_CAP=50000;
+const playerSalary=player=>Number(player.salary??player.draftkings_salary??player.dk_salary??player.salary_dk??player.draftKingsSalary??0);
 function bestProjectionLineups(pool,count=3){
- // Collapse duplicate source rows using suffix-insensitive canonical player identity.
+ // A valid DraftKings Showdown lineup needs six distinct players and verified salaries.
  const uniquePlayers=new Map();
  for(const player of pool){
-  const identity=playerIdentity(player);
-  if(!identity||!Number.isFinite(Number(player.projection))||Number(player.projection)<=0)continue;
+  const identity=playerIdentity(player),salary=playerSalary(player);
+  if(!identity||!Number.isFinite(Number(player.projection))||Number(player.projection)<=0||!Number.isFinite(salary)||salary<=0)continue;
   const existing=uniquePlayers.get(identity);
   if(!existing||Number(player.projection)>Number(existing.projection))uniquePlayers.set(identity,player);
  }
@@ -40,16 +42,18 @@ function bestProjectionLineups(pool,count=3){
  const candidates=[];
  for(const captain of players){
   const captainId=playerIdentity(captain);
-  let flex=players.filter(p=>playerIdentity(p)!==captainId).sort((a,b)=>b.projection-a.projection).slice(0,5);
+  const flexPool=players.filter(p=>playerIdentity(p)!==captainId).sort((a,b)=>b.projection-a.projection);
+  let flex=flexPool.slice(0,5);
   if(new Set([captain.team,...flex.map(p=>p.team)]).size<2){
-   const opponent=players.filter(p=>p.team!==captain.team&&playerIdentity(p)!==captainId).sort((a,b)=>b.projection-a.projection)[0];
+   const opponent=flexPool.find(p=>p.team!==captain.team);
    if(!opponent)continue;
    flex=[...flex.slice(0,4),opponent];
   }
-  // Final guard: all six roster slots must contain different players.
   const identities=[captain,...flex].map(playerIdentity);
   if(flex.length!==5||new Set(identities).size!==6)continue;
-  candidates.push({captain,flex,points:captain.projection*1.5+flex.reduce((sum,p)=>sum+p.projection,0)});
+  const salary=playerSalary(captain)*1.5+flex.reduce((sum,p)=>sum+playerSalary(p),0);
+  if(salary>SHOWDOWN_SALARY_CAP)continue;
+  candidates.push({captain,flex,salary,remainingSalary:SHOWDOWN_SALARY_CAP-salary,points:captain.projection*1.5+flex.reduce((sum,p)=>sum+p.projection,0)});
  }
  const unique=new Map();
  for(const line of candidates.sort((a,b)=>b.points-a.points)){
@@ -60,7 +64,7 @@ function bestProjectionLineups(pool,count=3){
 }
 function PlayerLine({player,captain=false}){
  const status=player.injury?.official_status??player.injury?.status??"";
- return <div className="showdown-player"><span className={captain?"captain-chip":""}>{captain?"CPT":"FLEX"}</span><b>{player.name}</b><small>{player.team} · {player.position||"—"}{player.role?" · "+player.role:""}</small><small className="showdown-player-history">L5 {Number(player.last5??0).toFixed(1)} · L10 {Number(player.last10??0).toFixed(1)} · L20 {Number(player.last20??0).toFixed(1)} FP · {player.sampleSize??0} games · {player.confidence??"low"} confidence</small><strong>{player.projection.toFixed(1)} FP{captain?" ×1.5":""}</strong><em>{status||player.lineupStatus||"Status unknown"}</em></div>;
+ return <div className="showdown-player"><span className={captain?"captain-chip":""}>{captain?"CPT":"FLEX"}</span><b>{player.name}</b><small>{player.team} · {player.position||"—"}{player.role?" · "+player.role:""}</small><small className="showdown-player-history">L5 {Number(player.last5??0).toFixed(1)} · L10 {Number(player.last10??0).toFixed(1)} · L20 {Number(player.last20??0).toFixed(1)} FP · {player.sampleSize??0} games · {player.confidence??"low"} confidence</small><strong>{player.projection.toFixed(1)} FP{captain?" ×1.5":""}</strong><small className="showdown-player-salary">{playerSalary(player)>0?`${Math.round(playerSalary(player)).toLocaleString()}${captain?" → $"+Math.round(playerSalary(player)*1.5).toLocaleString()+" CPT":""}`:"DraftKings salary unavailable"}</small><em>{status||player.lineupStatus||"Status unknown"}</em></div>;
 }
 function formatGameTime(value){
  const date=new Date(value);
@@ -152,7 +156,7 @@ export default function ShowdownOptimizer(){
     const status=String(injury?.official_status??injury?.status??"").toLowerCase();
     const lineupStatus=String(lineup?.status??"").toLowerCase(),role=String(lineup?.role??"").toLowerCase();
     if(["out","inactive","suspended"].includes(status)||lineupStatus==="inactive"||role==="inactive")continue;
-    pool.push({id:String(candidate.player_id??candidate.espn_athlete_id??norm(name)),name,team:candidate.team_abbr??lineup?.team_abbr??model.team??"—",position:candidate.position??lineup?.position??"",role:lineup?.role??(candidate.source==="recent-game-history"?"recent history":"roster"),lineupStatus:lineup?.status??(candidate.source==="recent-game-history"?"roster verification pending":"roster"),projection:Number(model.projection),last5:model.last5,last10:model.last10,last20:model.last20,sampleSize:model.sampleSize,confidence:model.confidence,injury});
+    pool.push({id:String(candidate.player_id??candidate.espn_athlete_id??norm(name)),name,team:candidate.team_abbr??lineup?.team_abbr??model.team??"—",position:candidate.position??lineup?.position??"",role:lineup?.role??(candidate.source==="recent-game-history"?"recent history":"roster"),lineupStatus:lineup?.status??(candidate.source==="recent-game-history"?"roster verification pending":"roster"),projection:Number(model.projection),salary:Number(candidate.salary??candidate.draftkings_salary??candidate.dk_salary??candidate.salary_dk??candidate.draftKingsSalary??model.salary??model.draftkings_salary??model.dk_salary??model.salary_dk??model.draftKingsSalary??0),last5:model.last5,last10:model.last10,last20:model.last20,sampleSize:model.sampleSize,confidence:model.confidence,injury});
    }
    return {...event,lineupGame,market,pool,lineups:bestProjectionLineups(pool,3)};
   });
@@ -160,7 +164,7 @@ export default function ShowdownOptimizer(){
  const available=games.filter(g=>g.lineupGame).length,projected=games.filter(g=>g.lineups.length>0).length;
  const quotaNotice=(research.errors??[]).some(e=>/daily_limit_exceeded|daily request limit reached/i.test(String(e)))?"Some research feeds have reached the free daily request limit. ParlayCheck is using any cached information and existing player projections, and will retry after the provider resets.":"";
  return <section className="showdown-page">
-  <div className="showdown-hero"><div><div className="eyebrow">DRAFTKINGS · CAPTAIN MODE</div><h1>Showdown <em>Optimizer</em></h1><p>Every upcoming game is discovered automatically. Player logs, starters, injuries and recent DraftKings-scoring production are combined to rank Captain + FLEX combinations.</p></div><div className="showdown-cap"><small>AUTOMATIC GAME SCAN</small><b>{games.length} GAMES</b><small>NBA + NFL schedules</small></div></div>
+  <div className="showdown-hero"><div><div className="eyebrow">DRAFTKINGS · CAPTAIN MODE</div><h1>Showdown <em>Optimizer</em></h1><p>Every upcoming game is discovered automatically. Player logs, starters, injuries and recent DraftKings-scoring production are combined to rank Captain + FLEX combinations.</p></div><div className="showdown-cap"><small>DRAFTKINGS SHOWDOWN CAP</small><b>$50,000</b><small>Captain salary ×1.5 · 5 FLEX</small></div></div>
   <div className="showdown-tabs"><button className={sport==="NBA"?"active":""} onClick={()=>setSport("NBA")}>NBA SHOWDOWN</button><button className={sport==="NFL"?"active":""} onClick={()=>setSport("NFL")}>NFL SHOWDOWN</button></div>
   <div className="showdown-import showdown-auto"><div><div className="eyebrow">AUTOMATIC RESEARCH</div><h2>No slate selection or CSV required</h2><p>ParlayCheck discovers upcoming matchups, joins the official lineup feed, checks injury status and retrieves recent player game logs. Every matchup appears below as its own Captain Mode projection.</p></div><button className="upload-slate" onClick={()=>setRefresh(v=>v+1)}>Refresh research</button></div>
   {quotaNotice&&<div className="showdown-source-warning">{quotaNotice}</div>}
@@ -170,9 +174,9 @@ export default function ShowdownOptimizer(){
   {!loading&&!error&&games.length===0&&<div className="empty"><b>No upcoming {sport} games were returned.</b><p>The page checks the live schedule feed automatically. Try refreshing the research snapshot shortly.</p></div>}
   {!loading&&games.map(game=><article className="showdown-game-card" key={game.id}>
    <div className="showdown-game-title"><div><div className="eyebrow">{sport} · GAME {game.id}</div><h2>{game.away_team} <span>@</span> {game.home_team}</h2><p>{formatGameTime(game.commence_time)}{game.market?.total!==null&&game.market?.total!==undefined?" · Total "+game.market.total.toFixed(1):""}</p>{game.market?.moneylines?.length>0&&<small className="showdown-market-spread">Moneyline consensus: {game.market.moneylines.map(s=>s.team+" "+(s.price>0?"+":"")+Math.round(s.price)).join(" · ")}</small>}{game.market?.spreads?.length>0&&<small className="showdown-market-spread">Consensus spread: {game.market.spreads.map(s=>s.team+" "+(s.point>0?"+":"")+s.point.toFixed(1)).join(" · ")}</small>}{game.market?.bookCount>0&&<small className="showdown-market-sources">Compared {game.market.bookCount} books: {game.market.books.join(" · ")}</small>}</div><div className="showdown-game-state">{game.lineupGame?(game.lineupGame.teams??[]).every(t=>(t.status??"").toLowerCase()==="confirmed")?"LINEUPS CONFIRMED":"LINEUPS EXPECTED":game.pool.length?(research.rosters?.length?"ACTIVE ROSTERS · STARTERS PENDING":"RECENT PLAYER DATA · STARTERS PENDING"):"ROSTER DATA PENDING"}</div></div>
-   {game.lineups.length>0?<div className="showdown-game-results"><div className="showdown-game-summary"><b>{game.pool.length} projected players</b><span>{game.lineupGame?"Official lineup feed · captain receives 1.5×":research.rosters?.length?"Active roster projection · starter roles not confirmed":"Recent game-log projection · roster verification pending"}</span></div>{game.lineups.map((line,i)=><div className="showdown-lineup" key={line.captain.id+"-"+i}><div className="showdown-lineup-head"><div><span>PROJECTION {String(i+1).padStart(2,"0")}</span><h3>{line.captain.name} · CAPTAIN</h3></div><div><b>{line.points.toFixed(1)}</b><small>PROJECTED DK POINTS</small></div></div><div className="showdown-roster"><PlayerLine player={line.captain} captain/>{line.flex.map(p=><PlayerLine key={p.id} player={p}/>)}</div></div>)}</div>:<div className="showdown-game-wait">{game.lineupGame?"Lineups are available, but fewer than six players have enough recent game-log data for a responsible projection.":game.pool.length?"Recent player history is available, but fewer than six players have enough data for a responsible projection.":"No verified player pool is available for this matchup yet. ParlayCheck will retry on the next research cycle."}</div>}
+   {game.lineups.length>0?<div className="showdown-game-results"><div className="showdown-game-summary"><b>{game.pool.length} projected players</b><span>{game.lineupGame?"Official lineup feed · captain receives 1.5×":research.rosters?.length?"Active roster projection · starter roles not confirmed":"Recent game-log projection · roster verification pending"}</span></div>{game.lineups.map((line,i)=><div className="showdown-lineup" key={line.captain.id+"-"+i}><div className="showdown-lineup-head"><div><span>PROJECTION {String(i+1).padStart(2,"0")}</span><h3>{line.captain.name} · CAPTAIN</h3></div><div><b>{line.points.toFixed(1)}</b><small>PROJECTED DK POINTS</small><small>${Math.round(line.salary).toLocaleString()} / $50,000 salary · ${Math.round(line.remainingSalary).toLocaleString()} remaining</small></div></div><div className="showdown-roster"><PlayerLine player={line.captain} captain/>{line.flex.map(p=><PlayerLine key={p.id} player={p}/>)}</div></div>)}</div>:<div className="showdown-game-wait">{game.lineupGame?"Lineups are available, but fewer than six players have enough recent game-log data for a responsible projection.":game.pool.length?"Recent player history is available, but fewer than six players have enough data for a responsible projection.":"No salary-verified player pool is available for this matchup yet. DraftKings salary data is required to build a valid $50,000 lineup; ParlayCheck will retry on the next research cycle."}</div>}
   </article>)}
-  <div className="showdown-method"><b>How lineups are ranked</b><span>50% weighted L5 + 30% weighted L10 + 20% weighted L20</span><small>DraftKings scoring is applied to actual player game logs. Out/inactive players are removed. Players without at least six completed games are excluded. NBA and NFL active rosters and recent-game-history players are researched automatically before official starters post; confirmed lineup roles replace roster-only status when available. The current free feed does not provide official DraftKings salary/CPT eligibility, so these are projection-ranked combinations—not salary-cap-validated contest entries.</small></div>
+  <div className="showdown-method"><b>How lineups are ranked</b><span>50% weighted L5 + 30% weighted L10 + 20% weighted L20</span><small>DraftKings scoring is applied to actual player game logs. Out/inactive players are removed. Players without at least six completed games are excluded. NBA and NFL active rosters and recent-game-history players are researched automatically before official starters post; confirmed lineup roles replace roster-only status when available. Captain salary is calculated at 1.5× the listed FLEX salary. Each displayed lineup is checked against the $50,000 cap. Players without a verified DraftKings salary are excluded; if the feed has no salary data, the app will show no salary-valid lineup rather than invent salaries.</small></div>
   <div className="showdown-disclaimer">These are model projections, not guaranteed winners. Review late injury news and DraftKings' actual player pool before entering a contest. Official salary and roster-slot validation will only be displayed when a verified DraftKings salary source is available.</div>
  </section>;
 }
