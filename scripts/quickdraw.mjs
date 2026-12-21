@@ -27,7 +27,7 @@ async function run(){
         "$offset":String(offset)
       });
       const response=await fetch(SOURCE+"?"+params.toString(),{headers:{"Accept":"application/json"}});
-      if(!response.ok)throw new Error("NY Open Data returned HTTP "+response.status);
+      if(!response.ok){const detail=await response.text();throw new Error("NY Open Data returned HTTP "+response.status+": "+detail.slice(0,800));}
       const rows=await response.json();
       if(!Array.isArray(rows))throw new Error("Unexpected Quick Draw dataset response");
       for(const row of rows){
