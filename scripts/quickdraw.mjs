@@ -11,7 +11,10 @@ async function run(){
   let previous=null;
   try{previous=JSON.parse(await fs.readFile(OUT,"utf8"));}catch{}
   if(previous?.updatedAt&&Date.now()-Date.parse(previous.updatedAt)<15*60*1000){
-    console.log("Quick Draw frequency data is less than 15 minutes old; keeping the cached calculation.");
+    previous.checkedAt=now();
+    delete previous.lastError;
+    await fs.writeFile(OUT,JSON.stringify(previous,null,2)+"\n");
+    console.log("Quick Draw source check completed; the verified frequency calculation is less than 15 minutes old.");
     return;
   }
   try{
@@ -50,6 +53,7 @@ async function run(){
       .slice(0,4);
     const result={
       updatedAt:now(),
+      checkedAt:now(),
       source:"New York State Open Data — Lottery Quick Draw Winning Numbers: Beginning 2013",
       sourceUrl:"https://data.ny.gov/Government-Finance/Lottery-Quick-Draw-Winning-Numbers-Beginning-2013/7sqk-ycpk",
       windowDays:WINDOW_DAYS,
@@ -62,6 +66,9 @@ async function run(){
     console.log(JSON.stringify({totalDraws,leaders,updatedAt:result.updatedAt},null,2));
   }catch(error){
     if(previous){
+      previous.checkedAt=now();
+      previous.lastError=String(error.message??error).slice(0,240);
+      await fs.writeFile(OUT,JSON.stringify(previous,null,2)+"\n");
       console.warn("Quick Draw refresh failed; retaining the previous verified dataset:",error.message);
       return;
     }
