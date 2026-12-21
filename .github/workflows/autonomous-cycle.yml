@@ -47,7 +47,7 @@ jobs:
       - name: Validate engine and smoke-test syntax
         run: node --check scripts/engine.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs
       - name: Check SportsGameOdds player props on manual runs
-        if: ${{ github.event_name == 'workflow_dispatch' }}
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'Run one-time SportsGameOdds connectivity probe') }}
         run: node scripts/sportsgameodds-probe.mjs
       - name: Check twice-daily Eastern research window
         id: research-window
