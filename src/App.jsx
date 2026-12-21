@@ -7,13 +7,16 @@ const odds=n=>Number(n)>0?"+"+n:String(n??"—");
 const time=n=>n?new Date(n).toLocaleString():"—";
 const label=s=>String(s??"").replaceAll("_"," ").replace(/^player /,"");
 function Metric({label,value,detail}){return <div className="metric"><span>{label}</span><strong>{value}</strong><small>{detail}</small></div>}
-function ResearchSchedule({events=[],players=[],sportLabel}){
- const upcoming=(events??[]).filter(event=>Date.parse(event.commence_time)>Date.now()).sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time)).slice(0,20);
- if(!upcoming.length)return null;
+function GamesAndPlayers({events=[],rosters=[],players=[],sportLabel}){
+ const upcoming=(events??[]).filter(event=>Date.parse(event.commence_time)>Date.now()).sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time)).slice(0,30);
  const key=value=>String(value??"").toLowerCase().replace(/[^a-z0-9]/g,"");
- return <section className="research-schedule"><div className="section-heading subhead"><div><div className="eyebrow">LIVE SCHEDULE + PLAYER DATA</div><h2>{sportLabel} games and available projections</h2></div><span className="count">{upcoming.length} upcoming games</span></div><div className="cards">{upcoming.map(event=>{
-  const matchupPlayers=(players??[]).filter(player=>key(player.team)===key(event.home_team)||key(player.team)===key(event.away_team)).sort((a,b)=>Number(b.projection)-Number(a.projection)).slice(0,8);
-  return <article className="game-card" key={event.id}><div className="game-head"><div><div className="kicker">{event.source??"SCHEDULE FEED"} · {time(event.commence_time)}</div><h3>{event.away_team} <i>@</i> {event.home_team}</h3></div><span className="state open">SCHEDULE</span></div><div className="forecast-list">{matchupPlayers.length?matchupPlayers.map((player,index)=><div className="forecast-row" key={player.name+"-"+index}><div className="forecast-index">{String(index+1).padStart(2,"0")}</div><div className="forecast-main"><b>{player.name}</b><div className="forecast-number">{Number(player.projection).toFixed(1)} <span>DraftKings fantasy points</span></div><small>{player.team} · L5 {player.last5??"—"} · L10 {player.last10??"—"} · L20 {player.last20??"—"} · {player.sampleSize??0} games</small></div><div className="forecast-side"><strong>{player.confidence??"—"}</strong><small>Confidence</small></div></div>):<div className="muted">Game schedule is available. Player projections are waiting for the next verified player-history refresh.</div>}</div></article>;
+ const projectionMap=new Map((players??[]).map(player=>[key(player.name),player]));
+ if(!upcoming.length)return <section className="research-schedule"><div className="empty"><b>{sportLabel} schedule is not available yet.</b><p>The hourly ESPN schedule refresh will populate this section when the public scoreboard publishes upcoming games.</p></div></section>;
+ return <section className="research-schedule"><div className="section-heading subhead"><div><div className="eyebrow">ESPN PUBLIC SCHEDULE + TEAM ROSTERS</div><h2>{sportLabel} games and players</h2></div><span className="count">{upcoming.length} upcoming games</span></div><div className="cards">{upcoming.map(event=>{
+  const sidePlayers=team=> (rosters??[]).filter(player=>key(player.team)===key(team)).sort((a,b)=>String(a.position??"").localeCompare(String(b.position??""))||String(a.name).localeCompare(String(b.name))).slice(0,8);
+  const home=sidePlayers(event.home_team),away=sidePlayers(event.away_team);
+  const rosterRows=(list,team)=><div className="forecast-list"><div className="kicker">{team} · {list.length} roster players</div>{list.length?list.map((player,index)=>{const projection=projectionMap.get(key(player.name));return <div className="forecast-row" key={player.player_id??player.name}><div className="forecast-index">{String(index+1).padStart(2,"0")}</div><div className="forecast-main"><b>{player.name}</b><small>{player.position||"Player"} · {player.status??"Roster"}{projection?" · historical DK baseline "+Number(projection.projection).toFixed(1)+" FP":""}</small></div><div className="forecast-side"><strong>{projection?Number(projection.projection).toFixed(1):"—"}</strong><small>{projection?"DK FP baseline":"No projection"}</small></div></div>; }):<div className="muted">Roster data is not available for this team yet.</div>}</div>;
+  return <article className="game-card" key={event.id}><div className="game-head"><div><div className="kicker">{event.source??"SCHEDULE FEED"} · {time(event.commence_time)}</div><h3>{event.away_team} <i>@</i> {event.home_team}</h3></div><span className="state open">SCHEDULE</span></div><div className="matchup-rosters">{rosterRows(away,event.away_team)}{rosterRows(home,event.home_team)}</div><div className="muted roster-note">Roster and historical fantasy-point data only. These are not current prop lines or sportsbook prices.</div></article>;
  })}</div></section>;
 }
 
@@ -136,6 +139,10 @@ export default function App(){
  const rankFeatured=(pool,count=10)=>{const chosen=[],players=new Set();for(const l of [...pool].sort((x,y)=>Number(y.probability)-Number(x.probability)||Number(y.expectedValue)-Number(x.expectedValue))){const key=String(l.player??"").toLowerCase().replace(/[^a-z0-9]/g,"");if(!key||players.has(key))continue;chosen.push(l);players.add(key);if(chosen.length===count)break;}if(chosen.length!==count)return [];return chosen;};
  const featuredNba=rankFeatured(featuredPool.filter(l=>l.sportKey==="basketball_nba"),legCount);
  const featuredNfl=rankFeatured(featuredPool.filter(l=>l.sportKey==="football_nfl"),legCount);
+ const researchSport=dfsSnapshot?.research?.sports?.[sportKey]??{};
+ const scheduleEvents=researchSport.events??[];
+ const scheduleRosters=researchSport.rosters??[];
+ const playerProjections=dfsSnapshot?.sports?.[sportKey]??[];
  return <main className="app-shell">
   <header className="header">
    <a className="wordmark" href="./"><span className="logo-mark">P</span><span>PARLAY<span>CHECK</span><small>AI SPORTS RESEARCH LAB</small></span></a>
@@ -165,6 +172,7 @@ export default function App(){
   <section className="section-heading"><div><div className="eyebrow">PICK BOARD</div><h2>Player stat predictions</h2></div><div className="refresh-actions"><a className="refresh" href="https://github.com/jonahcorona585/parlay-check/actions/workflows/autonomous-cycle.yml" target="_blank" rel="noreferrer">↻ Open research workflow</a><button className="refresh" onClick={()=>load()} disabled={loading}>{loading?"Reloading snapshots…":"Reload published snapshots"}</button></div></section>
   {refreshMessage&&<p className="refresh-status" role="status">{refreshMessage}</p>}
   <nav className="sport-tabs" aria-label="Sports"><button className={sport==="NFL"?"selected":""} onClick={()=>setSport("NFL")}>NFL <span>PARLAYS</span></button><button className={sport==="NBA"?"selected":""} onClick={()=>setSport("NBA")}>NBA <span>PARLAYS</span></button></nav>
+  <GamesAndPlayers events={scheduleEvents} rosters={scheduleRosters} players={playerProjections} sportLabel={sport}/>
   <section className="parlay-settings"><div><div className="eyebrow">FIXED PARLAY FORMAT</div><h2>10-leg parlays</h2><p>Each game displays its ten highest-ranked qualifying picks. Games with fewer than ten verified picks are held back.</p></div><label>Bet amount <strong>{money(stakeAmount)}</strong><input type="number" min="1" max="1000" step="1" value={stakeAmount} onChange={e=>setStakeAmount(Math.min(1000,Math.max(1,Number(e.target.value)||1)))}/></label></section>
   {loading&&<div className="empty">Loading the latest player research…</div>}
   {!loading&&error&&<div className="empty error"><b>Research feed unavailable</b><p>{error}. The site will display picks after the autonomous GitHub research workflow publishes its ledger.</p></div>}
