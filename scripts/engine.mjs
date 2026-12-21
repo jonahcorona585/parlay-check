@@ -115,11 +115,13 @@ function draftKingsFantasyPoints(game,sportKey){
 }
 async function fetchDfsResearch(key,cache){
  const path="public/data/dfs-projections.json";
+ let previousResearch=null;
  try{
   const previous=JSON.parse(await fs.readFile(path,"utf8"));
+  previousResearch=previous.research??null;
   const age=Date.now()-Date.parse(previous?.research?.fetchedAt??"");
   const researchErrors=Object.values(previous.research?.sports??{}).flatMap(s=>s.errors??[]);
-  const quotaBlocked=researchErrors.some(e=>String(e).includes("daily_limit_exceeded"));
+  const quotaBlocked=researchErrors.some(e=>/daily_limit_exceeded|daily request limit reached/i.test(String(e)));
   for(const sport of Object.values(previous.research?.sports??{})){
    sport.errors=(sport.errors??[]).map(e=>String(e).includes("daily_limit_exceeded")?"Free provider daily request limit reached; retry after UTC reset.":String(e).replace(/([?&]email=)[^&\\s"]+/gi,"$1redacted").slice(0,180));
   }
@@ -140,12 +142,15 @@ async function fetchDfsResearch(key,cache){
  })));
  for(const {sportKey,results} of sourceResults){
   const [injuryResult,lineupResult,eventResult,marketResult,rosterResult]=results;
-  const injuries=injuryResult.status==="fulfilled"?(injuryResult.value.data.players??[]):[];
-  const games=lineupResult.status==="fulfilled"?(lineupResult.value.data.games??[]):[];
-  const events=eventResult.status==="fulfilled"?safeArray(eventResult.value.data):[];
-  const marketEvents=marketResult.status==="fulfilled"?normalizeOddsRows(marketResult.value.data):[];
+  const previousSport=previousResearch?.sports?.[sportKey]??{};
+  const quotaError=result=>result.status==="rejected"&&/daily_limit_exceeded/i.test(String(result.reason?.message??""));
+  const injuries=injuryResult.status==="fulfilled"?(injuryResult.value.data.players??[]):(quotaError(injuryResult)?previousSport.injuries??[]:[]);
+  const games=lineupResult.status==="fulfilled"?(lineupResult.value.data.games??[]):(quotaError(lineupResult)?previousSport.lineups??[]:[]);
+  const events=eventResult.status==="fulfilled"?safeArray(eventResult.value.data):(quotaError(eventResult)?previousSport.events??[]:[]);
+  const marketEvents=marketResult.status==="fulfilled"?normalizeOddsRows(marketResult.value.data):(quotaError(marketResult)?previousSport.marketEvents??[]:[]);
   const rosterPayload=rosterResult.status==="fulfilled"?rosterResult.value.data:[];
-  const rosters=Array.isArray(rosterPayload)?rosterPayload:(Array.isArray(rosterPayload?.players)?rosterPayload.players:(Array.isArray(rosterPayload?.data?.players)?rosterPayload.data.players:safeArray(rosterPayload)));
+  const freshRosters=Array.isArray(rosterPayload)?rosterPayload:(Array.isArray(rosterPayload?.players)?rosterPayload.players:(Array.isArray(rosterPayload?.data?.players)?rosterPayload.data.players:safeArray(rosterPayload)));
+  const rosters=rosterResult.status==="fulfilled"?freshRosters:(quotaError(rosterResult)?previousSport.rosters??[]:[]);
   for(const player of rosters){const entry=cache[sportKey+":"+normalize(player.name)];if(entry)entry.playerName??=player.name;}
   for(const game of games)for(const team of game.teams??[])for(const player of team.players??[]){const entry=cache[sportKey+":"+normalize(player.player_name)];if(entry)entry.playerName??=player.player_name;}
   const seen=new Set(),eligible=[];
@@ -188,11 +193,11 @@ async function fetchDfsResearch(key,cache){
    rosterFetchedAt:rosterResult.status==="fulfilled"?now():null,
    playerLogsWarmed:Math.min(missing.length,requestLimit),
    errors:[
-    ...(injuryResult.status==="rejected"?["Injury feed: "+injuryResult.reason.message]:[]),
-    ...(lineupResult.status==="rejected"?["Lineup feed: "+lineupResult.reason.message]:[]),
-    ...(eventResult.status==="rejected"?["Schedule feed: "+eventResult.reason.message]:[]),
-    ...(marketResult.status==="rejected"?["Game market context: "+marketResult.reason.message]:[]),
-    ...(rosterResult.status==="rejected"?["Active roster feed: "+rosterResult.reason.message]:[])
+    ...(injuryResult.status==="rejected"?[quotaError(injuryResult)?"Free provider daily request limit reached; using last available injury report.":"Injury feed unavailable."]:[]),
+    ...(lineupResult.status==="rejected"?[quotaError(lineupResult)?"Free provider daily request limit reached; using last available lineups.":"Lineup feed unavailable."]:[]),
+    ...(eventResult.status==="rejected"?[quotaError(eventResult)?"Free provider daily request limit reached; using last available schedule.":"Schedule feed unavailable."]:[]),
+    ...(marketResult.status==="rejected"?[quotaError(marketResult)?"Free provider daily request limit reached; using last available game markets.":"Game market context unavailable."]:[]),
+    ...(rosterResult.status==="rejected"?[quotaError(rosterResult)?"Free provider daily request limit reached; using last available active rosters.":"Active roster feed unavailable."]:[])
    ]
   };
  }
