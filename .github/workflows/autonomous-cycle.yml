@@ -50,8 +50,14 @@ jobs:
       - name: Check SportsGameOdds player props on manual runs
         if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'Run one-time SportsGameOdds connectivity probe') }}
         run: node scripts/sportsgameodds-probe.mjs
+      - name: Report missing ParlayAPI secret
+        if: ${{ env.PARLAY_API_KEY == '' }}
+        run: |
+          echo "::warning::PARLAY_API_KEY is empty in GitHub Actions. ParlayAPI is not connected; player-props probe and builder feed are unavailable."
+          echo "### ParlayAPI is not configured" >> "$GITHUB_STEP_SUMMARY"
+          echo "GitHub Actions did not receive the `PARLAY_API_KEY` secret. Add it under repository Settings → Secrets and variables → Actions using that exact name." >> "$GITHUB_STEP_SUMMARY"
       - name: Check ParlayAPI NBA and NFL player props
-        if: ${{ github.event_name == 'push' }}
+        if: ${{ env.PARLAY_API_KEY != '' }}
         run: node scripts/parlayapi-probe.mjs
       - name: Check twice-daily Eastern research window
         id: research-window
