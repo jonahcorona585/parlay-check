@@ -54,10 +54,13 @@ function summarizeMarket(event){
  return {total:median(totals),spreads:[...spreads].map(([team,values])=>({team,point:median(values)}))};
 }
 export default function ShowdownOptimizer(){
- const [sport,setSport]=useState("NBA"),[projectionData,setProjectionData]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[refresh,setRefresh]=useState(0);
+ const [sport,setSport]=useState("NBA"),[projectionData,setProjectionData]=useState(null),[ledgerData,setLedgerData]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[refresh,setRefresh]=useState(0);
  useEffect(()=>{
   let active=true;setLoading(true);setError("");
-  fetch("./data/dfs-projections.json?ts="+Date.now()).then(r=>{if(!r.ok)throw new Error("The automatic game research snapshot is not published yet.");return r.json();}).then(data=>{if(active)setProjectionData(data);}).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setLoading(false);});
+  Promise.all([
+   fetch("./data/dfs-projections.json?ts="+Date.now()).then(r=>{if(!r.ok)throw new Error("The automatic game research snapshot is not published yet.");return r.json();}),
+   fetch("./data/ledger.json?ts="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)
+  ]).then(([data,ledger])=>{if(active){setProjectionData(data);setLedgerData(ledger);}}).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setLoading(false);});
   return ()=>{active=false;};
  },[refresh]);
  const sportKey=sport==="NBA"?"basketball_nba":"football_nfl";
@@ -66,8 +69,17 @@ export default function ShowdownOptimizer(){
  const injuryRows=research.injuries??[];
  const injuryMap=useMemo(()=>new Map(injuryRows.map(p=>[norm(p.player_name),p])),[injuryRows]);
  const projectionMap=useMemo(()=>new Map(projectionRows.map(p=>[norm(p.name),p])),[projectionRows]);
+ const playerNames=useMemo(()=>{
+  const names=new Map();
+  for(const bet of [...(ledgerData?.bets??[]),...(ledgerData?.liveBets??[])])for(const leg of bet.legs??[])if(leg.player)names.set(norm(leg.player),leg.player);
+  for(const player of research.rosters??[])if(player.name)names.set(norm(player.name),player.name);
+  for(const game of research.lineups??[])for(const team of game.teams??[])for(const player of team.players??[])if(player.player_name)names.set(norm(player.player_name),player.player_name);
+  return names;
+ },[ledgerData,research.rosters,research.lineups]);
  const games=useMemo(()=>{
-  const events=(research.events??[]).filter(e=>{
+  const ledgerEvents=(ledgerData?.bets??[]).filter(b=>b.sportKey===sportKey&&b.eventId&&b.homeTeam&&b.awayTeam&&b.commenceTime).map(b=>({id:String(b.eventId),home_team:b.homeTeam,away_team:b.awayTeam,commence_time:b.commenceTime}));
+  const sourceEvents=(research.events?.length?research.events:ledgerEvents);
+  const events=sourceEvents.filter(e=>{
    const start=Date.parse(e.commence_time);
    return e.id&&Number.isFinite(start)&&start>Date.now()&&start<=Date.now()+48*60*60*1000;
   });
@@ -88,7 +100,7 @@ export default function ShowdownOptimizer(){
    const rosterPool=(research.rosters??[]).filter(p=>[event.home_team,event.away_team].some(name=>norm(name)===norm(p.team)));
    const historicalPool=projectionRows.filter(p=>[event.home_team,event.away_team].some(name=>norm(name)===norm(p.team)));
    const candidates=[...rosterPool];
-   for(const model of historicalPool)if(!candidates.some(p=>norm(p.name??p.player_name)===norm(model.name)))candidates.push({name:model.name,team:model.team,position:"",source:"recent-game-history"});
+   for(const model of historicalPool)if(!candidates.some(p=>norm(p.name??p.player_name)===norm(model.name)))candidates.push({name:playerNames.get(norm(model.name))??model.name,team:model.team,position:"",source:"recent-game-history"});
    for(const team of lineupGame?.teams??[])for(const player of team.players??[])if(!candidates.some(p=>norm(p.name??p.player_name)===norm(player.player_name)))candidates.push({...player,name:player.player_name,team:team.team,team_abbr:team.team_abbr});
    for(const candidate of candidates){
     const name=candidate.name??candidate.player_name,model=projectionMap.get(norm(name));if(!model)continue;
@@ -100,7 +112,7 @@ export default function ShowdownOptimizer(){
    }
    return {...event,lineupGame,market,pool,lineups:bestProjectionLineups(pool,3)};
   });
- },[research.events,research.lineups,projectionMap,injuryMap]);
+ },[research.events,research.lineups,research.marketEvents,research.rosters,projectionMap,injuryMap,playerNames,ledgerData,sportKey]);
  const available=games.filter(g=>g.lineupGame).length,projected=games.filter(g=>g.lineups.length>0).length;
  return <section className="showdown-page">
   <div className="showdown-hero"><div><div className="eyebrow">DRAFTKINGS · CAPTAIN MODE</div><h1>Showdown <em>Optimizer</em></h1><p>Every upcoming game is discovered automatically. Player logs, starters, injuries and recent DraftKings-scoring production are combined to rank Captain + FLEX combinations.</p></div><div className="showdown-cap"><small>AUTOMATIC GAME SCAN</small><b>{games.length} GAMES</b><small>NBA + NFL schedules</small></div></div>
