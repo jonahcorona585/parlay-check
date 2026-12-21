@@ -69,7 +69,7 @@ export default function ShowdownOptimizer(){
  const games=useMemo(()=>{
   const events=(research.events??[]).filter(e=>{
    const start=Date.parse(e.commence_time);
-   return e.id&&Number.isFinite(start)&&start>Date.now()-4*60*60*1000&&start<=Date.now()+48*60*60*1000;
+   return e.id&&Number.isFinite(start)&&start>Date.now()&&start<=Date.now()+48*60*60*1000;
   });
   const lineupGames=research.lineups??[];
   const lineupMap=new Map(lineupGames.map(g=>[String(g.event_id),g]));
