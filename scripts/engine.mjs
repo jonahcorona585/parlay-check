@@ -86,7 +86,7 @@ function buildCandidates(event,sportKey,adjustments={}){
       consensus:"Median no-vig probability from two or more books"
     });
   }
-  return out.sort((a,b)=>b.probability-a.probability);
+  return out.sort((a,b)=>b.expectedValue-a.expectedValue||b.probability-a.probability);
 }
 function chooseFive(candidates){
   const chosen=[],players=new Set(),markets=new Set();
@@ -143,7 +143,7 @@ async function run(){
         const eventId=String(event.id);
         const existingIndex=ledger.bets.findIndex(b=>b.eventId===eventId&&b.sportKey===sportKey);
         const existing=existingIndex>=0?ledger.bets[existingIndex]:null;
-        if(existing&&existing.status!=="no_bet")continue;
+        if(existing&&["open","settled"].includes(existing.status))continue;
         const candidates=buildCandidates(event,sportKey,ledger.model.adjustments);
         const legs=chooseFive(candidates);
         if(!legs){
