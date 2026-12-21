@@ -452,9 +452,9 @@ async function run(){
   const pauseSportsUntilReset=previousQuotaBlock&&Date.now()<nextUtcReset;
   if(pauseSportsUntilReset){
     ledger.staleBets??=[];
-    for(const bet of ledger.bets.filter(b=>b.status==="open"&&Date.parse(b.commenceTime)>Date.now())){
+    for(const collection of [ledger.bets,ledger.liveBets])for(const bet of collection.filter(b=>b.status==="open")){
       bet.status="stale";bet.staleAt=now();bet.stake=0;
-      bet.reason="Archived from active picks because fresh sportsbook prices could not be verified after the provider quota was reached.";
+      bet.reason="Archived from active picks because fresh sportsbook prices or live markets could not be verified after the provider quota was reached.";
       ledger.staleBets.push({...bet});
     }
     ledger.staleBets=ledger.staleBets.slice(-200);
