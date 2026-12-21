@@ -7,6 +7,23 @@ const odds=n=>Number(n)>0?"+"+n:String(n??"—");
 const time=n=>n?new Date(n).toLocaleString():"—";
 const label=s=>String(s??"").replaceAll("_"," ").replace(/^player /,"");
 function Metric({label,value,detail}){return <div className="metric"><span>{label}</span><strong>{value}</strong><small>{detail}</small></div>}
+function Helmet({team}){
+ const giants=team==="giants";
+ return <div className={"hero-helmet "+(giants?"helmet-giants":"helmet-49ers")} aria-label={giants?"New York Giants helmet":"San Francisco 49ers helmet"}>
+  <svg viewBox="0 0 220 150" role="img" aria-hidden="true">
+   <defs><linearGradient id={giants?"blueShell":"goldShell"} x1="0" y1="0" x2="1" y2="1"><stop stopColor={giants?"#4b8fff":"#fff0a1"}/><stop offset=".48" stopColor={giants?"#0750b8":"#d8a63e"}/><stop offset="1" stopColor={giants?"#061c58":"#76501a"}/></linearGradient></defs>
+   <path d="M24 91C17 42 59 14 116 18c46 3 78 28 79 67l-9 19-37 12H54C37 114 27 105 24 91Z" fill={"url(#"+(giants?"blueShell":"goldShell")+")"} stroke="#dce7f5" strokeWidth="3"/>
+   <path d="M57 24c23-10 51-9 72-1l-5 14c-24-7-42-6-61 2Z" fill="#fff" opacity=".8"/>
+   <path d="M111 20l14 3 20 87h-17Z" fill={giants?"#fff":"#fff4cf"}/>
+   <path d="M132 21l10 4 21 77-13 5Z" fill="#c62836"/>
+   <path d="M26 79c-8 23 7 46 30 48h89c-3 8-11 13-24 14H62c-30-2-48-21-47-46 0-8 4-14 11-16Z" fill="#d9e1ea" stroke="#9ba9b9" strokeWidth="3"/>
+   <path d="M37 91h113c25 0 40 11 43 24-17 10-34 15-56 15H63c-20 0-31-13-26-39Z" fill="none" stroke="#e8edf4" strokeWidth="7" strokeLinecap="round"/>
+   <path d="M44 96l-7 31m44-31-2 35m45-34 9 31m34-29 15 19" stroke="#f3f6fa" strokeWidth="5" strokeLinecap="round"/>
+   <rect x="78" y="51" width="70" height="35" rx="17" fill={giants?"#fff":"#9e1825"} stroke={giants?"#d51f36":"#fff0c1"} strokeWidth="3"/>
+   <text x="113" y="75" textAnchor="middle" fontSize={giants?"23":"25"} fontWeight="900" fontFamily="Arial" fill={giants?"#0b3478":"#fff"}>{giants?"ny":"SF"}</text>
+  </svg>
+ </div>;
+}
 
 function ResearchSchedule({events=[],players=[],sportLabel}){
  const upcoming=(events??[]).filter(event=>Date.parse(event.commence_time)>Date.now()).sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time)).slice(0,20);
@@ -60,20 +77,20 @@ function parlaySummary(legs,stake=5){
  const probability=legs.reduce((v,l)=>v*(Number(l.probability)||0),1);
  return {potentialPayout:stake*dec,estimatedHitProbability:probability,americanOdds:dec>=2?Math.round((dec-1)*100):-Math.round(100/(dec-1))};
 }
-function FeaturedParlay({legs,title,subtitle,tag,legCount}) {
+function FeaturedParlay({legs,title,subtitle,tag,legCount,stakeAmount=10}) {
  if(legs.length!==legCount)return <section className="featured-parlay featured-unavailable">
   <div className="eyebrow">{tag}</div><h2>{title}</h2>
   <p>Not enough qualifying picks today. This parlay requires {legCount} unique-player forecasts with positive estimated value and valid odds. The app will not invent or duplicate legs.</p>
  </section>;
- const summary=parlaySummary(legs,10);
+ const summary=parlaySummary(legs,stakeAmount);
  return <section className="featured-parlay">
   <div className="featured-top">
-   <div><div className="eyebrow">{tag}</div><h2>{title}</h2><p>{subtitle} · exactly {legCount} legs · fixed $10 paper stake</p></div>
-   <div className="featured-stake"><small>BET AMOUNT</small><strong>$10.00</strong></div>
+   <div><div className="eyebrow">{tag}</div><h2>{title}</h2><p>{subtitle} · exactly {legCount} legs · {money(stakeAmount)} paper stake</p></div>
+   <div className="featured-stake"><small>BET AMOUNT</small><strong>{money(stakeAmount)}</strong></div>
   </div>
   <div className="featured-metrics">
    <div><span>Estimated return</span><b>{money(summary.potentialPayout)}</b></div>
-   <div><span>Potential profit</span><b>{money(summary.potentialPayout-10)}</b></div>
+   <div><span>Potential profit</span><b>{money(summary.potentialPayout-stakeAmount)}</b></div>
    <div><span>Combined hit estimate</span><b>{pct(summary.estimatedHitProbability)}</b></div>
    <div><span>Model odds</span><b>{odds(summary.americanOdds)}</b></div>
   </div>
@@ -142,7 +159,7 @@ export default function App(){
    <a className="wordmark" href="./"><span className="logo-mark">P</span><span>PARLAY<span>CHECK</span><small>AI SPORTS RESEARCH LAB</small></span></a>
    <div className="header-right"><span className="live-indicator"></span><b>PAPER TRADING ONLY</b><span className="header-divider">·</span><span>NBA / NFL / LIVE</span></div>
   </header>
-  <nav className="main-nav" aria-label="Main pages"><button className={page==="dashboard"?"active":""} onClick={()=>setPage("dashboard")}>Parlay dashboard</button><button className={page==="quickdraw"?"active":""} onClick={()=>setPage("quickdraw")}>QuickDraw</button><button className={page==="showdown"?"active":""} onClick={()=>setPage("showdown")}>DraftKings Showdown</button></nav>
+  <nav className="main-nav" aria-label="Main pages"><button className={page==="dashboard"?"active":""} onClick={()=>setPage("dashboard")}>Parlay Builder</button><button className={page==="quickdraw"?"active":""} onClick={()=>setPage("quickdraw")}>QuickDraw</button><button className={page==="showdown"?"active":""} onClick={()=>setPage("showdown")}>DraftKings Showdown</button></nav>
   {page==="dashboard"?<>
   <section className="intro">
    <div className="eyebrow">NBA + NFL · LIVE PLAYER RESEARCH</div>
@@ -158,9 +175,9 @@ export default function App(){
    </div>
   </section>
   {featuredMode==="separate"?<div className="featured-stack">
-   <FeaturedParlay legs={featuredNba} legCount={legCount} title="Today’s top NBA Parlay" subtitle="NBA only" tag={`NBA · TOP ${legCount}-LEG DAILY PICK`}/>
-   <FeaturedParlay legs={featuredNfl} legCount={legCount} title="Today’s top NFL Parlay" subtitle="NFL only" tag={`NFL · TOP ${legCount}-LEG DAILY PICK`}/>
-  </div>:<FeaturedParlay legs={featuredCombined} legCount={legCount} title="Today’s top Combined Parlay" subtitle="NBA + NFL" tag={`NBA + NFL · TOP ${legCount}-LEG DAILY PICK`}/>}
+   <FeaturedParlay legs={featuredNba} legCount={legCount} stakeAmount={stakeAmount} title="Today’s top NBA Parlay" subtitle="NBA only" tag={`NBA · TOP ${legCount}-LEG DAILY PICK`}/>
+   <FeaturedParlay legs={featuredNfl} legCount={legCount} stakeAmount={stakeAmount} title="Today’s top NFL Parlay" subtitle="NFL only" tag={`NFL · TOP ${legCount}-LEG DAILY PICK`}/>
+  </div>:<FeaturedParlay legs={featuredCombined} legCount={legCount} stakeAmount={stakeAmount} title="Today’s top Combined Parlay" subtitle="NBA + NFL" tag={`NBA + NFL · TOP ${legCount}-LEG DAILY PICK`}/>}
   <section className="metrics">
    <Metric label="PAPER BANKROLL" value={money((ledger?.bankrollStart??100)+profit)} detail={"Starting balance "+money(ledger?.bankrollStart??100)}/>
    <Metric label="TOTAL WAGERED" value={money(wagered)} detail={open.length+" open · "+settled.length+" settled"}/>
@@ -174,9 +191,9 @@ export default function App(){
    <div className="filter-title"><b>Pick filters</b><small>Adjust which model picks are displayed</small></div>
    <label>Minimum player probability <strong>{minProbability}%</strong><input type="range" min="50" max="85" step="1" value={minProbability} onChange={e=>setMinProbability(Number(e.target.value))}/></label>
    <label>Minimum potential return <strong>{money(minPayout)}</strong><input type="range" min="0" max="500" step="5" value={minPayout} onChange={e=>setMinPayout(Number(e.target.value))}/></label>
-   <label>Parlay legs <strong>{legCount} legs</strong><input type="range" min="1" max="20" step="1" value={legCount} onChange={e=>setLegCount(Number(e.target.value))}/><small>Default: 10 · Adjustable from 1 to 20</small></label>
+   <label>Parlay legs <strong>{legCount} legs</strong><input type="range" min="1" max="10" step="1" value={legCount} onChange={e=>setLegCount(Number(e.target.value))}/><small>Default: 5 · Adjustable from 1 to 10</small></label>
    <label>Bet amount <strong>{money(stakeAmount)}</strong><input type="number" min="1" max="1000" step="1" value={stakeAmount} onChange={e=>setStakeAmount(Math.min(1000,Math.max(1,Number(e.target.value)||1)))}/><small>Adjustable from $1 to $1,000 · Default: $5</small></label>
-   <button className="reset-filter" onClick={()=>{setMinProbability(50);setMinPayout(0);setLegCount(10);setStakeAmount(5);}}>Reset</button>
+   <button className="reset-filter" onClick={()=>{setMinProbability(50);setMinPayout(0);setLegCount(5);setStakeAmount(5);}}>Reset</button>
   </section>
   {loading&&<div className="empty">Loading the latest player research…</div>}
   {!loading&&error&&<div className="empty error"><b>Research feed unavailable</b><p>{error}. The site will display picks after the autonomous GitHub research workflow publishes its ledger.</p></div>}
