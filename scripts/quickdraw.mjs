@@ -10,18 +10,11 @@ async function run(){
   await fs.mkdir("public/data",{recursive:true});
   let previous=null;
   try{previous=JSON.parse(await fs.readFile(OUT,"utf8"));}catch{}
-  if(previous?.updatedAt&&Date.now()-Date.parse(previous.updatedAt)<15*60*1000){
-    previous.checkedAt=now();
-    delete previous.lastError;
-    await fs.writeFile(OUT,JSON.stringify(previous,null,2)+"\n");
-    console.log("Quick Draw source check completed; the verified frequency calculation is less than 15 minutes old.");
-    return;
-  }
   try{
     const start=new Date(Date.now()-WINDOW_DAYS*24*60*60*1000).toISOString();
     const startMs=Date.parse(start);
     const counts=new Map(Array.from({length:80},(_,i)=>[i+1,0]));
-    let offset=0,totalDraws=0,reachedWindowEnd=false;
+    let offset=0,totalDraws=0,reachedWindowEnd=false,latestDrawDate=null;
     for(let page=0;page<20;page++){
       const params=new URLSearchParams({
         "$select":"draw_date,winning_numbers",
@@ -40,6 +33,7 @@ async function run(){
         const values=String(row.winning_numbers??"").match(/\d{1,2}/g)??[];
         const drawn=new Set(values.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=80));
         if(!drawn.size)continue;
+        if(!latestDrawDate||drawTime>Date.parse(latestDrawDate))latestDrawDate=new Date(drawTime).toISOString();
         totalDraws++;
         for(const n of drawn)counts.set(n,(counts.get(n)??0)+1);
       }
@@ -58,9 +52,10 @@ async function run(){
       sourceUrl:"https://data.ny.gov/Government-Finance/Lottery-Quick-Draw-Winning-Numbers-Beginning-2013/7sqk-ycpk",
       windowDays:WINDOW_DAYS,
       windowStart:start,
+      latestDrawDate,
       totalDraws,
       leaders,
-      note:"Top four numbers by count of draws containing each number in the trailing 365-day window. Historical frequency is descriptive and does not improve the odds of a future random draw. The source dataset is updated daily; the refresh workflow checks it every 30 minutes."
+      note:"Top four numbers by count of draws containing each number in the trailing 365-day window. Historical frequency is descriptive and does not improve the odds of a future random draw. The source is queried on every scheduled workflow run; the latest processed draw date is shown separately from the calculation timestamp."
     };
     await fs.writeFile(OUT,JSON.stringify(result,null,2)+"\n");
     console.log(JSON.stringify({totalDraws,leaders,updatedAt:result.updatedAt},null,2));
