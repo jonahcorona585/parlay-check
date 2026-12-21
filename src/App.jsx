@@ -29,6 +29,27 @@ function parlaySummary(legs,stake=5){
  const probability=legs.reduce((v,l)=>v*(Number(l.probability)||0),1);
  return {potentialPayout:stake*dec,estimatedHitProbability:probability,americanOdds:dec>=2?Math.round((dec-1)*100):-Math.round(100/(dec-1))};
 }
+function FeaturedParlay({legs}) {
+ const summary=parlaySummary(legs,10);
+ return <section className="featured-parlay">
+  <div className="featured-top">
+   <div><div className="eyebrow">DAILY EDITOR'S PICK · MODEL SELECTED</div><h2>Today’s top Parlay</h2><p>10-leg model selection · fixed $10 paper stake</p></div>
+   <div className="featured-stake"><small>BET AMOUNT</small><strong>$10.00</strong></div>
+  </div>
+  <div className="featured-metrics">
+   <div><span>Estimated return</span><b>{money(summary.potentialPayout)}</b></div>
+   <div><span>Potential profit</span><b>{money(summary.potentialPayout-10)}</b></div>
+   <div><span>Combined hit estimate</span><b>{pct(summary.estimatedHitProbability)}</b></div>
+   <div><span>Model odds</span><b>{odds(summary.americanOdds)}</b></div>
+  </div>
+  <div className="featured-legs">{legs.map((leg,i)=><div className="featured-leg" key={leg.id??i}>
+   <span className="featured-number">{String(i+1).padStart(2,"0")}</span>
+   <div><b>{leg.player}</b><small>{leg.awayTeam} @ {leg.homeTeam} · {label(leg.market)} {leg.side} {leg.point}</small></div>
+   <div className="featured-leg-odds"><b>{pct(leg.probability)}</b><small>{odds(leg.price)}</small></div>
+  </div>)}</div>
+  <p className="featured-disclaimer">Selected from today’s upcoming NFL and NBA forecasts by model probability, with positive estimated value required and value used as the tie-breaker. Combined probability assumes independent legs; actual outcomes, book prices and correlation can differ. Research estimate only—not a guaranteed result.</p>
+ </section>;
+}
 function GameCard({bet,live=false,legCount=5,stakeAmount=5}){
  const pool=live?(bet.latestLiveUpdate?.availableLegs??bet.availableLegs??bet.legs??[]):(bet.availableLegs??bet.legs??[]);
  const legs=pool.slice(0,legCount);
@@ -74,6 +95,9 @@ export default function App(){
  const model=ledger?.model?.version??"Awaiting model run";
  const lastRun=ledger?.runs?.at(-1);
  const quickNumbers=quickDraw?.leaders??[];
+ const todayKey=new Date().toLocaleDateString();
+ const featuredPool=(ledger?.bets??[]).filter(b=>b.status==="open"&&b.commenceTime&&new Date(b.commenceTime)>new Date()&&new Date(b.commenceTime).toLocaleDateString()===todayKey).flatMap(b=>(b.availableLegs??b.legs??[]).map(leg=>({...leg,awayTeam:b.awayTeam,homeTeam:b.homeTeam,commenceTime:b.commenceTime}))).filter(l=>Number(l.probability)>0&&Number(l.expectedValue)>0&&Number.isFinite(Number(l.price)));
+ const featuredLegs=(()=>{const chosen=[],players=new Set();for(const l of [...featuredPool].sort((x,y)=>Number(y.probability)-Number(x.probability)||Number(y.expectedValue)-Number(x.expectedValue))){const key=String(l.player??"").toLowerCase().replace(/[^a-z0-9]/g,"");if(!key||players.has(key))continue;chosen.push(l);players.add(key);if(chosen.length===10)break;}return chosen;})();
  return <main className="app-shell">
   <header className="header">
    <a className="wordmark" href="./"><span className="logo-mark">P</span><span>PARLAY<span>CHECK</span><small>AI SPORTS RESEARCH LAB</small></span></a>
