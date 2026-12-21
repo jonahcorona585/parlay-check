@@ -64,10 +64,12 @@ function parlaySummary(legs,stake=5){
 }
 function MarketConsensusParlay({propsData,sportKey,legCount,stakeAmount}){
  const source=propsData?.sports?.[sportKey];
- const feedAge=Date.now()-Date.parse(propsData?.generatedAt??"");
+ const currentTime=Date.now();
+ const feedAge=currentTime-Date.parse(propsData?.generatedAt??"");
+ const inWindow=p=>{const t=Date.parse(p.commenceTime??"");return t>currentTime&&t<=currentTime+48*60*60*1000;};
  const fresh=source?.status==="fresh"&&Number.isFinite(feedAge)&&feedAge>=0&&feedAge<=15*60*1000;
  const props=fresh?(source.props??[]):[];
- const allPool=props.filter(p=>Date.parse(p.commenceTime??"")>Date.now()&&Number(p.maxAgeSeconds)<=900);
+ const allPool=props.filter(p=>inWindow(p)&&Number(p.maxAgeSeconds)<=900);
  const marketPool=allPool.filter(p=>Number(p.bookCount)>=2).map(p=>({...p,displaySide:p.side,displayProbability:p.probability,displayPrice:p.price,displayBookmaker:p.bookmaker,displayProjection:null}));
  const modelPool=allPool.filter(p=>p.model&&Number(p.model.probability)>=.52&&Number.isFinite(Number(p.model.price))&&Math.abs(Number(p.model.price))<=500&&p.model.bookmaker).map(p=>({...p,displaySide:p.model.side,displayProbability:Number(p.model.probability),displayPrice:Number(p.model.price),displayBookmaker:p.model.bookmaker,displayProjection:Number(p.model.projectedStat)}));
  const uniqueCount=pool=>new Set(pool.map(p=>String(p.player).toLowerCase().replace(/[^a-z0-9]/g,""))).size;
@@ -85,7 +87,7 @@ function MarketConsensusParlay({propsData,sportKey,legCount,stakeAmount}){
  };
  const chosen=choose(pool);
  if(chosen.length!==legCount&&source?.status==="fresh"&&feedAge>15*60*1000){
-  const historical=(source.props??[]).filter(p=>Date.parse(p.commenceTime??"")>Date.now()&&Number(p.maxAgeSeconds)<=900);
+  const historical=(source.props??[]).filter(p=>inWindow(p)&&Number(p.maxAgeSeconds)<=900);
   const historicalMarket=historical.filter(p=>Number(p.bookCount)>=2).map(p=>({...p,displaySide:p.side,displayProbability:p.probability,displayProjection:null}));
   const historicalModel=historical.filter(p=>p.model&&Number(p.model.probability)>=.52).map(p=>({...p,displaySide:p.model.side,displayProbability:Number(p.model.probability),displayProjection:Number(p.model.projectedStat)}));
   const expiredUsingModel=uniqueCount(historicalModel)>=legCount;
