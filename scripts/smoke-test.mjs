@@ -34,6 +34,7 @@ try {
   if (!engine.includes("previousRunUtcDate===utcDate")) fail("Sports provider quota pause does not reset on the next UTC day.");
   if (!engine.includes("MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN=30")) fail("Player-history research budget is too small to build a multi-leg candidate pool.");
   if (!engine.includes("MAX_PROPLINE_REQUESTS_PER_RUN=40") || !engine.includes("MAX_PROPLINE_REQUESTS_PER_DAY=100")) fail("Sports provider safety budgets are not configured as expected.");
+  if (!engine.includes("providerUsedReported") || !engine.includes("providerResetAt")) fail("Provider quota diagnostics are not persisted.");
   if (!engine.includes("availableLegs.length<10") || !engine.includes("defaultLegCount:10")) fail("Pregame/live engines are not enforcing the ten-leg default.");
   const appBundle = js ? await readFile(join("dist/assets", js), "utf8") : "";
   if (!appBundle.includes("5 legs") || !appBundle.includes("10 legs") || !appBundle.includes("15 legs") || !appBundle.includes("20 legs")) fail("Parlay leg-count selector is missing one of its supported sizes.");
