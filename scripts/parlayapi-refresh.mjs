@@ -10,12 +10,22 @@ const sports=[
 const now=new Date().toISOString();
 const sportsOut={};
 for(const sport of sports){
- const params=new URLSearchParams({markets:sport.markets.join(","),bookmakers:[...books].join(","),maxAgeSec:"900",limit:"10000",offset:"0"});
- const response=await fetch("https://parlay-api.com/v1/sports/"+sport.api+"/props?"+params,{headers:{"X-API-Key":key,Accept:"application/json"},signal:AbortSignal.timeout(30000)});
- const body=await response.json().catch(()=>null);
- if(!response.ok)throw new Error(sport.label+" ParlayAPI HTTP "+response.status+": "+String(body?.message??body?.error??"request failed").slice(0,180));
- const rows=Array.isArray(body)?body:Array.isArray(body?.data)?body.data:Array.isArray(body?.props)?body.props:Array.isArray(body?.results)?body.results:[];
- const truncated=response.headers.get("x-result-truncated")==="true"||response.headers.get("x-result-has-more")==="true"||response.headers.get("x-result-degraded")==="true";
+ let rows=[],offset=0,truncated=false;
+ for(let page=0;page<4;page++){
+  const params=new URLSearchParams({markets:sport.markets.join(","),bookmakers:[...books].join(","),maxAgeSec:"900",limit:"10000",offset:String(offset)});
+  const response=await fetch("https://parlay-api.com/v1/sports/"+sport.api+"/props?"+params,{headers:{"X-API-Key":key,Accept:"application/json"},signal:AbortSignal.timeout(30000)});
+  const body=await response.json().catch(()=>null);
+  if(!response.ok)throw new Error(sport.label+" ParlayAPI HTTP "+response.status+": "+String(body?.message??body?.error??"request failed").slice(0,180));
+  const pageRows=Array.isArray(body)?body:Array.isArray(body?.data)?body.data:Array.isArray(body?.props)?body.props:Array.isArray(body?.results)?body.results:[];
+  rows.push(...pageRows);
+  const hasMore=response.headers.get("x-result-has-more")==="true";
+  truncated=truncated||response.headers.get("x-result-truncated")==="true"||response.headers.get("x-result-degraded")==="true";
+  if(!hasMore)break;
+  const next=Number(response.headers.get("x-next-offset"));
+  if(!Number.isFinite(next)||next<=offset){truncated=true;break;}
+  offset=next;
+  if(page===3)truncated=true;
+ }
  const grouped=new Map();
  for(const row of rows){
   const book=String(row.bookmaker??"").toLowerCase(),age=Number(row.age_seconds);
