@@ -175,6 +175,18 @@ async function run(){
     bet.reason="Quarantined: generated before approved sportsbook filtering was enforced; excluded from performance.";
   }
   ledger.liveBets??=[];
+  // Backfill display-only player-stat predictions for existing paper picks created
+  // before the projected-stat fields were introduced. Pricing, probabilities,
+  // selected side, and immutable original pick snapshots remain unchanged.
+  const enrichLeg=leg=>{
+    if(!leg||!leg.market||!Number.isFinite(Number(leg.point)))return;
+    leg.marketLabel??=STAT_LABELS[leg.market]??leg.market.replace(/^player_/,"").replaceAll("_"," ");
+    leg.projectedStat??=projectedStat(leg.market,Number(leg.point));
+  };
+  for(const bet of [...ledger.bets,...ledger.liveBets]){
+    for(const leg of bet.legs??[])enrichLeg(leg);
+    for(const leg of bet.latestLiveUpdate?.legs??[])enrichLeg(leg);
+  }
   const runRecord={at:now(),sports:{},errors:[]};
   for(const [sportKey,cfg] of Object.entries(SPORT_CONFIG)){
     try{
