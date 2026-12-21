@@ -58,7 +58,8 @@ try {
   for (const sport of ["basketball_nba", "football_nfl"]) {
     if (!Array.isArray(props.sports?.[sport]?.props)) fail("ParlayAPI snapshot is missing " + sport + " props.");
     for (const prop of props.sports[sport].props) {
-      if (prop.bookCount < 2 || Math.abs(prop.price) > 500 || prop.maxAgeSeconds > 900) fail("Market props include a single-book, extreme-price, or stale quote.");
+      if (prop.bookCount < 1 || Math.abs(prop.price) > 500 || prop.maxAgeSeconds > 900) fail("Market props include an invalid source count, extreme price, or stale quote.");
+      if (prop.bookCount === 1 && !String(prop.probabilitySource).includes("single-book")) fail("Single-book market props are not explicitly labeled.");
       if (prop.model) {
         modeledProps++;
         if (prop.model.sampleSize < 6 || prop.model.probability < 0 || prop.model.probability > 1 || Math.abs(prop.model.price) > 500 || !prop.model.bookmaker) fail("ESPN model contains an invalid sample, probability, or price.");
