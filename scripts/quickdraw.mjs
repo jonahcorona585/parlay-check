@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 const OUT="public/data/quickdraw.json";
 const SOURCE="https://data.ny.gov/resource/7sqk-ycpk.json";
 const PAGE_SIZE=50000;
-const WINDOW_DAYS=365;
+const WINDOW_DAYS=30;
 const now=()=>new Date().toISOString();
 
 async function run(){
@@ -48,7 +48,7 @@ async function run(){
     const leaders=[...counts.entries()]
       .map(([number,draws])=>({number,draws,frequencyPercent:Number((100*draws/totalDraws).toFixed(2))}))
       .sort((a,b)=>b.draws-a.draws||a.number-b.number)
-      .slice(0,4);
+      .slice(0,5);
     const result={
       updatedAt:now(),
       checkedAt:now(),
@@ -60,7 +60,7 @@ async function run(){
       latestDraws,
       totalDraws,
       leaders,
-      note:"Top four numbers by count of draws containing each number in the trailing 365-day window. The recent results list is from the latest rows currently published by the state dataset. Historical frequency is descriptive and does not improve the odds of a future random draw. The source is queried on every scheduled workflow run; the latest processed draw date is shown separately from the calculation timestamp."
+      note:"Top five numbers by count of draws containing each number in the trailing 30-day window. The recent results list is from the latest rows currently published by the state dataset. Historical frequency is descriptive only and does not improve the odds of a future random draw. The source is queried on every scheduled workflow run; the latest processed draw date is shown separately from the calculation timestamp."
     };
     await fs.writeFile(OUT,JSON.stringify(result,null,2)+"\n");
     console.log(JSON.stringify({totalDraws,leaders,updatedAt:result.updatedAt},null,2));
