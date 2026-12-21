@@ -41,16 +41,22 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
-      - name: Validate engine syntax
-        run: node --check scripts/engine.mjs && node --check scripts/quickdraw.mjs
+      - name: Validate engine and smoke-test syntax
+        run: node --check scripts/engine.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs
       - name: Run autonomous research and grading
         if: ${{ env.PROPLINE_API_KEY != '' }}
         run: node scripts/engine.mjs
-      - name: Create empty data file when provider key is missing
+      - name: Create empty data files when provider key is missing
         if: ${{ env.PROPLINE_API_KEY == '' }}
-        run: mkdir -p public/data && test -f public/data/ledger.json || echo '{"version":1,"bankrollStart":100,"bets":[],"runs":[]}' > public/data/ledger.json
-          test -f public/data/dfs-projections.json || echo '{"generatedAt":null,"sports":{"basketball_nba":[],"football_nfl":[]}}' > public/data/dfs-projections.json
-      - name: Refresh New York Quick Draw frequency data hourly
+        run: |
+          mkdir -p public/data
+          if [ ! -f public/data/ledger.json ]; then
+            echo '{"version":1,"bankrollStart":100,"bets":[],"liveBets":[],"runs":[]}' > public/data/ledger.json
+          fi
+          if [ ! -f public/data/dfs-projections.json ]; then
+            echo '{"generatedAt":null,"sports":{"basketball_nba":[],"football_nfl":[]}}' > public/data/dfs-projections.json
+          fi
+      - name: Refresh New York Quick Draw frequency data
         run: node scripts/quickdraw.mjs
         continue-on-error: true
       - name: Keep dashboard deployable if lottery source is temporarily unavailable
@@ -84,6 +90,8 @@ jobs:
           fi
       - name: Build dashboard
         run: npm run build
+      - name: Verify production app and published data
+        run: node scripts/smoke-test.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
