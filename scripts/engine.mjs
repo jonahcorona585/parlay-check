@@ -113,7 +113,7 @@ function draftKingsFantasyPoints(game,sportKey){
  const passYds=numStat(s,"passing_yards","pass_yds"),passTd=numStat(s,"passing_tds","passing_touchdowns"),ints=numStat(s,"interceptions"),rushYds=numStat(s,"rushing_yards","rush_yds"),rushTd=numStat(s,"rushing_tds"),recYds=numStat(s,"receiving_yards","reception_yds"),rec=numStat(s,"receptions"),recTd=numStat(s,"receiving_tds"),fum=numStat(s,"fumbles_lost");
  return passYds*.04+passTd*4-ints+rushYds*.1+rushTd*6+recYds*.1+rec+recTd*6-fum+(passYds>=300?3:0)+(rushYds>=100?3:0)+(recYds>=100?3:0);
 }
-async function fetchDfsResearch(key,cache){
+async function fetchDfsResearch(key,cache,remainingQuota=0){
  const path="public/data/dfs-projections.json";
  let previousResearch=null;
  try{
@@ -127,7 +127,7 @@ async function fetchDfsResearch(key,cache){
   }
   const nextUtcReset=Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth(),new Date().getUTCDate()+1);
   const complete=["basketball_nba","football_nfl"].every(k=>Array.isArray(previous.research?.sports?.[k]?.events)&&Array.isArray(previous.research?.sports?.[k]?.lineups)&&Array.isArray(previous.research?.sports?.[k]?.marketEvents));
-  if(complete&&((Number.isFinite(age)&&age>=0&&age<18*60*1000)||(quotaBlocked&&Date.now()<nextUtcReset)))return previous.research;
+  if(complete&&((Number.isFinite(age)&&age>=0&&age<4*60*60*1000)||(quotaBlocked&&Date.now()<nextUtcReset)||Number(remainingQuota)<150))return previous.research;
  }catch{}
  const sports={};
  const sourceResults=await Promise.all(Object.keys(SPORT_CONFIG).map(async sportKey=>({
@@ -178,11 +178,8 @@ async function fetchDfsResearch(key,cache){
     }
    }
   }
-  const missing=eligible.filter(name=>{const entry=cache[sportKey+":"+normalize(name)];return !entry||Date.now()-Date.parse(entry.fetchedAt)>=8*60*60*1000;});
-  const requestLimit=20;
-  for(let i=0;i<Math.min(missing.length,requestLimit);i+=5){
-   await Promise.all(missing.slice(i,i+5).map(name=>playerGames(sportKey,name,cache,key)));
-  }
+  // Player game logs are already fetched by the main forecast engine. Do not spend the remaining free API quota duplicating them here.
+  const playerLogsWarmed=0;
   sports[sportKey]={
    injurySource:"ESPN injury feed; NBA rows also include official NBA designations",
    injuries,lineups:games,events,marketEvents,rosters,
@@ -191,7 +188,7 @@ async function fetchDfsResearch(key,cache){
    eventsFetchedAt:eventResult.status==="fulfilled"?now():null,
    marketContextFetchedAt:marketResult.status==="fulfilled"?now():null,
    rosterFetchedAt:rosterResult.status==="fulfilled"?now():null,
-   playerLogsWarmed:Math.min(missing.length,requestLimit),
+   playerLogsWarmed,
    errors:[
     ...(injuryResult.status==="rejected"?[quotaError(injuryResult)?"Free provider daily request limit reached; using last available injury report.":"Injury feed unavailable."]:[]),
     ...(lineupResult.status==="rejected"?[quotaError(lineupResult)?"Free provider daily request limit reached; using last available lineups.":"Lineup feed unavailable."]:[]),
@@ -515,7 +512,8 @@ async function run(){
   ledger.runs.push(runRecord);ledger.runs=ledger.runs.slice(-180);
   ledger.updatedAt=now();
   await fs.writeFile("public/data/ledger.json",JSON.stringify(ledger,null,2)+"\n");
-  const dfsResearch=await fetchDfsResearch(key,ledger.playerGameCache);
+  const remainingQuota=Math.min(Number(runRecord.sports?.NBA?.quotaRemaining??0),Number(runRecord.sports?.NFL?.quotaRemaining??0));
+  const dfsResearch=await fetchDfsResearch(key,ledger.playerGameCache,remainingQuota);
   await fs.writeFile("public/data/dfs-projections.json",JSON.stringify(buildDfsProjectionSnapshot(ledger.playerGameCache,dfsResearch),null,2)+"\n");
   console.log(JSON.stringify({model:ledger.model.version,sports:runRecord.sports,errors:runRecord.errors,bets:ledger.bets.length,cachedPlayers:Object.keys(ledger.playerGameCache).length},null,2));
 }
