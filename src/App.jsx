@@ -23,8 +23,16 @@ function Forecast({leg,index,live=false}){
   </div>
  </div>;
 }
-function GameCard({bet,live=false}){
- const legs=bet.legs??[];
+function decimalOdds(price){return Number(price)>0?1+Number(price)/100:1+100/Math.abs(Number(price));}
+function parlaySummary(legs){
+ const dec=legs.reduce((v,l)=>v*decimalOdds(l.price),1);
+ const probability=legs.reduce((v,l)=>v*(Number(l.probability)||0),1);
+ return {potentialPayout:5*dec,estimatedHitProbability:probability,americanOdds:dec>=2?Math.round((dec-1)*100):-Math.round(100/(dec-1))};
+}
+function GameCard({bet,live=false,legCount=5}){
+ const pool=live?(bet.latestLiveUpdate?.availableLegs??bet.availableLegs??bet.legs??[]):(bet.availableLegs??bet.legs??[]);
+ const legs=pool.slice(0,legCount);
+ const displayOdds=legs.length?parlaySummary(legs):(bet.odds??{});
  return <article className={"game-card"+(live?" is-live":"")}>
   <div className="game-head">
    <div><div className="kicker">{live?"LIVE MODEL SNAPSHOT":"PREGAME MODEL"} · {time(bet.commenceTime)}</div><h3>{bet.awayTeam} <i>@</i> {bet.homeTeam}</h3></div>
@@ -33,20 +41,20 @@ function GameCard({bet,live=false}){
   {bet.status==="no_bet"?<p className="muted">{bet.reason}</p>:<>
    <div className="game-stats">
     <div><span>Paper stake</span><b>{money(bet.stake)}</b></div>
-    <div><span>Estimated return</span><b>{money(bet.odds?.potentialPayout)}</b></div>
-    <div><span>Parlay probability</span><b>{pct(bet.odds?.estimatedHitProbability)}</b></div>
-    <div><span>Model odds</span><b>{odds(bet.odds?.americanOdds)}</b></div>
+    <div><span>Estimated return</span><b>{money(displayOdds.potentialPayout)}</b></div>
+    <div><span>Parlay probability</span><b>{pct(displayOdds.estimatedHitProbability)}</b></div>
+    <div><span>Model odds</span><b>{odds(displayOdds.americanOdds)}</b></div>
    </div>
    {live&&bet.gameContext&&<div className="score-strip"><strong>{bet.gameContext.awayScore??"—"} – {bet.gameContext.homeScore??"—"}</strong><span>{bet.gameContext.period??"In progress"} {bet.gameContext.clock??""}</span><small>Live feed {time(bet.gameContext.updatedAt)}</small></div>}
    <div className="forecast-list">{legs.map((leg,i)=><Forecast key={leg.id??i} leg={leg} index={i} live={live}/>)}</div>
-   {live&&bet.latestLiveUpdate?.legs&&<div className="latest-block"><div className="kicker">LATEST LIVE UPDATE · {time(bet.latestLiveUpdate.at)}</div>{bet.latestLiveUpdate.legs.map((leg,i)=><Forecast key={leg.id??i} leg={leg} index={i} live/>)}</div>}
+   {live&&bet.latestLiveUpdate?.at&&<div className="latest-block"><div className="kicker">LATEST LIVE UPDATE · {time(bet.latestLiveUpdate.at)}</div><small>Forecasts above use the latest available live player data.</small></div>}
    {bet.status==="settled"&&<div className="settlement">Final result: <b>{bet.result?.toUpperCase()}</b> · Return {money(bet.payout)} · Net {money(bet.net)}</div>}
    <div className="card-foot"><span>{legs.length} player forecasts</span><span>EV {pct(legs.reduce((s,l)=>s+(l.expectedValue??0),0)/Math.max(1,legs.length))} avg. per leg</span></div>
   </>}
  </article>;
 }
 export default function App(){
- const [ledger,setLedger]=useState(null),[quickDraw,setQuickDraw]=useState(null),[error,setError]=useState(""),[loading,setLoading]=useState(true),[sport,setSport]=useState("NFL"),[minProbability,setMinProbability]=useState(50),[minPayout,setMinPayout]=useState(0),[lastRefresh,setLastRefresh]=useState(null);
+ const [ledger,setLedger]=useState(null),[quickDraw,setQuickDraw]=useState(null),[error,setError]=useState(""),[loading,setLoading]=useState(true),[sport,setSport]=useState("NFL"),[minProbability,setMinProbability]=useState(50),[minPayout,setMinPayout]=useState(0),[legCount,setLegCount]=useState(5),[lastRefresh,setLastRefresh]=useState(null);
  const load=async(show=true)=>{if(show)setLoading(true);try{const r=await fetch("./data/ledger.json?ts="+Date.now());if(!r.ok)throw new Error("Research ledger is not published yet");const d=await r.json();setLedger(d);setError("");setLastRefresh(new Date().toISOString());}catch(e){setError(e.message);}finally{setLoading(false);}};
  const loadQuick=async()=>{try{const r=await fetch("./data/quickdraw.json?ts="+Date.now());if(r.ok)setQuickDraw(await r.json());}catch{}};
  useEffect(()=>{load();loadQuick();const a=setInterval(()=>load(false),60000),b=setInterval(loadQuick,3600000);return()=>{clearInterval(a);clearInterval(b);};},[]);
@@ -94,14 +102,15 @@ export default function App(){
    <div className="filter-title"><b>Pick filters</b><small>Adjust which model picks are displayed</small></div>
    <label>Minimum player probability <strong>{minProbability}%</strong><input type="range" min="50" max="85" step="1" value={minProbability} onChange={e=>setMinProbability(Number(e.target.value))}/></label>
    <label>Minimum potential return <strong>{money(minPayout)}</strong><input type="range" min="0" max="500" step="5" value={minPayout} onChange={e=>setMinPayout(Number(e.target.value))}/></label>
-   <button className="reset-filter" onClick={()=>{setMinProbability(50);setMinPayout(0);}}>Reset</button>
+   <label>Parlay legs <strong>{legCount} legs</strong><input type="range" min="1" max="20" step="1" value={legCount} onChange={e=>setLegCount(Number(e.target.value))}/><small>Default: 5 · Adjustable from 1 to 20</small></label>
+   <button className="reset-filter" onClick={()=>{setMinProbability(50);setMinPayout(0);setLegCount(5);}}>Reset</button>
   </section>
   {loading&&<div className="empty">Loading the latest player research…</div>}
   {!loading&&error&&<div className="empty error"><b>Research feed unavailable</b><p>{error}. The site will display picks after the autonomous GitHub research workflow publishes its ledger.</p></div>}
   {!loading&&!error&&<><div className="section-heading subhead"><div><div className="eyebrow">LIVE RESEARCH · FIRST</div><h2>In-game forecasts</h2></div><span className="count">{liveOpen} open live cards</span></div>
-   {shownLive.length?<div className="cards">{shownLive.map(b=><GameCard key={b.id} bet={b} live/>)}</div>:<div className="empty"><b>No qualifying live {sport} forecasts.</b><p>Live forecasts require a live score, current player stats, fresh in-play prices and enough recent player history. The system does not recycle pregame prices.</p></div>}
+   {shownLive.length?<div className="cards">{shownLive.map(b=><GameCard key={b.id} bet={b} live legCount={legCount}/>)}</div>:<div className="empty"><b>No qualifying live {sport} forecasts.</b><p>Live forecasts require a live score, current player stats, fresh in-play prices and enough recent player history. The system does not recycle pregame prices.</p></div>}
    <div className="section-heading subhead"><div><div className="eyebrow">UPCOMING GAMES</div><h2>{sport} pregame predictions</h2></div><span className="count">{shownPregame.length} shown / {pregame.length} total</span></div>
-   {shownPregame.length?<div className="cards">{shownPregame.map(b=><GameCard key={b.id} bet={b}/>)}</div>:<div className="empty"><b>No qualifying upcoming {sport} picks right now.</b><p>The model waits for fresh prices and enough verified player game history. Lower the filters or wait for the next research cycle.</p></div>}
+   {shownPregame.length?<div className="cards">{shownPregame.map(b=><GameCard key={b.id} bet={b} legCount={legCount}/>)}</div>:<div className="empty"><b>No qualifying upcoming {sport} picks right now.</b><p>The model waits for fresh prices and enough verified player game history. Lower the filters or wait for the next research cycle.</p></div>}
   </>}
   <section className="section-heading subhead"><div><div className="eyebrow">MODEL PERFORMANCE</div><h2>Accuracy & research health</h2></div></section>
   <section className="metrics performance">
