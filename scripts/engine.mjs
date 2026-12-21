@@ -412,13 +412,17 @@ async function run(){
     providerUsedReported:null,
     providerResetAt:null
   };
-  const previousRun=(ledger.runs??[]).at(-1);
-  const previousRunErrors=[...(previousRun?.errors??[]),...Object.values(previousRun?.sports??{}).map(sport=>sport.error??"")];
-  const previousRunUtcDate=String(previousRun?.at??"").slice(0,10);
-  const previousQuotaBlock=previousRunUtcDate===utcDate&&previousRunErrors.some(error=>/daily_limit_exceeded|daily_bandwidth_exceeded|daily request limit reached|daily data allowance/i.test(String(error)));
-  // A quota error only pauses requests for the UTC day on which it occurred.
-  // Do not carry yesterday's error forward: that would deadlock the provider forever.
-  const pauseSportsUntilReset=previousQuotaBlock;
+  const quotaErrorPattern=/daily_limit_exceeded|daily_bandwidth_exceeded|daily request limit reached|daily data allowance/i;
+  // Search the full same-day run history: later "skipped" records must not erase
+  // the original 429, and synthetic pause messages must not become new quota events.
+  const quotaBlockedToday=(ledger.runs??[]).some(run=>{
+    if(String(run?.at??"").slice(0,10)!==utcDate)return false;
+    if(run.providerUsage?.quotaBlocked===true)return true;
+    if((run.errors??[]).some(error=>quotaErrorPattern.test(String(error))))return true;
+    return Object.values(run.sports??{}).some(sport=>!sport.skipped&&quotaErrorPattern.test(String(sport.error??"")));
+  });
+  // Provider quota blocks expire at the provider's UTC daily reset.
+  const pauseSportsUntilReset=quotaBlockedToday;
   if(pauseSportsUntilReset){
     ledger.staleBets??=[];
     for(const collection of [ledger.bets,ledger.liveBets])for(const bet of collection.filter(b=>b.status==="open")){
