@@ -7,7 +7,7 @@ const SPORT_CONFIG={
   basketball_nba:{label:"NBA",markets:["player_points","player_rebounds","player_assists","player_threes","player_steals","player_blocks","player_turnovers","player_points_rebounds_assists"]},
   football_nfl:{label:"NFL",markets:["player_pass_yds","player_pass_tds","player_pass_completions","player_rush_yds","player_rush_tds","player_reception_yds","player_receptions","player_reception_tds","player_pass_interceptions","player_sacks","player_kicking_points"]}
 };
-const STAT_ALIASES={
+const ALLOWED_BOOKS=new Set(["draftkings","fanduel","betmgm","betrivers","bovada","pinnacle"]);\nconst STAT_ALIASES={
   player_points:["points"], player_rebounds:["rebounds"], player_assists:["assists"],
   player_threes:["three_pointers_made","three_pointers","threes"], player_steals:["steals"],
   player_blocks:["blocks"], player_turnovers:["turnovers"],
@@ -80,7 +80,7 @@ function buildCandidates(event,sportKey,adjustments={}){
     const best=[...g.quotes].sort((a,b)=>americanToDecimal(b[priceKey])-americanToDecimal(a[priceKey]))[0];
     out.push({
       id:[g.market,normalize(g.player),g.point,side].join(":"),
-      market:g.market,player:g.player,side,point:g.point,price:best[priceKey],rawProbability:rawProb,
+      market:g.market,player:g.player,side,point:g.point,price,rawProbability:rawProb,expectedValue,
       bookmaker:best.book,bookTitle:best.bookTitle,probability:prob,
       books:books.size,marketAgeSeconds:Math.round(Math.min(...g.quotes.map(q=>q.age))),
       consensus:"Median no-vig probability from two or more books"
@@ -126,6 +126,11 @@ async function run(){
   await fs.mkdir("public/data",{recursive:true});
   let ledger;
   try{ledger=JSON.parse(await fs.readFile("public/data/ledger.json","utf8"));}catch{ledger={version:1,createdAt:now(),bankrollStart:100,bets:[],model:{version:"market-consensus-v1",adjustments:{},notes:[]},runs:[]};}
+  // Quarantine any picks created before the approved-book and positive-EV filters were enforced.
+  for(const bet of ledger.bets.filter(b=>b.status==="open"&&(b.legs??[]).some(l=>!ALLOWED_BOOKS.has(l.bookmaker)))){
+    bet.status="invalidated";bet.invalidatedAt=now();bet.stake=0;
+    bet.reason="Quarantined: generated before approved sportsbook filtering was enforced; excluded from performance.";
+  }
   const runRecord={at:now(),sports:{},errors:[]};
   for(const [sportKey,cfg] of Object.entries(SPORT_CONFIG)){
     try{
@@ -136,17 +141,25 @@ async function run(){
       let created=0,skipped=0;
       for(const event of current){
         const eventId=String(event.id);
-        if(ledger.bets.some(b=>b.eventId===eventId&&b.sportKey===sportKey))continue;
+        const existingIndex=ledger.bets.findIndex(b=>b.eventId===eventId&&b.sportKey===sportKey);
+        const existing=existingIndex>=0?ledger.bets[existingIndex]:null;
+        if(existing&&existing.status!=="no_bet")continue;
         const candidates=buildCandidates(event,sportKey,ledger.model.adjustments);
         const legs=chooseFive(candidates);
-        if(!legs){skipped++;const noBet={id:sportKey+":"+eventId,status:"no_bet",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"Fewer than five verified, fresh two-way player props across at least two books.",createdAt:existing?.createdAt??now(),lastCheckedAt:now()};if(existingIndex>=0)ledger.bets[existingIndex]=noBet;else ledger.bets.push(noBet);continue;}
+        if(!legs){
+          skipped++;
+          const noBet={id:sportKey+":"+eventId,status:"no_bet",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"Fewer than five fresh, two-sided player props with positive market-consensus expected value from at least two approved sportsbooks.",createdAt:existing?.createdAt??now(),lastCheckedAt:now()};
+          if(existingIndex>=0)ledger.bets[existingIndex]=noBet;else ledger.bets.push(noBet);
+          continue;
+        }
         const odds=calcParlay(legs);
-        ledger.bets.push({
+        const newBet={
           id:sportKey+":"+eventId,status:"open",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,
           commenceTime:event.commence_time,stake:STAKE,legs,odds,createdAt:now(),
-          modelVersion:ledger.model.version,probabilityMethod:"Product of median no-vig per-leg market probabilities; independence approximation, not a calibrated SGP probability.",
-          priceMethod:"Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote."
-        });
+          modelVersion:ledger.model.version,probabilityMethod:"Product of calibrated median no-vig probabilities from at least two approved sportsbooks; independence approximation, not a calibrated SGP probability.",
+          priceMethod:"Best individual price among DraftKings, FanDuel, BetMGM, BetRivers, Bovada and Pinnacle; combined price is theoretical and is not a guaranteed same-book SGP quote."
+        };
+        if(existingIndex>=0)ledger.bets[existingIndex]=newBet;else ledger.bets.push(newBet);
         created++;
       }
       runRecord.sports[cfg.label]={events:current.length,newBets:created,noBet:skipped,quotaRemaining:headers.get("x-daily-remaining")??null};
