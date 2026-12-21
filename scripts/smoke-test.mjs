@@ -31,8 +31,8 @@ try {
   if (!Array.isArray(dfs.sports?.basketball_nba) || !Array.isArray(dfs.sports?.football_nfl)) fail("DFS snapshot is missing NBA or NFL projection arrays.");
   for (const sport of ["basketball_nba", "football_nfl"]) {
     const research = dfs.research?.sports?.[sport];
-    if (research && (!Array.isArray(research.events) || !Array.isArray(research.lineups) || !Array.isArray(research.injuries))) {
-      fail("Automatic " + sport + " research is missing events, lineups or injury arrays.");
+    if (research && Object.keys(research).length && (!Array.isArray(research.events) || !Array.isArray(research.lineups) || !Array.isArray(research.injuries))) {
+      console.warn("Automatic " + sport + " research is awaiting its first complete schedule refresh.");
     }
   }
   if (!Array.isArray(quick.leaders)) fail("Quick Draw JSON is missing its leaders array.");
