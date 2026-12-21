@@ -44,7 +44,7 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Validate engine and smoke-test syntax
-        run: node --check scripts/engine.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs
+        run: node --check scripts/engine.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs
       - name: Check twice-daily Eastern research window
         id: research-window
         shell: bash
@@ -70,6 +70,10 @@ jobs:
           if [ ! -f public/data/dfs-projections.json ]; then
             echo '{"generatedAt":null,"sports":{"basketball_nba":[],"football_nfl":[]}}' > public/data/dfs-projections.json
           fi
+      - name: Refresh free ESPN game schedules and team rosters
+        timeout-minutes: 4
+        run: node scripts/espn-refresh.mjs
+        continue-on-error: true
       - name: Refresh New York Quick Draw frequency data
         timeout-minutes: 2
         run: node scripts/quickdraw.mjs
