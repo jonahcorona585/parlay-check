@@ -165,7 +165,7 @@ async function run(){
   const runRecord={at:now(),sports:{},errors:[]};
   for(const [sportKey,cfg] of Object.entries(SPORT_CONFIG)){
     try{
-      const path="/sports/"+sportKey+"/odds?markets="+encodeURIComponent(cfg.markets.join(","))+"&max_age=180";
+      const path="/sports/"+sportKey+"/odds?markets="+encodeURIComponent(cfg.markets.join(","))+"&max_age=900";
       const {data,headers}=await api(path,key);
       const events=normalizeOddsRows(data);
       const current=events.filter(e=>e.id&&e.commence_time&&Date.parse(e.commence_time)>Date.now()&&!e.live);
@@ -199,18 +199,22 @@ async function run(){
       const liveEvents=events.filter(e=>e.id&&e.live===true);
       for(const event of liveEvents){
         const eventId=String(event.id);
-        if(ledger.liveBets.some(b=>b.eventId===eventId&&b.sportKey===sportKey))continue;
+        const existingLiveIndex=ledger.liveBets.findIndex(b=>b.eventId===eventId&&b.sportKey===sportKey);
+        const existingLive=existingLiveIndex>=0?ledger.liveBets[existingLiveIndex]:null;
+        if(existingLive&&["open","settled"].includes(existingLive.status))continue;
         const score=scoreMap.get(eventId);
         if(score?.status&&score.status!=="in_progress")continue;
         const candidates=buildCandidates(event,sportKey,ledger.model.adjustments,"live");
         const legs=chooseFive(candidates);
         if(!legs){
           liveNoBet++;
-          ledger.liveBets.push({id:"live:"+sportKey+":"+eventId,status:"no_bet",betType:"live",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"Fewer than five fresh, two-sided player props confirmed as repriced in-play at approved sportsbooks.",createdAt:now(),liveSnapshotAt:now(),gameContext:score?{status:score.status,homeScore:score.home_score,awayScore:score.away_score,period:score.period,clock:score.clock}:null});
+          const noLiveBet={id:"live:"+sportKey+":"+eventId,status:"no_bet",betType:"live",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"Fewer than five fresh, two-sided player props confirmed as repriced in-play at approved sportsbooks.",createdAt:existingLive?.createdAt??now(),lastCheckedAt:now(),liveSnapshotAt:now(),gameContext:score?{status:score.status,homeScore:score.home_score,awayScore:score.away_score,period:score.period,clock:score.clock}:null};
+          if(existingLiveIndex>=0)ledger.liveBets[existingLiveIndex]=noLiveBet;else ledger.liveBets.push(noLiveBet);
           continue;
         }
         const odds=calcParlay(legs);
-        ledger.liveBets.push({id:"live:"+sportKey+":"+eventId,status:"open",betType:"live",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,stake:STAKE,legs,odds,createdAt:now(),liveSnapshotAt:now(),gameContext:score?{status:score.status,homeScore:score.home_score,awayScore:score.away_score,period:score.period,clock:score.clock,situation:score.situation,lastPlay:score.last_play,updatedAt:score.state_updated_at}:{status:"in_progress"},modelVersion:ledger.model.version,probabilityMethod:"Product of calibrated median no-vig probabilities from fresh in-play player-prop quotes; independence approximation.",priceMethod:"Live in-play prices only; pregame-only book quotes excluded. Theoretical combined price is not a same-book live SGP quote."});
+        const newLiveBet={id:"live:"+sportKey+":"+eventId,status:"open",betType:"live",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,stake:STAKE,legs,odds,createdAt:now(),liveSnapshotAt:now(),gameContext:score?{status:score.status,homeScore:score.home_score,awayScore:score.away_score,period:score.period,clock:score.clock,situation:score.situation,lastPlay:score.last_play,updatedAt:score.state_updated_at}:{status:"in_progress"},modelVersion:ledger.model.version,probabilityMethod:"Product of calibrated median no-vig probabilities from fresh in-play player-prop quotes; independence approximation.",priceMethod:"Live in-play prices only; pregame-only book quotes excluded. Theoretical combined price is not a same-book live SGP quote."};
+        if(existingLiveIndex>=0)ledger.liveBets[existingLiveIndex]=newLiveBet;else ledger.liveBets.push(newLiveBet);
         liveCreated++;
       }
       runRecord.sports[cfg.label]={events:current.length,newBets:created,noBet:skipped,liveEvents:liveEvents.length,liveBets:liveCreated,liveNoBet,quotaRemaining:headers.get("x-daily-remaining")??null};
