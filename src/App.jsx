@@ -64,9 +64,10 @@ function parlaySummary(legs,stake=5){
 }
 function MarketConsensusParlay({propsData,sportKey,legCount,stakeAmount}){
  const source=propsData?.sports?.[sportKey];
- const props=source?.status==="fresh"?(source.props??[]):[];
+ const feedAge=Date.now()-Date.parse(propsData?.generatedAt??"");
+ const props=source?.status==="fresh"&&Number.isFinite(feedAge)&&feedAge>=0&&feedAge<=15*60*1000?(source.props??[]):[];
  const chosen=[],players=new Set();
- for(const p of [...props].filter(x=>Date.parse(x.commenceTime??"")>Date.now()&&Date.now()-Date.parse(x.lastUpdate??propsData.generatedAt)<=15*60*1000).sort((a,b)=>b.probability-a.probability)){
+ for(const p of [...props].filter(x=>Date.parse(x.commenceTime??"")>Date.now()&&Number(x.maxAgeSeconds)<=900).sort((a,b)=>b.probability-a.probability)){
   const k=String(p.player).toLowerCase().replace(/[^a-z0-9]/g,"");
   if(!k||players.has(k))continue;
   chosen.push(p);players.add(k);
