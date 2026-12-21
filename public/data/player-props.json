@@ -24993,61 +24993,6 @@
           }
         },
         {
-          "id": "football_nfl:4431452:player_pass_completions:Over:60.5",
-          "sportKey": "football_nfl",
-          "sportLabel": "NFL",
-          "eventId": "401873139",
-          "player": "Drake Maye",
-          "team": "New England Patriots",
-          "market": "player_pass_completions",
-          "period": "FULL",
-          "point": 60.5,
-          "side": "Over",
-          "price": -176,
-          "bookmaker": "Model fair odds",
-          "probability": 0.6378,
-          "commenceTime": "2026-12-22T01:15Z",
-          "homeTeam": "Kansas City Chiefs",
-          "awayTeam": "New England Patriots",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Over",
-            "probability": 0.6378,
-            "projectedStat": 68.39,
-            "sampleSize": 10,
-            "last5": 69.09,
-            "last10": 67.69,
-            "last20": 67.69,
-            "hit5": {
-              "hits": 3,
-              "total": 5,
-              "rate": 0.6
-            },
-            "hit10": {
-              "hits": 6,
-              "total": 10,
-              "rate": 0.6
-            },
-            "hit20": {
-              "hits": 6,
-              "total": 10,
-              "rate": 0.6
-            },
-            "standardDeviation": 10,
-            "price": -176,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
-            "playerId": "espn:4431452",
-            "gameLogFetchedAt": "2026-12-21T17:26:21.623Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true
-          }
-        },
-        {
           "id": "football_nfl:4569173:player_rush_yds:Over:34.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -25158,19 +25103,19 @@
           }
         },
         {
-          "id": "football_nfl:3139477:player_pass_completions:Under:68.5",
+          "id": "football_nfl:4431452:player_pass_completions:Under:21.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
           "eventId": "401873139",
-          "player": "Patrick Mahomes",
-          "team": "Kansas City Chiefs",
+          "player": "Drake Maye",
+          "team": "New England Patriots",
           "market": "player_pass_completions",
           "period": "FULL",
-          "point": 68.5,
+          "point": 21.5,
           "side": "Under",
-          "price": -170,
+          "price": -172,
           "bookmaker": "Model fair odds",
-          "probability": 0.6296,
+          "probability": 0.6317,
           "commenceTime": "2026-12-22T01:15Z",
           "homeTeam": "Kansas City Chiefs",
           "awayTeam": "New England Patriots",
@@ -25180,12 +25125,12 @@
           "estimatedLine": true,
           "model": {
             "side": "Under",
-            "probability": 0.6296,
-            "projectedStat": 62.55,
-            "sampleSize": 13,
-            "last5": 61.27,
-            "last10": 63.5,
-            "last20": 64.32,
+            "probability": 0.6317,
+            "projectedStat": 16.5,
+            "sampleSize": 10,
+            "last5": 15.67,
+            "last10": 17.33,
+            "last20": 17.33,
             "hit5": {
               "hits": 4,
               "total": 5,
@@ -25197,17 +25142,72 @@
               "rate": 0.6
             },
             "hit20": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "standardDeviation": 6.96,
+            "price": -172,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4431452",
+            "gameLogFetchedAt": "2026-12-21T17:26:21.623Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:4365395:player_rec_yds:Over:1",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873139",
+          "player": "Julian Hill",
+          "team": "New England Patriots",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 1,
+          "side": "Over",
+          "price": -171,
+          "bookmaker": "Model fair odds",
+          "probability": 0.631,
+          "commenceTime": "2026-12-22T01:15Z",
+          "homeTeam": "Kansas City Chiefs",
+          "awayTeam": "New England Patriots",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.631,
+            "projectedStat": 10.23,
+            "sampleSize": 14,
+            "last5": 9.92,
+            "last10": 10.81,
+            "last20": 10.15,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "hit20": {
               "hits": 8,
               "total": 13,
               "rate": 0.6154
             },
-            "standardDeviation": 10.37,
-            "price": -170,
+            "standardDeviation": 10.97,
+            "price": -171,
             "bookmaker": "Model fair odds",
             "priceSource": "Model-derived fair odds; not a DraftKings quote",
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
-            "playerId": "espn:3139477",
-            "gameLogFetchedAt": "2026-12-21T17:20:14.676Z",
+            "playerId": "espn:4365395",
+            "gameLogFetchedAt": "2026-12-21T17:27:52.683Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -25268,6 +25268,61 @@
           }
         },
         {
+          "id": "football_nfl:4365395:player_rec_yds:Under:14.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873139",
+          "player": "Julian Hill",
+          "team": "New England Patriots",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 14.5,
+          "side": "Under",
+          "price": -167,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6256,
+          "commenceTime": "2026-12-22T01:15Z",
+          "homeTeam": "Kansas City Chiefs",
+          "awayTeam": "New England Patriots",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6256,
+            "projectedStat": 10.23,
+            "sampleSize": 14,
+            "last5": 9.92,
+            "last10": 10.81,
+            "last20": 10.15,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 9,
+              "total": 14,
+              "rate": 0.6429
+            },
+            "standardDeviation": 10.97,
+            "price": -167,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4365395",
+            "gameLogFetchedAt": "2026-12-21T17:27:52.683Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:3139477:player_pass_yds:Under:306",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -25312,6 +25367,61 @@
               "rate": 0.6154
             },
             "standardDeviation": 69.58,
+            "price": -165,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3139477",
+            "gameLogFetchedAt": "2026-12-21T17:20:14.676Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:3139477:player_pass_completions:Over:19.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873139",
+          "player": "Patrick Mahomes",
+          "team": "Kansas City Chiefs",
+          "market": "player_pass_completions",
+          "period": "FULL",
+          "point": 19.5,
+          "side": "Over",
+          "price": -165,
+          "bookmaker": "Model fair odds",
+          "probability": 0.622,
+          "commenceTime": "2026-12-22T01:15Z",
+          "homeTeam": "Kansas City Chiefs",
+          "awayTeam": "New England Patriots",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.622,
+            "projectedStat": 22.33,
+            "sampleSize": 13,
+            "last5": 22.29,
+            "last10": 22.35,
+            "last20": 22.37,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 13,
+              "rate": 0.6154
+            },
+            "standardDeviation": 5.65,
             "price": -165,
             "bookmaker": "Model fair odds",
             "priceSource": "Model-derived fair odds; not a DraftKings quote",
@@ -25483,61 +25593,6 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4240472",
             "gameLogFetchedAt": "2026-12-21T17:01:05.358Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true
-          }
-        },
-        {
-          "id": "football_nfl:4431452:player_pass_completions:Under:74",
-          "sportKey": "football_nfl",
-          "sportLabel": "NFL",
-          "eventId": "401873139",
-          "player": "Drake Maye",
-          "team": "New England Patriots",
-          "market": "player_pass_completions",
-          "period": "FULL",
-          "point": 74,
-          "side": "Under",
-          "price": -161,
-          "bookmaker": "Model fair odds",
-          "probability": 0.6165,
-          "commenceTime": "2026-12-22T01:15Z",
-          "homeTeam": "Kansas City Chiefs",
-          "awayTeam": "New England Patriots",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.6165,
-            "projectedStat": 68.39,
-            "sampleSize": 10,
-            "last5": 69.09,
-            "last10": 67.69,
-            "last20": 67.69,
-            "hit5": {
-              "hits": 2,
-              "total": 5,
-              "rate": 0.4
-            },
-            "hit10": {
-              "hits": 6,
-              "total": 10,
-              "rate": 0.6
-            },
-            "hit20": {
-              "hits": 6,
-              "total": 10,
-              "rate": 0.6
-            },
-            "standardDeviation": 10,
-            "price": -161,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
-            "playerId": "espn:4431452",
-            "gameLogFetchedAt": "2026-12-21T17:26:21.623Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -25978,6 +26033,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4427095",
             "gameLogFetchedAt": "2026-12-21T16:47:13.024Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:4431452:player_rush_yds:Under:24.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873139",
+          "player": "Drake Maye",
+          "team": "New England Patriots",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 24.5,
+          "side": "Under",
+          "price": -153,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6048,
+          "commenceTime": "2026-12-22T01:15Z",
+          "homeTeam": "Kansas City Chiefs",
+          "awayTeam": "New England Patriots",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6048,
+            "projectedStat": 16.39,
+            "sampleSize": 10,
+            "last5": 12.81,
+            "last10": 19.97,
+            "last20": 19.97,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "standardDeviation": 18,
+            "price": -153,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4431452",
+            "gameLogFetchedAt": "2026-12-21T17:26:21.623Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -26588,11 +26698,11 @@
           }
         }
       ],
-      "qualifiedProps": 37,
+      "qualifiedProps": 39,
       "estimatedLines": true
     }
   },
   "modelProvider": "ESPN public athlete gamelog",
-  "modelGeneratedAt": "2026-12-21T17:27:12.339Z",
+  "modelGeneratedAt": "2026-12-21T17:27:52.839Z",
   "estimatedLines": true
 }
