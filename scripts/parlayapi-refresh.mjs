@@ -47,7 +47,7 @@ for(const sport of sports){
  }
  const props=[];
  for(const g of grouped.values()){
-  if(g.quotes.length<2)continue;
+  if(!g.quotes.length)continue;
   const pOver=g.quotes.reduce((s,q)=>s+q.overProbability,0)/g.quotes.length;
   const pUnder=g.quotes.reduce((s,q)=>s+q.underProbability,0)/g.quotes.length;
   const side=pOver>=pUnder?"Over":"Under",probability=Math.max(pOver,pUnder);
@@ -57,7 +57,7 @@ for(const sport of sports){
   const best=side==="Over"?bestOver:bestUnder;
   props.push({id:[g.eventId,g.player,g.market,g.line].join(":"),sportKey:sport.key,sportLabel:sport.label,eventId:g.eventId,player:g.player,market:g.market,point:g.line,side,price:best[side==="Over"?"overPrice":"underPrice"],bookmaker:best.book,probability:Number(probability.toFixed(4)),bestOverPrice:bestOver.overPrice,bestOverBook:bestOver.book,bestUnderPrice:bestUnder.underPrice,bestUnderBook:bestUnder.book,bookCount:g.quotes.length,books:g.quotes.map(q=>q.book),maxAgeSeconds:Math.max(...g.quotes.map(q=>q.ageSeconds)),commenceTime:g.commenceTime,homeTeam:g.homeTeam,awayTeam:g.awayTeam,lastUpdate:g.lastUpdate,probabilitySource:"average no-vig sportsbook consensus; not an independent player projection"});
  }
- sportsOut[sport.key]={status:truncated?"incomplete":"fresh",rowsReceived:rows.length,qualifiedProps:props.length,truncated,hasMore,queryDiagnostics:diagnostics,props:props.sort((a,b)=>b.probability-a.probability)};
+ sportsOut[sport.key]={status:truncated?"incomplete":"fresh",rowsReceived:rows.length,qualifiedProps:props.length,truncated,hasMore,queryDiagnostics:diagnostics,rawMarketCounts,props:props.sort((a,b)=>b.probability-a.probability)};
 }
 await fs.mkdir("public/data",{recursive:true});
 await fs.writeFile("public/data/player-props.json",JSON.stringify({provider:"ParlayAPI",generatedAt:now,maxAgeSeconds:900,books:[...books],sports:sportsOut},null,2)+"\n");
