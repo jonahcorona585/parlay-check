@@ -17,7 +17,12 @@ const STAT_ALIASES={
   player_pass_completions:["passing_completions"], player_rush_yds:["rushing_yards","rush_yds"],
   player_rush_tds:["rushing_tds"], player_reception_yds:["receiving_yards","reception_yds"],
   player_receptions:["receptions"], player_reception_tds:["receiving_tds"],
-  player_pass_interceptions:["interceptions","interceptions_thrown"], player_sacks:["sacks"],
+  player_pass_interceptions:["interceptions"], player_pass_attempts:["passing_attempts"],
+  player_longest_completion:["longest_completion"], player_rush_attempts:["rushing_attempts"],
+  player_rush_longest:["longest_rush"], player_reception_longest:["longest_reception"],
+  player_pass_rush_yds:["pass_rush_yds"], player_rush_reception_yds:["rush_reception_yds"],
+  player_sacks:["sacks"], player_field_goals_made:["field_goals_made"],
+  player_extra_points_made:["extra_points_made"], player_fumbles_lost:["fumbles_lost"],
   player_kicking_points:["kicking_points"]
 };
 const now=()=>new Date().toISOString();
