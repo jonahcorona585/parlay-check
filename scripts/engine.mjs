@@ -183,6 +183,9 @@ async function run(){
     bet.reason="Quarantined: generated before approved sportsbook filtering was enforced; excluded from performance.";
   }
   ledger.liveBets??=[];
+  ledger.model??={version:"player-boxscore-forecast-v1",adjustments:{},notes:[]};
+  ledger.model.adjustments??={};
+  ledger.model.version="player-boxscore-forecast-v1";
   ledger.playerGameCache??={};
   // Archive picks from the old market-line-only model rather than mislabel them.
   for(const bet of [...ledger.bets,...ledger.liveBets]){
@@ -222,7 +225,7 @@ async function run(){
         const newBet={
           id:sportKey+":"+eventId,status:"open",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,
           commenceTime:event.commence_time,stake:STAKE,legs,odds,createdAt:now(),
-          modelVersion:ledger.model.version,probabilityMethod:"Product of calibrated median no-vig probabilities from one or more approved sportsbooks; independence approximation, not a calibrated SGP probability.",
+          modelVersion:ledger.model.version,probabilityMethod:"Historical player box-score model blended from recency-weighted last-5/10/20 game stats and empirical distribution versus current price; combined probability is an independence approximation, not a calibrated SGP probability.",
           priceMethod:"Best individual price among DraftKings, FanDuel, BetMGM, BetRivers, Bovada and Pinnacle; combined price is theoretical and is not a guaranteed same-book SGP quote."
         };
         if(existingIndex>=0)ledger.bets[existingIndex]=newBet;else ledger.bets.push(newBet);
@@ -286,7 +289,7 @@ async function run(){
           liveCreated++;
           continue;
         }
-        const newLiveBet={id:"live:"+sportKey+":"+eventId,status:"open",betType:"live",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,stake:STAKE,legs,odds,createdAt:now(),liveSnapshotAt:now(),gameContext:latestContext,liveStatsAt,modelVersion:ledger.model.version,probabilityMethod:"Market-implied no-vig probability from fresh in-play odds; cumulative live player stats and score/clock are shown as context. Live slips contain one to five distinct-player legs depending on available verified markets; combined probability is an independence approximation.",priceMethod:"Live in-play prices only; pregame-only book quotes excluded. Theoretical combined price is not a same-book live SGP quote."};
+        const newLiveBet={id:"live:"+sportKey+":"+eventId,status:"open",betType:"live",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,stake:STAKE,legs,odds,createdAt:now(),liveSnapshotAt:now(),gameContext:latestContext,liveStatsAt,modelVersion:ledger.model.version,probabilityMethod:"Player box-score projection with a current in-play quote; cumulative live stats and score/clock are shown as context. Live slips contain one to five distinct-player legs depending on available verified markets; combined probability is an independence approximation.",priceMethod:"Live in-play prices only; pregame-only book quotes excluded. Theoretical combined price is not a same-book live SGP quote."};
         if(existingLiveIndex>=0)ledger.liveBets[existingLiveIndex]=newLiveBet;else ledger.liveBets.push(newLiveBet);
         liveCreated++;
       }
@@ -330,6 +333,6 @@ async function run(){
   ledger.runs.push(runRecord);ledger.runs=ledger.runs.slice(-180);
   ledger.updatedAt=now();
   await fs.writeFile("public/data/ledger.json",JSON.stringify(ledger,null,2)+"\n");
-  console.log(JSON.stringify({sports:runRecord.sports,errors:runRecord.errors,bets:ledger.bets.length},null,2));
+  console.log(JSON.stringify({model:ledger.model.version,sports:runRecord.sports,errors:runRecord.errors,bets:ledger.bets.length,cachedPlayers:Object.keys(ledger.playerGameCache).length},null,2));
 }
 run().catch(e=>{console.error(e);process.exit(1);});
