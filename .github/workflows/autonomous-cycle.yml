@@ -24,6 +24,7 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -57,6 +58,7 @@ jobs:
             echo '{"generatedAt":null,"sports":{"basketball_nba":[],"football_nfl":[]}}' > public/data/dfs-projections.json
           fi
       - name: Refresh New York Quick Draw frequency data
+        timeout-minutes: 2
         run: node scripts/quickdraw.mjs
         continue-on-error: true
       - name: Keep dashboard deployable if lottery source is temporarily unavailable
