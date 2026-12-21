@@ -13,10 +13,10 @@ const STAT_ALIASES={
   player_threes:["three_pointers_made","three_pointers","threes"], player_steals:["steals"],
   player_blocks:["blocks"], player_turnovers:["turnovers"],
   player_points_rebounds_assists:["points_rebounds_assists","pra"],
-  player_pass_yds:["passing_yards","pass_yds"], player_pass_tds:["passing_touchdowns","pass_tds"],
-  player_pass_completions:["completions","pass_completions"], player_rush_yds:["rushing_yards","rush_yds"],
-  player_rush_tds:["rushing_touchdowns","rush_tds"], player_reception_yds:["receiving_yards","reception_yds"],
-  player_receptions:["receptions"], player_reception_tds:["receiving_touchdowns","reception_tds"],
+  player_pass_yds:["passing_yards","pass_yds"], player_pass_tds:["passing_tds"],
+  player_pass_completions:["passing_completions"], player_rush_yds:["rushing_yards","rush_yds"],
+  player_rush_tds:["rushing_tds"], player_reception_yds:["receiving_yards","reception_yds"],
+  player_receptions:["receptions"], player_reception_tds:["receiving_tds"],
   player_pass_interceptions:["interceptions","interceptions_thrown"], player_sacks:["sacks"],
   player_kicking_points:["kicking_points"]
 };
