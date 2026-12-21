@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 const PROP_FILE="public/data/player-props.json";
 const DFS_FILE="public/data/dfs-projections.json";
 const CACHE_FILE="public/data/player-game-logs.json";
-const MAX_PLAYERS_PER_SPORT=120;
+const MAX_PLAYERS_PER_SPORT=160;
 const CACHE_TTL_MS=24*60*60*1000;
 const CONCURRENCY=10;
 const FORCE_REFRESH=process.env.ESPN_FORCE_REFRESH==="1";
