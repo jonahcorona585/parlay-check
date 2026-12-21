@@ -1,66 +1,119 @@
 import React,{useEffect,useMemo,useState} from "react";
-import {Activity,BrainCircuit,CalendarDays,CheckCircle2,CircleAlert,Clock3,DollarSign,History,RefreshCw,ShieldCheck,Trophy,TrendingUp} from "lucide-react";
 
 const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(Number(n||0));
-const pct=n=>Number.isFinite(n)?(n*100).toFixed(1)+"%":"—";
-const odds=n=>n>0?"+"+n:String(n);
-function Stat({label,value,sub,icon:Icon}){return <section className="metric"><div className="metric-top"><span>{label}</span><Icon size={17}/></div><strong>{value}</strong><small>{sub}</small></section>}
-function App(){
- const [ledger,setLedger]=useState(null),[quickDraw,setQuickDraw]=useState(null),[error,setError]=useState(""),[loading,setLoading]=useState(true),[sportTab,setSportTab]=useState("NFL");
- const load=(showSpinner=true)=>{if(showSpinner)setLoading(true);fetch("./data/ledger.json?ts="+Date.now()).then(r=>{if(!r.ok)throw new Error("Ledger not published yet");return r.json()}).then(setLedger).catch(e=>setError(e.message)).finally(()=>setLoading(false));};
- useEffect(()=>{
-  const refreshQuickDraw=()=>fetch("./data/quickdraw.json?ts="+Date.now()).then(r=>{if(!r.ok)throw new Error("Quick Draw data not published yet");return r.json()}).then(setQuickDraw).catch(()=>{});
-  load();refreshQuickDraw();
-  const ledgerTimer=setInterval(()=>load(false),60_000);
-  const quickDrawTimer=setInterval(refreshQuickDraw,60*60*1000);
-  return ()=>{clearInterval(ledgerTimer);clearInterval(quickDrawTimer);};
- },[]);
- const bets=ledger?.bets??[],liveBets=ledger?.liveBets??[],allBets=[...bets,...liveBets];
- const settled=allBets.filter(b=>b.status==="settled"),open=allBets.filter(b=>b.status==="open"),noBet=allBets.filter(b=>b.status==="no_bet");
+const pct=n=>Number.isFinite(Number(n))?(Number(n)*100).toFixed(1)+"%":"—";
+const odds=n=>Number(n)>0?"+"+n:String(n??"—");
+const time=n=>n?new Date(n).toLocaleString():"—";
+const label=s=>String(s??"").replaceAll("_"," ").replace(/^player /,"");
+function Metric({label,value,detail}){return <div className="metric"><span>{label}</span><strong>{value}</strong><small>{detail}</small></div>}
+function Forecast({leg,index,live=false}){
+ const p=leg.aiProjection??{};
+ return <div className="forecast-row">
+  <div className="forecast-index">{String(index+1).padStart(2,"0")}</div>
+  <div className="forecast-main">
+   <b>{leg.player}</b>
+   <div className="forecast-number">{Number.isFinite(Number(leg.projectedStat))?Number(leg.projectedStat).toFixed(1):"—"} <span>{leg.marketLabel??label(leg.market)}</span></div>
+   <small>Last 5: {p.last5??"—"} · Last 10: {p.last10??"—"} · Last 20: {p.last20??"—"} · Sample: {p.sampleSize??"—"} games</small>
+   {live&&<small className="live-stat">Live box score: {leg.liveStatValue??"not available"}{p.liveAdjusted?" · Forecast adjusted for game clock":""}</small>}
+  </div>
+  <div className="forecast-side">
+   <strong>{pct(leg.probability)}</strong>
+   <small>Model confidence</small>
+   <span>{leg.bookTitle??"Market"} · {odds(leg.price)}</span>
+  </div>
+ </div>;
+}
+function GameCard({bet,live=false}){
+ const legs=bet.legs??[];
+ return <article className={"game-card"+(live?" is-live":"")}>
+  <div className="game-head">
+   <div><div className="kicker">{live?"LIVE MODEL SNAPSHOT":"PREGAME MODEL"} · {time(bet.commenceTime)}</div><h3>{bet.awayTeam} <i>@</i> {bet.homeTeam}</h3></div>
+   <span className={"state "+bet.status}>{bet.status==="open"?"OPEN":bet.status==="settled"?(bet.result??"SETTLED").toUpperCase():"NO PICK"}</span>
+  </div>
+  {bet.status==="no_bet"?<p className="muted">{bet.reason}</p>:<>
+   <div className="game-stats">
+    <div><span>Paper stake</span><b>{money(bet.stake)}</b></div>
+    <div><span>Estimated return</span><b>{money(bet.odds?.potentialPayout)}</b></div>
+    <div><span>Parlay probability</span><b>{pct(bet.odds?.estimatedHitProbability)}</b></div>
+    <div><span>Model odds</span><b>{odds(bet.odds?.americanOdds)}</b></div>
+   </div>
+   {live&&bet.gameContext&&<div className="score-strip"><strong>{bet.gameContext.awayScore??"—"} – {bet.gameContext.homeScore??"—"}</strong><span>{bet.gameContext.period??"In progress"} {bet.gameContext.clock??""}</span><small>Live feed {time(bet.gameContext.updatedAt)}</small></div>}
+   <div className="forecast-list">{legs.map((leg,i)=><Forecast key={leg.id??i} leg={leg} index={i} live={live}/>)}</div>
+   {live&&bet.latestLiveUpdate?.legs&&<div className="latest-block"><div className="kicker">LATEST LIVE UPDATE · {time(bet.latestLiveUpdate.at)}</div>{bet.latestLiveUpdate.legs.map((leg,i)=><Forecast key={leg.id??i} leg={leg} index={i} live/>)}</div>}
+   {bet.status==="settled"&&<div className="settlement">Final result: <b>{bet.result?.toUpperCase()}</b> · Return {money(bet.payout)} · Net {money(bet.net)}</div>}
+   <div className="card-foot"><span>{legs.length} player forecasts</span><span>EV {pct(legs.reduce((s,l)=>s+(l.expectedValue??0),0)/Math.max(1,legs.length))} avg. per leg</span></div>
+  </>}
+ </article>;
+}
+export default function App(){
+ const [ledger,setLedger]=useState(null),[quickDraw,setQuickDraw]=useState(null),[error,setError]=useState(""),[loading,setLoading]=useState(true),[sport,setSport]=useState("NFL"),[minProbability,setMinProbability]=useState(50),[minPayout,setMinPayout]=useState(0),[lastRefresh,setLastRefresh]=useState(null);
+ const load=async(show=true)=>{if(show)setLoading(true);try{const r=await fetch("./data/ledger.json?ts="+Date.now());if(!r.ok)throw new Error("Research ledger is not published yet");const d=await r.json();setLedger(d);setError("");setLastRefresh(new Date().toISOString());}catch(e){setError(e.message);}finally{setLoading(false);}};
+ const loadQuick=async()=>{try{const r=await fetch("./data/quickdraw.json?ts="+Date.now());if(r.ok)setQuickDraw(await r.json());}catch{}};
+ useEffect(()=>{load();loadQuick();const a=setInterval(()=>load(false),60000),b=setInterval(loadQuick,3600000);return()=>{clearInterval(a);clearInterval(b);};},[]);
+ const all=[...(ledger?.bets??[]),...(ledger?.liveBets??[])].filter(b=>["open","settled","no_bet"].includes(b.status));
+ const settled=all.filter(b=>b.status==="settled"),open=all.filter(b=>b.status==="open");
  const wins=settled.filter(b=>b.result==="won").length,losses=settled.filter(b=>b.result==="lost").length;
+ const profit=settled.reduce((s,b)=>s+(b.net??0),0),payout=settled.reduce((s,b)=>s+(b.payout??0),0);
  const wagered=settled.reduce((s,b)=>s+(b.stake??5),0)+open.reduce((s,b)=>s+(b.stake??5),0);
- const payout=settled.reduce((s,b)=>s+(b.payout??0),0);
- const profit=settled.reduce((s,b)=>s+(b.net??0),0);
- const bankroll=(ledger?.bankrollStart??100)+profit;
- const allLegs=settled.flatMap(b=>b.legResults??[]);
- const decided=allLegs.filter(x=>["won","lost"].includes(x.result));
- const legWins=decided.filter(x=>x.result==="won").length;
- const legAccuracy=decided.length?legWins/decided.length:null;
+ const decided=settled.flatMap(b=>b.legResults??[]).filter(x=>["won","lost"].includes(x.result));
+ const accuracy=decided.length?decided.filter(x=>x.result==="won").length/decided.length:null;
+ const sportKey=sport==="NFL"?"football_nfl":"basketball_nba";
+ const pregame=useMemo(()=>[...(ledger?.bets??[])].filter(b=>b.sportKey===sportKey&&["open","settled","no_bet"].includes(b.status)).sort((a,b)=>new Date(a.commenceTime)-new Date(b.commenceTime)),[ledger,sportKey]);
+ const live=useMemo(()=>[...(ledger?.liveBets??[])].filter(b=>b.sportKey===sportKey&&["open","settled","no_bet"].includes(b.status)).sort((a,b)=>new Date(b.liveSnapshotAt??b.createdAt)-new Date(a.liveSnapshotAt??a.createdAt)),[ledger,sportKey]);
+ const qualifies=b=>b.status==="no_bet"||((b.legs??[]).every(l=>(l.probability??0)>=minProbability/100)&&(b.odds?.potentialPayout??0)>=minPayout);
+ const shownPregame=pregame.filter(qualifies),shownLive=live.filter(qualifies);
+ const liveOpen=live.filter(b=>b.status==="open").length;
+ const model=ledger?.model?.version??"Awaiting model run";
  const lastRun=ledger?.runs?.at(-1);
- const selectedSportKey=sportTab==="NFL"?"football_nfl":"basketball_nba";
- const sorted=[...bets].filter(b=>b.sportKey===selectedSportKey).sort((a,b)=>new Date(a.commenceTime)-new Date(b.commenceTime));
- const selectedLiveBets=[...liveBets].filter(b=>b.sportKey===selectedSportKey);
- const bySport=useMemo(()=>["NBA","NFL"].map(s=>{const xs=allBets.filter(b=>(s==="NBA"?"basketball_nba":"football_nfl")===b.sportKey);const done=xs.filter(b=>b.status==="settled");return {sport:s,total:xs.length,open:xs.filter(b=>b.status==="open").length,wins:done.filter(b=>b.result==="won").length,losses:done.filter(b=>b.result==="lost").length,profit:done.reduce((a,b)=>a+(b.net??0),0)}}),[bets,liveBets]);
- return <main className="shell">
-  <header className="topbar"><a className="brand" href="#"><span className="brand-mark"><BrainCircuit size={22}/></span><span>PARLAY<span className="brand-accent">CHECK</span><small>AUTONOMOUS SPORTS RESEARCH</small></span></a><div className="top-status"><span className="pulse"></span> PAPER TRADING <span className="divider">/</span> NBA + NFL + LIVE</div></header>
-  <section className="quickdraw-panel">
-   <div className="quickdraw-heading"><div><div className="eyebrow">NEW YORK QUICK DRAW</div><h2>Historical frequency leaders</h2><p>Four most frequently drawn numbers in the trailing {quickDraw?.windowDays??365} days</p></div><div className="quickdraw-updated">{quickDraw?.updatedAt?"UPDATED "+new Date(quickDraw.updatedAt).toLocaleString():"AWAITING FIRST REFRESH"}</div></div>
-   <div className="quickdraw-numbers">{(quickDraw?.leaders??[]).map((n,i)=><div className="quickdraw-number" key={n.number}><span>#{i+1}</span><strong>{String(n.number).padStart(2,"0")}</strong><small>{n.frequencyPercent}% of draws</small></div>)}</div>
-   <p className="quickdraw-note">{quickDraw?.totalDraws?quickDraw.totalDraws.toLocaleString()+" draws analyzed · "+quickDraw.windowDays+"-day window · refreshed hourly.":"Historical frequency data will appear after the first successful refresh."} These are descriptive historical frequencies, not predictions or better-odds numbers. <a href="https://data.ny.gov/Government-Finance/Lottery-Quick-Draw-Winning-Numbers-Beginning-2013/7sqk-ycpk" target="_blank" rel="noreferrer">NY State source</a>.</p>
+ const quickNumbers=quickDraw?.leaders??[];
+ return <main className="app-shell">
+  <header className="header">
+   <a className="wordmark" href="./"><span className="logo-mark">P</span><span>PARLAY<span>CHECK</span><small>AI SPORTS RESEARCH LAB</small></span></a>
+   <div className="header-right"><span className="live-indicator"></span><b>PAPER TRADING ONLY</b><span className="header-divider">·</span><span>NBA / NFL / LIVE</span></div>
+  </header>
+  <section className="intro">
+   <div className="eyebrow">AUTONOMOUS PLAYER FORECASTS</div>
+   <h1>Predict the player.<br/><em>Not the betting line.</em></h1>
+   <p>Every pick starts with recent player box scores. The model calculates a specific expected stat total, measures its uncertainty, then compares that forecast with fresh sportsbook prices. It never substitutes a rounded betting line for a player prediction.</p>
+   <div className="intro-tags"><span>FREE DATA SOURCES</span><span>10-MINUTE RESEARCH CYCLE</span><span>OFFICIAL BOX-SCORE GRADING</span></div>
   </section>
-  <section className="hero"><div className="eyebrow"><Activity size={14}/> AUTONOMOUS BETTING MODEL</div><h1>Every game.<br/><em>One $5 decision.</em></h1><p>Five verified player-prop legs per eligible pregame game, plus one-to-five-leg live picks when fresh in-play markets are available. The model records snapshots, grades official box scores, and calibrates from its own settled history.</p><div className="hero-tags"><span><ShieldCheck size={14}/> No real-money wagers</span><span><CalendarDays size={14}/> Pregame + live checks every 10 min</span><span><BrainCircuit size={14}/> Outcome calibration</span></div></section>
+  <section className="quick-panel">
+   <div className="panel-title"><div><div className="eyebrow">NEW YORK QUICK DRAW</div><h2>Most frequent numbers</h2><p>Trailing {quickDraw?.windowDays??365}-day historical frequency · refreshed hourly</p></div><span className="updated">{quickDraw?.updatedAt?"UPDATED "+new Date(quickDraw.updatedAt).toLocaleString():"AWAITING DATA"}</span></div>
+   <div className="quick-grid">{quickNumbers.length?quickNumbers.slice(0,4).map((n,i)=><div className="quick-ball" key={n.number}><small>TOP {i+1}</small><strong>{String(n.number).padStart(2,"0")}</strong><span>{n.frequencyPercent}% of draws</span></div>):<div className="muted">Waiting for the first New York State data refresh.</div>}</div>
+   <p className="note">{(quickDraw?.totalDraws??0).toLocaleString()} draws analyzed. Historical frequency is descriptive only and does not improve the odds of a future random draw. <a href="https://data.ny.gov/Government-Finance/Lottery-Quick-Draw-Winning-Numbers-Beginning-2013/7sqk-ycpk" target="_blank" rel="noreferrer">Source: NY Open Data</a>.</p>
+  </section>
   <section className="metrics">
-   <Stat label="PAPER BANKROLL" value={money(bankroll)} sub={"Starting balance "+money(ledger?.bankrollStart??100)} icon={DollarSign}/>
-   <Stat label="TOTAL WAGERED" value={money(wagered)} sub={open.length+" open · "+settled.length+" settled"} icon={TrendingUp}/>
-   <Stat label="PARLAY RECORD" value={wins+"–"+losses} sub={settled.length?pct(wins/settled.length)+" parlay win rate":"No settled parlays"} icon={Trophy}/>
-   <Stat label="NET PROFIT" value={(profit>=0?"+":"")+money(profit)} sub={settled.length?"ROI "+pct(profit/(settled.reduce((s,b)=>s+(b.stake??5),0)||1)):"ROI unavailable"} icon={Activity}/>
+   <Metric label="PAPER BANKROLL" value={money((ledger?.bankrollStart??100)+profit)} detail={"Starting balance "+money(ledger?.bankrollStart??100)}/>
+   <Metric label="TOTAL WAGERED" value={money(wagered)} detail={open.length+" open · "+settled.length+" settled"}/>
+   <Metric label="PARLAY RECORD" value={wins+"–"+losses} detail={settled.length?pct(wins/settled.length)+" win rate":"No settled results yet"}/>
+   <Metric label="NET PROFIT" value={(profit>=0?"+":"")+money(profit)} detail={settled.length?"ROI "+pct(profit/(wagered||1)):"ROI unavailable"}/>
   </section>
-  <section className="section-head"><div><div className="eyebrow">PORTFOLIO</div><h2>Game-by-game paper bets</h2></div><button className="refresh" onClick={load}><RefreshCw size={14}/> Refresh</button></section>
-  <nav className="sport-tabs" role="tablist" aria-label="Parlay sport tabs">{["NFL","NBA"].map(s=><button className={"sport-tab "+(sportTab===s?"active":"")} role="tab" aria-selected={sportTab===s} aria-controls="sport-panel" id={"tab-"+s.toLowerCase()} key={s} onClick={()=>setSportTab(s)}>{s} Parlays <span>({allBets.filter(b=>b.sportKey===(s==="NFL"?"football_nfl":"basketball_nba")).length})</span></button>)}</nav><div id="sport-panel" role="tabpanel" aria-labelledby={"tab-"+sportTab.toLowerCase()}>
-  {loading&&<div className="empty-state">Loading published ledger…</div>}
-  {!loading&&error&&<div className="empty-state"><CircleAlert size={22}/><h3>Waiting for first deployment</h3><p>{error}. The GitHub Actions workflow must finish its first run before the live dashboard is available.</p></div>}
-  {!loading&&ledger&&<>{sorted.length===0?<div className="empty-state"><div className="empty-icon"><Clock3 size={22}/></div><h3>No games recorded yet</h3><p>The scheduled research job will add a $5 five-leg paper bet only when it finds five fresh, two-sided player props from one or more approved sportsbooks. Otherwise it records a no-bet reason.</p></div>:<div className="bet-list">{sorted.map(b=><article className="bet-card" key={b.id}><div className="bet-head"><div><div className="eyebrow">{b.sportKey==="basketball_nba"?"NBA":"NFL"} · {new Date(b.commenceTime).toLocaleString()}</div><h3>{b.awayTeam} <span>@</span> {b.homeTeam}</h3></div><div className={"status "+b.status}>{b.status==="open"?"OPEN":b.status==="settled"?(b.result??"SETTLED").toUpperCase():"NO BET"}</div></div>
-   {b.status==="no_bet"?<p className="muted">{b.reason}</p>:<><div className="bet-meta"><span>Stake <b>{money(b.stake)}</b></span><span>Est. parlay odds <b>{odds(b.odds?.americanOdds??0)}</b></span><span>Est. hit probability <b>{pct(b.odds?.estimatedHitProbability)}</b></span><span>Potential return <b>{money(b.odds?.potentialPayout)}</b></span><span>Model expected net <b>{money(b.odds?.expectedNet ?? ((b.odds?.estimatedHitProbability??0)*(b.odds?.potentialPayout??0)-(b.stake??5)))}</b></span></div><div className="legs">{b.legs?.map((l,i)=><div className="leg" key={l.id}><span className="leg-num">{i+1}</span><div className="leg-main"><b>{l.player}</b><small>AI forecast: {l.projectedStat} {l.marketLabel??l.market.replaceAll("_"," ")} · {l.aiProjection?.sampleSize??"—"} recent games · {l.aiProjection?.confidence??"unrated"} confidence</small></div><div className="leg-price"><b>{odds(l.price)}</b><small>{pct(l.probability)} model · EV {((l.expectedValue??0)*100).toFixed(1)}%</small></div>{b.legResults?.[i]?.result&&<span className={"leg-result "+b.legResults[i].result}>{b.legResults[i].result}</span>}</div>)}</div>{b.status==="settled"&&<div className="settlement">Final: <b>{b.result?.toUpperCase()}</b> · Return {money(b.payout)} · Net {money(b.net)}</div>}<p className="disclaimer">{b.priceMethod}</p></>}</article>)}</div>}</>}
-  <section className="section-head"><div><div className="eyebrow">LIVE MARKETS</div><h2>In-game paper picks</h2></div><div className="date-chip"><Activity size={13}/>{selectedLiveBets.filter(b=>b.status==="open").length} open live slips</div></section>
-  {selectedLiveBets.length===0?<div className="empty-state"><div className="empty-icon"><Activity size={22}/></div><h3>No live picks recorded yet</h3><p>During NBA or NFL games, the engine checks current scores, game clock and genuinely repriced in-play player-prop markets. Pregame-only quotes are excluded. It accepts one to five verified live legs; if no fresh in-play market exists, it records the reason and retries every 10 minutes.</p></div>:<div className="bet-list">{[...selectedLiveBets].sort((a,b)=>new Date(b.liveSnapshotAt??b.createdAt)-new Date(a.liveSnapshotAt??a.createdAt)).map(b=><article className="bet-card live-bet-card" key={b.id}><div className="bet-head"><div><div className="eyebrow">{b.sportKey==="basketball_nba"?"NBA":"NFL"} · LIVE SNAPSHOT · {b.liveSnapshotAt?new Date(b.liveSnapshotAt).toLocaleString():"—"}</div><h3>{b.awayTeam} <span>@</span> {b.homeTeam}</h3></div><div className={"status "+b.status}>{b.status==="open"?"OPEN":b.status==="settled"?(b.result??"SETTLED").toUpperCase():"NO BET"}</div></div>
-   {(b.latestLiveUpdate?.gameContext??b.gameContext)&&<div className="live-score"><strong>{(b.latestLiveUpdate?.gameContext??b.gameContext).awayScore??"—"} – {(b.latestLiveUpdate?.gameContext??b.gameContext).homeScore??"—"}</strong><span>{(b.latestLiveUpdate?.gameContext??b.gameContext).period??"In progress"} {(b.latestLiveUpdate?.gameContext??b.gameContext).clock??""}</span><small>Latest live feed: {(b.latestLiveUpdate?.gameContext??b.gameContext).updatedAt?new Date((b.latestLiveUpdate?.gameContext??b.gameContext).updatedAt).toLocaleTimeString():"not supplied"} · Pick snapshot: {new Date(b.liveSnapshotAt??b.createdAt).toLocaleTimeString()}</small></div>}{b.latestLiveUpdate?.legs&&<div className="latest-live-update"><div className="eyebrow">LATEST IN-GAME MARKET CHECK · {new Date(b.latestLiveUpdate.at).toLocaleTimeString()}</div>{b.latestLiveUpdate.legs.map((l,i)=><div className="leg" key={l.id}><span className="leg-num">{i+1}</span><div className="leg-main"><b>{l.player}</b><small>AI forecast: {l.projectedStat} {l.marketLabel??l.market.replaceAll("_"," ")} · live stat {l.liveStatValue??"—"} · {l.aiProjection?.sampleSize??"—"} recent games</small></div><div className="leg-price"><b>{odds(l.price)}</b><small>{pct(l.probability)} current market probability</small></div></div>)}</div>}{b.latestLiveUpdate?.reason&&<p className="muted">Latest live refresh: {b.latestLiveUpdate.reason}</p>}
-   {b.status==="no_bet"?<p className="muted">{b.reason}</p>:<><div className="bet-meta"><span>{b.legs?.length??0} live leg{b.legs?.length===1?"":"s"} · Paper stake <b>{money(b.stake)}</b></span><span>Est. live odds <b>{odds(b.odds?.americanOdds??0)}</b></span><span>Est. hit probability <b>{pct(b.odds?.estimatedHitProbability)}</b></span><span>Potential return <b>{money(b.odds?.potentialPayout)}</b></span></div><div className="legs">{b.legs?.map((l,i)=><div className="leg" key={l.id}><span className="leg-num">{i+1}</span><div className="leg-main"><b>{l.player}</b><small>AI forecast: {l.projectedStat} {l.marketLabel??l.market.replaceAll("_"," ")}{l.liveStatValue!==null&&l.liveStatValue!==undefined?" · Current stat "+l.liveStatValue:""} · {l.aiProjection?.sampleSize??"—"} recent games</small></div><div className="leg-price"><b>{odds(l.price)}</b><small>{pct(l.probability)} model · EV {((l.expectedValue??0)*100).toFixed(1)}%</small></div>{b.legResults?.[i]?.result&&<span className={"leg-result "+b.legResults[i].result}>{b.legResults[i].result}</span>}</div>)}</div>{b.status==="settled"&&<div className="settlement">Final: <b>{b.result?.toUpperCase()}</b> · Return {money(b.payout)} · Net {money(b.net)}</div>}<p className="disclaimer">{b.priceMethod}</p></>}</article>)}</div>}
-  </div><section className="section-head"><div><div className="eyebrow">PERFORMANCE</div><h2>Accuracy & learning</h2></div></section>
-  <section className="metrics"><Stat label="LEG ACCURACY" value={legAccuracy===null?"—":pct(legAccuracy)} sub={decided.length+" graded legs"} icon={CheckCircle2}/><Stat label="NO-BET GAMES" value={String(noBet.length)} sub="Insufficient verified markets" icon={CircleAlert}/><Stat label="TOTAL PAYOUTS" value={money(payout)} sub="Settled returns" icon={DollarSign}/><Stat label="MODEL VERSION" value={ledger?.model?.version??"—"} sub="Market consensus + calibration" icon={BrainCircuit}/></section>
-  <div className="sport-summary">{bySport.map(x=><div key={x.sport}><b>{x.sport}</b><span>{x.total} games · {x.wins}–{x.losses}</span><strong>{x.profit>=0?"+":""}{money(x.profit)}</strong></div>)}</div>
-  <section className="learning"><div className="learning-icon"><BrainCircuit size={22}/></div><div><div className="eyebrow">SELF-IMPROVEMENT</div><h3>Calibration from settled outcomes</h3><p>The first version uses median no-vig probabilities from at least two books, filters stale prices, and avoids repeating a player within a parlay. As legs settle, it stores win rates in probability buckets and shrinks future estimates toward the market prior. This is measured calibration—not a claim that an AI can guarantee profit.</p><p className="muted">Last run: {lastRun?.at?new Date(lastRun.at).toLocaleString():"Not yet run"} · {lastRun?.errors?.length?lastRun.errors.join(" | "):"No recorded provider errors"}</p></div></section>
-  <div className="warning-note">Combined odds and hit probability are theoretical independent-leg estimates. Same-game correlations can materially change true parlay probability and sportsbook payout; this is a paper simulation, not a quoted SGP price. Pregame picks require five verified legs. Live picks use one to five fresh markets repriced after kickoff; score/clock context is recorded at the snapshot time. Live and pregame records are shown separately.</div>
-  <footer><span>PARLAYCHECK <b>v0.2.0</b></span><span><History size={13}/> Predictions and settled records are retained in the repository</span></footer>
+  <section className="section-heading"><div><div className="eyebrow">PICK BOARD</div><h2>Player stat predictions</h2></div><button className="refresh" onClick={()=>load()}>↻ Refresh data</button></section>
+  <nav className="sport-tabs" aria-label="Sports"><button className={sport==="NFL"?"selected":""} onClick={()=>setSport("NFL")}>NFL <span>PARLAYS</span></button><button className={sport==="NBA"?"selected":""} onClick={()=>setSport("NBA")}>NBA <span>PARLAYS</span></button></nav>
+  <section className="filters">
+   <div className="filter-title"><b>Pick filters</b><small>Adjust which model picks are displayed</small></div>
+   <label>Minimum player probability <strong>{minProbability}%</strong><input type="range" min="50" max="85" step="1" value={minProbability} onChange={e=>setMinProbability(Number(e.target.value))}/></label>
+   <label>Minimum potential return <strong>{money(minPayout)}</strong><input type="range" min="0" max="500" step="5" value={minPayout} onChange={e=>setMinPayout(Number(e.target.value))}/></label>
+   <button className="reset-filter" onClick={()=>{setMinProbability(50);setMinPayout(0);}}>Reset</button>
+  </section>
+  {loading&&<div className="empty">Loading the latest player research…</div>}
+  {!loading&&error&&<div className="empty error"><b>Research feed unavailable</b><p>{error}. The site will display picks after the autonomous GitHub research workflow publishes its ledger.</p></div>}
+  {!loading&&!error&&<><div className="section-heading subhead"><div><div className="eyebrow">PREGAME</div><h2>{sport} game cards</h2></div><span className="count">{shownPregame.length} shown / {pregame.length} total</span></div>
+   {shownPregame.length?<div className="cards">{shownPregame.map(b=><GameCard key={b.id} bet={b}/>)}</div>:<div className="empty"><b>No qualifying {sport} picks right now.</b><p>The model waits for fresh prices and enough verified player game history. Lower the filters or wait for the next research cycle.</p></div>}
+   <div className="section-heading subhead"><div><div className="eyebrow">LIVE RESEARCH</div><h2>In-game forecasts</h2></div><span className="count">{liveOpen} open live cards</span></div>
+   {shownLive.length?<div className="cards">{shownLive.map(b=><GameCard key={b.id} bet={b} live/>)}</div>:<div className="empty"><b>No qualifying live {sport} forecasts.</b><p>Live forecasts require a live score, current player stats, fresh in-play prices and enough recent player history. The system does not recycle pregame prices.</p></div>}
+  </>}
+  <section className="section-heading subhead"><div><div className="eyebrow">MODEL PERFORMANCE</div><h2>Accuracy & research health</h2></div></section>
+  <section className="metrics performance">
+   <Metric label="PLAYER-LEG ACCURACY" value={accuracy===null?"—":pct(accuracy)} detail={decided.length+" graded player forecasts"}/>
+   <Metric label="SETTLED PAYOUTS" value={money(payout)} detail="Returns from settled paper bets"/>
+   <Metric label="NO-PICK GAMES" value={String(all.filter(b=>b.status==="no_bet").length)} detail="Insufficient verified data or price"/>
+   <Metric label="MODEL VERSION" value={model} detail="Recent box-score forecast"/>
+  </section>
+  <section className="research-method">
+   <div><div className="eyebrow">HOW THE NUMBER IS MADE</div><h3>Player history first. Market second.</h3></div>
+   <p>Each forecast combines recency-weighted last-5, last-10 and last-20 official game logs. When available, the model adjusts for recent playing-time changes and prior games against the opponent. The model then estimates uncertainty from the player's historical distribution. Sportsbook quotes are used only to evaluate price and expected value—not to create the projected stat total. Picks without enough historical data are skipped.</p>
+  </section>
+  <footer><span>Last dashboard refresh: {lastRefresh?new Date(lastRefresh).toLocaleTimeString():"—"}</span><span>Last engine run: {lastRun?.at?time(lastRun.at):"—"}</span><span>Automated paper research · No real-money wagers</span></footer>
  </main>;
 }
-export default App;
