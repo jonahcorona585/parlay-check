@@ -14,7 +14,8 @@ async function getJson(url){
 async function refreshSport(sportKey,previous={}){
   const {sport,league}=config[sportKey],base="https://site.api.espn.com/apis/site/v2/sports/"+sport+"/"+league;
   const dates=[];
-  for(let offset=0;offset<3;offset++){const d=new Date(Date.now()+offset*86400000);dates.push(d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0"));}
+  const horizonDays=sportKey==="football_nfl"?7:3;
+  for(let offset=0;offset<horizonDays;offset++){const d=new Date(Date.now()+offset*86400000);dates.push(d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0"));}
   const results=await Promise.allSettled(dates.map(date=>getJson(base+"/scoreboard?dates="+date+"&limit=100")));
   const eventsById=new Map(),sourceEvents=new Map();
   for(const result of results)if(result.status==="fulfilled")for(const event of result.value.events??[]){
@@ -25,7 +26,7 @@ async function refreshSport(sportKey,previous={}){
     sourceEvents.set(String(event.id),event);
   }
   const allEvents=[...eventsById.values()].filter(e=>e.commence_time).sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time));
-  const target=allEvents.filter(e=>Date.parse(e.commence_time)>Date.now()-2*60*60*1000&&Date.parse(e.commence_time)<=Date.now()+48*60*60*1000);
+  const target=allEvents.filter(e=>Date.parse(e.commence_time)>Date.now()-2*60*60*1000&&Date.parse(e.commence_time)<=Date.now()+horizonDays*24*60*60*1000);
   const rosterCache={...(previous.espnRosterCache??{})},teams=new Map();
   for(const event of target)for(const competitor of sourceEvents.get(event.id)?.competitions?.[0]?.competitors??[]){
     const t=competitor.team;if(t?.id&&t?.displayName)teams.set(String(t.id),t.displayName);
