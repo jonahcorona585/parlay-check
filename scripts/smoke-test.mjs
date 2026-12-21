@@ -16,7 +16,7 @@ try {
       readFile(join("dist/assets", js), "utf8"),
       readFile(join("dist/assets", css), "utf8")
     ]);
-    for (const label of ["DraftKings Showdown", "NEW YORK QUICK DRAW", "Import DraftKings salary CSV", "No official salary file loaded yet.", "Every upcoming game", "Compared ", "bookCount", "Moneyline consensus", "L5"]) {
+    for (const label of ["DraftKings Showdown", "NEW YORK QUICK DRAW", "Import DraftKings salary CSV", "No official salary file loaded yet.", "Every upcoming game", "Compared ", "bookCount", "Moneyline consensus", "L5", "LIVE SPORTSBOOK MARKET CONSENSUS", "Average no-vig market probability"]) {
       if (!bundle.includes(label)) fail("Built app is missing expected interface section: " + label);
     }
     if (/Choose a service|Select a provider|Upload a DraftKings CSV/i.test(bundle)) {
@@ -50,7 +50,7 @@ try {
       console.warn("Automatic " + sport + " research is awaiting its first complete schedule refresh.");
     }
   }
-  if (!Array.isArray(quick.leaders)) fail("Quick Draw JSON is missing its leaders array.");
+  if (!Array.isArray(quick.leaders)) fail("Quick Draw JSON is missing its leaders array.");\n  for (const sport of ["basketball_nba", "football_nfl"]) {\n    if (!Array.isArray(props.sports?.[sport]?.props)) fail("ParlayAPI snapshot is missing " + sport + " props.");\n    for (const prop of props.sports[sport].props) {\n      if (prop.bookCount < 2 || Math.abs(prop.price) > 500 || prop.maxAgeSeconds > 900) fail("Market props include a single-book, extreme-price, or stale quote.");\n    }\n  }
   console.log("Production smoke test passed:", {
     jsBundle: js, cssBundle: css,
     pregameBets: ledger.bets.length, liveBets: ledger.liveBets.length,
