@@ -1,7 +1,7 @@
 {
   "version": 1,
   "createdAt": "2026-12-20T00:00:00.000Z",
-  "updatedAt": "2026-12-21T01:52:21.542Z",
+  "updatedAt": "2026-12-21T01:56:08.326Z",
   "bankrollStart": 100,
   "bets": [
     {
@@ -117,7 +117,7 @@
       "commenceTime": "2026-12-22T00:30:00Z",
       "reason": "Fewer than five fresh, two-sided player props with usable prices from approved sportsbooks.",
       "createdAt": "2026-12-21T01:27:06.566Z",
-      "lastCheckedAt": "2026-12-21T01:52:20.250Z"
+      "lastCheckedAt": "2026-12-21T01:56:07.486Z"
     },
     {
       "id": "football_nfl:53203",
@@ -646,7 +646,7 @@
       "Probabilities begin with multi-book no-vig market consensus.",
       "Calibration is updated only from fully settled tracked legs."
     ],
-    "updatedAt": "2026-12-21T01:52:21.542Z"
+    "updatedAt": "2026-12-21T01:56:08.326Z"
   },
   "runs": [
     {
@@ -890,6 +890,64 @@
           "liveBets": 0,
           "liveNoBet": 0,
           "quotaRemaining": "870"
+        }
+      },
+      "errors": []
+    },
+    {
+      "at": "2026-12-21T01:56:06.160Z",
+      "sports": {
+        "NBA": {
+          "events": 2,
+          "newBets": 0,
+          "noBet": 1,
+          "liveEvents": 4,
+          "liveBets": 0,
+          "liveNoBet": 0,
+          "liveCandidates": [
+            {
+              "id": "991646",
+              "team": "San Antonio Spurs @ New Orleans Pelicans",
+              "status": "in_progress",
+              "liveMarkets": 65
+            },
+            {
+              "id": "994066",
+              "team": "Oklahoma City Thunder @ Atlanta Hawks",
+              "status": "in_progress",
+              "liveMarkets": 53
+            },
+            {
+              "id": "994067",
+              "team": "Detroit Pistons @ Boston Celtics",
+              "status": "in_progress",
+              "liveMarkets": 97
+            },
+            {
+              "id": "994078",
+              "team": "Golden State Warriors @ Milwaukee Bucks",
+              "status": "in_progress",
+              "liveMarkets": 69
+            }
+          ],
+          "quotaRemaining": "868"
+        },
+        "NFL": {
+          "events": 5,
+          "newBets": 0,
+          "noBet": 0,
+          "liveEvents": 1,
+          "liveBets": 0,
+          "liveNoBet": 0,
+          "liveCandidates": [
+            {
+              "id": "997538",
+              "team": "Detroit Lions @ Minnesota Vikings",
+              "status": "in_progress",
+              "liveMarkets": 36
+            }
+          ],
+          "quotaRemaining": "866"
         }
       },
       "errors": []
