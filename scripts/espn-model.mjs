@@ -1,6 +1,6 @@
 import fs from "node:fs/promises";
 
-// One-time validation path refreshes cached athlete logs so the parser can be checked against live ESPN data.
+// One-time validation path refreshes cached athlete logs to verify the split passing/rushing/receiving parser against live ESPN data.
 const PROP_FILE="public/data/player-props.json";
 const DFS_FILE="public/data/dfs-projections.json";
 const CACHE_FILE="public/data/player-game-logs.json";
