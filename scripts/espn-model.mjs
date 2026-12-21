@@ -9,7 +9,7 @@ const CACHE_TTL_MS=24*60*60*1000;
 const CONCURRENCY=6;
 const FORCE_REFRESH=process.env.ESPN_FORCE_REFRESH==="1";
 const now=()=>new Date().toISOString();
-const norm=value=>String(value??"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const norm=value=>String(value??"").replace(/\s*\([A-Z]{2,3}\)\s*$/,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const sportConfig={
  basketball_nba:{sport:"basketball",league:"nba"},
  football_nfl:{sport:"football",league:"nfl"}
@@ -147,11 +147,7 @@ function modelProjection(games,sportKey,market,line,position){
 }
 async function main(){
  const propsData=JSON.parse(await fs.readFile(PROP_FILE,"utf8"));
- const feedAge=Date.now()-Date.parse(propsData.generatedAt??"");
- if(!Number.isFinite(feedAge)||feedAge<0||feedAge>15*60*1000){
-  console.log("ESPN player model skipped: sportsbook snapshot is not within its 15-minute freshness window.");
-  return;
- }
+ // Game-log projections are generated from cached ESPN history even when sportsbook feeds are stale or unavailable.
  const dfs=JSON.parse(await fs.readFile(DFS_FILE,"utf8"));
  let cache={generatedAt:null,provider:"ESPN public athlete gamelog API",players:{basketball_nba:{},football_nfl:{}}};
  try{cache=JSON.parse(await fs.readFile(CACHE_FILE,"utf8"));}catch{}
@@ -159,7 +155,6 @@ async function main(){
  const modelSummary={};
  for(const sportKey of Object.keys(sportConfig)){
   const props=propsData.sports?.[sportKey]?.props??[];
-  if(propsData.sports?.[sportKey]?.status!=="fresh"){modelSummary[sportKey]={skipped:"incomplete sportsbook feed"};continue;}
   const rosters=dfs.research?.sports?.[sportKey]?.rosters??[];
   const rosterByName=new Map(rosters.filter(p=>p.espn_athlete_id).map(p=>[norm(p.name),p]));
   const playerScores=new Map();
@@ -201,10 +196,13 @@ async function main(){
    if(!saved?.games?.length)continue;
    const projection=modelProjection(saved.games,sportKey,prop.market,Number(prop.point),saved.position);
    if(!projection)continue;
-   const price=projection.side==="Over"?prop.bestOverPrice:prop.bestUnderPrice;
-   const bookmaker=projection.side==="Over"?prop.bestOverBook:prop.bestUnderBook;
+   const sideQuotes=(prop.quotes??[]).filter(q=>Number.isFinite(Number(q[projection.side.toLowerCase()+"Price"])));
+   const dkQuote=sideQuotes.find(q=>String(q.book).toLowerCase()==="draftkings");
+   const bestQuote=dkQuote??sideQuotes.sort((a,b)=>{const key=projection.side.toLowerCase()+"Price";const dec=x=>Number(x)>0?1+Number(x)/100:1+100/Math.abs(Number(x));return dec(b[key])-dec(a[key]);})[0];
+   const price=bestQuote?.[projection.side.toLowerCase()+"Price"]??(projection.side==="Over"?prop.bestOverPrice:prop.bestUnderPrice);
+   const bookmaker=bestQuote?.book??(projection.side==="Over"?prop.bestOverBook:prop.bestUnderBook);
    if(!Number.isFinite(Number(price))||Math.abs(Number(price))>500||!bookmaker)continue;
-   prop.model={...projection,price:Number(price),bookmaker,playerId:"espn:"+saved.athleteId,gameLogFetchedAt:saved.fetchedAt,source:"ESPN public athlete gamelog"};
+   prop.model={...projection,price:Number(price),bookmaker,priceSource:dkQuote?"DraftKings historical snapshot":"best available historical sportsbook snapshot",playerId:"espn:"+saved.athleteId,gameLogFetchedAt:saved.fetchedAt,source:"ESPN public athlete gamelog"};
    modeled++;
   }
   modelSummary[sportKey]={rosterMatchedPlayers:playerScores.size,selectedPlayers:selected.length,fetched,failed,modeledProps:modeled,cacheEntries:Object.keys(bucket).length};
