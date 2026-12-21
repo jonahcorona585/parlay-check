@@ -42,7 +42,7 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Validate engine syntax
-        run: node --check scripts/engine.mjs
+        run: node --check scripts/engine.mjs && node --check scripts/quickdraw.mjs
       - name: Run autonomous research and grading
         if: ${{ env.PROPLINE_API_KEY != '' }}
         run: node scripts/engine.mjs
