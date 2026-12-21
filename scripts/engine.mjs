@@ -70,7 +70,11 @@ function buildCandidates(event,sportKey,adjustments={}){
     const books=new Set(g.quotes.map(q=>q.book));
     if(books.size<2)continue;
     const pOver=median(g.quotes.map(q=>q.overFair)),pUnder=1-pOver;
-    const side=pOver>=pUnder?"Over":"Under";\n    const rawProb=Math.max(pOver,pUnder);\n    const bucket=String(Math.round(rawProb*20)/20);\n    const history=adjustments[bucket]??{n:0,wins:0};\n    const prob=(rawProb*20+history.wins)/(20+history.n);
+    const side=pOver>=pUnder?"Over":"Under";
+    const rawProb=Math.max(pOver,pUnder);
+    const bucket=String(Math.round(rawProb*20)/20);
+    const history=adjustments[bucket]??{n:0,wins:0};
+    const prob=(rawProb*20+history.wins)/(20+history.n);
     if(prob<0.515)continue;
     const priceKey=side==="Over"?"overPrice":"underPrice";
     const best=[...g.quotes].sort((a,b)=>americanToDecimal(b[priceKey])-americanToDecimal(a[priceKey]))[0];
