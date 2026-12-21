@@ -243,7 +243,7 @@ async function main(){
    const price=bestQuote?.[projection.side.toLowerCase()+"Price"]??(projection.side==="Over"?prop.bestOverPrice:prop.bestUnderPrice);
    const bookmaker=bestQuote?.book??(projection.side==="Over"?prop.bestOverBook:prop.bestUnderBook);
    if(!Number.isFinite(Number(price))||Math.abs(Number(price))>500||!bookmaker)continue;
-   prop.model={...projection,price:Number(price),bookmaker,priceSource:dkQuote?"DraftKings historical snapshot":"best available historical sportsbook snapshot",playerId:"espn:"+saved.athleteId,gameLogFetchedAt:saved.fetchedAt,source:"ESPN public athlete gamelog"};
+   prop.model={...projection,price:Number(price),bookmaker,priceSource:dkQuote||String(bookmaker).toLowerCase()==="draftkings"?"DraftKings historical snapshot":"best available historical sportsbook snapshot",playerId:"espn:"+saved.athleteId,gameLogFetchedAt:saved.fetchedAt,source:"ESPN public athlete gamelog"};
    modeled++;
   }
   const historyProjections=buildDkHistoryProjections(bucket,sportKey,rosters,dfs.research?.sports?.[sportKey]?.events??[]);
