@@ -382,7 +382,8 @@ async function run(){
     }
   }
   const runRecord={at:now(),sports:{},errors:[]};
-  const previousRunErrors=(ledger.runs??[]).at(-1)?.errors??[];
+  const previousRun=(ledger.runs??[]).at(-1);
+  const previousRunErrors=[...(previousRun?.errors??[]),...Object.values(previousRun?.sports??{}).map(sport=>sport.error??"")];
   const previousQuotaBlock=previousRunErrors.some(error=>/daily_limit_exceeded|daily request limit reached/i.test(String(error)));
   const nextUtcReset=Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth(),new Date().getUTCDate()+1);
   const pauseSportsUntilReset=previousQuotaBlock&&Date.now()<nextUtcReset;
