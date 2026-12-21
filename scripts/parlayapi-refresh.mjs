@@ -11,9 +11,11 @@ const now=new Date().toISOString();
 const sportsOut={};
 async function freeCoverageDiagnostics(sport){
  const headers={"X-API-Key":key,Accept:"application/json"};
+ const coverageParams=new URLSearchParams({bookmakers:(sport.key==="football_nfl"?["draftkings","fanduel"]:[...books]).join(","),markets:[...new Set(sport.plans.flatMap(plan=>plan.markets))].join(",")});
  for(const endpoint of ["props/markets","props/coverage"]){
   try{
-   const response=await fetch("https://parlay-api.com/v1/sports/"+sport.api+"/"+endpoint,{headers,signal:AbortSignal.timeout(15000)});
+   const suffix=endpoint==="props/coverage"?"?"+coverageParams:"";
+   const response=await fetch("https://parlay-api.com/v1/sports/"+sport.api+"/"+endpoint+suffix,{headers,signal:AbortSignal.timeout(15000)});
    const body=await response.json().catch(()=>null);
    if(!response.ok){console.log(sport.label+" free "+endpoint+" HTTP "+response.status);continue;}
    console.log(sport.label+" free "+endpoint+": "+JSON.stringify(body).slice(0,5000));
