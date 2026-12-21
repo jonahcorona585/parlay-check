@@ -27,7 +27,17 @@ function playerIdentity(player){
  return playerKey(player?.name??player?.player_name)||String(player?.id??"");
 }
 const SHOWDOWN_SALARY_CAP=50000;
+const SHOWDOWN_ROSTER_SIZE=6;
+const SHOWDOWN_FLEX_COUNT=SHOWDOWN_ROSTER_SIZE-1;
+const SHOWDOWN_CAPTAIN_MULTIPLIER=1.5;
 const playerSalary=player=>Number(player.salary??player.draftkings_salary??player.dk_salary??player.salary_dk??player.draftKingsSalary??0);
+function isValidShowdownLineup(line){
+ if(!line?.captain||!Array.isArray(line.flex)||line.flex.length!==SHOWDOWN_FLEX_COUNT)return false;
+ const roster=[line.captain,...line.flex];
+ if(roster.length!==SHOWDOWN_ROSTER_SIZE||new Set(roster.map(playerIdentity)).size!==SHOWDOWN_ROSTER_SIZE)return false;
+ const exactSalary=playerSalary(line.captain)*SHOWDOWN_CAPTAIN_MULTIPLIER+line.flex.reduce((sum,player)=>sum+playerSalary(player),0);
+ return roster.every(player=>playerSalary(player)>0)&&exactSalary<=SHOWDOWN_SALARY_CAP&&Math.abs(exactSalary-line.salary)<0.001;
+}
 function bestProjectionLineups(pool,count=3){
  // Enumerate valid six-player combinations; Captain costs 1.5x base FLEX salary.
  const uniquePlayers=new Map();
@@ -41,14 +51,15 @@ function bestProjectionLineups(pool,count=3){
  if(players.length<6)return [];
  const results=[];
  for(const captain of players){
-  const captainCost=playerSalary(captain)*1.5;
+  const captainCost=playerSalary(captain)*SHOWDOWN_CAPTAIN_MULTIPLIER;
   if(captainCost>SHOWDOWN_SALARY_CAP)continue;
   const flexPool=players.filter(p=>playerIdentity(p)!==playerIdentity(captain)).sort((a,b)=>b.projection-a.projection);
   const chosen=[];
   const visit=(start,spent,points,hasOpponent)=>{
    if(chosen.length===5){
     if(!hasOpponent)return;
-    results.push({captain,flex:[...chosen],salary:spent,remainingSalary:SHOWDOWN_SALARY_CAP-spent,points:captain.projection*1.5+points});
+    const lineup={captain,flex:[...chosen],salary:spent,remainingSalary:SHOWDOWN_SALARY_CAP-spent,points:captain.projection*SHOWDOWN_CAPTAIN_MULTIPLIER+points};
+    if(isValidShowdownLineup(lineup))results.push(lineup);
     return;
    }
    const needed=5-chosen.length;
@@ -223,7 +234,7 @@ export default function ShowdownOptimizer(){
  const available=games.filter(g=>g.lineupGame).length,projected=games.filter(g=>g.lineups.length>0).length;
  const quotaNotice=(research.errors??[]).some(e=>/daily_limit_exceeded|daily request limit reached/i.test(String(e)))?"Some research feeds have reached the free daily request limit. ParlayCheck is using any cached information and existing player projections, and will retry after the provider resets.":"";
  return <section className="showdown-page">
-  <div className="showdown-hero"><div><div className="eyebrow">DRAFTKINGS · CAPTAIN MODE</div><h1>Showdown <em>Optimizer</em></h1><p>Every upcoming game is discovered automatically. Player logs, starters, injuries and recent DraftKings-scoring production are combined to rank Captain + FLEX combinations.</p></div><div className="showdown-cap"><small>DRAFTKINGS SHOWDOWN CAP</small><b>$50,000</b><small>Captain salary ×1.5 · 5 FLEX</small></div></div>
+  <div className="showdown-hero"><div><div className="eyebrow">DRAFTKINGS · CAPTAIN MODE</div><h1>Showdown <em>Optimizer</em></h1><p>Every upcoming game is discovered automatically. Player logs, starters, injuries and recent DraftKings-scoring production are combined to rank Captain + FLEX combinations.</p></div><div className="showdown-cap"><small>DRAFTKINGS SHOWDOWN CAP</small><b>$50,000</b><small>6 roster spots · 1 CPT + 5 FLEX · CPT salary ×1.5</small></div></div>
   <div className="showdown-tabs"><button className={sport==="NBA"?"active":""} onClick={()=>setSport("NBA")}>NBA SHOWDOWN</button><button className={sport==="NFL"?"active":""} onClick={()=>setSport("NFL")}>NFL SHOWDOWN</button></div>
   <div className="showdown-import showdown-auto"><div><div className="eyebrow">PLAYER SALARIES · VERIFIED SOURCE</div><h2>Import DraftKings salary CSV</h2><p>Download the player salary CSV from the DraftKings lineup builder for the slate, then import it here. Salaries are matched by player name and team, saved in this browser, and used to validate every Captain + five FLEX lineup. No estimated salaries are accepted.</p><div className="file-loaded">{salaryMeta?`${salaryMeta.count} salaries loaded · ${salaryMeta.fileName} · ${new Date(salaryMeta.importedAt).toLocaleString()}`:"No official salary file loaded yet."}</div>{salaryError&&<div className="showdown-source-warning">{salaryError}</div>}</div><label className="upload-slate">Import salary CSV<input type="file" accept=".csv,text/csv" onChange={e=>importSalaryFile(e.target.files?.[0])}/></label><button className="upload-slate" onClick={()=>setRefresh(v=>v+1)}>Refresh research</button></div>
   {quotaNotice&&<div className="showdown-source-warning">{quotaNotice}</div>}
@@ -235,7 +246,7 @@ export default function ShowdownOptimizer(){
    <div className="showdown-game-title"><div><div className="eyebrow">{sport} · GAME {game.id}</div><h2>{game.away_team} <span>@</span> {game.home_team}</h2><p>{formatGameTime(game.commence_time)}{game.market?.total!==null&&game.market?.total!==undefined?" · Total "+game.market.total.toFixed(1):""}</p>{game.market?.moneylines?.length>0&&<small className="showdown-market-spread">Moneyline consensus: {game.market.moneylines.map(s=>s.team+" "+(s.price>0?"+":"")+Math.round(s.price)).join(" · ")}</small>}{game.market?.spreads?.length>0&&<small className="showdown-market-spread">Consensus spread: {game.market.spreads.map(s=>s.team+" "+(s.point>0?"+":"")+s.point.toFixed(1)).join(" · ")}</small>}{game.market?.bookCount>0&&<small className="showdown-market-sources">Compared {game.market.bookCount} books: {game.market.books.join(" · ")}</small>}</div><div className="showdown-game-state">{game.lineupGame?(game.lineupGame.teams??[]).every(t=>(t.status??"").toLowerCase()==="confirmed")?"LINEUPS CONFIRMED":"LINEUPS EXPECTED":game.pool.length?(research.rosters?.length?"ACTIVE ROSTERS · STARTERS PENDING":"RECENT PLAYER DATA · STARTERS PENDING"):"ROSTER DATA PENDING"}</div></div>
    {game.lineups.length>0?<div className="showdown-game-results"><div className="showdown-game-summary"><b>{game.pool.length} projected players</b><span>{game.lineupGame?"Official lineup feed · captain receives 1.5×":research.rosters?.length?"Active roster projection · starter roles not confirmed":"Recent game-log projection · roster verification pending"}</span></div>{game.lineups.map((line,i)=><div className="showdown-lineup" key={line.captain.id+"-"+i}><div className="showdown-lineup-head"><div><span>PROJECTION {String(i+1).padStart(2,"0")}</span><h3>{line.captain.name} · CAPTAIN</h3></div><div><b>{line.points.toFixed(1)}</b><small>PROJECTED DK POINTS</small><small>${Math.round(line.salary).toLocaleString()} / $50,000 salary · ${Math.round(line.remainingSalary).toLocaleString()} remaining</small></div></div><div className="showdown-roster"><PlayerLine player={line.captain} captain/>{line.flex.map(p=><PlayerLine key={p.id} player={p}/>)}</div></div>)}</div>:<><div className="showdown-game-results">{game.pool.length>0&&<><div className="showdown-game-summary"><b>{game.pool.length} projected players available</b><span>{research.rosters?.length?"Roster and recent-game projections · DraftKings salaries still validated separately":"Recent-game-history projections · roster verification pending"}</span></div><div className="showdown-roster">{[...game.pool].sort((a,b)=>Number(b.projection)-Number(a.projection)).slice(0,16).map(player=><PlayerLine key={player.id+"-"+player.name} player={player}/>)}</div></>}</div><div className="showdown-game-wait">{game.pool.length>=6&&game.pool.filter(p=>playerSalary(p)>0).length<6?"Player projections are shown above. Import the official DraftKings salary CSV to calculate valid Captain + five FLEX lineups under the $50,000 cap.":game.pool.length>=6?"Player projections are shown above. No valid lineup was found under the current salary and roster constraints.":game.pool.length?"Some player projections are shown above, but fewer than six players have enough recent game-log data for a responsible lineup.":"No verified player projections are available for this matchup yet. The schedule is visible; player history will appear after the next successful data refresh."}</div></>}
   </article>)}
-  <div className="showdown-method"><b>How lineups are ranked</b><span>50% weighted L5 + 30% weighted L10 + 20% weighted L20</span><small>DraftKings scoring is applied to actual player game logs. Out/inactive players are removed. Players without at least six completed games are excluded. NBA and NFL active rosters and recent-game-history players are researched automatically before official starters post; confirmed lineup roles replace roster-only status when available. Captain salary is calculated at exactly 1.5× the imported base FLEX salary. Each displayed lineup is exhaustively checked against the $50,000 cap. Salaries are sourced from the imported DraftKings slate CSV; missing or unmatched salaries are excluded, never estimated.</small></div>
+  <div className="showdown-method"><b>How lineups are ranked</b><span>50% weighted L5 + 30% weighted L10 + 20% weighted L20</span><small>DraftKings scoring is applied to actual player game logs. Out/inactive players are removed. Players without at least six completed games are excluded. NBA and NFL active rosters and recent-game-history players are researched automatically before official starters post; confirmed lineup roles replace roster-only status when available. Captain salary is calculated at exactly 1.5× the imported base FLEX salary. Each displayed lineup is validated as exactly six unique players (one Captain and five FLEX), with the Captain charged 1.5× the imported base FLEX salary and the full lineup checked against the $50,000 cap. Salaries are sourced from the imported DraftKings slate CSV; missing or unmatched salaries are excluded, never estimated.</small></div>
   <div className="showdown-disclaimer">These are model projections, not guaranteed winners. Review late injury news and DraftKings' actual player pool before entering a contest. Official salary and roster-slot validation will only be displayed when a verified DraftKings salary source is available.</div>
  </section>;
 }
