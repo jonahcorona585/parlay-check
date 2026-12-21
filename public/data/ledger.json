@@ -1,7 +1,7 @@
 {
   "version": 1,
   "createdAt": "2026-12-20T00:00:00.000Z",
-  "updatedAt": "2026-12-21T04:19:59.462Z",
+  "updatedAt": "2026-12-21T04:20:36.642Z",
   "bankrollStart": 100,
   "bets": [
     {
@@ -2253,7 +2253,7 @@
       "Probabilities begin with multi-book no-vig market consensus.",
       "Calibration is updated only from fully settled tracked legs."
     ],
-    "updatedAt": "2026-12-21T04:19:59.462Z"
+    "updatedAt": "2026-12-21T04:20:36.642Z"
   },
   "runs": [
     {
@@ -4397,6 +4397,21 @@
     },
     {
       "at": "2026-12-21T04:19:59.007Z",
+      "sports": {
+        "NBA": {
+          "error": "PropLine 429: {\"detail\":{\"error\":\"daily_limit_exceeded\",\"message\":\"Daily limit of 1,000 requests exceeded. One-click upgrade to Hobby ($9/mo, 5,000/day): https://prop-line.com/upgrade?email=jonahsanchez83%40gmail.com&plan=hobby&from=cap  Or buy a boost pack: https://prop-line.com/dashboard\",\"current_tier\":\"free\","
+        },
+        "NFL": {
+          "error": "PropLine 429: {\"detail\":{\"error\":\"daily_limit_exceeded\",\"message\":\"Daily limit of 1,000 requests exceeded. One-click upgrade to Hobby ($9/mo, 5,000/day): https://prop-line.com/upgrade?email=jonahsanchez83%40gmail.com&plan=hobby&from=cap  Or buy a boost pack: https://prop-line.com/dashboard\",\"current_tier\":\"free\","
+        }
+      },
+      "errors": [
+        "NBA: PropLine 429: {\"detail\":{\"error\":\"daily_limit_exceeded\",\"message\":\"Daily limit of 1,000 requests exceeded. One-click upgrade to Hobby ($9/mo, 5,000/day): https://prop-line.com/upgrade?email=jonahsanchez83%40gmail.com&plan=hobby&from=cap  Or buy a boost pack: https://prop-line.com/dashboard\",\"current_tier\":\"free\",",
+        "NFL: PropLine 429: {\"detail\":{\"error\":\"daily_limit_exceeded\",\"message\":\"Daily limit of 1,000 requests exceeded. One-click upgrade to Hobby ($9/mo, 5,000/day): https://prop-line.com/upgrade?email=jonahsanchez83%40gmail.com&plan=hobby&from=cap  Or buy a boost pack: https://prop-line.com/dashboard\",\"current_tier\":\"free\","
+      ]
+    },
+    {
+      "at": "2026-12-21T04:20:36.275Z",
       "sports": {
         "NBA": {
           "error": "PropLine 429: {\"detail\":{\"error\":\"daily_limit_exceeded\",\"message\":\"Daily limit of 1,000 requests exceeded. One-click upgrade to Hobby ($9/mo, 5,000/day): https://prop-line.com/upgrade?email=jonahsanchez83%40gmail.com&plan=hobby&from=cap  Or buy a boost pack: https://prop-line.com/dashboard\",\"current_tier\":\"free\","
