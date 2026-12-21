@@ -117,7 +117,7 @@ export default function ShowdownOptimizer(){
    const market=summarizeMarket(marketMap.get(String(event.id))),pool=[],lineupPlayers=new Map();
    for(const team of lineupGame?.teams??[])for(const player of team.players??[])lineupPlayers.set(norm(player.player_name),{...player,team_abbr:team.team_abbr});
    const rosterPool=(research.rosters??[]).filter(p=>[event.home_team,event.away_team].some(name=>sameTeam(name,p.team)));
-   const historicalPool=projectionRows.filter(p=>[event.home_team,event.away_team].some(name=>norm(name)===norm(p.team)));
+   const historicalPool=projectionRows.filter(p=>[event.home_team,event.away_team].some(name=>sameTeam(name,p.team)));
    const candidates=[...rosterPool];
    for(const model of historicalPool)if(!candidates.some(p=>norm(p.name??p.player_name)===norm(model.name)))candidates.push({name:playerNames.get(norm(model.name))??model.name,team:model.team,position:"",source:"recent-game-history"});
    for(const team of lineupGame?.teams??[])for(const player of team.players??[])if(!candidates.some(p=>norm(p.name??p.player_name)===norm(player.player_name)))candidates.push({...player,name:player.player_name,team:team.team,team_abbr:team.team_abbr});
