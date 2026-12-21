@@ -25,11 +25,15 @@ try {
     if (!styles.includes("#39e75f")) fail("Bright-green live card styling is missing from the production CSS.");
   }
 
-  const [ledger, dfs, quick] = await Promise.all([
+  const [ledger, dfs, quick, engine] = await Promise.all([
     readJson("dist/data/ledger.json"),
     readJson("dist/data/dfs-projections.json"),
-    readJson("dist/data/quickdraw.json")
+    readJson("dist/data/quickdraw.json"),
+    readFile("scripts/engine.mjs", "utf8")
   ]);
+  if (!engine.includes("previousRunUtcDate===utcDate")) fail("Sports provider quota pause does not reset on the next UTC day.");
+  if (!engine.includes("MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN=30")) fail("Player-history research budget is too small to build a multi-leg candidate pool.");
+  if (!engine.includes("MAX_PROPLINE_REQUESTS_PER_RUN=40") || !engine.includes("MAX_PROPLINE_REQUESTS_PER_DAY=100")) fail("Sports provider safety budgets are not configured as expected.");
   if (!Array.isArray(ledger.bets) || !Array.isArray(ledger.liveBets)) fail("Ledger JSON is missing pregame/live bet arrays.");
   if (!Array.isArray(dfs.sports?.basketball_nba) || !Array.isArray(dfs.sports?.football_nfl)) fail("DFS snapshot is missing NBA or NFL projection arrays.");
   for (const sport of ["basketball_nba", "football_nfl"]) {
