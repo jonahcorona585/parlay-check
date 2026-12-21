@@ -559,6 +559,24 @@ async function run(){
     }catch(e){runRecord.errors.push("Grade "+bet.id+": "+e.message);}
   }
   ledger.model.updatedAt=now();
+  ledger.providerUsage={
+    date:providerBudget.date,
+    used:providerBudget.used,
+    dailyLimit:providerBudget.dailyLimit,
+    lastRunRequests:providerBudget.runUsed,
+    perRunLimit:providerBudget.runLimit,
+    remainingReported:providerBudget.remainingReported,
+    quotaBlocked:providerBudget.blocked,
+    updatedAt:now()
+  };
+  runRecord.providerUsage={
+    usedToday:providerBudget.used,
+    dailyLimit:providerBudget.dailyLimit,
+    requestsThisRun:providerBudget.runUsed,
+    perRunLimit:providerBudget.runLimit,
+    remainingReported:providerBudget.remainingReported,
+    quotaBlocked:providerBudget.blocked
+  };
   ledger.runs.push(runRecord);ledger.runs=ledger.runs.slice(-180);
   ledger.updatedAt=now();
   await fs.writeFile("public/data/ledger.json",JSON.stringify(ledger,null,2)+"\n");
