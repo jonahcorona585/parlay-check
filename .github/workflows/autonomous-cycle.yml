@@ -94,6 +94,12 @@ jobs:
         timeout-minutes: 4
         run: node scripts/espn-refresh.mjs
         continue-on-error: true
+      - name: Ensure ESPN game-log cache exists
+        run: |
+          mkdir -p public/data
+          if [ ! -f public/data/player-game-logs.json ]; then
+            echo '{"generatedAt":null,"provider":"ESPN public athlete gamelog API","players":{"basketball_nba":{},"football_nfl":{}}}' > public/data/player-game-logs.json
+          fi
       - name: Build independent ESPN recent-game player projections
         timeout-minutes: 5
         run: node scripts/espn-model.mjs
