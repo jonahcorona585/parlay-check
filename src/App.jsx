@@ -76,7 +76,7 @@ function MarketConsensusParlay({propsData,sportKey,legCount,stakeAmount}){
  const choose=items=>{
   const chosen=[],players=new Set();
   for(const p of [...items].sort((a,b)=>b.displayProbability-a.displayProbability)){
-   const k=String(p.player).toLowerCase().replace(/\\s*\\([a-z]{2,3}\\)\\s*$/i,"").replace(/[^a-z0-9]/g,"");
+   const k=String(p.player).toLowerCase().replace(/\s*\([a-z]{2,3}\)\s*$/i,"").replace(/[^a-z0-9]/g,"");
    if(!k||players.has(k))continue;
    chosen.push(p);players.add(k);
    if(chosen.length===legCount)break;
