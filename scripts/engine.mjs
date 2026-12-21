@@ -57,7 +57,7 @@ function buildCandidates(event,sportKey,adjustments={},mode="pregame"){
         if(!["Over","Under"].includes(o.name)||!Number.isFinite(Number(o.point))||!Number.isFinite(Number(o.price)))continue;
         const seenAt=o.last_seen_at??o.last_update??market.last_update??null;
         const marketUpdate=market.last_update??o.last_update??null;
-        if(liveOnly&&(!seenAt||!Number.isFinite(Date.parse(seenAt))))continue;
+        if(liveOnly&&(!seenAt||!Number.isFinite(Date.parse(seenAt))||(marketUpdate&&Date.parse(seenAt)<Date.parse(marketUpdate))))continue;
         const player=String(o.description??"").replace(/\s*\([^)]*\)\s*$/,"").trim();
         if(!player)continue;
         const k=[market.key,normalize(player),Number(o.point)].join("|");
@@ -172,7 +172,7 @@ async function run(){
       let scores=[];
       try{const scoreResult=await api("/sports/"+sportKey+"/scores?days_from=1",key);scores=safeArray(scoreResult.data);}catch(e){runRecord.errors.push(cfg.label+" live scores: "+e.message);}
       const scoreMap=new Map(scores.map(x=>[String(x.id),x]));
-      let created=0,skipped=0,liveCreated=0,liveNoBet=0;
+      let created=0,skipped=0,liveCreated=0,liveNoBet=0,liveStatsRequests=0;
       for(const event of current){
         const eventId=String(event.id);
         const existingIndex=ledger.bets.findIndex(b=>b.eventId===eventId&&b.sportKey===sportKey);
@@ -213,12 +213,15 @@ async function run(){
           continue;
         }
         let liveStats=[],liveStatsAt=null;
-        try{
-          const liveStatResponse=await api("/sports/"+sportKey+"/events/"+eventId+"/stats",key);
-          if(liveStatResponse.data.status==="in_progress"&&Array.isArray(liveStatResponse.data.stats)){
-            liveStats=liveStatResponse.data.stats;liveStatsAt=now();
-          }
-        }catch(e){runRecord.errors.push("Live stats "+cfg.label+" "+eventId+": "+e.message);}
+        if(liveStatsRequests<1){
+          try{
+            liveStatsRequests++;
+            const liveStatResponse=await api("/sports/"+sportKey+"/events/"+eventId+"/stats",key);
+            if(liveStatResponse.data.status==="in_progress"&&Array.isArray(liveStatResponse.data.stats)){
+              liveStats=liveStatResponse.data.stats;liveStatsAt=now();
+            }
+          }catch(e){runRecord.errors.push("Live stats "+cfg.label+" "+eventId+": "+e.message);}
+        }
         for(const leg of legs){
           const rows=liveStats.filter(row=>(leg.playerId&&row.player_id?leg.playerId===row.player_id:normalize(row.player_name)===normalize(leg.player)));
           let value=null;
