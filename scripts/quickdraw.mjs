@@ -68,8 +68,15 @@ async function run(){
     if(previous){
       previous.checkedAt=now();
       previous.lastError=String(error.message??error).slice(0,240);
+      if(previous.windowDays!==WINDOW_DAYS){
+        previous.windowDays=WINDOW_DAYS;
+        previous.windowStart=new Date(Date.now()-WINDOW_DAYS*24*60*60*1000).toISOString();
+        previous.totalDraws=0;
+        previous.leaders=[];
+        previous.note="No verified 30-day frequency sample is available yet. The prior longer-window ranking is intentionally withheld.";
+      }
       await fs.writeFile(OUT,JSON.stringify(previous,null,2)+"\n");
-      console.warn("Quick Draw refresh failed; retaining the previous verified dataset:",error.message);
+      console.warn("Quick Draw refresh failed; retaining only a verified matching-window sample:",error.message);
       return;
     }
     throw error;
