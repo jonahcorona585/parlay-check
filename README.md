@@ -13,8 +13,8 @@ GitHub Actions builds and deploys the GitHub Pages site on pushes to `main` and 
 - Separate NFL and NBA tabs, with live games shown before upcoming games.
 - Numeric player-stat projections, recent L5/L10/L20 history, sample size and model confidence.
 - Live game cards with bright-green backgrounds and numeric player-stat progress bars when official in-game stats are available.
-- Adjustable displayed parlay size from 1–20 legs (default 5) and stake preview from $1–$1,000 (default $5).
-- “Today’s top Parlay” featured mode: separate NBA/NFL selections or one combined selection, exactly 10 unique players and a fixed $10 paper stake. It reports unavailable rather than inventing or duplicating picks when there are not 10 eligible selections.
+- Adjustable displayed parlay size from 1–20 legs (default 10); the same selector controls every NBA, NFL, live, upcoming and featured parlay and stake preview from $1–$1,000 (default $5).
+- “Today’s top Parlay” featured mode: separate NBA/NFL selections or one combined selection, the selected number of unique players (default 10) and a fixed $10 paper stake. It reports unavailable rather than inventing or duplicating picks when there are not 10 eligible selections.
 - Four most frequent New York State Quick Draw numbers over the trailing 365 days. The calculation refreshes hourly; the state dataset itself is updated by its publisher. Historical frequency is descriptive only and does not improve future lottery odds.
 - Paper bankroll, wager, results and model-health metrics. No real-money wagers are placed.
 
