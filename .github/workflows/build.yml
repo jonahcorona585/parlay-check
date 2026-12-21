@@ -2,8 +2,24 @@ name: Build verification
 on:
   push:
     branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - "index.html"
+      - "vite.config.js"
+      - ".github/workflows/build.yml"
   pull_request:
     branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - "index.html"
+      - "vite.config.js"
+      - ".github/workflows/build.yml"
   workflow_dispatch:
 
 jobs:
@@ -15,4 +31,5 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - run: node --check scripts/engine.mjs
       - run: npm run build
