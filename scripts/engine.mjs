@@ -33,16 +33,17 @@ function statFromGame(game,market){const s=game?.stats??{};if(market==="player_b
 function weightedMean(values){const valid=values.filter(Number.isFinite);if(!valid.length)return null;let total=0,weight=0;valid.forEach((v,i)=>{const w=Math.pow(.92,i);total+=v*w;weight+=w;});return total/weight;}
 function logisticProbability(z){return 1/(1+Math.exp(-1.7*z));}
 function liveElapsedFraction(sportKey,score){
- const period=Number(score?.period??1),clock=String(score?.clock??"");
- const match=clock.match(/^(\d+):(\d{2})$/);
- if(!match)return null;
+ const periodMatch=String(score?.period??"1").match(/\d+/);
+ const period=periodMatch?Number(periodMatch[0]):NaN;
+ const clock=String(score?.clock??"");
+ const match=clock.match(/(\d+):(\d{2})/);
+ if(!Number.isFinite(period)||!match)return null;
  const remaining=Number(match[1])+Number(match[2])/60;
  const quarterLength=15,totalLength=60;
- if(sportKey==="basketball_nba"){
-  const elapsed=(Math.min(period-1,4)*12)+(12-Math.min(12,remaining));
-  return Math.max(.03,Math.min(.97,elapsed/48));
- }
- const elapsed=(Math.min(period-1,4)*quarterLength)+(quarterLength-Math.min(quarterLength,remaining));
+ let elapsed;
+ if(sportKey==="basketball_nba")elapsed=(Math.min(period-1,4)*12)+(12-Math.min(12,remaining));
+ else elapsed=(Math.min(period-1,4)*quarterLength)+(quarterLength-Math.min(quarterLength,remaining));
+ if(!Number.isFinite(elapsed))return null;
  return Math.max(.03,Math.min(.97,elapsed/totalLength));
 }
 function liveStatForLeg(leg,liveStats){
@@ -297,6 +298,11 @@ async function run(){
         const existingLiveIndex=ledger.liveBets.findIndex(b=>b.eventId===eventId&&b.sportKey===sportKey);
         const existingLive=existingLiveIndex>=0?ledger.liveBets[existingLiveIndex]:null;
         if(existingLive?.status==="settled")continue;
+        if(existingLive?.status==="open"&&(existingLive.legs??[]).some(leg=>!leg.aiProjection||!Number.isFinite(leg.projectedStat))){
+          existingLive.status="invalidated";existingLive.invalidatedAt=now();existingLive.stake=0;
+          existingLive.reason="Archived: prior live snapshot did not contain a valid numeric player forecast.";
+          ledger.invalidatedBets.push({...existingLive,reason:existingLive.reason});
+        }
         const score=scoreMap.get(eventId);
         if(score?.status&&score.status!=="in_progress")continue;
         const marketCandidates=buildCandidates(event,sportKey,ledger.model.adjustments,"live");
