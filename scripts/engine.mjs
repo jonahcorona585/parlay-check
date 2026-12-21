@@ -78,6 +78,10 @@ function buildCandidates(event,sportKey,adjustments={}){
     if(prob<0.515)continue;
     const priceKey=side==="Over"?"overPrice":"underPrice";
     const best=[...g.quotes].sort((a,b)=>americanToDecimal(b[priceKey])-americanToDecimal(a[priceKey]))[0];
+    const price=best[priceKey];
+    if(Math.abs(price)>500)continue;
+    const expectedValue=prob*americanToDecimal(price)-1;
+    if(expectedValue<0.005)continue;
     out.push({
       id:[g.market,normalize(g.player),g.point,side].join(":"),
       market:g.market,player:g.player,side,point:g.point,price,rawProbability:rawProb,expectedValue,
@@ -126,8 +130,10 @@ async function run(){
   await fs.mkdir("public/data",{recursive:true});
   let ledger;
   try{ledger=JSON.parse(await fs.readFile("public/data/ledger.json","utf8"));}catch{ledger={version:1,createdAt:now(),bankrollStart:100,bets:[],model:{version:"market-consensus-v1",adjustments:{},notes:[]},runs:[]};}
-  // Quarantine any picks created before the approved-book and positive-EV filters were enforced.
+  // Preserve and quarantine picks created before approved-book filtering was enforced.
+  ledger.invalidatedBets??=[];
   for(const bet of ledger.bets.filter(b=>b.status==="open"&&(b.legs??[]).some(l=>!ALLOWED_BOOKS.has(l.bookmaker)))){
+    ledger.invalidatedBets.push({...bet,status:"invalidated",invalidatedAt:now(),reason:"Generated before approved sportsbook filtering was enforced; excluded from performance."});
     bet.status="invalidated";bet.invalidatedAt=now();bet.stake=0;
     bet.reason="Quarantined: generated before approved sportsbook filtering was enforced; excluded from performance.";
   }
