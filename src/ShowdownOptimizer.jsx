@@ -139,7 +139,7 @@ export default function ShowdownOptimizer(){
    const rosterPool=(research.rosters??[]).filter(p=>[event.home_team,event.away_team].some(name=>sameTeam(name,p.team)));
    const historicalPool=projectionRows.filter(p=>[event.home_team,event.away_team].some(name=>sameTeam(name,p.team)));
    const candidates=[...rosterPool];
-   for(const model of historicalPool)if(!candidates.some(p=>norm(p.name??p.player_name)===norm(model.name)))candidates.push({name:playerNames.get(norm(model.name))??model.name,team:model.team,position:"",source:"recent-game-history"});
+   for(const model of historicalPool)if(!candidates.some(p=>norm(p.name??p.player_name)===norm(model.name)))candidates.push({name:playerNames.get(playerKey(model.name))??model.name,team:model.team,position:"",source:"recent-game-history"});
    for(const team of lineupGame?.teams??[])for(const player of team.players??[])if(!candidates.some(p=>norm(p.name??p.player_name)===norm(player.player_name)))candidates.push({...player,name:player.player_name,team:team.team,team_abbr:team.team_abbr});
    for(const candidate of candidates){
     const name=candidate.name??candidate.player_name,model=projectionMap.get(norm(name));if(!model)continue;
