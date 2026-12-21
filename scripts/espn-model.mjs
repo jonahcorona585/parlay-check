@@ -122,6 +122,36 @@ function weightedMean(values){
  values.forEach((value,index)=>{const w=Math.pow(.90,index);sum+=value*w;weight+=w;});
  return weight?sum/weight:null;
 }
+function dkFantasyPoints(game,sportKey){
+ if(sportKey==="basketball_nba"){
+  const stats=Object.assign({},...Object.values(game.categories??{}));
+  const get=(...keys)=>{for(const key of keys){const value=stats[norm(key)];if(Number.isFinite(value))return value;}return 0;};
+  const pts=get("PTS","points"),reb=get("REB","rebounds"),ast=get("AST","assists"),stl=get("STL","steals"),blk=get("BLK","blocks"),to=get("TO","TOV","turnovers");
+  const categories=[pts,reb,ast,stl,blk].filter(value=>value>=10).length;
+  return pts+1.25*reb+1.5*ast+2*stl+2*blk-.5*to+(categories>=3?3:categories>=2?1.5:0);
+ }
+ const passing=category(game,"passing"),rushing=category(game,"rushing"),receiving=category(game,"receiving"),fumbles=category(game,"fumbles");
+ const get=(obj,...keys)=>{for(const key of keys){const value=obj[norm(key)];if(Number.isFinite(value))return value;}return 0;};
+ const passYds=get(passing,"YDS","PASS YDS"),passTd=get(passing,"TD","TDS"),interceptions=get(passing,"INT","INTS","INTERCEPTIONS");
+ const rushYds=get(rushing,"YDS","RUSH YDS"),rushTd=get(rushing,"TD","TDS");
+ const recYds=get(receiving,"YDS","REC YDS"),receptions=get(receiving,"REC","RECEPTIONS"),recTd=get(receiving,"TD","TDS");
+ const lost=get(fumbles,"LST","LOST","FUMBLES LOST");
+ return .04*passYds+4*passTd-interceptions+.1*rushYds+6*rushTd+.1*recYds+receptions+6*recTd-lost;
+}
+function buildDkHistoryProjections(bucket,sportKey,rosters,events){
+ const rosterById=new Map(rosters.filter(p=>p.espn_athlete_id).map(p=>[String(p.espn_athlete_id),p]));
+ return Object.entries(bucket).flatMap(([id,saved])=>{
+  const games=(saved.games??[]).map(game=>({game,value:dkFantasyPoints(game,sportKey)})).filter(row=>Number.isFinite(row.value));
+  if(games.length<6)return [];
+  const values=games.map(row=>row.value),last5=weightedMean(values.slice(0,5)),last10=weightedMean(values.slice(0,10)),last20=weightedMean(values.slice(0,20));
+  if(last5===null||last10===null||last20===null)return [];
+  const roster=rosterById.get(String(id));
+  const team=roster?.team??saved.team??"";
+  const event=events.find(item=>norm(item.home_team)===norm(team)||norm(item.away_team)===norm(team));
+  const opponent=event?(norm(event.home_team)===norm(team)?event.away_team:event.home_team):"";
+  return [{name:roster?.name??saved.playerName,team,opponent,projection:Number((.5*last5+.3*last10+.2*last20).toFixed(2)),last5:Number(last5.toFixed(2)),last10:Number(last10.toFixed(2)),last20:Number(last20.toFixed(2)),sampleSize:values.length,confidence:values.length>=15?"medium":"low",updatedAt:now(),method:"ESPN recent game logs with DraftKings fantasy scoring",espnAthleteId:String(id),position:roster?.position??saved.position??""}];
+ });
+}
 function recentHitRecord(values,line,side){
  const settled=values.filter(value=>value!==line);
  const hits=settled.filter(value=>side==="Over"?value>line:value<line).length;
@@ -216,13 +246,17 @@ async function main(){
    prop.model={...projection,price:Number(price),bookmaker,priceSource:dkQuote?"DraftKings historical snapshot":"best available historical sportsbook snapshot",playerId:"espn:"+saved.athleteId,gameLogFetchedAt:saved.fetchedAt,source:"ESPN public athlete gamelog"};
    modeled++;
   }
-  modelSummary[sportKey]={rosterMatchedPlayers:playerScores.size,selectedPlayers:selected.length,fetched,failed,modeledProps:modeled,cacheEntries:Object.keys(bucket).length};
+  const historyProjections=buildDkHistoryProjections(bucket,sportKey,rosters,dfs.research?.sports?.[sportKey]?.events??[]);
+  dfs.sports??={};dfs.sports[sportKey]=historyProjections;
+  modelSummary[sportKey]={rosterMatchedPlayers:playerScores.size,selectedPlayers:selected.length,fetched,failed,modeledProps:modeled,historyProjectionPlayers:historyProjections.length,cacheEntries:Object.keys(bucket).length};
  }
  cache.generatedAt=now();
  await fs.writeFile(CACHE_FILE,JSON.stringify(cache,null,2)+"\n");
  propsData.modelProvider="ESPN public athlete gamelog";
  propsData.modelGeneratedAt=now();
  await fs.writeFile(PROP_FILE,JSON.stringify(propsData,null,2)+"\n");
+ dfs.generatedAt=now();dfs.historyProjectionProvider="ESPN recent game logs + DraftKings fantasy scoring";dfs.historyProjectionGeneratedAt=now();
+ await fs.writeFile(DFS_FILE,JSON.stringify(dfs,null,2)+"\n");
  console.log(JSON.stringify({modelProvider:propsData.modelProvider,modelGeneratedAt:propsData.modelGeneratedAt,sports:modelSummary},null,2));
 }
 main().catch(error=>{console.error("ESPN player model failed:",error);process.exit(1);});
