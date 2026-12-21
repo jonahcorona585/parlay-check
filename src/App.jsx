@@ -140,9 +140,9 @@ export default function App(){
    </div>
   </section>
   {featuredMode==="separate"?<div className="featured-stack">
-   <FeaturedParlay legs={featuredNba} legCount={legCount} title="Today’s top NBA Parlay" subtitle="NBA only" tag="NBA · TOP 10-LEG DAILY PICK"/>
-   <FeaturedParlay legs={featuredNfl} legCount={legCount} title="Today’s top NFL Parlay" subtitle="NFL only" tag="NFL · TOP 10-LEG DAILY PICK"/>
-  </div>:<FeaturedParlay legs={featuredCombined} legCount={legCount} title="Today’s top Combined Parlay" subtitle="NBA + NFL" tag="NBA + NFL · TOP 10-LEG DAILY PICK"/>}
+   <FeaturedParlay legs={featuredNba} legCount={legCount} title="Today’s top NBA Parlay" subtitle="NBA only" tag="NBA · TOP {legCount}-LEG DAILY PICK"/>
+   <FeaturedParlay legs={featuredNfl} legCount={legCount} title="Today’s top NFL Parlay" subtitle="NFL only" tag="NFL · TOP {legCount}-LEG DAILY PICK"/>
+  </div>:<FeaturedParlay legs={featuredCombined} legCount={legCount} title="Today’s top Combined Parlay" subtitle="NBA + NFL" tag="NBA + NFL · TOP {legCount}-LEG DAILY PICK"/>}
   <section className="metrics">
    <Metric label="PAPER BANKROLL" value={money((ledger?.bankrollStart??100)+profit)} detail={"Starting balance "+money(ledger?.bankrollStart??100)}/>
    <Metric label="TOTAL WAGERED" value={money(wagered)} detail={open.length+" open · "+settled.length+" settled"}/>
