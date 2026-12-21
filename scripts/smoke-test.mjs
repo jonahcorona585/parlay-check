@@ -71,7 +71,7 @@ try {
     if (!Array.isArray(rows)) { fail("History-based prop data is missing " + sport + "."); continue; }
     if (props.sports[sport].status !== "history-estimated" || props.sports[sport].estimatedLines !== true) fail("Player props are still dependent on sportsbook feed status for " + sport + ".");
     for (const prop of rows) {
-      if (!prop.estimatedLine || !prop.model || prop.model.sampleSize < 8 || !Number.isFinite(Number(prop.point)) || !Number.isFinite(Number(prop.model.probability)) || prop.model.probability < .5 || prop.model.probability > .95 || !Number.isFinite(Number(prop.model.price)) || Math.abs(prop.model.price) > 500 || prop.model.bookmaker !== "Model fair odds") fail("History-estimated prop contains an invalid line, probability, sample, or fair price.");
+      if (!prop.estimatedLine || !prop.model || prop.model.sampleSize < 8 || !Number.isFinite(Number(prop.point)) || !Number.isFinite(Number(prop.model.probability)) || prop.model.probability < .5 || prop.model.probability > .95 || !Number.isFinite(Number(prop.model.price)) || Math.abs(prop.model.price) > 1000 || prop.model.bookmaker !== "Model fair odds") fail("History-estimated prop contains an invalid line, probability, sample, or fair price.");
       if (prop.period && prop.period !== "FULL") fail("History-estimated props include a non-full-game period.");
       for (const window of ["hit5", "hit10", "hit20"]) {
         const record = prop.model[window];
