@@ -31,18 +31,21 @@ const SHOWDOWN_ROSTER_SIZE=6;
 const SHOWDOWN_FLEX_COUNT=SHOWDOWN_ROSTER_SIZE-1;
 const SHOWDOWN_CAPTAIN_MULTIPLIER=1.5;
 const playerSalary=player=>Number(player.salary??player.draftkings_salary??player.dk_salary??player.salary_dk??player.draftKingsSalary??0);
-function estimateDraftKingsSalary(projection,sport,position=""){
+function estimateDraftKingsSalary(projection,sport,position="",history={}){
  const points=Number(projection);if(!Number.isFinite(points)||points<=0)return 0;
  const pos=String(position??"").toUpperCase();
- let raw;
- if(sport==="NBA")raw=2500+165*points;
- else if(pos==="QB")raw=4000+140*points;
- else if(pos==="RB")raw=3000+190*points;
- else if(pos==="WR")raw=3000+175*points;
- else if(pos==="TE")raw=2500+175*points;
- else raw=2500+145*points;
+ // Blend the projection with recent DraftKings fantasy-point history to reduce one-week noise.
+ const l5=Number(history.last5),l10=Number(history.last10),l20=Number(history.last20);
+ const blended=[l5,l10,l20].every(Number.isFinite)?.60*points+.20*l5+.12*l10+.08*l20:points;
+ let base,rate;
+ if(sport==="NBA"){base=2500;rate=pos==="C"?172:pos==="G"?166:164;}
+ else if(pos==="QB"){base=4000;rate=142;}
+ else if(pos==="RB"){base=2800;rate=190;}
+ else if(pos==="WR"){base=2800;rate=178;}
+ else if(pos==="TE"){base=2500;rate=172;}
+ else {base=2500;rate=145;}
  const min=sport==="NBA"?3000:2500,max=sport==="NBA"?12000:10000;
- return Math.max(min,Math.min(max,Math.round(raw/100)*100));
+ return Math.max(min,Math.min(max,Math.round((base+rate*blended)/100)*100));
 }
 function isValidShowdownLineup(line){
  if(!line?.captain||!Array.isArray(line.flex)||line.flex.length!==SHOWDOWN_FLEX_COUNT)return false;
@@ -240,7 +243,7 @@ export default function ShowdownOptimizer(){
     const status=String(injury?.official_status??injury?.status??"").toLowerCase();
     const lineupStatus=String(lineup?.status??"").toLowerCase(),role=String(lineup?.role??"").toLowerCase();
     if(["out","inactive","suspended"].includes(status)||lineupStatus==="inactive"||role==="inactive")continue;
-    pool.push({id:String(candidate.player_id??candidate.espn_athlete_id??norm(name)),name,team:candidate.team_abbr??lineup?.team_abbr??model.team??"—",position:candidate.position??lineup?.position??"",role:lineup?.role??(candidate.source==="recent-game-history"?"recent history":"roster"),lineupStatus:lineup?.status??(candidate.source==="recent-game-history"?"roster verification pending":"roster"),projection:Number(model.projection),salary:Number((salaryMap.get(playerKey(name)+"|"+teamKey(candidate.team_abbr??candidate.team??model.team??""))??salaryMap.get(playerKey(name)))?.salary??0)>0?Number((salaryMap.get(playerKey(name)+"|"+teamKey(candidate.team_abbr??candidate.team??model.team??""))??salaryMap.get(playerKey(name)))?.salary):estimateDraftKingsSalary(Number(model.projection),sport,candidate.position??lineup?.position),salarySource:Number((salaryMap.get(playerKey(name)+"|"+teamKey(candidate.team_abbr??candidate.team??model.team??""))??salaryMap.get(playerKey(name)))?.salary??0)>0?"Official DraftKings CSV":"Estimated from recent DK fantasy points",salaryEstimated:Number((salaryMap.get(playerKey(name)+"|"+teamKey(candidate.team_abbr??candidate.team??model.team??""))??salaryMap.get(playerKey(name)))?.salary??0)<=0,last5:model.last5,last10:model.last10,last20:model.last20,sampleSize:model.sampleSize,confidence:model.confidence,injury});
+    pool.push({id:String(candidate.player_id??candidate.espn_athlete_id??norm(name)),name,team:candidate.team_abbr??lineup?.team_abbr??model.team??"—",position:candidate.position??lineup?.position??"",role:lineup?.role??(candidate.source==="recent-game-history"?"recent history":"roster"),lineupStatus:lineup?.status??(candidate.source==="recent-game-history"?"roster verification pending":"roster"),projection:Number(model.projection),salary:Number((salaryMap.get(playerKey(name)+"|"+teamKey(candidate.team_abbr??candidate.team??model.team??""))??salaryMap.get(playerKey(name)))?.salary??0)>0?Number((salaryMap.get(playerKey(name)+"|"+teamKey(candidate.team_abbr??candidate.team??model.team??""))??salaryMap.get(playerKey(name)))?.salary):estimateDraftKingsSalary(Number(model.projection),sport,candidate.position??lineup?.position,model),salarySource:Number((salaryMap.get(playerKey(name)+"|"+teamKey(candidate.team_abbr??candidate.team??model.team??""))??salaryMap.get(playerKey(name)))?.salary??0)>0?"Official DraftKings CSV":"Estimated from recent DK fantasy points",salaryEstimated:Number((salaryMap.get(playerKey(name)+"|"+teamKey(candidate.team_abbr??candidate.team??model.team??""))??salaryMap.get(playerKey(name)))?.salary??0)<=0,last5:model.last5,last10:model.last10,last20:model.last20,sampleSize:model.sampleSize,confidence:model.confidence,injury});
    }
    return {...event,lineupGame,market,pool,lineups:bestProjectionLineups(pool,1)};
   });
@@ -262,7 +265,7 @@ export default function ShowdownOptimizer(){
    <div className="showdown-game-title"><div><div className="eyebrow">{sport} · GAME {game.id}</div><h2>{game.away_team} <span>@</span> {game.home_team}</h2><p>{formatGameTime(game.commence_time)}{game.market?.total!==null&&game.market?.total!==undefined?" · Total "+game.market.total.toFixed(1):""}</p>{game.market?.moneylines?.length>0&&<small className="showdown-market-spread">Moneyline consensus: {game.market.moneylines.map(s=>s.team+" "+(s.price>0?"+":"")+Math.round(s.price)).join(" · ")}</small>}{game.market?.spreads?.length>0&&<small className="showdown-market-spread">Consensus spread: {game.market.spreads.map(s=>s.team+" "+(s.point>0?"+":"")+s.point.toFixed(1)).join(" · ")}</small>}{game.market?.bookCount>0&&<small className="showdown-market-sources">Compared {game.market.bookCount} books: {game.market.books.join(" · ")}</small>}</div><div className="showdown-game-state">{game.lineupGame?(game.lineupGame.teams??[]).every(t=>(t.status??"").toLowerCase()==="confirmed")?"LINEUPS CONFIRMED":"LINEUPS EXPECTED":game.pool.length?(research.rosters?.length?"ACTIVE ROSTERS · STARTERS PENDING":"RECENT PLAYER DATA · STARTERS PENDING"):"ROSTER DATA PENDING"}</div></div>
     {game.lineups.filter(isValidShowdownLineup).length>0
      ? <div className="showdown-game-results">
-        <div className="showdown-game-summary"><b>Exactly 6 picks · 1 Captain + 5 Flex</b><span>{game.lineupGame?"Official lineup feed · captain receives 1.5×":research.rosters?.length?"Active roster projection · starter roles not confirmed":"Recent game-log projection · roster verification pending"} · {line.salaryEstimated?"estimated DraftKings salaries":"official DraftKings salaries"}</span></div>
+        <div className="showdown-game-summary"><b>Exactly 6 picks · 1 Captain + 5 Flex</b><span>{game.lineupGame?"Official lineup feed · captain receives 1.5×":research.rosters?.length?"Active roster projection · starter roles not confirmed":"Recent game-log projection · roster verification pending"} · {game.lineups[0].salaryEstimated?"estimated DraftKings salaries":"official DraftKings salaries"}</span></div>
         {game.lineups.filter(isValidShowdownLineup).slice(0,1).map((line,i)=><div className="showdown-lineup" key={line.captain.id+"-"+i}>
          <div className="showdown-lineup-head"><div><span>PROJECTION {String(i+1).padStart(2,"0")}</span><h3>{line.captain.name} · CAPTAIN</h3></div><div><b>{line.points.toFixed(1)}</b><small>PROJECTED DK POINTS</small><small>${line.salaryEstimated?"~":""}${Math.round(line.salary).toLocaleString()} / $50,000 estimated cap · ~${Math.round(line.remainingSalary).toLocaleString()} remaining</small></div></div>
          <div className="showdown-roster"><PlayerLine player={line.captain} captain/>{line.flex.slice(0,5).map(p=><PlayerLine key={p.id} player={p}/>)}</div>
