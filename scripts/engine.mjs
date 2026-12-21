@@ -139,12 +139,17 @@ async function fetchDfsResearch(key,cache){
   for(const game of games)for(const team of game.teams??[])for(const player of team.players??[]){const entry=cache[sportKey+":"+normalize(player.player_name)];if(entry)entry.playerName??=player.player_name;}
   const seen=new Set(),eligible=[];
   const addPlayer=name=>{const playerName=String(name??"").trim(),keyName=normalize(playerName);if(playerName&&keyName&&!seen.has(keyName)){seen.add(keyName);eligible.push(playerName);}};
-  for(const game of games)for(const team of game.teams??[])for(const player of team.players??[]){
+  const upcoming=events.filter(e=>Date.parse(e.commence_time)>Date.now()&&Date.parse(e.commence_time)<=Date.now()+48*60*60*1000);
+  const matchingLineups=games.filter(game=>upcoming.some(event=>{
+   if(String(game.event_id)===String(event.id))return true;
+   const teams=new Set((game.teams??[]).map(team=>normalize(team.team)));
+   return teams.has(normalize(event.home_team))&&teams.has(normalize(event.away_team));
+  }));
+  for(const game of matchingLineups)for(const team of game.teams??[])for(const player of team.players??[]){
    const role=String(player.role??"").toLowerCase(),position=String(player.position??"").toUpperCase();
    const relevant=sportKey==="basketball_nba"?role==="starter":["QB","RB","WR","TE","K"].includes(position)&&role!=="inactive";
    if(relevant)addPlayer(player.player_name);
   }
-  const upcoming=events.filter(e=>Date.parse(e.commence_time)>Date.now()&&Date.parse(e.commence_time)<=Date.now()+48*60*60*1000);
   const perPosition=sportKey==="football_nfl"?{QB:1,RB:2,WR:3,TE:2,K:1}:{};
   for(const event of upcoming)for(const teamName of [event.home_team,event.away_team]){
    let teamPlayers=rosters.filter(p=>normalize(p.team)===normalize(teamName));
