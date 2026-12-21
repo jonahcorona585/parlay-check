@@ -56,7 +56,7 @@ function liveStatForLeg(leg,liveStats){
  const row=rows.find(item=>aliases.includes(normalize(item.stat_type)));
  return row?Number(row.stat_value):null;
 }
-async function playerGames(sportKey,player,cache,key){const cacheKey=sportKey+":"+normalize(player),cached=cache[cacheKey];if(cached&&Date.now()-Date.parse(cached.fetchedAt)<8*60*60*1000)return cached.games??[];const path="/sports/"+sportKey+"/players/"+encodeURIComponent(player)+"/games?limit=20";try{const {data}=await api(path,key);const games=Array.isArray(data.games)?data.games.filter(g=>g.status==="final"&&g.stats&&typeof g.stats==="object"):[];cache[cacheKey]={fetchedAt:now(),games};return games;}catch(error){cache[cacheKey]={fetchedAt:new Date(Date.now()-7*60*60*1000).toISOString(),games:[],error:error.message};return [];}}
+async function playerGames(sportKey,player,cache,key){const cacheKey=sportKey+":"+normalize(player),cached=cache[cacheKey];if(cached&&Date.now()-Date.parse(cached.fetchedAt)<8*60*60*1000)return cached.games??[];const path="/sports/"+sportKey+"/players/"+encodeURIComponent(player)+"/games?limit=20";try{const {data}=await api(path,key);const games=Array.isArray(data.games)?data.games.filter(g=>g.status==="final"&&g.stats&&typeof g.stats==="object"):[];cache[cacheKey]={fetchedAt:now(),playerName:data.player_name??player,games};return games;}catch(error){cache[cacheKey]={fetchedAt:new Date(Date.now()-7*60*60*1000).toISOString(),games:[],error:error.message};return [];}}
 async function projectCandidate(candidate,sportKey,homeTeam,awayTeam,cache,key){
  const games=await playerGames(sportKey,candidate.player,cache,key);
  const rows=games.map(g=>({game:g,value:statFromGame(g,candidate.market)})).filter(x=>Number.isFinite(x.value));
@@ -118,7 +118,7 @@ async function fetchDfsResearch(key,cache){
  try{
   const previous=JSON.parse(await fs.readFile(path,"utf8"));
   const age=Date.now()-Date.parse(previous?.research?.fetchedAt??"");
-  if(Number.isFinite(age)&&age>=0&&age<18*60*1000)return previous.research;
+  if(Number.isFinite(age)&&age>=0&&age<18*60*1000&&Object.values(previous.research?.sports??{}).every(s=>Array.isArray(s.events)&&Array.isArray(s.lineups)))return previous.research;
  }catch{}
  const sports={};
  for(const sportKey of Object.keys(SPORT_CONFIG)){
@@ -169,7 +169,7 @@ function buildDfsProjectionSnapshot(cache,research=null){
    const values=rows.map(x=>x.fp),a5=weightedMean(values.slice(0,5)),a10=weightedMean(values.slice(0,10)),a20=weightedMean(values.slice(0,20));
    if(a5===null||a10===null||a20===null)continue;
    const projection=.5*a5+.3*a10+.2*a20;
-   players.push({name:rows[0].game.player_name??cacheKey.slice(sportKey.length+1),team:rows[0].game.player_team??null,opponent:rows[0].game.opponent??null,projection:Number(projection.toFixed(2)),last5:Number(a5.toFixed(2)),last10:Number(a10.toFixed(2)),last20:Number(a20.toFixed(2)),sampleSize:rows.length,confidence:rows.length>=15?"medium":"low",updatedAt:entry.fetchedAt??null,method:"DK scoring applied to official PropLine game logs"});
+   players.push({name:entry.playerName??rows[0].game.player_name??cacheKey.slice(sportKey.length+1),team:rows[0].game.player_team??null,opponent:rows[0].game.opponent??null,projection:Number(projection.toFixed(2)),last5:Number(a5.toFixed(2)),last10:Number(a10.toFixed(2)),last20:Number(a20.toFixed(2)),sampleSize:rows.length,confidence:rows.length>=15?"medium":"low",updatedAt:entry.fetchedAt??null,method:"DK scoring applied to official PropLine game logs"});
   }
   sports[sportKey]=players;
  }
