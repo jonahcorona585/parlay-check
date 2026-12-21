@@ -32,6 +32,7 @@ jobs:
     env:
       PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
       SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
+      PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -49,6 +50,9 @@ jobs:
       - name: Check SportsGameOdds player props on manual runs
         if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'Run one-time SportsGameOdds connectivity probe') }}
         run: node scripts/sportsgameodds-probe.mjs
+      - name: Check ParlayAPI NBA and NFL player props
+        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'Add ParlayAPI NBA and NFL player props connectivity probe') }}
+        run: node scripts/parlayapi-probe.mjs
       - name: Check twice-daily Eastern research window
         id: research-window
         shell: bash
