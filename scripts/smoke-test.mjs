@@ -64,6 +64,10 @@ try {
       if (prop.model) {
         modeledProps++;
         if (prop.model.sampleSize < 6 || prop.model.probability < 0 || prop.model.probability > 1 || Math.abs(prop.model.price) > 500 || !prop.model.bookmaker) fail("ESPN model contains an invalid sample, probability, or price.");
+        for (const window of ["hit5", "hit10", "hit20"]) {
+          const record = prop.model[window];
+          if (record && (record.hits < 0 || record.total < 0 || record.hits > record.total || (record.rate !== null && (record.rate < 0 || record.rate > 1)))) fail("ESPN model contains an invalid recent hit record.");
+        }
       }
     }
   }
