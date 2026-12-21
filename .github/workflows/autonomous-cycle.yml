@@ -103,7 +103,7 @@ jobs:
             echo '{"generatedAt":null,"provider":"ESPN public athlete gamelog API","players":{"basketball_nba":{},"football_nfl":{}}}' > public/data/player-game-logs.json
           fi
       - name: Build independent ESPN recent-game player projections
-        timeout-minutes: 5
+        timeout-minutes: 8
         env:
           ESPN_FORCE_REFRESH: '0'
         run: node scripts/espn-model.mjs
