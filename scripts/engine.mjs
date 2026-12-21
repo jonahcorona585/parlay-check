@@ -56,7 +56,43 @@ function liveStatForLeg(leg,liveStats){
  return row?Number(row.stat_value):null;
 }
 async function playerGames(sportKey,player,cache,key){const cacheKey=sportKey+":"+normalize(player),cached=cache[cacheKey];if(cached&&Date.now()-Date.parse(cached.fetchedAt)<8*60*60*1000)return cached.games??[];const path="/sports/"+sportKey+"/players/"+encodeURIComponent(player)+"/games?limit=20";try{const {data}=await api(path,key);const games=Array.isArray(data.games)?data.games.filter(g=>g.status==="final"&&g.stats&&typeof g.stats==="object"):[];cache[cacheKey]={fetchedAt:now(),games};return games;}catch(error){cache[cacheKey]={fetchedAt:new Date(Date.now()-7*60*60*1000).toISOString(),games:[],error:error.message};return [];}}
-async function applyPlayerModel(candidates,sportKey,homeTeam,awayTeam,cache,key){const out=[];for(const candidate of candidates){const games=await playerGames(sportKey,candidate.player,cache,key);const rows=games.map(g=>({game:g,value:statFromGame(g,candidate.market)})).filter(x=>Number.isFinite(x.value));if(rows.length<6)continue;const values=rows.map(x=>x.value),a5=weightedMean(values.slice(0,5)),a10=weightedMean(values.slice(0,10)),a20=weightedMean(values.slice(0,20));if(a5===null||a10===null||a20===null)continue;let projection=.50*a5+.30*a10+.20*a20;const minutes=rows.map(x=>Number(x.game.stats?.minutes)).filter(Number.isFinite);if(minutes.length>=8){const m5=weightedMean(minutes.slice(0,5)),m20=weightedMean(minutes.slice(0,20));if(m5>0&&m20>0)projection*=Math.max(.85,Math.min(1.15,m5/m20));}const playerTeam=rows[0]?.game.player_team;
+async function projectCandidate(candidate,sportKey,homeTeam,awayTeam,cache,key){
+ const games=await playerGames(sportKey,candidate.player,cache,key);
+ const rows=games.map(g=>({game:g,value:statFromGame(g,candidate.market)})).filter(x=>Number.isFinite(x.value));
+ if(rows.length<6)return null;
+ const values=rows.map(x=>x.value),a5=weightedMean(values.slice(0,5)),a10=weightedMean(values.slice(0,10)),a20=weightedMean(values.slice(0,20));
+ if(a5===null||a10===null||a20===null)return null;
+ let projection=.50*a5+.30*a10+.20*a20;
+ const minutes=rows.map(x=>Number(x.game.stats?.minutes)).filter(Number.isFinite);
+ if(minutes.length>=8){const m5=weightedMean(minutes.slice(0,5)),m20=weightedMean(minutes.slice(0,20));if(m5>0&&m20>0)projection*=Math.max(.85,Math.min(1.15,m5/m20));}
+ const playerTeam=rows[0]?.game.player_team,opponent=normalize(playerTeam)===normalize(homeTeam)?awayTeam:homeTeam;
+ const h2h=rows.filter(x=>normalize(x.game.opponent)===normalize(opponent));
+ if(h2h.length>=3)projection=.85*projection+.15*weightedMean(h2h.map(x=>x.value));
+ const sd=Math.sqrt(values.reduce((sum,v)=>sum+(v-a20)**2,0)/values.length)||1;
+ const z=(projection-candidate.point)/Math.max(sd,.5),pOver=logisticProbability(z);
+ const historicalOver=(values.reduce((n,v,i)=>n+(v>candidate.point?Math.pow(.92,i):0),0)+2.5)/(values.reduce((n,v,i)=>n+Math.pow(.92,i),0)+5);
+ const overProb=.65*historicalOver+.35*pOver,side=projection>=candidate.point?"Over":"Under",probability=side==="Over"?overProb:1-overProb;
+ if(probability<.52)return null;
+ const priceKey=side==="Over"?"overPrice":"underPrice";
+ const best=[...(candidate.quotes??[])].sort((a,b)=>americanToDecimal(b[priceKey])-americanToDecimal(a[priceKey]))[0];
+ if(!best||!Number.isFinite(best[priceKey])||Math.abs(best[priceKey])>500)return null;
+ candidate.side=side;candidate.price=best[priceKey];candidate.bookmaker=best.book;candidate.bookTitle=best.bookTitle;
+ candidate.projectedStat=Number(projection.toFixed(1));candidate.probability=probability;candidate.rawProbability=probability;
+ candidate.expectedValue=probability*americanToDecimal(candidate.price)-1;
+ candidate.id=[candidate.market,normalize(candidate.player),candidate.point,side].join(":");
+ candidate.aiProjection={method:"weighted_recent_box_score_model_v1",sampleSize:rows.length,last5:Number(a5.toFixed(1)),last10:Number(a10.toFixed(1)),last20:Number(a20.toFixed(1)),opponentGames:h2h.length,confidence:rows.length>=15?"medium":"low",updatedAt:now()};
+ delete candidate.quotes;
+ return candidate;
+}
+async function applyPlayerModel(candidates,sportKey,homeTeam,awayTeam,cache,key){
+ const out=[];
+ // Keep within the free provider's five-requests-per-second sustained limit.
+ for(let i=0;i<candidates.length;i+=5){
+  const batch=await Promise.all(candidates.slice(i,i+5).map(candidate=>projectCandidate(candidate,sportKey,homeTeam,awayTeam,cache,key)));
+  out.push(...batch.filter(Boolean));
+ }
+ return out.sort((a,b)=>b.expectedValue-a.expectedValue||b.probability-a.probability);
+}
   const opponent=normalize(playerTeam)===normalize(homeTeam)?awayTeam:homeTeam;
   const h2h=rows.filter(x=>normalize(x.game.opponent)===normalize(opponent));if(h2h.length>=3)projection=.85*projection+.15*weightedMean(h2h.map(x=>x.value));const sd=Math.sqrt(values.reduce((sum,v)=>sum+(v-a20)**2,0)/values.length)||1;const z=(projection-candidate.point)/Math.max(sd,.5),pOver=logisticProbability(z);const historicalOver=(values.reduce((n,v,i)=>n+(v>candidate.point?Math.pow(.92,i):0),0)+2.5)/(values.reduce((n,v,i)=>n+Math.pow(.92,i),0)+5);const overProb=.65*historicalOver+.35*pOver;const side=projection>=candidate.point?"Over":"Under",probability=side==="Over"?overProb:1-overProb;if(probability<.52)continue;const priceKey=side==="Over"?"overPrice":"underPrice",best=[...(candidate.quotes??[])].sort((a,b)=>americanToDecimal(b[priceKey])-americanToDecimal(a[priceKey]))[0];if(!best||!Number.isFinite(best[priceKey])||Math.abs(best[priceKey])>500)continue;candidate.side=side;candidate.price=best[priceKey];candidate.bookmaker=best.book;candidate.bookTitle=best.bookTitle;candidate.projectedStat=Number(projection.toFixed(1));candidate.probability=probability;candidate.rawProbability=probability;candidate.expectedValue=probability*americanToDecimal(candidate.price)-1;candidate.id=[candidate.market,normalize(candidate.player),candidate.point,side].join(":");candidate.aiProjection={method:"weighted_recent_box_score_model_v1",sampleSize:rows.length,last5:Number(a5.toFixed(1)),last10:Number(a10.toFixed(1)),last20:Number(a20.toFixed(1)),opponentGames:h2h.length,confidence:rows.length>=15?"medium":"low",updatedAt:now()};delete candidate.quotes;out.push(candidate);}return out.sort((a,b)=>b.expectedValue-a.expectedValue||b.probability-a.probability);}
 
