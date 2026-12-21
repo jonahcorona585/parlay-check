@@ -1,4 +1,5 @@
 import React,{useEffect,useMemo,useState} from "react";
+import ShowdownOptimizer from "./ShowdownOptimizer.jsx";
 
 const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(Number(n||0));
 const pct=n=>Number.isFinite(Number(n))?(Number(n)*100).toFixed(1)+"%":"—";
@@ -87,7 +88,7 @@ function GameCard({bet,live=false,legCount=5,stakeAmount=5}){
  </article>;
 }
 export default function App(){
- const [ledger,setLedger]=useState(null),[quickDraw,setQuickDraw]=useState(null),[error,setError]=useState(""),[loading,setLoading]=useState(true),[sport,setSport]=useState("NFL"),[minProbability,setMinProbability]=useState(50),[minPayout,setMinPayout]=useState(0),[legCount,setLegCount]=useState(5),[stakeAmount,setStakeAmount]=useState(5),[lastRefresh,setLastRefresh]=useState(null),[featuredMode,setFeaturedMode]=useState("separate");
+ const [ledger,setLedger]=useState(null),[quickDraw,setQuickDraw]=useState(null),[error,setError]=useState(""),[loading,setLoading]=useState(true),[sport,setSport]=useState("NFL"),[minProbability,setMinProbability]=useState(50),[minPayout,setMinPayout]=useState(0),[legCount,setLegCount]=useState(5),[stakeAmount,setStakeAmount]=useState(5),[lastRefresh,setLastRefresh]=useState(null),[featuredMode,setFeaturedMode]=useState("separate"),[page,setPage]=useState("dashboard");
  const load=async(show=true)=>{if(show)setLoading(true);try{const r=await fetch("./data/ledger.json?ts="+Date.now());if(!r.ok)throw new Error("Research ledger is not published yet");const d=await r.json();setLedger(d);setError("");setLastRefresh(new Date().toISOString());}catch(e){setError(e.message);}finally{setLoading(false);}};
  const loadQuick=async()=>{try{const r=await fetch("./data/quickdraw.json?ts="+Date.now());if(r.ok)setQuickDraw(await r.json());}catch{}};
  useEffect(()=>{load();loadQuick();const a=setInterval(()=>load(false),60000),b=setInterval(loadQuick,3600000);return()=>{clearInterval(a);clearInterval(b);};},[]);
@@ -118,6 +119,8 @@ export default function App(){
    <a className="wordmark" href="./"><span className="logo-mark">P</span><span>PARLAY<span>CHECK</span><small>AI SPORTS RESEARCH LAB</small></span></a>
    <div className="header-right"><span className="live-indicator"></span><b>PAPER TRADING ONLY</b><span className="header-divider">·</span><span>NBA / NFL / LIVE</span></div>
   </header>
+  <nav className="main-nav" aria-label="Main pages"><button className={page==="dashboard"?"active":""} onClick={()=>setPage("dashboard")}>Parlay dashboard</button><button className={page==="showdown"?"active":""} onClick={()=>setPage("showdown")}>DraftKings Showdown</button></nav>
+  {page==="dashboard"?<>
   <section className="intro">
    <div className="eyebrow">NBA + NFL · LIVE PLAYER RESEARCH</div>
    <h1>Smarter picks.<br/><em>Less noise.</em></h1>
@@ -172,5 +175,6 @@ export default function App(){
   </section>
 
   <footer><span>Last dashboard refresh: {lastRefresh?new Date(lastRefresh).toLocaleTimeString():"—"}</span><span>Last engine run: {lastRun?.at?time(lastRun.at):"—"}</span><span>Automated paper research · No real-money wagers</span></footer>
+  </>:<ShowdownOptimizer/>}
  </main>;
 }
