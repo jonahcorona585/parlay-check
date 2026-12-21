@@ -228,16 +228,23 @@ async function api(path,key){
     providerBudget.used++;providerBudget.runUsed++;
   }
   const r=await fetch(API+path,{headers:{"X-API-Key":key,"Accept":"application/json","Accept-Encoding":"gzip"},signal:AbortSignal.timeout(12000)});
+  const readQuotaHeaders=()=>{
+    if(!providerBudget)return;
+    const limit=Number(r.headers.get("x-daily-limit")),used=Number(r.headers.get("x-daily-used")),remaining=Number(r.headers.get("x-daily-remaining")),reset=Number(r.headers.get("x-daily-reset"));
+    if(Number.isFinite(limit)&&r.headers.get("x-daily-limit")!==null)providerBudget.providerLimitReported=limit;
+    if(Number.isFinite(used)&&r.headers.get("x-daily-used")!==null)providerBudget.providerUsedReported=used;
+    if(Number.isFinite(remaining)&&r.headers.get("x-daily-remaining")!==null){
+      providerBudget.remainingReported=remaining;
+      providerBudget.allowedTotal=Math.min(providerBudget.dailyLimit,providerBudget.used+Math.max(0,remaining));
+    }
+    if(Number.isFinite(reset)&&reset>0)providerBudget.providerResetAt=new Date(reset*1000).toISOString();
+  };
+  readQuotaHeaders();
   if(!r.ok){
     const body=await r.text();let code="";
     try{const parsed=JSON.parse(body);code=parsed?.detail?.error??parsed?.error??"";}catch{}
     if(/daily_limit_exceeded|daily_bandwidth_exceeded|daily request limit reached|daily data allowance/i.test(code+" "+body))providerBudget&&(providerBudget.blocked=true);
     throw new Error("PropLine "+r.status+(code?": "+code:" request failed"));
-  }
-  const remaining=Number(r.headers.get("x-daily-remaining"));
-  if(providerBudget&&Number.isFinite(remaining)&&r.headers.get("x-daily-remaining")!==null){
-    providerBudget.remainingReported=remaining;
-    providerBudget.allowedTotal=Math.min(providerBudget.dailyLimit,providerBudget.used+Math.max(0,remaining));
   }
   return {data:await r.json(),headers:r.headers};
 }
@@ -400,7 +407,10 @@ async function run(){
     allowedTotal:MAX_PROPLINE_REQUESTS_PER_DAY,
     blocked:false,
     exhausted:false,
-    remainingReported:null
+    remainingReported:null,
+    providerLimitReported:null,
+    providerUsedReported:null,
+    providerResetAt:null
   };
   const previousRun=(ledger.runs??[]).at(-1);
   const previousRunErrors=[...(previousRun?.errors??[]),...Object.values(previousRun?.sports??{}).map(sport=>sport.error??"")];
@@ -572,6 +582,9 @@ async function run(){
     lastRunRequests:providerBudget.runUsed,
     perRunLimit:providerBudget.runLimit,
     remainingReported:providerBudget.remainingReported,
+    providerLimitReported:providerBudget.providerLimitReported,
+    providerUsedReported:providerBudget.providerUsedReported,
+    providerResetAt:providerBudget.providerResetAt,
     quotaBlocked:providerBudget.blocked,
     localBudgetExhausted:providerBudget.exhausted,
     updatedAt:now()
@@ -582,6 +595,9 @@ async function run(){
     requestsThisRun:providerBudget.runUsed,
     perRunLimit:providerBudget.runLimit,
     remainingReported:providerBudget.remainingReported,
+    providerLimitReported:providerBudget.providerLimitReported,
+    providerUsedReported:providerBudget.providerUsedReported,
+    providerResetAt:providerBudget.providerResetAt,
     quotaBlocked:providerBudget.blocked,
     localBudgetExhausted:providerBudget.exhausted
   };
