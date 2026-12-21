@@ -1,8 +1,8 @@
 name: Autonomous betting cycle and deploy
 on:
   schedule:
-    # GitHub cron is UTC; these slots cover 7 AM and noon Eastern in EST and EDT.
-    - cron: "0 11,12,16,17 * * *"
+    # Refresh Quick Draw every hour. The research-window guard below still limits PropLine to 7 AM and noon Eastern.
+    - cron: "0 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
