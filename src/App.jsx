@@ -59,7 +59,7 @@ function parlaySummary(legs,stake=5){
  const probability=legs.reduce((v,l)=>v*(Number(l.probability)||0),1);
  return {potentialPayout:stake*dec,estimatedHitProbability:probability,americanOdds:dec>=2?Math.round((dec-1)*100):-Math.round(100/(dec-1))};
 }
-function FeaturedParlay({legs,title,subtitle,tag,legCount,stakeAmount=10}) {
+function FeaturedParlay({legs,title,subtitle,tag,legCount=10,stakeAmount=10}) {
  if(legs.length!==legCount)return <section className="featured-parlay featured-unavailable">
   <div className="eyebrow">{tag}</div><h2>{title}</h2>
   <p>Not enough qualifying picks today. This parlay requires {legCount} unique-player forecasts with positive estimated value and valid odds. The app will not invent or duplicate legs.</p>
@@ -84,9 +84,9 @@ function FeaturedParlay({legs,title,subtitle,tag,legCount,stakeAmount=10}) {
   <p className="featured-disclaimer">Ranked by model probability, then estimated value. Combined hit probability assumes independent legs; actual outcomes, market prices and correlation can differ. Research estimate only—not a guaranteed result.</p>
  </section>;
 }
-function GameCard({bet,live=false,legCount=5,stakeAmount=5,selectedLegs=null}){
+function GameCard({bet,live=false,legCount=10,stakeAmount=5,selectedLegs=null}){
  const pool=live?(bet.latestLiveUpdate?.availableLegs??bet.availableLegs??bet.legs??[]):(bet.availableLegs??bet.legs??[]);
- const legs=selectedLegs??pool.slice(0,legCount);
+ const legs=(selectedLegs??pool.slice(0,10)).slice(0,10);
  const displayOdds=legs.length?parlaySummary(legs,stakeAmount):(bet.odds??{});
  return <article className={"game-card"+(live?" is-live":"")}>
   <div className="game-head">
