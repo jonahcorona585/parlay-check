@@ -67,11 +67,23 @@ export default function ShowdownOptimizer(){
  const injuryMap=useMemo(()=>new Map(injuryRows.map(p=>[norm(p.player_name),p])),[injuryRows]);
  const projectionMap=useMemo(()=>new Map(projectionRows.map(p=>[norm(p.name),p])),[projectionRows]);
  const games=useMemo(()=>{
-  const events=(research.events??[]).filter(e=>e.id&&e.commence_time&&Date.parse(e.commence_time)>Date.now()-4*60*60*1000);
-  const lineupMap=new Map((research.lineups??[]).map(g=>[String(g.event_id),g]));
+  const events=(research.events??[]).filter(e=>{
+   const start=Date.parse(e.commence_time);
+   return e.id&&Number.isFinite(start)&&start>Date.now()-4*60*60*1000&&start<=Date.now()+48*60*60*1000;
+  });
+  const lineupGames=research.lineups??[];
+  const lineupMap=new Map(lineupGames.map(g=>[String(g.event_id),g]));
   const marketMap=new Map((research.marketEvents??[]).map(e=>[String(e.id),e]));
   return events.sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time)).map(event=>{
-   const lineupGame=lineupMap.get(String(event.id)),market=summarizeMarket(marketMap.get(String(event.id))),pool=[];
+   const localStart=new Date(event.commence_time);
+   const localDate=localStart.getFullYear()+"-"+String(localStart.getMonth()+1).padStart(2,"0")+"-"+String(localStart.getDate()).padStart(2,"0");
+   const exact=lineupMap.get(String(event.id));
+   const lineupGame=exact??lineupGames.find(g=>{
+    if(g.game_date&&g.game_date!==localDate)return false;
+    const names=new Set((g.teams??[]).map(t=>norm(t.team)));
+    return names.has(norm(event.home_team))&&names.has(norm(event.away_team));
+   });
+   const market=summarizeMarket(marketMap.get(String(event.id))),pool=[];
    for(const team of lineupGame?.teams??[])for(const player of team.players??[]){
     const model=projectionMap.get(norm(player.player_name));if(!model)continue;
     const injury=injuryMap.get(norm(player.player_name))??null;
