@@ -1,5 +1,5 @@
 const key=process.env.PARLAY_API_KEY;
-if(!key){console.log(JSON.stringify({provider:"ParlayAPI",status:"not_configured"}));process.exit(0);}
+if(!key){console.error(JSON.stringify({provider:"ParlayAPI",status:"not_configured",error:"GitHub Actions did not receive PARLAY_API_KEY. Add it under repository Settings > Secrets and variables > Actions using this exact secret name."}));process.exit(1);}
 const sports=["basketball_nba","americanfootball_nfl"];
 const summary=[];
 let totalRows=0;
