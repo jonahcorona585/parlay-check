@@ -105,7 +105,7 @@ function statFor(game,sportKey,marketRaw,position=""){
  const get=(obj,...keys)=>{for(const key of keys){const value=obj[norm(key)];if(Number.isFinite(value))return value;}return null;};
  if(market==="player_pass_yds")return get(passing,"YDS","PASS YDS","PASSING YARDS");
  if(market==="player_pass_tds")return get(passing,"TD","TDS","PASS TD");
- if(market==="player_pass_completions")return get(passing,"CMP","COMP","COMPLETIONS","C/ATT");
+ if(market==="player_pass_completions"){const direct=get(passing,"COMP","COMPLETIONS","C/ATT");if(direct!==null)return direct;const cmp=get(passing,"CMP"),attempts=get(passing,"ATT","ATTEMPTS");return cmp!==null&&attempts!==null&&cmp>1&&cmp<=100?Math.round(attempts*cmp/100):cmp;}
  if(market==="player_rush_yds")return get(rushing,"YDS","RUSH YDS","RUSHING YARDS");
  if(market==="player_rec_yds")return get(receiving,"YDS","REC YDS","RECEIVING YARDS");
  if(market==="player_receptions")return get(receiving,"REC","RECEPTIONS");
@@ -202,7 +202,9 @@ function buildHistoryProps(bucket,sportKey,rosters,events){
   const games=(saved?.games??[]).slice(0,20);
   if(games.length<8)continue;
   const candidates=[];
+  const position=String(roster.position??"").toUpperCase();
   for(const market of PROP_MARKETS[sportKey]){
+   if(sportKey==="football_nfl"&&((market.startsWith("player_pass_")||market==="player_interceptions")&&position!=="QB"||(market==="player_rec_yds"||market==="player_receptions")&&!["WR","TE","RB","FB"].includes(position)||(market==="player_rush_yds")&&!["RB","QB","WR","FB"].includes(position)))continue;
    const values=games.map(g=>statFor(g,sportKey,market,roster.position)).filter(Number.isFinite);
    if(values.length<8)continue;
    const recent5=weightedMean(values.slice(0,5)),recent10=weightedMean(values.slice(0,10)),recent20=weightedMean(values.slice(0,20));
