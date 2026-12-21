@@ -200,6 +200,67 @@ async function fetchDfsResearch(key,cache,remainingQuota=0){
  }
  return {fetchedAt:now(),provider:"PropLine free research feeds",sports};
 }
+
+async function fetchEspnFallback(sportKey,previousSport={}){
+ const config=sportKey==="basketball_nba"?{sport:"basketball",league:"nba"}:{sport:"football",league:"nfl"};
+ const base="https://site.api.espn.com/apis/site/v2/sports/"+config.sport+"/"+config.league;
+ const dateKeys=[];
+ for(let offset=0;offset<3;offset++){const d=new Date(Date.now()+offset*86400000);dateKeys.push(d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0"));}
+ const responses=await Promise.allSettled(dateKeys.map(async date=>{
+  const response=await fetch(base+"/scoreboard?dates="+date+"&limit=100",{headers:{Accept:"application/json","User-Agent":"ParlayCheck-free-research/1.0"},signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw new Error("ESPN scoreboard HTTP "+response.status);
+  return response.json();
+ }));
+ const eventsById=new Map();
+ for(const result of responses)if(result.status==="fulfilled"){
+  for(const event of result.value.events??[]){
+   const competition=event.competitions?.[0],competitors=competition?.competitors??[];
+   const home=competitors.find(team=>team.homeAway==="home"),away=competitors.find(team=>team.homeAway==="away");
+   const homeName=home?.team?.displayName,awayName=away?.team?.displayName,commence=event.date??competition?.date;
+   if(!event.id||!homeName||!awayName||!commence)continue;
+   eventsById.set(String(event.id),{id:String(event.id),espnId:String(event.id),home_team:homeName,away_team:awayName,commence_time:commence,source:"ESPN public scoreboard",status:event.status?.type?.name??null});
+  }
+ }
+ const events=[...eventsById.values()].sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time));
+ const target=events.filter(event=>Date.parse(event.commence_time)>Date.now()-2*60*60*1000&&Date.parse(event.commence_time)<=Date.now()+48*60*60*1000);
+ const rosterCache={...(previousSport.espnRosterCache??{})};
+ const teams=new Map();
+ for(const event of target){
+  const result=responses.find(x=>x.status==="fulfilled"&&(x.value.events??[]).some(e=>String(e.id)===event.id));
+  const sourceEvent=result?.value.events?.find(e=>String(e.id)===event.id);
+  for(const competitor of sourceEvent?.competitions?.[0]?.competitors??[]){
+   const team=competitor.team;
+   if(team?.id&&team?.displayName)teams.set(String(team.id),team.displayName);
+  }
+ }
+ const rosterResults=await Promise.allSettled([...teams].map(async([teamId,teamName])=>{
+  const cached=rosterCache[teamId];
+  if(cached?.fetchedAt&&Date.now()-Date.parse(cached.fetchedAt)<24*60*60*1000)return cached;
+  const response=await fetch(base+"/teams/"+encodeURIComponent(teamId)+"/roster",{headers:{Accept:"application/json","User-Agent":"ParlayCheck-free-research/1.0"},signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw new Error("ESPN roster "+teamName+" HTTP "+response.status);
+  const payload=await response.json();
+  const groups=Array.isArray(payload.athletes)?payload.athletes:[];
+  const athletes=groups.flatMap(group=>Array.isArray(group.items)?group.items:[group]).filter(player=>player&&player.id);
+  const players=athletes.map(player=>({
+   name:player.fullName??player.displayName??[player.firstName,player.lastName].filter(Boolean).join(" "),
+   player_name:player.fullName??player.displayName??[player.firstName,player.lastName].filter(Boolean).join(" "),
+   player_id:"espn:"+String(player.id),espn_athlete_id:String(player.id),
+   team:teamName,team_abbr:null,position:player.position?.abbreviation??"",
+   status:player.status?.type??player.status?.name??"active",
+   role:"roster",source:"ESPN public roster"
+  })).filter(player=>player.name);
+  return {fetchedAt:now(),team:teamName,players};
+ }));
+ const rosterErrors=[];
+ rosterResults.forEach((result,index)=>{
+  const teamId=[...teams.keys()][index];
+  if(result.status==="fulfilled")rosterCache[teamId]=result.value;
+  else rosterErrors.push(String(result.reason?.message??result.reason).slice(0,180));
+ });
+ const rosters=Object.values(rosterCache).flatMap(entry=>entry.players??[]);
+ return {events,rosters,rosterCache,fetchedAt:now(),errors:[...responses.filter(x=>x.status==="rejected").map(x=>String(x.reason?.message??x.reason).slice(0,180)),...rosterErrors]};
+}
+
 function buildDfsProjectionSnapshot(cache,research=null,previous=null){
  const sports={};
  for(const sportKey of Object.keys(SPORT_CONFIG)){
@@ -531,7 +592,29 @@ async function run(){
   const remainingQuota=Math.min(Number(runRecord.sports?.NBA?.quotaRemaining??0),Number(runRecord.sports?.NFL?.quotaRemaining??0));
   let previousDfs=null;
   try{previousDfs=JSON.parse(await fs.readFile("public/data/dfs-projections.json","utf8"));}catch{}
-  const dfsResearch=pauseSportsUntilReset?(previousDfs?.research??null):await fetchDfsResearch(key,ledger.playerGameCache,remainingQuota);
+  let dfsResearch=pauseSportsUntilReset?(previousDfs?.research??null):await fetchDfsResearch(key,ledger.playerGameCache,remainingQuota);
+  dfsResearch??={fetchedAt:null,provider:"ESPN public schedule/roster fallback",sports:{}};
+  dfsResearch.sports??={};
+  for(const sportKey of Object.keys(SPORT_CONFIG)){
+    const prior=dfsResearch.sports[sportKey]??previousDfs?.research?.sports?.[sportKey]??{};
+    try{
+      const espn=await fetchEspnFallback(sportKey,prior);
+      const priorUpcoming=(prior.events??[]).filter(event=>Date.parse(event.commence_time)>Date.now()&&Date.parse(event.commence_time)<=Date.now()+48*60*60*1000);
+      const useEspnEvents=priorUpcoming.length===0&&espn.events.length>0;
+      const mergedRosters=new Map([...(prior.rosters??[]),...espn.rosters].map(player=>[normalize(player.team)+"|"+normalize(player.name??player.player_name),player]));
+      dfsResearch.sports[sportKey]={
+        ...prior,
+        events:useEspnEvents?espn.events:(prior.events??[]),
+        rosters:[...mergedRosters.values()],
+        espnRosterCache:espn.rosterCache,
+        espnFetchedAt:espn.fetchedAt,
+        espnSource:"ESPN public scoreboard and team roster endpoints",
+        espnErrors:espn.errors
+      };
+    }catch(error){
+      dfsResearch.sports[sportKey]={...prior,espnErrors:[String(error.message??error).slice(0,180)]};
+    }
+  }
   await fs.writeFile("public/data/dfs-projections.json",JSON.stringify(buildDfsProjectionSnapshot(ledger.playerGameCache,dfsResearch,previousDfs),null,2)+"\n");
   console.log(JSON.stringify({model:ledger.model.version,sports:runRecord.sports,errors:runRecord.errors,bets:ledger.bets.length,cachedPlayers:Object.keys(ledger.playerGameCache).length},null,2));
 }
