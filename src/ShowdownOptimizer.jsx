@@ -73,14 +73,14 @@ function bestProjectionLineups(pool,count=3){
 function parseDraftKingsCsv(text){
  const rows=[];let row=[],cell="",quoted=false;
  for(let i=0;i<text.length;i++){
-  const ch=text[i],next=text[i+1];
-  if(ch==='"'&&quoted&&next==='"'){cell+='"';i++;}
-  else if(ch==='"')quoted=!quoted;
-  else if(ch===","&&!quoted){row.push(cell);cell="";}
-  else if((ch==="\\n"||ch==="\\r")&&!quoted){
-   if(ch==="\\r"&&next==="\\n")i++;
+  const code=text.charCodeAt(i),next=text[i+1];
+  if(text[i]==='"'&&quoted&&next==='"'){cell+='"';i++;}
+  else if(text[i]==='"')quoted=!quoted;
+  else if(text[i]===","&&!quoted){row.push(cell);cell="";}
+  else if((code===10||code===13)&&!quoted){
+   if(code===13&&text.charCodeAt(i+1)===10)i++;
    row.push(cell);if(row.some(v=>String(v).trim()))rows.push(row);row=[];cell="";
-  }else cell+=ch;
+  }else cell+=text[i];
  }
  row.push(cell);if(row.some(v=>String(v).trim()))rows.push(row);
  if(rows.length<2)throw new Error("The CSV has no player rows.");
@@ -94,7 +94,7 @@ function parseDraftKingsCsv(text){
  const players=rows.slice(1).map(r=>{
   const rawName=String(r[nameI]??"").trim();
   const salary=Number(String(r[salaryI]??"").replace(/[$,]/g,""));
-  return {name:rawName.replace(/\\s*\\(\\d+\\)\\s*$/,"").trim(),salary,team:teamI>=0?String(r[teamI]??"").trim():"",id:idI>=0?String(r[idI]??"").trim():""};
+  return {name:rawName.replace(/\s*\(\d+\)\s*$/,"").trim(),salary,team:teamI>=0?String(r[teamI]??"").trim():"",id:idI>=0?String(r[idI]??"").trim():""};
  }).filter(p=>p.name&&Number.isFinite(p.salary)&&p.salary>0);
  if(!players.length)throw new Error("No valid player salaries were found in this CSV.");
  return players;
