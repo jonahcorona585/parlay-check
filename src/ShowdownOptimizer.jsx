@@ -18,23 +18,37 @@ const TEAM_ALIASES={
 const teamKey=value=>TEAM_ALIASES[norm(value)]??norm(value);
 const sameTeam=(a,b)=>teamKey(a)===teamKey(b);
 
+function playerIdentity(player){
+ return norm(player?.name)||String(player?.id??"");
+}
 function bestProjectionLineups(pool,count=3){
- const players=pool.filter(p=>Number.isFinite(Number(p.projection))&&Number(p.projection)>0);
+ // Collapse duplicate source rows before choosing slots; identity is the normalized player name.
+ const uniquePlayers=new Map();
+ for(const player of pool){
+  const identity=playerIdentity(player);
+  if(!identity||!Number.isFinite(Number(player.projection))||Number(player.projection)<=0)continue;
+  const existing=uniquePlayers.get(identity);
+  if(!existing||Number(player.projection)>Number(existing.projection))uniquePlayers.set(identity,player);
+ }
+ const players=[...uniquePlayers.values()];
  if(players.length<6)return [];
  const candidates=[];
  for(const captain of players){
-  let flex=players.filter(p=>p.id!==captain.id).sort((a,b)=>b.projection-a.projection).slice(0,5);
+  const captainId=playerIdentity(captain);
+  let flex=players.filter(p=>playerIdentity(p)!==captainId).sort((a,b)=>b.projection-a.projection).slice(0,5);
   if(new Set([captain.team,...flex.map(p=>p.team)]).size<2){
-   const opponent=players.filter(p=>p.team!==captain.team&&p.id!==captain.id).sort((a,b)=>b.projection-a.projection)[0];
+   const opponent=players.filter(p=>p.team!==captain.team&&playerIdentity(p)!==captainId).sort((a,b)=>b.projection-a.projection)[0];
    if(!opponent)continue;
    flex=[...flex.slice(0,4),opponent];
   }
-  if(flex.length!==5)continue;
+  // Final guard: all six roster slots must contain different players.
+  const identities=[captain,...flex].map(playerIdentity);
+  if(flex.length!==5||new Set(identities).size!==6)continue;
   candidates.push({captain,flex,points:captain.projection*1.5+flex.reduce((sum,p)=>sum+p.projection,0)});
  }
  const unique=new Map();
  for(const line of candidates.sort((a,b)=>b.points-a.points)){
-  const key=line.captain.id+"|"+line.flex.map(p=>p.id).sort().join("|");
+  const key=[playerIdentity(line.captain),...line.flex.map(playerIdentity).sort()].join("|");
   if(!unique.has(key))unique.set(key,line);
  }
  return [...unique.values()].slice(0,count);
