@@ -39,7 +39,7 @@ function liveElapsedFraction(sportKey,score){
  const match=clock.match(/(\d+):(\d{2})/);
  if(!Number.isFinite(period)||!match)return null;
  const remaining=Number(match[1])+Number(match[2])/60;
- const quarterLength=15,totalLength=60;
+ const quarterLength=15,totalLength=sportKey==="basketball_nba"?48:60;
  let elapsed;
  if(sportKey==="basketball_nba")elapsed=(Math.min(period-1,4)*12)+(12-Math.min(12,remaining));
  else elapsed=(Math.min(period-1,4)*quarterLength)+(quarterLength-Math.min(quarterLength,remaining));
