@@ -55,15 +55,14 @@ function buildCandidates(event,sportKey,adjustments={},mode="pregame"){
       const pairs=new Map();
       for(const o of outcomes){
         if(!["Over","Under"].includes(o.name)||!Number.isFinite(Number(o.point))||!Number.isFinite(Number(o.price)))continue;
-        if(liveOnly&&o.line_moved_in_play!==true&&market.line_moved_in_play!==true)continue;
         const seenAt=o.last_seen_at??o.last_update??market.last_update??null;
         const marketUpdate=market.last_update??o.last_update??null;
-        if(liveOnly&&seenAt&&marketUpdate&&Date.parse(seenAt)<Date.parse(marketUpdate))continue;
+        if(liveOnly&&(!seenAt||!Number.isFinite(Date.parse(seenAt))))continue;
         const player=String(o.description??"").replace(/\s*\([^)]*\)\s*$/,"").trim();
         if(!player)continue;
         const k=[market.key,normalize(player),Number(o.point)].join("|");
         if(!pairs.has(k))pairs.set(k,{market:market.key,player,point:Number(o.point),outcomes:{}});
-        pairs.get(k).outcomes[o.name]={price:Number(o.price),last_update:market.last_update??o.last_update??null,last_seen_at:seenAt,line_moved_in_play:o.line_moved_in_play===true||market.line_moved_in_play===true,book:book.key,bookTitle:book.title??book.key};
+        pairs.get(k).outcomes[o.name]={price:Number(o.price),last_update:market.last_update??o.last_update??null,last_seen_at:seenAt,line_moved_in_play:liveOnly,book:book.key,bookTitle:book.title??book.key};
       }
       for(const [k,pair] of pairs){
         if(!pair.outcomes.Over||!pair.outcomes.Under)continue;
@@ -208,7 +207,7 @@ async function run(){
         const legs=chooseFive(candidates);
         if(!legs){
           liveNoBet++;
-          const noLiveBet={id:"live:"+sportKey+":"+eventId,status:"no_bet",betType:"live",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"Fewer than five fresh, two-sided player props confirmed as repriced in-play at approved sportsbooks.",createdAt:existingLive?.createdAt??now(),lastCheckedAt:now(),liveSnapshotAt:now(),gameContext:score?{status:score.status,homeScore:score.home_score,awayScore:score.away_score,period:score.period,clock:score.clock}:null};
+          const noLiveBet={id:"live:"+sportKey+":"+eventId,status:"no_bet",betType:"live",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"Fewer than five fresh, two-sided player props from approved sportsbooks actively pricing the game in-play.",createdAt:existingLive?.createdAt??now(),lastCheckedAt:now(),liveSnapshotAt:now(),gameContext:score?{status:score.status,homeScore:score.home_score,awayScore:score.away_score,period:score.period,clock:score.clock}:null};
           if(existingLiveIndex>=0)ledger.liveBets[existingLiveIndex]=noLiveBet;else ledger.liveBets.push(noLiveBet);
           continue;
         }
