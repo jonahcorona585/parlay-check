@@ -73,3 +73,8 @@ node scripts/smoke-test.mjs
 ## Deployment and data persistence
 
 The site is static GitHub Pages. GitHub Actions performs the scheduled research/grading and commits the generated JSON snapshots to the repository before publishing the site. This is versioned file persistence, not a transactional database. The app is paper-trading research only; it does not connect to sportsbook accounts, place wagers or spend money.
+
+
+## Provider configuration
+
+GitHub Actions reads provider credentials from repository Actions secrets. Add `PARLAY_API_KEY` for ParlayAPI and `PROPLINE_API_KEY` for the existing player game-log and research pipeline. Never commit API keys or include them in issue reports. The autonomous workflow reports whether ParlayAPI is configured and runs the player-props connectivity probe when the secret is available.
