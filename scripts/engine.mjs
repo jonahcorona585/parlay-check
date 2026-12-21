@@ -132,7 +132,7 @@ function buildCandidates(event,sportKey,adjustments={},mode="pregame"){
     const expectedValue=prob*americanToDecimal(price)-1;
     out.push({
       id:[g.market,normalize(g.player),g.point,side].join(":"),
-      market:g.market,marketLabel:STAT_LABELS[g.market]??g.market.replace(/^player_/,'').replaceAll('_',' '),player:g.player,playerId:g.playerId??null,side,point:g.point,projectedStat:projectedStat(g.market,g.point,side),price,rawProbability:rawProb,expectedValue,
+      market:g.market,marketLabel:STAT_LABELS[g.market]??g.market.replace(/^player_/,'').replaceAll('_',' '),player:g.player,playerId:g.playerId??null,side,point:g.point,projectedStat:null,price,rawProbability:rawProb,expectedValue,
       bookmaker:best.book,bookTitle:best.bookTitle,probability:prob,
       books:books.size,marketAgeSeconds:Math.round(Math.min(...g.quotes.map(q=>q.age))),
       consensus:liveOnly?"Median no-vig probability from fresh in-play quotes":"Median no-vig probability from available approved-book quotes",
