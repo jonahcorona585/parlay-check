@@ -175,6 +175,82 @@ function modelProjection(games,sportKey,market,line,position){
  const probability=side==="Over"?overProbability:1-overProbability;
  return {side,probability:Number(probability.toFixed(4)),projectedStat:Number(projection.toFixed(2)),sampleSize:values.length,last5:Number(last5.toFixed(2)),last10:Number(last10.toFixed(2)),last20:Number(last20.toFixed(2)),hit5:recentHitRecord(values.slice(0,5),line,side),hit10:recentHitRecord(values.slice(0,10),line,side),hit20:recentHitRecord(values.slice(0,20),line,side),standardDeviation:Number(sd.toFixed(2)),method:"ESPN recent game log weighted mean + empirical frequency + normal approximation",updatedAt:now()};
 }
+
+function quantile(values,q){
+ const sorted=[...values].sort((a,b)=>a-b);
+ if(!sorted.length)return null;
+ const index=(sorted.length-1)*q,lo=Math.floor(index),hi=Math.ceil(index);
+ return sorted[lo]+(sorted[hi]-sorted[lo])*(index-lo);
+}
+function fairAmericanOdds(probability){
+ const p=Math.min(.95,Math.max(.05,probability));
+ return Math.round(p>=.5?-100*p/(1-p):100*(1-p)/p);
+}
+const PROP_MARKETS={
+ basketball_nba:["player_points","player_rebounds","player_assists","player_threes","player_pra","player_turnovers","player_steals","player_blocks"],
+ football_nfl:["player_pass_yds","player_pass_tds","player_pass_completions","player_rush_yds","player_rec_yds","player_receptions","player_anytime_td","player_interceptions"]
+};
+function buildHistoryProps(bucket,sportKey,rosters,events){
+ const nowMs=Date.now(),upcoming=events.filter(e=>{const t=Date.parse(e.commence_time);return t>nowMs&&t<=nowMs+72*60*60*1000;});
+ const teamEvents=new Map();
+ for(const event of upcoming){for(const team of [event.home_team,event.away_team])teamEvents.set(norm(team),event);}
+ const output=[];
+ for(const roster of rosters){
+  const event=teamEvents.get(norm(roster.team));
+  if(!event||!roster.espn_athlete_id)continue;
+  const saved=bucket[String(roster.espn_athlete_id)];
+  const games=(saved?.games??[]).slice(0,20);
+  if(games.length<8)continue;
+  const candidates=[];
+  for(const market of PROP_MARKETS[sportKey]){
+   const values=games.map(g=>statFor(g,sportKey,market,roster.position)).filter(Number.isFinite);
+   if(values.length<8)continue;
+   const recent5=weightedMean(values.slice(0,5)),recent10=weightedMean(values.slice(0,10)),recent20=weightedMean(values.slice(0,20));
+   if(recent5===null||recent10===null||recent20===null)continue;
+   const projection=.50*recent5+.30*recent10+.20*recent20;
+   const variance=values.reduce((sum,v)=>sum+(v-projection)**2,0)/Math.max(1,values.length-1);
+   const sd=Math.max(.75,Math.sqrt(variance));
+   const lines=market==="player_anytime_td"?[{side:"Over",line:.5}]:[
+    {side:"Over",line:Math.floor(quantile(values,.35)*2)/2+.5},
+    {side:"Under",line:Math.ceil(quantile(values,.65)*2)/2-.5}
+   ];
+   for(const candidate of lines){
+    const {side,line}=candidate;
+    const hits=values.filter(v=>side==="Over"?v>line:v<line).length;
+    const empirical=(hits+2)/(values.length+4);
+    const z=side==="Over"?(projection-line)/sd:(line-projection)/sd;
+    const distribution=1/(1+Math.exp(-1.7*z));
+    const probability=Math.min(.90,Math.max(.50,.70*empirical+.30*distribution));
+    if(probability<.58)continue;
+    const fairPrice=fairAmericanOdds(probability);
+    const sideValues=values;
+    candidates.push({
+     id:[sportKey,roster.espn_athlete_id,market,side,line].join(":"),
+     sportKey,sportLabel:sportKey==="football_nfl"?"NFL":"NBA",
+     eventId:String(event.id??event.uid??""),player:roster.name,team:roster.team,
+     market,period:"FULL",point:line,side,price:fairPrice,bookmaker:"Model fair odds",
+     probability:Number(probability.toFixed(4)),commenceTime:event.commence_time,
+     homeTeam:event.home_team,awayTeam:event.away_team,bookCount:0,books:[],
+     maxAgeSeconds:null,estimatedLine:true,
+     model:{
+      side,probability:Number(probability.toFixed(4)),projectedStat:Number(projection.toFixed(2)),
+      sampleSize:values.length,last5:Number(recent5.toFixed(2)),last10:Number(recent10.toFixed(2)),last20:Number(recent20.toFixed(2)),
+      hit5:recentHitRecord(sideValues.slice(0,5),line,side),hit10:recentHitRecord(sideValues.slice(0,10),line,side),hit20:recentHitRecord(sideValues.slice(0,20),line,side),
+      standardDeviation:Number(sd.toFixed(2)),price:fairPrice,bookmaker:"Model fair odds",
+      priceSource:"Model-derived fair odds; not a DraftKings quote",
+      method:"ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+      playerId:"espn:"+roster.espn_athlete_id,gameLogFetchedAt:saved.fetchedAt,
+      source:"ESPN public athlete gamelog",estimatedLine:true
+     }
+    });
+   }
+  }
+  candidates.sort((a,b)=>b.probability-a.probability);
+  output.push(...candidates.slice(0,3));
+ }
+ return output.sort((a,b)=>b.probability-a.probability);
+}
+
 async function main(){
  const propsData=JSON.parse(await fs.readFile(PROP_FILE,"utf8"));
  // Game-log projections are generated from cached ESPN history even when sportsbook feeds are stale or unavailable.
@@ -247,12 +323,18 @@ async function main(){
    modeled++;
   }
   const historyProjections=buildDkHistoryProjections(bucket,sportKey,rosters,dfs.research?.sports?.[sportKey]?.events??[]);
+  const historyProps=buildHistoryProps(bucket,sportKey,rosters,dfs.research?.sports?.[sportKey]?.events??[]);
+  propsData.sports??={};
+  propsData.sports[sportKey]={status:"history-estimated",source:"ESPN player game logs",props:historyProps,qualifiedProps:historyProps.length,estimatedLines:true};
+
   dfs.sports??={};dfs.sports[sportKey]=historyProjections;
-  modelSummary[sportKey]={rosterMatchedPlayers:playerScores.size,selectedPlayers:selected.length,fetched,failed,modeledProps:modeled,historyProjectionPlayers:historyProjections.length,cacheEntries:Object.keys(bucket).length};
+  modelSummary[sportKey]={rosterMatchedPlayers:playerScores.size,selectedPlayers:selected.length,fetched,failed,modeledProps:modeled,historyProjectionPlayers:historyProjections.length,historyEstimatedProps:historyProps.length,cacheEntries:Object.keys(bucket).length};
  }
  cache.generatedAt=now();
  await fs.writeFile(CACHE_FILE,JSON.stringify(cache,null,2)+"\n");
+ propsData.provider="ESPN public athlete gamelog";
  propsData.modelProvider="ESPN public athlete gamelog";
+ propsData.estimatedLines=true;
  propsData.modelGeneratedAt=now();
  await fs.writeFile(PROP_FILE,JSON.stringify(propsData,null,2)+"\n");
  dfs.generatedAt=now();dfs.historyProjectionProvider="ESPN recent game logs + DraftKings fantasy scoring";dfs.historyProjectionGeneratedAt=now();
