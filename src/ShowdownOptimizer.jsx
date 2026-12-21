@@ -1,6 +1,22 @@
 import React,{useEffect,useMemo,useState} from "react";
 
 const norm=s=>String(s??"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g,"");
+const TEAM_ALIASES={
+ "laclippers":"losangelesclippers","lakers":"losangeleslakers","lalakers":"losangeleslakers",
+ "nyknicks":"newyorkknicks","gswarriors":"goldenstatewarriors","okcthunder":"oklahomacitythunder",
+ "phx":"phoenixsuns","phxsuns":"phoenixsuns","sas":"sanantoniospurs","saspurs":"sanantoniospurs",
+ "nopelicans":"neworleanspelicans","bknets":"brooklynnets","portrailblazers":"portlandtrailblazers",
+ "atl":"atlantahawks","bos":"bostonceltics","bkn":"brooklynnets","cha":"charlottehornets",
+ "chi":"chicagobulls","cle":"clevelandcavaliers","dal":"dallasmavericks","den":"denvernuggets",
+ "det":"detroitpistons","gsw":"goldenstatewarriors","hou":"houstonrockets","ind":"indianapacers",
+ "lac":"losangelesclippers","lal":"losangeleslakers","mem":"memphisgrizzlies","mia":"miamiheat",
+ "mil":"milwaukeebucks","min":"minnesotatimberwolves","nop":"neworleanspelicans","nyk":"newyorkknicks",
+ "okc":"oklahomacitythunder","orl":"orlandomagic","phi":"philadelphia76ers","phx":"phoenixsuns",
+ "por":"portlandtrailblazers","sac":"sacramentokings","sas":"sanantoniospurs","tor":"torontoraptors",
+ "uta":"utahjazz","was":"washingtonwizards"
+};
+const teamKey=value=>TEAM_ALIASES[norm(value)]??norm(value);
+const sameTeam=(a,b)=>teamKey(a)===teamKey(b);
 
 function bestProjectionLineups(pool,count=3){
  const players=pool.filter(p=>Number.isFinite(Number(p.projection))&&Number(p.projection)>0);
@@ -100,7 +116,7 @@ export default function ShowdownOptimizer(){
    });
    const market=summarizeMarket(marketMap.get(String(event.id))),pool=[],lineupPlayers=new Map();
    for(const team of lineupGame?.teams??[])for(const player of team.players??[])lineupPlayers.set(norm(player.player_name),{...player,team_abbr:team.team_abbr});
-   const rosterPool=(research.rosters??[]).filter(p=>[event.home_team,event.away_team].some(name=>norm(name)===norm(p.team)));
+   const rosterPool=(research.rosters??[]).filter(p=>[event.home_team,event.away_team].some(name=>sameTeam(name,p.team)));
    const historicalPool=projectionRows.filter(p=>[event.home_team,event.away_team].some(name=>norm(name)===norm(p.team)));
    const candidates=[...rosterPool];
    for(const model of historicalPool)if(!candidates.some(p=>norm(p.name??p.player_name)===norm(model.name)))candidates.push({name:playerNames.get(norm(model.name))??model.name,team:model.team,position:"",source:"recent-game-history"});
