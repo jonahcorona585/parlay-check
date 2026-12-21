@@ -1,0 +1,42 @@
+import { readFile, readdir } from "node:fs/promises";
+import { join } from "node:path";
+
+const fail = message => { console.error("SMOKE TEST FAILED:", message); process.exitCode = 1; };
+const readJson = async path => JSON.parse(await readFile(path, "utf8"));
+
+try {
+  const html = await readFile("dist/index.html", "utf8");
+  if (!html.includes("./assets/")) fail("Vite output does not use relative asset paths for GitHub Pages.");
+  const assets = await readdir("dist/assets");
+  const js = assets.find(name => name.endsWith(".js"));
+  const css = assets.find(name => name.endsWith(".css"));
+  if (!js || !css) fail("Built JavaScript or CSS bundle is missing.");
+  if (js && css) {
+    const [bundle, styles] = await Promise.all([
+      readFile(join("dist/assets", js), "utf8"),
+      readFile(join("dist/assets", css), "utf8")
+    ]);
+    for (const label of ["DraftKings Showdown", "NEW YORK QUICK DRAW", "Top projected lineups"]) {
+      if (!bundle.includes(label)) fail("Built app is missing expected interface section: " + label);
+    }
+    if (!styles.includes("#39e75f")) fail("Bright-green live card styling is missing from the production CSS.");
+  }
+
+  const [ledger, dfs, quick] = await Promise.all([
+    readJson("dist/data/ledger.json"),
+    readJson("dist/data/dfs-projections.json"),
+    readJson("dist/data/quickdraw.json")
+  ]);
+  if (!Array.isArray(ledger.bets) || !Array.isArray(ledger.liveBets)) fail("Ledger JSON is missing pregame/live bet arrays.");
+  if (!Array.isArray(dfs.sports?.basketball_nba) || !Array.isArray(dfs.sports?.football_nfl)) fail("DFS snapshot is missing NBA or NFL projection arrays.");
+  if (!Array.isArray(quick.leaders)) fail("Quick Draw JSON is missing its leaders array.");
+  console.log("Production smoke test passed:", {
+    jsBundle: js, cssBundle: css,
+    pregameBets: ledger.bets.length, liveBets: ledger.liveBets.length,
+    nbaProjections: dfs.sports.basketball_nba.length,
+    nflProjections: dfs.sports.football_nfl.length,
+    quickDrawLeaders: quick.leaders.length
+  });
+} catch (error) {
+  fail(error.message);
+}
