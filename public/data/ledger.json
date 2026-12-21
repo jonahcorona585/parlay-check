@@ -1,12 +1,326 @@
 {
   "version": 1,
   "createdAt": "2026-12-20T00:00:00.000Z",
-  "updatedAt": "2026-12-21T01:27:07.829Z",
+  "updatedAt": "2026-12-21T01:29:44.820Z",
   "bankrollStart": 100,
   "bets": [
     {
       "id": "basketball_nba:994087",
       "status": "open",
+      "sportKey": "basketball_nba",
+      "eventId": "994087",
+      "homeTeam": "Los Angeles Clippers",
+      "awayTeam": "Indiana Pacers",
+      "commenceTime": "2026-12-21T03:00:00Z",
+      "stake": 5,
+      "legs": [
+        {
+          "id": "player_assists:maxstrus:2.5:Over",
+          "market": "player_assists",
+          "player": "Max Strus",
+          "side": "Over",
+          "point": 2.5,
+          "price": 126,
+          "rawProbability": 0.5182600227235838,
+          "expectedValue": 0.1712676513552993,
+          "bookmaker": "fanduel",
+          "bookTitle": "FanDuel",
+          "probability": 0.5182600227235838,
+          "books": 4,
+          "marketAgeSeconds": 26,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_rebounds:kobesanders:3.5:Under",
+          "market": "player_rebounds",
+          "player": "Kobe Sanders",
+          "side": "Under",
+          "point": 3.5,
+          "price": -145,
+          "rawProbability": 0.5893794380981785,
+          "expectedValue": -0.004151983903077694,
+          "bookmaker": "bovada",
+          "bookTitle": "Bovada",
+          "probability": 0.5893794380981785,
+          "books": 5,
+          "marketAgeSeconds": 26,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_points:brandoningram:20.5:Under",
+          "market": "player_points",
+          "player": "Brandon Ingram",
+          "side": "Under",
+          "point": 20.5,
+          "price": -121,
+          "rawProbability": 0.5371848068943504,
+          "expectedValue": -0.018860807242550015,
+          "bookmaker": "betrivers",
+          "bookTitle": "BetRivers",
+          "probability": 0.5371848068943504,
+          "books": 3,
+          "marketAgeSeconds": 26,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_threes:brooklopez:1.5:Under",
+          "market": "player_threes",
+          "player": "Brook Lopez",
+          "side": "Under",
+          "point": 1.5,
+          "price": -135,
+          "rawProbability": 0.559487142754817,
+          "expectedValue": -0.02607793668605929,
+          "bookmaker": "draftkings",
+          "bookTitle": "DraftKings",
+          "probability": 0.559487142754817,
+          "books": 6,
+          "marketAgeSeconds": 26,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_assists:ivicazubac:2.5:Under",
+          "market": "player_assists",
+          "player": "Ivica Zubac",
+          "side": "Under",
+          "point": 2.5,
+          "price": -135,
+          "rawProbability": 0.5575221238938053,
+          "expectedValue": -0.029498525073746396,
+          "bookmaker": "draftkings",
+          "bookTitle": "DraftKings",
+          "probability": 0.5575221238938053,
+          "books": 5,
+          "marketAgeSeconds": 26,
+          "consensus": "Median no-vig probability from two or more books"
+        }
+      ],
+      "odds": {
+        "decimalOdds": 21.13399557711876,
+        "americanOdds": 2013,
+        "estimatedHitProbability": 0.051182162095869115,
+        "potentialPayout": 105.67,
+        "potentialProfit": 100.67
+      },
+      "createdAt": "2026-12-21T01:29:44.049Z",
+      "modelVersion": "market-consensus-v1",
+      "probabilityMethod": "Product of calibrated median no-vig probabilities from at least two approved sportsbooks; independence approximation, not a calibrated SGP probability.",
+      "priceMethod": "Best individual price among DraftKings, FanDuel, BetMGM, BetRivers, Bovada and Pinnacle; combined price is theoretical and is not a guaranteed same-book SGP quote."
+    },
+    {
+      "id": "basketball_nba:997965",
+      "status": "no_bet",
+      "sportKey": "basketball_nba",
+      "eventId": "997965",
+      "homeTeam": "Brooklyn Nets",
+      "awayTeam": "Portland Trail Blazers",
+      "commenceTime": "2026-12-22T00:30:00Z",
+      "reason": "Fewer than five fresh, two-sided player props with at least two approved sportsbooks and usable prices.",
+      "createdAt": "2026-12-21T01:27:06.566Z",
+      "lastCheckedAt": "2026-12-21T01:29:44.049Z"
+    },
+    {
+      "id": "football_nfl:53203",
+      "status": "open",
+      "sportKey": "football_nfl",
+      "eventId": "53203",
+      "homeTeam": "Kansas City Chiefs",
+      "awayTeam": "New England Patriots",
+      "commenceTime": "2026-12-22T01:15:00Z",
+      "stake": 5,
+      "legs": [
+        {
+          "id": "player_receptions:mackhollins:2.5:Over",
+          "market": "player_receptions",
+          "player": "Mack Hollins",
+          "side": "Over",
+          "point": 2.5,
+          "price": -120,
+          "rawProbability": 0.5518239065070631,
+          "expectedValue": 0.011677161929615876,
+          "bookmaker": "betmgm",
+          "bookTitle": "BetMGM",
+          "probability": 0.5518239065070631,
+          "books": 5,
+          "marketAgeSeconds": 22,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_reception_yds:romeodoubs:28.5:Under",
+          "market": "player_reception_yds",
+          "player": "Romeo Doubs",
+          "side": "Under",
+          "point": 28.5,
+          "price": -114,
+          "rawProbability": 0.5383343749369998,
+          "expectedValue": 0.010557510846648688,
+          "bookmaker": "draftkings",
+          "bookTitle": "DraftKings",
+          "probability": 0.5383343749369998,
+          "books": 3,
+          "marketAgeSeconds": 22,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_pass_tds:patrickmahomes:1.5:Under",
+          "market": "player_pass_tds",
+          "player": "Patrick Mahomes",
+          "side": "Under",
+          "point": 1.5,
+          "price": -115,
+          "rawProbability": 0.5346534653465347,
+          "expectedValue": -0.00043047783039174004,
+          "bookmaker": "pinnacle",
+          "bookTitle": "Pinnacle",
+          "probability": 0.5346534653465347,
+          "books": 6,
+          "marketAgeSeconds": 22,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_pass_interceptions:tommydevito:0.5:Over",
+          "market": "player_pass_interceptions",
+          "player": "Tommy DeVito",
+          "side": "Over",
+          "point": 0.5,
+          "price": -148,
+          "rawProbability": 0.5740275609259384,
+          "expectedValue": -0.03811597898896801,
+          "bookmaker": "draftkings",
+          "bookTitle": "DraftKings",
+          "probability": 0.5740275609259384,
+          "books": 6,
+          "marketAgeSeconds": 22,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_receptions:emmettjohnson:1.5:Over",
+          "market": "player_receptions",
+          "player": "Emmett Johnson",
+          "side": "Over",
+          "point": 1.5,
+          "price": -135,
+          "rawProbability": 0.5486393080395082,
+          "expectedValue": -0.04496120452381902,
+          "bookmaker": "pinnacle",
+          "bookTitle": "Pinnacle",
+          "probability": 0.5486393080395082,
+          "books": 5,
+          "marketAgeSeconds": 22,
+          "consensus": "Median no-vig probability from two or more books"
+        }
+      ],
+      "odds": {
+        "decimalOdds": 18.767872118240792,
+        "americanOdds": 1777,
+        "estimatedHitProbability": 0.05002011368635798,
+        "potentialPayout": 93.84,
+        "potentialProfit": 88.84
+      },
+      "createdAt": "2026-12-21T01:29:44.819Z",
+      "modelVersion": "market-consensus-v1",
+      "probabilityMethod": "Product of calibrated median no-vig probabilities from at least two approved sportsbooks; independence approximation, not a calibrated SGP probability.",
+      "priceMethod": "Best individual price among DraftKings, FanDuel, BetMGM, BetRivers, Bovada and Pinnacle; combined price is theoretical and is not a guaranteed same-book SGP quote."
+    },
+    {
+      "id": "football_nfl:32697",
+      "status": "no_bet",
+      "sportKey": "football_nfl",
+      "eventId": "32697",
+      "homeTeam": "Philadelphia Eagles",
+      "awayTeam": "Houston Texans",
+      "commenceTime": "2026-12-25T01:15:00Z",
+      "reason": "Fewer than five fresh, two-sided player props with at least two approved sportsbooks and usable prices.",
+      "createdAt": "2026-12-21T01:27:07.826Z",
+      "lastCheckedAt": "2026-12-21T01:29:44.819Z"
+    },
+    {
+      "id": "football_nfl:32698",
+      "status": "no_bet",
+      "sportKey": "football_nfl",
+      "eventId": "32698",
+      "homeTeam": "Chicago Bears",
+      "awayTeam": "Green Bay Packers",
+      "commenceTime": "2026-12-25T18:01:00Z",
+      "reason": "Fewer than five fresh, two-sided player props with at least two approved sportsbooks and usable prices.",
+      "createdAt": "2026-12-21T01:29:44.819Z",
+      "lastCheckedAt": "2026-12-21T01:29:44.819Z"
+    },
+    {
+      "id": "football_nfl:32699",
+      "status": "no_bet",
+      "sportKey": "football_nfl",
+      "eventId": "32699",
+      "homeTeam": "Denver Broncos",
+      "awayTeam": "Buffalo Bills",
+      "commenceTime": "2026-12-25T21:31:00Z",
+      "reason": "Fewer than five fresh, two-sided player props with at least two approved sportsbooks and usable prices.",
+      "createdAt": "2026-12-21T01:29:44.820Z",
+      "lastCheckedAt": "2026-12-21T01:29:44.820Z"
+    },
+    {
+      "id": "football_nfl:32700",
+      "status": "no_bet",
+      "sportKey": "football_nfl",
+      "eventId": "32700",
+      "homeTeam": "Seattle Seahawks",
+      "awayTeam": "Los Angeles Rams",
+      "commenceTime": "2026-12-26T01:15:00Z",
+      "reason": "Fewer than five fresh, two-sided player props with at least two approved sportsbooks and usable prices.",
+      "createdAt": "2026-12-21T01:29:44.820Z",
+      "lastCheckedAt": "2026-12-21T01:29:44.820Z"
+    }
+  ],
+  "model": {
+    "version": "market-consensus-v1",
+    "adjustments": {},
+    "notes": [
+      "Probabilities begin with multi-book no-vig market consensus.",
+      "Calibration is updated only from fully settled tracked legs."
+    ],
+    "updatedAt": "2026-12-21T01:29:44.820Z"
+  },
+  "runs": [
+    {
+      "at": "2026-12-21T01:27:04.807Z",
+      "sports": {
+        "NBA": {
+          "events": 2,
+          "newBets": 2,
+          "noBet": 0,
+          "quotaRemaining": "986"
+        },
+        "NFL": {
+          "error": "existing is not defined"
+        }
+      },
+      "errors": [
+        "NFL: existing is not defined"
+      ]
+    },
+    {
+      "at": "2026-12-21T01:29:42.038Z",
+      "sports": {
+        "NBA": {
+          "events": 2,
+          "newBets": 1,
+          "noBet": 1,
+          "quotaRemaining": "966"
+        },
+        "NFL": {
+          "events": 5,
+          "newBets": 1,
+          "noBet": 4,
+          "quotaRemaining": "965"
+        }
+      },
+      "errors": []
+    }
+  ],
+  "invalidatedBets": [
+    {
+      "id": "basketball_nba:994087",
+      "status": "invalidated",
       "sportKey": "basketball_nba",
       "eventId": "994087",
       "homeTeam": "Los Angeles Clippers",
@@ -100,11 +414,13 @@
       "createdAt": "2026-12-21T01:27:06.565Z",
       "modelVersion": "market-consensus-v1",
       "probabilityMethod": "Product of median no-vig per-leg market probabilities; independence approximation, not a calibrated SGP probability.",
-      "priceMethod": "Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote."
+      "priceMethod": "Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote.",
+      "invalidatedAt": "2026-12-21T01:29:42.037Z",
+      "reason": "Generated before approved sportsbook filtering was enforced; excluded from performance."
     },
     {
       "id": "basketball_nba:997965",
-      "status": "open",
+      "status": "invalidated",
       "sportKey": "basketball_nba",
       "eventId": "997965",
       "homeTeam": "Brooklyn Nets",
@@ -198,11 +514,13 @@
       "createdAt": "2026-12-21T01:27:06.566Z",
       "modelVersion": "market-consensus-v1",
       "probabilityMethod": "Product of median no-vig per-leg market probabilities; independence approximation, not a calibrated SGP probability.",
-      "priceMethod": "Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote."
+      "priceMethod": "Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote.",
+      "invalidatedAt": "2026-12-21T01:29:42.038Z",
+      "reason": "Generated before approved sportsbook filtering was enforced; excluded from performance."
     },
     {
       "id": "football_nfl:53203",
-      "status": "open",
+      "status": "invalidated",
       "sportKey": "football_nfl",
       "eventId": "53203",
       "homeTeam": "Kansas City Chiefs",
@@ -296,11 +614,13 @@
       "createdAt": "2026-12-21T01:27:07.823Z",
       "modelVersion": "market-consensus-v1",
       "probabilityMethod": "Product of median no-vig per-leg market probabilities; independence approximation, not a calibrated SGP probability.",
-      "priceMethod": "Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote."
+      "priceMethod": "Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote.",
+      "invalidatedAt": "2026-12-21T01:29:42.038Z",
+      "reason": "Generated before approved sportsbook filtering was enforced; excluded from performance."
     },
     {
       "id": "football_nfl:32697",
-      "status": "open",
+      "status": "invalidated",
       "sportKey": "football_nfl",
       "eventId": "32697",
       "homeTeam": "Philadelphia Eagles",
@@ -394,35 +714,9 @@
       "createdAt": "2026-12-21T01:27:07.826Z",
       "modelVersion": "market-consensus-v1",
       "probabilityMethod": "Product of median no-vig per-leg market probabilities; independence approximation, not a calibrated SGP probability.",
-      "priceMethod": "Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote."
-    }
-  ],
-  "model": {
-    "version": "market-consensus-v1",
-    "adjustments": {},
-    "notes": [
-      "Probabilities begin with multi-book no-vig market consensus.",
-      "Calibration is updated only from fully settled tracked legs."
-    ],
-    "updatedAt": "2026-12-21T01:27:07.829Z"
-  },
-  "runs": [
-    {
-      "at": "2026-12-21T01:27:04.807Z",
-      "sports": {
-        "NBA": {
-          "events": 2,
-          "newBets": 2,
-          "noBet": 0,
-          "quotaRemaining": "986"
-        },
-        "NFL": {
-          "error": "existing is not defined"
-        }
-      },
-      "errors": [
-        "NFL: existing is not defined"
-      ]
+      "priceMethod": "Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote.",
+      "invalidatedAt": "2026-12-21T01:29:42.038Z",
+      "reason": "Generated before approved sportsbook filtering was enforced; excluded from performance."
     }
   ]
 }
