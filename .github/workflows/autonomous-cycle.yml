@@ -1,7 +1,8 @@
 name: Autonomous betting cycle and deploy
 on:
   schedule:
-    - cron: "0 */4 * * *"
+    # GitHub cron is UTC; these slots cover 7 AM and noon Eastern in EST and EDT.
+    - cron: "0 11,12,16,17 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -44,8 +45,20 @@ jobs:
         run: npm install
       - name: Validate engine and smoke-test syntax
         run: node --check scripts/engine.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs
+      - name: Check twice-daily Eastern research window
+        id: research-window
+        shell: bash
+        run: |
+          local_hour="$(TZ=America/New_York date +%H)"
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && { [ "$local_hour" = "07" ] || [ "$local_hour" = "12" ]; }; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "PropLine research authorized for ${local_hour}:00 Eastern."
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Outside the two daily Eastern research windows; skipping PropLine."
+          fi
       - name: Run autonomous research and grading
-        if: ${{ env.PROPLINE_API_KEY != '' }}
+        if: ${{ env.PROPLINE_API_KEY != '' && steps.research-window.outputs.run == 'true' }}
         run: node scripts/engine.mjs
       - name: Create empty data files when provider key is missing
         if: ${{ env.PROPLINE_API_KEY == '' }}
