@@ -31,7 +31,7 @@ async function run(){
       const rows=await response.json();
       if(!Array.isArray(rows))throw new Error("Unexpected Quick Draw dataset response");
       for(const row of rows){
-        const values=String(row.winning_numbers??"").match(/\\d{1,2}/g)??[];
+        const values=String(row.winning_numbers??"").match(/\d{1,2}/g)??[];
         const drawn=new Set(values.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=80));
         if(!drawn.size)continue;
         totalDraws++;
@@ -55,7 +55,7 @@ async function run(){
       leaders,
       note:"Top four numbers by count of draws containing each number in the trailing 365-day window. Historical frequency is descriptive and does not improve the odds of a future random draw. The source dataset is updated daily; this calculation refreshes hourly."
     };
-    await fs.writeFile(OUT,JSON.stringify(result,null,2)+"\\n");
+    await fs.writeFile(OUT,JSON.stringify(result,null,2)+"\n");
     console.log(JSON.stringify({totalDraws,leaders,updatedAt:result.updatedAt},null,2));
   }catch(error){
     if(previous){
