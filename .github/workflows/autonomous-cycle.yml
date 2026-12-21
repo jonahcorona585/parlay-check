@@ -1,0 +1,67 @@
+name: Autonomous betting cycle and deploy
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "public/**"
+      - "package.json"
+      - "vite.config.js"
+      - ".github/workflows/autonomous-cycle.yml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: parlaycheck-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Run autonomous research and grading
+        if: ${{ secrets.PROPLINE_API_KEY != '' }}
+        env:
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+        run: node scripts/engine.mjs
+      - name: Create empty data file when provider key is missing
+        if: ${{ secrets.PROPLINE_API_KEY == '' }}
+        run: mkdir -p public/data && test -f public/data/ledger.json || echo '{"version":1,"bankrollStart":100,"bets":[],"runs":[]}' > public/data/ledger.json
+      - name: Persist immutable ledger snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/ledger.json
+          git diff --cached --quiet || (git commit -m "Update autonomous paper betting ledger" && git push)
+      - name: Build dashboard
+        run: npm run build
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
