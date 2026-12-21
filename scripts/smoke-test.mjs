@@ -43,6 +43,10 @@ try {
   if (!appBundle.includes("5 legs") || !appBundle.includes("10 legs") || !appBundle.includes("15 legs") || !appBundle.includes("20 legs")) fail("Parlay leg-count selector is missing one of its supported sizes.");
   if (!Array.isArray(ledger.bets) || !Array.isArray(ledger.liveBets)) fail("Ledger JSON is missing pregame/live bet arrays.");
   if (!Array.isArray(dfs.sports?.basketball_nba) || !Array.isArray(dfs.sports?.football_nfl)) fail("DFS snapshot is missing NBA or NFL projection arrays.");
+  if (!String(dfs.historyProjectionProvider??"").includes("ESPN recent game logs")) fail("DraftKings fantasy-point projections are not being built from ESPN player history.");
+  for (const sport of ["basketball_nba", "football_nfl"]) {
+    if (!(dfs.sports[sport]??[]).some(row => row.sampleSize >= 6 && row.method === "ESPN recent game logs with DraftKings fantasy scoring")) fail("No valid history-based DraftKings fantasy projections are published for " + sport + ".");
+  }
   for (const sport of ["basketball_nba", "football_nfl"]) {
     if (!Array.isArray(dfs.research?.sports?.[sport]?.events) || dfs.research.sports[sport].events.length === 0) {
       fail("Automatic Showdown game discovery has no published " + sport + " schedule.");
@@ -70,6 +74,11 @@ try {
         }
       }
     }
+  }
+  for (const sport of ["basketball_nba", "football_nfl"]) {
+    const upcoming = (props.sports[sport].props ?? []).filter(prop => prop.model && Date.parse(prop.commenceTime) > Date.now() && Date.parse(prop.commenceTime) <= Date.now() + 48 * 60 * 60 * 1000);
+    const uniquePlayers = new Set(upcoming.map(prop => String(prop.player).replace(/\\s*\\([A-Z]{2,3}\\)$/, "").toLowerCase().replace(/[^a-z0-9]/g, "")));
+    if (uniquePlayers.size < 10) fail("History-based " + sport + " parlay pool has fewer than 10 distinct upcoming players.");
   }
   console.log("Production smoke test passed:", {
     jsBundle: js, cssBundle: css,
