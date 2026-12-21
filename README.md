@@ -50,3 +50,7 @@ The free PropLine odds, scores, and stats endpoints are used; no paid history, t
 - Sports odds and game-state scans: every 15 minutes.
 - Quick Draw frequency calculation: at most once per hour, based on the trailing 365 days.
 - Official stats grading: checked at most hourly per open event to limit free API usage.
+
+
+## Player-prop prediction display
+Each recommended leg leads with a concrete numerical player-stat estimate (projected points, rebounds, receptions, passing yards, etc.) rather than only an Over/Under instruction. The underlying sportsbook consensus line and selected market side remain visible as supporting price context. The free provider feed supplies sportsbook lines and prices, not an independent player-level projection feed; therefore the displayed number is a rounded consensus-line estimate, not a separately trained forecast or a guarantee of the player's final total. Live cards show the live stat snapshot separately.
