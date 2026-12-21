@@ -98,10 +98,10 @@ export default function App(){
   </section>
   {loading&&<div className="empty">Loading the latest player research…</div>}
   {!loading&&error&&<div className="empty error"><b>Research feed unavailable</b><p>{error}. The site will display picks after the autonomous GitHub research workflow publishes its ledger.</p></div>}
-  {!loading&&!error&&<><div className="section-heading subhead"><div><div className="eyebrow">PREGAME</div><h2>{sport} game cards</h2></div><span className="count">{shownPregame.length} shown / {pregame.length} total</span></div>
-   {shownPregame.length?<div className="cards">{shownPregame.map(b=><GameCard key={b.id} bet={b}/>)}</div>:<div className="empty"><b>No qualifying {sport} picks right now.</b><p>The model waits for fresh prices and enough verified player game history. Lower the filters or wait for the next research cycle.</p></div>}
-   <div className="section-heading subhead"><div><div className="eyebrow">LIVE RESEARCH</div><h2>In-game forecasts</h2></div><span className="count">{liveOpen} open live cards</span></div>
+  {!loading&&!error&&<><div className="section-heading subhead"><div><div className="eyebrow">LIVE RESEARCH · FIRST</div><h2>In-game forecasts</h2></div><span className="count">{liveOpen} open live cards</span></div>
    {shownLive.length?<div className="cards">{shownLive.map(b=><GameCard key={b.id} bet={b} live/>)}</div>:<div className="empty"><b>No qualifying live {sport} forecasts.</b><p>Live forecasts require a live score, current player stats, fresh in-play prices and enough recent player history. The system does not recycle pregame prices.</p></div>}
+   <div className="section-heading subhead"><div><div className="eyebrow">UPCOMING GAMES</div><h2>{sport} pregame predictions</h2></div><span className="count">{shownPregame.length} shown / {pregame.length} total</span></div>
+   {shownPregame.length?<div className="cards">{shownPregame.map(b=><GameCard key={b.id} bet={b}/>)}</div>:<div className="empty"><b>No qualifying upcoming {sport} picks right now.</b><p>The model waits for fresh prices and enough verified player game history. Lower the filters or wait for the next research cycle.</p></div>}
   </>}
   <section className="section-heading subhead"><div><div className="eyebrow">MODEL PERFORMANCE</div><h2>Accuracy & research health</h2></div></section>
   <section className="metrics performance">
