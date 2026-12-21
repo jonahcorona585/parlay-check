@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T03:55:26.183Z",
+  "generatedAt": "2026-12-21T03:56:16.407Z",
   "source": "PropLine official player game logs; DraftKings scoring rules",
   "scoringVersion": "draftkings-showdown-v1",
   "sports": {
@@ -1029,6 +1029,19 @@
         "sampleSize": 20,
         "confidence": "medium",
         "updatedAt": "2026-12-21T03:54:39.607Z",
+        "method": "DK scoring applied to official PropLine game logs"
+      },
+      {
+        "name": "jamesharden",
+        "team": "Cleveland Cavaliers",
+        "opponent": "Utah Jazz",
+        "projection": 40.57,
+        "last5": 41.82,
+        "last10": 39.24,
+        "last20": 39.43,
+        "sampleSize": 20,
+        "confidence": "medium",
+        "updatedAt": "2026-12-21T03:56:12.511Z",
         "method": "DK scoring applied to official PropLine game logs"
       }
     ],
