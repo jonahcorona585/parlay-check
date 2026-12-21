@@ -37,12 +37,12 @@ try {
   if (!engine.includes("slice(0,10)!==utcDate")) fail("Sports provider quota pause does not reset on the next UTC day.");
   if (!engine.includes("MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN=30")) fail("Player-history research budget is too small to build a multi-leg candidate pool.");
   if (!engine.includes("MAX_PROPLINE_REQUESTS_PER_RUN=40") || !engine.includes("MAX_PROPLINE_REQUESTS_PER_DAY=100")) fail("Sports provider safety budgets are not configured as expected.");
-  if (!appBundle.includes("LAST 30 DAYS") || !appBundle.includes("TOP 5 NUMBERS ONLY") || appBundle.includes("365-DAY DRAW HISTORY")) fail("Quick Draw tab is not restricted to its 30-day top-five view.");
-  if (!appBundle.includes("Automatic player-cost estimates") || !appBundle.includes("recent DraftKings fantasy-point production")) fail("Captain Mode does not explain its history-based salary estimates.");
-  if (!appBundle.includes("history-estimated parlay")) fail("Player-prop parlay builder is missing the historical projection mode.");
   if (!engine.includes("providerUsedReported") || !engine.includes("providerResetAt")) fail("Provider quota diagnostics are not persisted.");
   if (!engine.includes("availableLegs.length<10") || !engine.includes("defaultLegCount:10")) fail("Pregame/live engines are not enforcing the ten-leg default.");
   const appBundle = js ? await readFile(join("dist/assets", js), "utf8") : "";
+  if (!appBundle.includes("LAST 30 DAYS") || !appBundle.includes("TOP 5 NUMBERS ONLY") || appBundle.includes("365-DAY DRAW HISTORY")) fail("Quick Draw tab is not restricted to its 30-day top-five view.");
+  if (!appBundle.includes("Automatic player-cost estimates") || !appBundle.includes("recent DraftKings fantasy-point production")) fail("Captain Mode does not explain its history-based salary estimates.");
+  if (!appBundle.includes("history-estimated parlay")) fail("Player-prop parlay builder is missing the historical projection mode.");
   if (!appBundle.includes("5 legs") || !appBundle.includes("10 legs") || !appBundle.includes("15 legs") || !appBundle.includes("20 legs")) fail("Parlay leg-count selector is missing one of its supported sizes.");
   if (!Array.isArray(ledger.bets) || !Array.isArray(ledger.liveBets)) fail("Ledger JSON is missing pregame/live bet arrays.");
   if (!Array.isArray(dfs.sports?.basketball_nba) || !Array.isArray(dfs.sports?.football_nfl)) fail("DFS snapshot is missing NBA or NFL projection arrays.");
