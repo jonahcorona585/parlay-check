@@ -35,7 +35,7 @@ function normalizeOddsRows(payload){
   if(rows.length)return rows;
   return payload&&typeof payload==="object"&&payload.id?[payload]:[];
 }
-function buildCandidates(event,sportKey){
+function buildCandidates(event,sportKey,adjustments={}){
   const cfg=SPORT_CONFIG[sportKey], groups=new Map();
   for(const book of event.bookmakers??[]){
     for(const market of book.markets??[]){
@@ -70,7 +70,7 @@ function buildCandidates(event,sportKey){
     const books=new Set(g.quotes.map(q=>q.book));
     if(books.size<2)continue;
     const pOver=median(g.quotes.map(q=>q.overFair)),pUnder=1-pOver;
-    const side=pOver>=pUnder?"Over":"Under",prob=Math.max(pOver,pUnder);
+    const side=pOver>=pUnder?"Over":"Under";\n    const rawProb=Math.max(pOver,pUnder);\n    const bucket=String(Math.round(rawProb*20)/20);\n    const history=adjustments[bucket]??{n:0,wins:0};\n    const prob=(rawProb*20+history.wins)/(20+history.n);
     if(prob<0.515)continue;
     const priceKey=side==="Over"?"overPrice":"underPrice";
     const best=[...g.quotes].sort((a,b)=>americanToDecimal(b[priceKey])-americanToDecimal(a[priceKey]))[0];
@@ -133,7 +133,7 @@ async function run(){
       for(const event of current){
         const eventId=String(event.id);
         if(ledger.bets.some(b=>b.eventId===eventId&&b.sportKey===sportKey))continue;
-        const candidates=buildCandidates(event,sportKey);
+        const candidates=buildCandidates(event,sportKey,ledger.model.adjustments);
         const legs=chooseFive(candidates);
         if(!legs){skipped++;ledger.bets.push({id:sportKey+":"+eventId,status:"no_bet",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"Fewer than five verified, fresh two-way player props across at least two books.",createdAt:now()});continue;}
         const odds=calcParlay(legs);
