@@ -472,9 +472,9 @@ async function run(){
         const marketCandidates=buildCandidates(event,sportKey,ledger.model.adjustments,"live");
         const candidates=await applyPlayerModel(marketCandidates,sportKey,event.home_team,event.away_team,ledger.playerGameCache,key);
         const availableLegs=chooseLiveLegs(candidates,20);
-        if(!availableLegs){
+        if(!availableLegs||availableLegs.length<10){
           liveNoBet++;
-          const noBetReason="No fresh in-play markets and verified player-stat history were available. The live engine retries next cycle; it will not substitute stale pregame prices.";
+          const noBetReason="Fewer than ten distinct players had fresh in-play prices and verified player-stat history. The live engine retries next cycle; it will not substitute stale pregame prices or pad the parlay.";
           const latestContext=score?{status:score.status,homeScore:score.home_score,awayScore:score.away_score,period:score.period,clock:score.clock,updatedAt:score.state_updated_at}:null;
           if(existingLive?.status==="open"){
             existingLive.lastCheckedAt=now();
@@ -485,7 +485,7 @@ async function run(){
           if(existingLiveIndex>=0)ledger.liveBets[existingLiveIndex]=noLiveBet;else ledger.liveBets.push(noLiveBet);
           continue;
         }
-        const legs=availableLegs.slice(0,5);
+        const legs=availableLegs.slice(0,10);
         let liveStats=[],liveStatsAt=null;
         if(liveStatsRequests<1){
           try{
@@ -515,7 +515,7 @@ async function run(){
           liveCreated++;
           continue;
         }
-        const newLiveBet={id:"live:"+sportKey+":"+eventId,status:"open",betType:"live",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,stake:STAKE,legs,availableLegs,defaultLegCount:5,odds,createdAt:now(),liveSnapshotAt:now(),gameContext:latestContext,liveStatsAt,modelVersion:ledger.model.version,probabilityMethod:"Player box-score projection with a current in-play quote; cumulative live stats and score/clock are shown as context. Live slips contain one to five distinct-player legs depending on available verified markets; combined probability is an independence approximation.",priceMethod:"Live in-play prices only; pregame-only book quotes excluded. Theoretical combined price is not a same-book live SGP quote."};
+        const newLiveBet={id:"live:"+sportKey+":"+eventId,status:"open",betType:"live",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,stake:STAKE,legs,availableLegs,defaultLegCount:10,odds,createdAt:now(),liveSnapshotAt:now(),gameContext:latestContext,liveStatsAt,modelVersion:ledger.model.version,probabilityMethod:"Player box-score projection with a current in-play quote; cumulative live stats and score/clock are shown as context. Live slips contain one to five distinct-player legs depending on available verified markets; combined probability is an independence approximation.",priceMethod:"Live in-play prices only; pregame-only book quotes excluded. Theoretical combined price is not a same-book live SGP quote."};
         if(existingLiveIndex>=0)ledger.liveBets[existingLiveIndex]=newLiveBet;else ledger.liveBets.push(newLiveBet);
         liveCreated++;
       }
