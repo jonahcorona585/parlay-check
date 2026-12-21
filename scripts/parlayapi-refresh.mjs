@@ -45,6 +45,8 @@ for(const sport of sports){
  }
  const rawMarketCounts={};
  for(const row of rows){const market=String(row.market_key??"unknown");rawMarketCounts[market]=(rawMarketCounts[market]??0)+1;}
+ const anytimeSamples=rows.filter(row=>row.market_key==="player_anytime_td").slice(0,4).map(row=>({player:row.player,line:row.line,period:row.period,bookmaker:row.bookmaker,over_price:row.over_price,under_price:row.under_price,yes_price:row.yes_price,no_price:row.no_price,age_seconds:row.age_seconds}));
+ if(anytimeSamples.length)console.log(sport.label+" anytime-TD raw samples: "+JSON.stringify(anytimeSamples));
  const grouped=new Map();
  for(const row of rows){
   const book=String(row.bookmaker??"").toLowerCase(),age=Number(row.age_seconds),period=String(row.period??"").toUpperCase();
