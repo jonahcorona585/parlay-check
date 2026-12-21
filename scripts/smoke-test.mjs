@@ -54,7 +54,8 @@ try {
   if (!Array.isArray(quick.leaders)) fail("Quick Draw JSON is missing its leaders array.");
   for (const sport of ["basketball_nba", "football_nfl"]) {
     if (!Array.isArray(props.sports?.[sport]?.props)) fail("ParlayAPI snapshot is missing " + sport + " props.");
-    for (const prop of props.sports[sport].props) {\n      if (prop.bookCount < 2 || Math.abs(prop.price) > 500 || prop.maxAgeSeconds > 900) fail("Market props include a single-book, extreme-price, or stale quote.");
+    for (const prop of props.sports[sport].props) {
+      if (prop.bookCount < 2 || Math.abs(prop.price) > 500 || prop.maxAgeSeconds > 900) fail("Market props include a single-book, extreme-price, or stale quote.");
     }
   }
   console.log("Production smoke test passed:", {
