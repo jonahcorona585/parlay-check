@@ -72,7 +72,7 @@ jobs:
             echo "Outside the twice-daily research windows; provider calls skipped."
           fi
       - name: Refresh fresh NBA and NFL sportsbook props
-        if: ${{ env.PARLAY_API_KEY != '' && steps.research-window.outputs.run == 'true' }}
+        if: ${{ env.PARLAY_API_KEY != '' && (steps.research-window.outputs.run == 'true' || (github.event_name == 'push' && github.event.head_commit.message == 'Run one-time ParlayAPI market feed validation')) }}
         run: node scripts/parlayapi-refresh.mjs
       - name: Run autonomous research and grading
         if: ${{ env.PROPLINE_API_KEY != '' && steps.research-window.outputs.run == 'true' }}
