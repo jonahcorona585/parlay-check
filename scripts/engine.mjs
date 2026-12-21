@@ -101,6 +101,37 @@ const americanToDecimal=p=>p>0?1+p/100:1+100/Math.abs(p);
 const implied=p=>p>0?100/(p+100):Math.abs(p)/(Math.abs(p)+100);
 const median=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.floor((s.length-1)/2)]:null;};
 const safeArray=x=>Array.isArray(x)?x:Array.isArray(x?.events)?x.events:Array.isArray(x?.data)?x.data:[];
+
+function numStat(stats,...keys){for(const key of keys){const n=Number(stats?.[key]);if(Number.isFinite(n))return n;}return 0;}
+function draftKingsFantasyPoints(game,sportKey){
+ const s=game?.stats??{};
+ if(sportKey==="basketball_nba"){
+  const pts=numStat(s,"points"),reb=numStat(s,"rebounds"),ast=numStat(s,"assists"),stl=numStat(s,"steals"),blk=numStat(s,"blocks"),tov=numStat(s,"turnovers"),threes=numStat(s,"three_pointers_made","three_pointers","threes");
+  const categories=[pts,reb,ast,blk,stl].filter(v=>v>=10).length;
+  return pts+.5*threes+1.25*reb+1.5*ast+2*stl+2*blk-.5*tov+(categories>=3?3:categories>=2?1.5:0);
+ }
+ const passYds=numStat(s,"passing_yards","pass_yds"),passTd=numStat(s,"passing_tds","passing_touchdowns"),ints=numStat(s,"interceptions"),rushYds=numStat(s,"rushing_yards","rush_yds"),rushTd=numStat(s,"rushing_tds"),recYds=numStat(s,"receiving_yards","reception_yds"),rec=numStat(s,"receptions"),recTd=numStat(s,"receiving_tds"),fum=numStat(s,"fumbles_lost");
+ return passYds*.04+passTd*4-ints+rushYds*.1+rushTd*6+recYds*.1+rec+recTd*6-fum+(passYds>=300?3:0)+(rushYds>=100?3:0)+(recYds>=100?3:0);
+}
+function buildDfsProjectionSnapshot(cache){
+ const sports={};
+ for(const sportKey of Object.keys(SPORT_CONFIG)){
+  const players=[];
+  for(const [cacheKey,entry] of Object.entries(cache??{})){
+   if(!cacheKey.startsWith(sportKey+":"))continue;
+   const games=(entry.games??[]).filter(g=>g.status==="final"&&g.stats&&typeof g.stats==="object");
+   const rows=games.map(g=>({game:g,fp:draftKingsFantasyPoints(g,sportKey)})).filter(x=>Number.isFinite(x.fp));
+   if(rows.length<6)continue;
+   const values=rows.map(x=>x.fp),a5=weightedMean(values.slice(0,5)),a10=weightedMean(values.slice(0,10)),a20=weightedMean(values.slice(0,20));
+   if(a5===null||a10===null||a20===null)continue;
+   const projection=.5*a5+.3*a10+.2*a20;
+   players.push({name:rows[0].game.player_name??cacheKey.slice(sportKey.length+1),team:rows[0].game.player_team??null,opponent:rows[0].game.opponent??null,projection:Number(projection.toFixed(2)),last5:Number(a5.toFixed(2)),last10:Number(a10.toFixed(2)),last20:Number(a20.toFixed(2)),sampleSize:rows.length,confidence:rows.length>=15?"medium":"low",updatedAt:entry.fetchedAt??null,method:"DK scoring applied to official PropLine game logs"});
+  }
+  sports[sportKey]=players;
+ }
+ return {generatedAt:now(),source:"PropLine official player game logs; DraftKings scoring rules",scoringVersion:"draftkings-showdown-v1",sports};
+}
+
 async function api(path,key){
   const r=await fetch(API+path,{headers:{"X-API-Key":key,"Accept":"application/json","Accept-Encoding":"gzip"},signal:AbortSignal.timeout(12000)});
   if(!r.ok){const body=await r.text();throw new Error("PropLine "+r.status+": "+body.slice(0,300));}
@@ -394,6 +425,7 @@ async function run(){
   ledger.runs.push(runRecord);ledger.runs=ledger.runs.slice(-180);
   ledger.updatedAt=now();
   await fs.writeFile("public/data/ledger.json",JSON.stringify(ledger,null,2)+"\n");
+  await fs.writeFile("public/data/dfs-projections.json",JSON.stringify(buildDfsProjectionSnapshot(ledger.playerGameCache),null,2)+"\n");
   console.log(JSON.stringify({model:ledger.model.version,sports:runRecord.sports,errors:runRecord.errors,bets:ledger.bets.length,cachedPlayers:Object.keys(ledger.playerGameCache).length},null,2));
 }
 run().catch(e=>{console.error(e);process.exit(1);});
