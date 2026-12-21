@@ -46,7 +46,7 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Validate engine and smoke-test syntax
-        run: node --check scripts/engine.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlayapi-probe.mjs
+        run: node --check scripts/engine.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlayapi-probe.mjs && node --check scripts/parlayapi-refresh.mjs
       - name: Check SportsGameOdds player props on manual runs
         if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'Run one-time SportsGameOdds connectivity probe') }}
         run: node scripts/sportsgameodds-probe.mjs
@@ -56,9 +56,6 @@ jobs:
           echo "::warning::PARLAY_API_KEY is empty in GitHub Actions. ParlayAPI is not connected; player-props probe and builder feed are unavailable."
           echo "### ParlayAPI is not configured" >> "$GITHUB_STEP_SUMMARY"
           echo "GitHub Actions did not receive the `PARLAY_API_KEY` secret. Add it under repository Settings → Secrets and variables → Actions using that exact name." >> "$GITHUB_STEP_SUMMARY"
-      - name: Check ParlayAPI NBA and NFL player props
-        if: ${{ env.PARLAY_API_KEY != '' }}
-        run: node scripts/parlayapi-probe.mjs
       - name: Check twice-daily Eastern research window
         id: research-window
         shell: bash
@@ -67,10 +64,16 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = "schedule" ] && { [ "$local_hour" = "07" ] || [ "$local_hour" = "12" ]; }; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "PropLine research authorized for ${local_hour}:00 Eastern."
+          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "Manual research run authorized."
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Outside the two daily Eastern research windows; skipping PropLine."
+            echo "Outside the twice-daily research windows; provider calls skipped."
           fi
+      - name: Refresh fresh NBA and NFL sportsbook props
+        if: ${{ env.PARLAY_API_KEY != '' && steps.research-window.outputs.run == 'true' }}
+        run: node scripts/parlayapi-refresh.mjs
       - name: Run autonomous research and grading
         if: ${{ env.PROPLINE_API_KEY != '' && steps.research-window.outputs.run == 'true' }}
         run: node scripts/engine.mjs
@@ -103,7 +106,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/ledger.json public/data/quickdraw.json public/data/dfs-projections.json
+          git add public/data/ledger.json public/data/quickdraw.json public/data/dfs-projections.json public/data/player-props.json
           if ! git diff --cached --quiet; then
             git commit -m "Update autonomous paper picks and Quick Draw frequency data"
             pushed=false
