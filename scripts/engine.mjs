@@ -214,14 +214,21 @@ async function run(){
         const eventId=String(event.id);
         const existingLiveIndex=ledger.liveBets.findIndex(b=>b.eventId===eventId&&b.sportKey===sportKey);
         const existingLive=existingLiveIndex>=0?ledger.liveBets[existingLiveIndex]:null;
-        if(existingLive&&["open","settled"].includes(existingLive.status))continue;
+        if(existingLive?.status==="settled")continue;
         const score=scoreMap.get(eventId);
         if(score?.status&&score.status!=="in_progress")continue;
         const candidates=buildCandidates(event,sportKey,ledger.model.adjustments,"live");
         const legs=chooseLiveLegs(candidates);
         if(!legs){
           liveNoBet++;
-          const noLiveBet={id:"live:"+sportKey+":"+eventId,status:"no_bet",betType:"live",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"No fresh two-sided player-prop markets were confirmed after kickoff. The live engine retries next cycle; it will not substitute stale pregame prices.",createdAt:existingLive?.createdAt??now(),lastCheckedAt:now(),liveSnapshotAt:now(),gameContext:score?{status:score.status,homeScore:score.home_score,awayScore:score.away_score,period:score.period,clock:score.clock}:null};
+          const noBetReason="No fresh two-sided player-prop markets were confirmed after kickoff. The live engine retries next cycle; it will not substitute stale pregame prices.";
+          const latestContext=score?{status:score.status,homeScore:score.home_score,awayScore:score.away_score,period:score.period,clock:score.clock,updatedAt:score.state_updated_at}:null;
+          if(existingLive?.status==="open"){
+            existingLive.lastCheckedAt=now();
+            existingLive.latestLiveUpdate={at:now(),reason:noBetReason,gameContext:latestContext};
+            continue;
+          }
+          const noLiveBet={id:"live:"+sportKey+":"+eventId,status:"no_bet",betType:"live",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:noBetReason,createdAt:existingLive?.createdAt??now(),lastCheckedAt:now(),liveSnapshotAt:now(),gameContext:latestContext};
           if(existingLiveIndex>=0)ledger.liveBets[existingLiveIndex]=noLiveBet;else ledger.liveBets.push(noLiveBet);
           continue;
         }
@@ -251,7 +258,14 @@ async function run(){
           leg.liveStatAsOf=liveStatsAt;
         }
         const odds=calcParlay(legs);
-        const newLiveBet={id:"live:"+sportKey+":"+eventId,status:"open",betType:"live",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,stake:STAKE,legs,odds,createdAt:now(),liveSnapshotAt:now(),gameContext:score?{status:score.status,homeScore:score.home_score,awayScore:score.away_score,period:score.period,clock:score.clock,situation:score.situation,lastPlay:score.last_play,updatedAt:score.state_updated_at}:{status:"in_progress"},liveStatsAt,modelVersion:ledger.model.version,probabilityMethod:"Market-implied no-vig probability from fresh in-play odds; cumulative live player stats and score/clock are shown as context. Live slips contain one to five distinct-player legs depending on available verified markets; combined probability is an independence approximation.",priceMethod:"Live in-play prices only; pregame-only book quotes excluded. Theoretical combined price is not a same-book live SGP quote."};
+        const latestContext=score?{status:score.status,homeScore:score.home_score,awayScore:score.away_score,period:score.period,clock:score.clock,situation:score.situation,lastPlay:score.last_play,updatedAt:score.state_updated_at}:{status:"in_progress"};
+        if(existingLive?.status==="open"){
+          existingLive.lastCheckedAt=now();
+          existingLive.latestLiveUpdate={at:now(),legs,odds,gameContext:latestContext,liveStatsAt};
+          liveCreated++;
+          continue;
+        }
+        const newLiveBet={id:"live:"+sportKey+":"+eventId,status:"open",betType:"live",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,stake:STAKE,legs,odds,createdAt:now(),liveSnapshotAt:now(),gameContext:latestContext,liveStatsAt,modelVersion:ledger.model.version,probabilityMethod:"Market-implied no-vig probability from fresh in-play odds; cumulative live player stats and score/clock are shown as context. Live slips contain one to five distinct-player legs depending on available verified markets; combined probability is an independence approximation.",priceMethod:"Live in-play prices only; pregame-only book quotes excluded. Theoretical combined price is not a same-book live SGP quote."};
         if(existingLiveIndex>=0)ledger.liveBets[existingLiveIndex]=newLiveBet;else ledger.liveBets.push(newLiveBet);
         liveCreated++;
       }
