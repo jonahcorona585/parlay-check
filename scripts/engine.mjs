@@ -126,7 +126,7 @@ async function fetchDfsResearch(key,cache){
    sport.errors=(sport.errors??[]).map(e=>String(e).includes("daily_limit_exceeded")?"Free provider daily request limit reached; retry after UTC reset.":String(e).replace(/([?&]email=)[^&\\s"]+/gi,"$1redacted").slice(0,180));
   }
   const nextUtcReset=Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth(),new Date().getUTCDate()+1);
-  const complete=["basketball_nba","football_nfl"].every(k=>Array.isArray(previous.research?.sports?.[k]?.events)&&Array.isArray(previous.research?.sports?.[k]?.lineups)&&Array.isArray(previous.research?.sports?.[k]?.marketEvents)&&Array.isArray(previous.research?.sports?.[k]?.rosters));
+  const complete=["basketball_nba","football_nfl"].every(k=>Array.isArray(previous.research?.sports?.[k]?.events)&&Array.isArray(previous.research?.sports?.[k]?.lineups)&&Array.isArray(previous.research?.sports?.[k]?.marketEvents));
   if(complete&&((Number.isFinite(age)&&age>=0&&age<18*60*1000)||(quotaBlocked&&Date.now()<nextUtcReset)))return previous.research;
  }catch{}
  const sports={};
