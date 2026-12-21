@@ -1,7 +1,7 @@
 name: Autonomous betting cycle and deploy
 on:
   schedule:
-    # Refresh Quick Draw every hour. The research-window guard below still limits PropLine to 7 AM and noon Eastern.
+    # Refresh Quick Draw hourly; sportsbook props refresh at 7 AM, noon, and 5 PM Eastern to stay within the free API allowance.
     - cron: "0 * * * *"
   workflow_dispatch:
   push:
@@ -61,9 +61,9 @@ jobs:
         shell: bash
         run: |
           local_hour="$(TZ=America/New_York date +%H)"
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && { [ "$local_hour" = "07" ] || [ "$local_hour" = "12" ]; }; then
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && { [ "$local_hour" = "07" ] || [ "$local_hour" = "12" ] || [ "$local_hour" = "17" ]; }; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "PropLine research authorized for ${local_hour}:00 Eastern."
+            echo "Scheduled provider refresh authorized for ${local_hour}:00 Eastern."
           elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "Manual research run authorized."
