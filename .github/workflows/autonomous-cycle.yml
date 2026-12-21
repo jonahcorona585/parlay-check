@@ -56,7 +56,7 @@ jobs:
           echo "::warning::PARLAY_API_KEY is empty in GitHub Actions. ParlayAPI is not connected; player-props probe and builder feed are unavailable."
           echo "### ParlayAPI is not configured" >> "$GITHUB_STEP_SUMMARY"
           echo "GitHub Actions did not receive the `PARLAY_API_KEY` secret. Add it under repository Settings → Secrets and variables → Actions using that exact name." >> "$GITHUB_STEP_SUMMARY"
-      - name: Check twice-daily Eastern research window
+      - name: Check scheduled Eastern provider window
         id: research-window
         shell: bash
         run: |
@@ -69,7 +69,7 @@ jobs:
             echo "Manual research run authorized."
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Outside the twice-daily research windows; provider calls skipped."
+            echo "Outside the three scheduled Eastern provider windows; provider calls skipped."
           fi
       - name: Refresh fresh NBA and NFL sportsbook props
         if: ${{ env.PARLAY_API_KEY != '' && (steps.research-window.outputs.run == 'true' || (github.event_name == 'push' && github.event.head_commit.message == 'Run one-time ParlayAPI market feed validation')) }}
