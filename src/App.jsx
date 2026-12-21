@@ -13,12 +13,12 @@ function Forecast({leg,index,live=false}){
   <div className="forecast-main">
    <b>{leg.player}</b>
    <div className="forecast-number">{Number.isFinite(Number(leg.projectedStat))?Number(leg.projectedStat).toFixed(1):"—"} <span>{leg.marketLabel??label(leg.market)}</span></div>
-   <small>Last 5: {p.last5??"—"} · Last 10: {p.last10??"—"} · Last 20: {p.last20??"—"} · Sample: {p.sampleSize??"—"} games</small>
+   <small>Last 5: {p.last5??"—"} · Last 10: {p.last10??"—"} · Last 20: {p.last20??"—"} · Sample: {p.sampleSize??"—"} games · {p.confidence??"unrated"} confidence</small>
    {live&&<small className="live-stat">Live box score: {leg.liveStatValue??"not available"}{p.liveAdjusted?" · Forecast adjusted for game clock":""}</small>}
   </div>
   <div className="forecast-side">
    <strong>{pct(leg.probability)}</strong>
-   <small>Model confidence</small>
+   <small>Model probability</small>
    <span>{leg.bookTitle??"Market"} · {odds(leg.price)}</span>
   </div>
  </div>;
