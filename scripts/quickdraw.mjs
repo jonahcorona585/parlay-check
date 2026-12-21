@@ -10,8 +10,8 @@ async function run(){
   await fs.mkdir("public/data",{recursive:true});
   let previous=null;
   try{previous=JSON.parse(await fs.readFile(OUT,"utf8"));}catch{}
-  if(previous?.updatedAt&&Date.now()-Date.parse(previous.updatedAt)<60*60*1000){
-    console.log("Quick Draw frequency data is less than one hour old; keeping the cached calculation.");
+  if(previous?.updatedAt&&Date.now()-Date.parse(previous.updatedAt)<15*60*1000){
+    console.log("Quick Draw frequency data is less than 15 minutes old; keeping the cached calculation.");
     return;
   }
   try{
