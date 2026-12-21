@@ -56,9 +56,9 @@ function liveStatForLeg(leg,liveStats){
  const row=rows.find(item=>aliases.includes(normalize(item.stat_type)));
  return row?Number(row.stat_value):null;
 }
-const MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN=4;
-const MAX_PROPLINE_REQUESTS_PER_DAY=24;
-const MAX_PROPLINE_REQUESTS_PER_RUN=12;
+const MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN=30;
+const MAX_PROPLINE_REQUESTS_PER_DAY=100;
+const MAX_PROPLINE_REQUESTS_PER_RUN=40;
 let providerBudget=null;
 let playerGameLogRequestsThisRun=0;
 async function playerGames(sportKey,player,cache,key){const cacheKey=sportKey+":"+normalize(player),cached=cache[cacheKey];if(cached&&Date.now()-Date.parse(cached.fetchedAt)<24*60*60*1000){cached.playerName??=player;return cached.games??[];}if(playerGameLogRequestsThisRun>=MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN)return [];playerGameLogRequestsThisRun++;const path="/sports/"+sportKey+"/players/"+encodeURIComponent(player)+"/games?limit=20";try{const {data}=await api(path,key);const games=Array.isArray(data.games)?data.games.filter(g=>g.status==="final"&&g.stats&&typeof g.stats==="object"):[];cache[cacheKey]={fetchedAt:now(),playerName:data.player_name??player,games};return games;}catch(error){cache[cacheKey]={fetchedAt:new Date(Date.now()-7*60*60*1000).toISOString(),games:[],error:error.message};return [];}}
@@ -231,7 +231,7 @@ async function api(path,key){
   if(!r.ok){
     const body=await r.text();let code="";
     try{const parsed=JSON.parse(body);code=parsed?.detail?.error??parsed?.error??"";}catch{}
-    if(/daily_limit_exceeded|daily request limit reached/i.test(code+" "+body))providerBudget&&(providerBudget.blocked=true);
+    if(/daily_limit_exceeded|daily_bandwidth_exceeded|daily request limit reached|daily data allowance/i.test(code+" "+body))providerBudget&&(providerBudget.blocked=true);
     throw new Error("PropLine "+r.status+(code?": "+code:" request failed"));
   }
   const remaining=Number(r.headers.get("x-daily-remaining"));
@@ -404,9 +404,11 @@ async function run(){
   };
   const previousRun=(ledger.runs??[]).at(-1);
   const previousRunErrors=[...(previousRun?.errors??[]),...Object.values(previousRun?.sports??{}).map(sport=>sport.error??"")];
-  const previousQuotaBlock=previousRunErrors.some(error=>/daily_limit_exceeded|daily request limit reached/i.test(String(error)));
-  const nextUtcReset=Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth(),new Date().getUTCDate()+1);
-  const pauseSportsUntilReset=previousQuotaBlock&&Date.now()<nextUtcReset;
+  const previousRunUtcDate=String(previousRun?.at??"").slice(0,10);
+  const previousQuotaBlock=previousRunUtcDate===utcDate&&previousRunErrors.some(error=>/daily_limit_exceeded|daily_bandwidth_exceeded|daily request limit reached|daily data allowance/i.test(String(error)));
+  // A quota error only pauses requests for the UTC day on which it occurred.
+  // Do not carry yesterday's error forward: that would deadlock the provider forever.
+  const pauseSportsUntilReset=previousQuotaBlock;
   if(pauseSportsUntilReset){
     ledger.staleBets??=[];
     for(const collection of [ledger.bets,ledger.liveBets])for(const bet of collection.filter(b=>b.status==="open")){
