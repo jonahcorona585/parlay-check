@@ -16,7 +16,7 @@ try {
       readFile(join("dist/assets", js), "utf8"),
       readFile(join("dist/assets", css), "utf8")
     ]);
-    for (const label of ["DraftKings Showdown", "NEW YORK QUICK DRAW", "Import DraftKings salary CSV", "No official salary file loaded yet.", "Every upcoming game", "Compared ", "bookCount", "Moneyline consensus", "L5", "FRESH SPORTSBOOK MARKET CONSENSUS", "ESPN RECENT-GAME MODEL", "Average no-vig market probability"]) {
+    for (const label of ["DraftKings Showdown", "NEW YORK QUICK DRAW", "Import DraftKings salary CSV", "No official salary file loaded yet.", "Every upcoming game", "Compared ", "bookCount", "Moneyline consensus", "L5", "FRESH SPORTSBOOK MARKET CONSENSUS", "ESPN RECENT-GAME MODEL", "EXPIRED SNAPSHOT", "Average no-vig market probability"]) {
       if (!bundle.includes(label)) fail("Built app is missing expected interface section: " + label);
     }
     if (/Choose a service|Select a provider|Upload a DraftKings CSV/i.test(bundle)) {
