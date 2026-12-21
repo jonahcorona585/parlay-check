@@ -51,12 +51,11 @@ for(const sport of sports){
   const pOver=g.quotes.reduce((s,q)=>s+q.overProbability,0)/g.quotes.length;
   const pUnder=g.quotes.reduce((s,q)=>s+q.underProbability,0)/g.quotes.length;
   const side=pOver>=pUnder?"Over":"Under",probability=Math.max(pOver,pUnder);
-  const priceKey=side==="Over"?"overPrice":"underPrice";
-  const best=[...g.quotes].sort((a,b)=>{
-   const dec=x=>x>0?1+x/100:1+100/Math.abs(x);
-   return dec(b[priceKey])-dec(a[priceKey]);
-  })[0];
-  props.push({id:[g.eventId,g.player,g.market,g.line].join(":"),sportKey:sport.key,sportLabel:sport.label,eventId:g.eventId,player:g.player,market:g.market,point:g.line,side,price:best[priceKey],bookmaker:best.book,probability:Number(probability.toFixed(4)),bookCount:g.quotes.length,books:g.quotes.map(q=>q.book),maxAgeSeconds:Math.max(...g.quotes.map(q=>q.ageSeconds)),commenceTime:g.commenceTime,homeTeam:g.homeTeam,awayTeam:g.awayTeam,lastUpdate:g.lastUpdate,probabilitySource:"average no-vig sportsbook consensus; not an independent player projection"});
+  const decimal=x=>x>0?1+x/100:1+100/Math.abs(x);
+  const bestOver=[...g.quotes].sort((a,b)=>decimal(b.overPrice)-decimal(a.overPrice))[0];
+  const bestUnder=[...g.quotes].sort((a,b)=>decimal(b.underPrice)-decimal(a.underPrice))[0];
+  const best=side==="Over"?bestOver:bestUnder;
+  props.push({id:[g.eventId,g.player,g.market,g.line].join(":"),sportKey:sport.key,sportLabel:sport.label,eventId:g.eventId,player:g.player,market:g.market,point:g.line,side,price:best[side==="Over"?"overPrice":"underPrice"],bookmaker:best.book,probability:Number(probability.toFixed(4)),bestOverPrice:bestOver.overPrice,bestOverBook:bestOver.book,bestUnderPrice:bestUnder.underPrice,bestUnderBook:bestUnder.book,bookCount:g.quotes.length,books:g.quotes.map(q=>q.book),maxAgeSeconds:Math.max(...g.quotes.map(q=>q.ageSeconds)),commenceTime:g.commenceTime,homeTeam:g.homeTeam,awayTeam:g.awayTeam,lastUpdate:g.lastUpdate,probabilitySource:"average no-vig sportsbook consensus; not an independent player projection"});
  }
  sportsOut[sport.key]={status:truncated?"incomplete":"fresh",rowsReceived:rows.length,qualifiedProps:props.length,truncated,hasMore,queryDiagnostics:diagnostics,props:props.sort((a,b)=>b.probability-a.probability)};
 }
