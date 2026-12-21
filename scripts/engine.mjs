@@ -32,6 +32,29 @@ const MARKET_STAT={player_points:"points",player_rebounds:"rebounds",player_assi
 function statFromGame(game,market){const s=game?.stats??{};if(market==="player_blocks_steals")return Number(s.blocks??0)+Number(s.steals??0);if(s[MARKET_STAT[market]]!==undefined)return Number(s[MARKET_STAT[market]]);for(const key of (STAT_ALIASES[market]??[])){if(s[key]!==undefined)return Number(s[key]);}return null;}
 function weightedMean(values){const valid=values.filter(Number.isFinite);if(!valid.length)return null;let total=0,weight=0;valid.forEach((v,i)=>{const w=Math.pow(.92,i);total+=v*w;weight+=w;});return total/weight;}
 function logisticProbability(z){return 1/(1+Math.exp(-1.7*z));}
+function liveElapsedFraction(sportKey,score){
+ const period=Number(score?.period??1),clock=String(score?.clock??"");
+ const match=clock.match(/^(\d+):(\d{2})$/);
+ if(!match)return null;
+ const remaining=Number(match[1])+Number(match[2])/60;
+ const quarterLength=15,totalLength=60;
+ if(sportKey==="basketball_nba"){
+  const elapsed=(Math.min(period-1,4)*12)+(12-Math.min(12,remaining));
+  return Math.max(.03,Math.min(.97,elapsed/48));
+ }
+ const elapsed=(Math.min(period-1,4)*quarterLength)+(quarterLength-Math.min(quarterLength,remaining));
+ return Math.max(.03,Math.min(.97,elapsed/totalLength));
+}
+function liveStatForLeg(leg,liveStats){
+ const rows=liveStats.filter(row=>(leg.playerId&&row.player_id?leg.playerId===row.player_id:normalize(row.player_name)===normalize(leg.player)));
+ if(leg.market==="player_blocks_steals"){
+  const b=rows.find(row=>normalize(row.stat_type)==="blocks"),s=rows.find(row=>normalize(row.stat_type)==="steals");
+  return b&&s?Number(b.stat_value)+Number(s.stat_value):null;
+ }
+ const aliases=STAT_ALIASES[leg.market]??[];
+ const row=rows.find(item=>aliases.includes(normalize(item.stat_type)));
+ return row?Number(row.stat_value):null;
+}
 async function playerGames(sportKey,player,cache,key){const cacheKey=sportKey+":"+normalize(player),cached=cache[cacheKey];if(cached&&Date.now()-Date.parse(cached.fetchedAt)<8*60*60*1000)return cached.games??[];const path="/sports/"+sportKey+"/players/"+encodeURIComponent(player)+"/games?limit=20";try{const {data}=await api(path,key);const games=Array.isArray(data.games)?data.games.filter(g=>g.status==="final"&&g.stats&&typeof g.stats==="object"):[];cache[cacheKey]={fetchedAt:now(),games};return games;}catch(error){cache[cacheKey]={fetchedAt:now(),games:[],error:error.message};return [];}}
 async function applyPlayerModel(candidates,sportKey,homeTeam,awayTeam,cache,key){const out=[];for(const candidate of candidates){const games=await playerGames(sportKey,candidate.player,cache,key);const rows=games.map(g=>({game:g,value:statFromGame(g,candidate.market)})).filter(x=>Number.isFinite(x.value));if(rows.length<6)continue;const values=rows.map(x=>x.value),a5=weightedMean(values.slice(0,5)),a10=weightedMean(values.slice(0,10)),a20=weightedMean(values.slice(0,20));if(a5===null||a10===null||a20===null)continue;let projection=.50*a5+.30*a10+.20*a20;const minutes=rows.map(x=>Number(x.game.stats?.minutes)).filter(Number.isFinite);if(minutes.length>=8){const m5=weightedMean(minutes.slice(0,5)),m20=weightedMean(minutes.slice(0,20));if(m5>0&&m20>0)projection*=Math.max(.85,Math.min(1.15,m5/m20));}const playerTeam=rows[0]?.game.player_team;
   const opponent=normalize(playerTeam)===normalize(homeTeam)?awayTeam:homeTeam;
@@ -268,20 +291,16 @@ async function run(){
             }
           }catch(e){runRecord.errors.push("Live stats "+cfg.label+" "+eventId+": "+e.message);}
         }
+        const elapsed=liveElapsedFraction(sportKey,score);
         for(const leg of legs){
-          const rows=liveStats.filter(row=>(leg.playerId&&row.player_id?leg.playerId===row.player_id:normalize(row.player_name)===normalize(leg.player)));
-          let value=null;
-          if(leg.market==="player_blocks_steals"){
-            const blocks=rows.find(row=>normalize(row.stat_type)==="blocks");
-            const steals=rows.find(row=>normalize(row.stat_type)==="steals");
-            if(blocks&&steals)value=Number(blocks.stat_value)+Number(steals.stat_value);
-          }else{
-            const aliases=STAT_ALIASES[leg.market]??[];
-            const row=rows.find(item=>aliases.includes(normalize(item.stat_type)));
-            if(row)value=Number(row.stat_value);
-          }
+          const value=liveStatForLeg(leg,liveStats);
           leg.liveStatValue=Number.isFinite(value)?value:null;
           leg.liveStatAsOf=liveStatsAt;
+          if(Number.isFinite(value)&&elapsed!==null&&Number.isFinite(leg.projectedStat)){
+            const base=leg.projectedStat;
+            leg.projectedStat=Number((value+base*(1-elapsed)).toFixed(1));
+            leg.aiProjection={...leg.aiProjection,baseProjection:base,liveAdjusted:true,elapsedFraction:Number(elapsed.toFixed(3)),liveStat:value};
+          }
         }
         const odds=calcParlay(legs);
         const latestContext=score?{status:score.status,homeScore:score.home_score,awayScore:score.away_score,period:score.period,clock:score.clock,situation:score.situation,lastPlay:score.last_play,updatedAt:score.state_updated_at}:{status:"in_progress"};
