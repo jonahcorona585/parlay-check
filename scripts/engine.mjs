@@ -116,7 +116,7 @@ function chooseFive(candidates){
 function calcParlay(legs){
   const dec=legs.reduce((v,l)=>v*americanToDecimal(l.price),1);
   const prob=legs.reduce((v,l)=>v*l.probability,1);
-  return {decimalOdds:dec,americanOdds:dec>=2?Math.round((dec-1)*100):-Math.round(100/(dec-1)),estimatedHitProbability:prob,potentialPayout:Number((STAKE*dec).toFixed(2)),potentialProfit:Number((STAKE*(dec-1)).toFixed(2))};
+  return {decimalOdds:dec,americanOdds:dec>=2?Math.round((dec-1)*100):-Math.round(100/(dec-1)),estimatedHitProbability:prob,potentialPayout:Number((STAKE*dec).toFixed(2)),potentialProfit:Number((STAKE*(dec-1)).toFixed(2)),expectedNet:Number((prob*STAKE*dec-STAKE).toFixed(2))};
 }
 function settleLeg(leg,stats){
   const aliases=STAT_ALIASES[leg.market]??[];
@@ -193,6 +193,7 @@ async function run(){
       bet.net=Number((bet.payout-STAKE).toFixed(2));
       // Learn a transparent probability calibration multiplier from completed individual legs.
       for(const x of graded){
+        if(x.result==="push")continue;
         const leg=bet.legs.find(l=>l.id===x.legId);if(!leg)continue;
         const bucket=Math.round(leg.probability*20)/20;
         const k=String(bucket);
