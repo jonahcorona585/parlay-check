@@ -59,6 +59,7 @@ try {
     if (!Array.isArray(props.sports?.[sport]?.props)) fail("ParlayAPI snapshot is missing " + sport + " props.");
     for (const prop of props.sports[sport].props) {
       if (prop.bookCount < 1 || Math.abs(prop.price) > 500 || prop.maxAgeSeconds > 900) fail("Market props include an invalid source count, extreme price, or stale quote.");
+      if (prop.period && prop.period !== "FULL") fail("Market props include a non-full-game period.");
       if (prop.bookCount === 1 && !String(prop.probabilitySource).includes("single-book")) fail("Single-book market props are not explicitly labeled.");
       if (prop.model) {
         modeledProps++;
