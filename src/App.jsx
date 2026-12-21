@@ -161,11 +161,11 @@ export default function App(){
   </header>
   <nav className="main-nav" aria-label="Main pages"><button className={page==="dashboard"?"active":""} onClick={()=>setPage("dashboard")}>Parlay Builder</button><button className={page==="quickdraw"?"active":""} onClick={()=>setPage("quickdraw")}>QuickDraw</button><button className={page==="showdown"?"active":""} onClick={()=>setPage("showdown")}>DraftKings Showdown</button></nav>
   {page==="dashboard"?<>
-  <section className="intro">
-   <div className="eyebrow">NBA + NFL · LIVE PLAYER RESEARCH</div>
-   <h1>Smarter picks.<br/><em>Less noise.</em></h1>
-   <p>Player projections, model confidence and daily parlays in one clean dashboard.</p>
-   <div className="intro-tags"><span>LIVE + UPCOMING</span><span>FREE DATA</span><span>PAPER TRACKING</span></div>
+  <section className="builder-hero">
+   <div className="hero-glow"/>
+   <div className="hero-topline"><span className="hero-dot"/> NFL + NBA INTELLIGENCE <span className="hero-live">DATA-DRIVEN BUILDER</span></div>
+   <div className="hero-matchup"><Helmet team="giants"/><div className="hero-title"><span>BUILD YOUR EDGE</span><h1>Parlay <em>Builder</em></h1><p>Build smarter combinations with player research, market data and model confidence.</p><div className="hero-tags"><span>LIVE + UPCOMING</span><span>FREE DATA</span><span>PAPER TRACKING</span></div></div><Helmet team="49ers"/></div>
+   <div className="hero-bottom"><span>NEW YORK GIANTS</span><span className="hero-vs">VS</span><span>SAN FRANCISCO 49ERS</span></div>
   </section>
   <section className="featured-controls">
    <div><div className="eyebrow">DAILY TOP PARLAYS</div><h2>Choose your featured lineup</h2><p>Each featured selection uses a fixed $10 stake and exactly {legCount} unique players.</p></div>
