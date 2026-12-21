@@ -20,9 +20,16 @@ GitHub Actions builds and deploys the GitHub Pages site on pushes to `main` and 
 
 ## DraftKings Showdown Captain optimizer
 
-The separate Showdown page supports NBA and NFL single-game slates. Import the player/salary CSV for the exact DraftKings contest. It uses the imported CPT/FLEX salary rows, teams and player IDs, matches the pool to recent game-log projections, applies the sport's DraftKings scoring formula and returns up to five high-projection lineups with one Captain, five FLEX players and a $50,000 salary cap. It requires both teams and excludes players without sufficient usable game history.
+The Showdown page now discovers upcoming NBA and NFL games automatically. There is no required slate selection, manual CSV upload or per-game import step. It lists each upcoming matchup separately, joins the game's official lineup feed, checks player injury status, retrieves recent player game logs for listed starters, applies DraftKings scoring, and ranks Captain + five FLEX projection combinations for every game with enough usable player history.
 
-DraftKings does not provide a documented public self-service salary API; the app does not rely on unofficial internal endpoints. The optimizer now enriches its player pool with automatically refreshed ESPN injury data, NBA official injury designations, NBA projected/confirmed starters, and NFL starters/bench/inactives through the existing free PropLine research feed. It excludes confirmed out/inactive players and displays available status context. The research feed is refreshed at most every 18 minutes to preserve the free API request budget. Exact DraftKings slate salaries and CPT/FLEX eligibility still require a licensed current-slate feed; no dependable, free, publicly redistributable NBA+NFL Showdown salary API was verified. The CSV remains a fallback for the salary pool only, not the player research. The optimizer ranks projected fantasy points, not tournament-winning probability. Verify the latest slate, salaries, player status and contest eligibility before using a lineup.
+- NBA: automatic starting-five and injury-report research.
+- NFL: automatic QB/RB/WR/TE/K starter and inactive-status research.
+- Projection: 50% weighted L5 + 30% weighted L10 + 20% weighted L20.
+- Players marked out, inactive or suspended are excluded. Players without at least six completed games are excluded.
+- Research is refreshed on the autonomous 10-minute cycle; the DFS research snapshot is cached for up to 18 minutes to preserve the free API request budget.
+- Games whose official lineups are not yet available remain visible with a waiting status; the app does not invent starters or player projections.
+
+**Important salary limitation:** the free research feed does not supply DraftKings' current Showdown salary pool or official CPT/FLEX roster eligibility. The page therefore ranks projection-based six-player combinations, but does not claim they are valid under the $50,000 salary cap. A verified salary source is still needed before presenting a lineup as contest-entry ready. The old CSV import is no longer required for the research and projection workflow.
 
 Official rules: [NBA Showdown Captain Mode](https://www.draftkings.com/help/rules/nba/showdown-captain-mode) · [NFL Showdown Captain Mode](https://games.draftkings.com/help/rules/nfl/showdown-captain-mode).
 
@@ -49,7 +56,7 @@ Ten online sources were reviewed for slate data, player history, projections, in
 
 - Sports market, score, event-stat and player game-log data come from the configured free PropLine API tier. The provider key is stored as a GitHub Actions secret and is never embedded in the browser bundle.
 - Player forecasts use recent official game logs and require at least six usable completed games. The current projection model uses recency-weighted samples; probabilities and expected value are estimates, not guarantees.
-- There is no verified comprehensive free injury feed integrated. Injury/news context must be checked independently.
+- The Showdown research page integrates PropLine's ESPN injury reports and NBA official injury designations. Other dashboard forecasts should still be checked against late-breaking news.
 - Live scans run every 10 minutes, not tick-by-tick. Live stats and quotes appear only when the provider returns fresh data.
 - Combined parlay hit estimates use an independence approximation; real player outcomes can be correlated.
 - Quick Draw frequencies describe past draws only and are not predictive.
