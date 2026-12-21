@@ -16,13 +16,13 @@ async function run(){
   }
   try{
     const start=new Date(Date.now()-WINDOW_DAYS*24*60*60*1000).toISOString();
+    const startMs=Date.parse(start);
     const counts=new Map(Array.from({length:80},(_,i)=>[i+1,0]));
-    let offset=0,totalDraws=0;
+    let offset=0,totalDraws=0,reachedWindowEnd=false;
     for(let page=0;page<20;page++){
       const params=new URLSearchParams({
         "$select":"draw_date,winning_numbers",
-        "$where":`draw_date >= '${start}'`,
-        "$order":"draw_date DESC",
+        "$order":"draw_date DESC,draw_number DESC",
         "$limit":String(PAGE_SIZE),
         "$offset":String(offset)
       });
@@ -31,13 +31,16 @@ async function run(){
       const rows=await response.json();
       if(!Array.isArray(rows))throw new Error("Unexpected Quick Draw dataset response");
       for(const row of rows){
+        const drawTime=Date.parse(row.draw_date??"");
+        if(!Number.isFinite(drawTime))continue;
+        if(drawTime<startMs){reachedWindowEnd=true;break;}
         const values=String(row.winning_numbers??"").match(/\d{1,2}/g)??[];
         const drawn=new Set(values.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=80));
         if(!drawn.size)continue;
         totalDraws++;
         for(const n of drawn)counts.set(n,(counts.get(n)??0)+1);
       }
-      if(rows.length<PAGE_SIZE)break;
+      if(reachedWindowEnd||rows.length<PAGE_SIZE)break;
       offset+=rows.length;
     }
     if(totalDraws<100)throw new Error("Too few Quick Draw records returned to calculate a reliable frequency ranking");
