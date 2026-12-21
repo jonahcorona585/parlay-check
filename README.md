@@ -31,7 +31,7 @@ This repository is the project source. It is not live or autonomously operating 
 
 ## Prediction and pricing methodology
 
-The free-tier engine currently uses full-game two-way player props from DraftKings, FanDuel, BetMGM, BetRivers, Bovada, and Pinnacle only. It requires both Over and Under prices, a fresh market timestamp, at least two approved books on the same player/market/line, and a usable market-implied probability. Candidates are ranked by estimated expected value, then probability; the model does not pretend a negative-edge market is positive. It rejects extreme quoted prices and does not treat DFS pick'em prices or exchange contracts as sportsbook odds.
+The free-tier engine currently uses full-game two-way player props from DraftKings, FanDuel, BetMGM, BetRivers, Bovada, and Pinnacle only. It requires both Over and Under prices, a fresh market timestamp, one or more approved books on the same player/market/line, and a usable market-implied probability. Candidates are ranked by estimated expected value, then probability; the model does not pretend a negative-edge market is positive. It rejects extreme quoted prices and does not treat DFS pick'em prices or exchange contracts as sportsbook odds.
 
 The initial probability is a de-vigged multi-book consensus. After a tracked leg settles from an official free box score, the engine updates a probability-bucket calibration record and shrinks future estimates toward that observed history. This is a small-sample calibration mechanism, not proof of predictive advantage. The app does not currently incorporate a complete injury feed or paid player trend/history endpoint; it must not imply that it has done so.
 
