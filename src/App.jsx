@@ -119,6 +119,7 @@ export default function App(){
  const liveOpen=live.filter(b=>b.status==="open").length;
  const model=ledger?.model?.version??"Awaiting model run";
  const lastRun=ledger?.runs?.at(-1);
+ const sportsFeedWarnings=Object.entries(lastRun?.sports??{}).filter(([,v])=>v.error).map(([k,v])=>`${k.replace("_"," ").toUpperCase()}: ${v.error}`);
  const quickNumbers=quickDraw?.leaders??[];
  const todayKey=new Date().toLocaleDateString();
  const featuredPool=(ledger?.bets??[]).filter(b=>b.status==="open"&&b.commenceTime&&new Date(b.commenceTime)>new Date()&&new Date(b.commenceTime).toLocaleDateString()===todayKey).flatMap(b=>(b.availableLegs??b.legs??[]).map(leg=>({...leg,awayTeam:b.awayTeam,homeTeam:b.homeTeam,commenceTime:b.commenceTime,sportKey:b.sportKey,sportLabel:b.sportKey==="football_nfl"?"NFL":"NBA"}))).filter(l=>Number(l.probability)>=minProbability/100&&Number(l.expectedValue)>0&&Number.isFinite(Number(l.price))&&Number(l.price)!==0);
@@ -142,7 +143,8 @@ export default function App(){
   <section className="quick-panel">
    <div className="panel-title"><div><div className="eyebrow">NEW YORK QUICK DRAW</div><h2>Most frequent numbers</h2><p>Trailing {quickDraw?.windowDays??365}-day historical frequency · source re-queried every 30 minutes</p></div><span className="updated">{quickDraw?.latestDrawDate?"LATEST DRAW "+new Date(quickDraw.latestDrawDate).toLocaleString():quickDraw?.updatedAt?"CALCULATED "+new Date(quickDraw.updatedAt).toLocaleString():"AWAITING DATA"}</span></div>
    <div className="quick-grid">{quickNumbers.length?quickNumbers.slice(0,4).map((n,i)=><div className="quick-ball" key={n.number}><small>TOP {i+1}</small><strong>{String(n.number).padStart(2,"0")}</strong><span>{n.frequencyPercent}% of draws</span></div>):<div className="muted">Waiting for the first New York State data refresh.</div>}</div>
-   <p className="note">{(quickDraw?.totalDraws??0).toLocaleString()} draws analyzed · calculation {quickDraw?.updatedAt?new Date(quickDraw.updatedAt).toLocaleString():"not yet refreshed"}. Historical frequency is descriptive only and does not improve the odds of a future random draw. {quickDraw?.lastError&&<span> Latest source check warning: {quickDraw.lastError}. </span>} <a href="https://data.ny.gov/Government-Finance/Lottery-Quick-Draw-Winning-Numbers-Beginning-2013/7sqk-ycpk" target="_blank" rel="noreferrer">Source: NY Open Data</a>.</p>
+   <div className="quick-recent"><div className="eyebrow">LATEST PUBLISHED DRAWS</div>{quickDraw?.latestDraws?.length?quickDraw.latestDraws.slice(0,4).map(draw=><div className="quick-draw-row" key={draw.drawNumber}><div><b>Draw #{draw.drawNumber}</b><small>{draw.drawDate?new Date(draw.drawDate).toLocaleDateString():"Date pending"} {draw.drawTime??""}</small></div><div className="draw-balls">{draw.winningNumbers?.map((n,i)=><span key={i}>{String(n).padStart(2,"0")}</span>)}</div></div>):<p className="muted">The state dataset has not published recent draw rows yet. Check the official results page for the newest draw.</p>}</div>
+   <p className="note">{(quickDraw?.totalDraws??0).toLocaleString()} draws analyzed · calculation {quickDraw?.updatedAt?new Date(quickDraw.updatedAt).toLocaleString():"not yet refreshed"}. Historical frequency is descriptive only and does not improve the odds of a future random draw. {quickDraw?.lastError&&<span> Latest source check warning: {quickDraw.lastError}. </span>} <a href="https://data.ny.gov/Government-Finance/Lottery-Quick-Draw-Winning-Numbers-Beginning-2013/7sqk-ycpk" target="_blank" rel="noreferrer">Source: NY Open Data</a> · <a href="https://nylottery.ny.gov/draw-game/?game=quickdraw" target="_blank" rel="noreferrer">Official live results</a>.</p>
   </section>
   <section className="featured-controls">
    <div><div className="eyebrow">DAILY TOP PARLAYS</div><h2>Choose your featured lineup</h2><p>Each featured selection uses a fixed $10 stake and exactly {legCount} unique players.</p></div>
@@ -179,7 +181,6 @@ export default function App(){
    <div className="section-heading subhead"><div><div className="eyebrow">UPCOMING GAMES</div><h2>{sport} pregame predictions</h2></div><span className="count">{shownPregame.length} shown / {pregame.length} total</span></div>
    {shownPregame.length?<div className="cards">{shownPregame.map(b=><GameCard key={b.id} bet={b} legCount={legCount} stakeAmount={stakeAmount} selectedLegs={selectQualifiedLegs(b)}/>)}</div>:<div className="empty"><b>No qualifying upcoming {sport} picks right now.</b><p>The model waits for fresh prices and enough verified player game history. Lower the filters or wait for the next research cycle.</p></div>}
   </>}
-  <ResearchSchedule events={dfsSnapshot?.research?.sports?.[sportKey]?.events??[]} players={dfsSnapshot?.sports?.[sportKey]??[]} sportLabel={sport}/>
   <section className="section-heading subhead"><div><div className="eyebrow">MODEL PERFORMANCE</div><h2>Accuracy & research health</h2></div></section>
   <section className="metrics performance">
    <Metric label="PLAYER-LEG ACCURACY" value={accuracy===null?"—":pct(accuracy)} detail={decided.length+" graded player forecasts"}/>
