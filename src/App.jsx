@@ -14,7 +14,15 @@ function Forecast({leg,index,live=false}){
    <b>{leg.player}</b>
    <div className="forecast-number">{Number.isFinite(Number(leg.projectedStat))?Number(leg.projectedStat).toFixed(1):"—"} <span>{leg.marketLabel??label(leg.market)}</span></div>
    <small>Last 5: {p.last5??"—"} · Last 10: {p.last10??"—"} · Last 20: {p.last20??"—"} · Sample: {p.sampleSize??"—"} games · {p.confidence??"unrated"} confidence</small>
-   {live&&<small className="live-stat">Live box score: {leg.liveStatValue??"not available"}{p.liveAdjusted?" · Forecast adjusted for game clock":""}</small>}
+   {live&&<div className="live-progress">
+    {leg.liveStatValue!==null&&leg.liveStatValue!==undefined&&Number.isFinite(Number(leg.liveStatValue))?(()=>{
+     const current=Number(leg.liveStatValue),line=Number(leg.point),target=Number.isFinite(line)&&line>0?line:null;
+     const progress=target===null?0:Math.max(0,Math.min(100,current/target*100));
+     return <><div className="live-progress-label"><span>LIVE {label(leg.market)}</span><b>{current} <i>/ {target===null?"—":target}</i></b></div>
+      <div className="live-progress-track" role="progressbar" aria-label={label(leg.market)+" progress toward line"} aria-valuemin="0" aria-valuemax={target??100} aria-valuenow={current}><span style={{width:progress+"%"}}/></div>
+      <div className="live-progress-foot"><span>{target===null?"Current stat":Math.round(current/target*100)+"% of line"}</span><span>{p.liveAdjusted&&Number.isFinite(Number(leg.projectedStat))?"Projected finish "+Number(leg.projectedStat).toFixed(1):"Line "+(target??"unavailable")}</span></div></>;
+    })():<small className="live-stat">Live stat not yet available from the official box score</small>}
+   </div>}
   </div>
   <div className="forecast-side">
    <strong>{pct(leg.probability)}</strong>
