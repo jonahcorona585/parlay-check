@@ -111,10 +111,10 @@ export default function App(){
    <div className="header-right"><span className="live-indicator"></span><b>PAPER TRADING ONLY</b><span className="header-divider">·</span><span>NBA / NFL / LIVE</span></div>
   </header>
   <section className="intro">
-   <div className="eyebrow">AUTONOMOUS PLAYER FORECASTS</div>
-   <h1>Predict the player.<br/><em>Not the betting line.</em></h1>
-   <p>Every pick starts with recent player box scores. The model calculates a specific expected stat total, measures its uncertainty, then compares that forecast with fresh sportsbook prices. It never substitutes a rounded betting line for a player prediction.</p>
-   <div className="intro-tags"><span>FREE DATA SOURCES</span><span>10-MINUTE RESEARCH CYCLE</span><span>OFFICIAL BOX-SCORE GRADING</span></div>
+   <div className="eyebrow">NBA + NFL · LIVE PLAYER RESEARCH</div>
+   <h1>Smarter picks.<br/><em>Less noise.</em></h1>
+   <p>Player projections, model confidence and daily parlays in one clean dashboard.</p>
+   <div className="intro-tags"><span>LIVE + UPCOMING</span><span>FREE DATA</span><span>PAPER TRACKING</span></div>
   </section>
   <section className="quick-panel">
    <div className="panel-title"><div><div className="eyebrow">NEW YORK QUICK DRAW</div><h2>Most frequent numbers</h2><p>Trailing {quickDraw?.windowDays??365}-day historical frequency · refreshed hourly</p></div><span className="updated">{quickDraw?.updatedAt?"UPDATED "+new Date(quickDraw.updatedAt).toLocaleString():"AWAITING DATA"}</span></div>
@@ -162,10 +162,7 @@ export default function App(){
    <Metric label="NO-PICK GAMES" value={String(all.filter(b=>b.status==="no_bet").length)} detail="Insufficient verified data or price"/>
    <Metric label="MODEL VERSION" value={model} detail="Recent box-score forecast"/>
   </section>
-  <section className="research-method">
-   <div><div className="eyebrow">HOW THE NUMBER IS MADE</div><h3>Player history first. Market second.</h3></div>
-   <p>Each forecast combines recency-weighted last-5, last-10 and last-20 official game logs. When available, the model adjusts for recent playing-time changes and prior games against the opponent. The model then estimates uncertainty from the player's historical distribution. Sportsbook quotes are used only to evaluate price and expected value—not to create the projected stat total. Picks without enough historical data are skipped.</p>
-  </section>
+
   <footer><span>Last dashboard refresh: {lastRefresh?new Date(lastRefresh).toLocaleTimeString():"—"}</span><span>Last engine run: {lastRun?.at?time(lastRun.at):"—"}</span><span>Automated paper research · No real-money wagers</span></footer>
  </main>;
 }
