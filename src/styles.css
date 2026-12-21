@@ -26,3 +26,5 @@
 @media(max-width:650px){.quickdraw-panel{padding:16px}.quickdraw-heading{display:block}.quickdraw-updated{text-align:left;margin-top:10px}.quickdraw-numbers{gap:6px}.quickdraw-number{padding:10px 4px}.quickdraw-number strong{font-size:24px}.live-score small{margin-left:0;width:100%}}
 
 .sport-tabs{display:flex;gap:8px;margin:0 0 22px;border-bottom:1px solid #253746;padding-bottom:12px}.sport-tab{border:1px solid #2b3d4d;background:transparent;color:#91a4b6;border-radius:9px;padding:12px 20px;font:700 11px 'DM Mono',monospace;letter-spacing:.09em;cursor:pointer}.sport-tab span{opacity:.7;font-weight:500}.sport-tab.active{border-color:#69d2ca;background:#163238;color:#e9eef7;box-shadow:inset 0 -2px #69d2ca}.sport-tab:focus-visible{outline:2px solid #69d2ca;outline-offset:3px}
+
+.latest-live-update{margin:14px 0;padding:13px;border:1px solid #31515b;border-radius:10px;background:#10242c}.latest-live-update>.eyebrow{margin-bottom:8px}
