@@ -25,7 +25,7 @@ try {
     if (!styles.includes("#39e75f")) fail("Bright-green live card styling is missing from the production CSS.");
   }
 
-  const [ledger, dfs, quick, props, engine] = await Promise.all([
+  const [ledger, dfs, quick, props, playerLogs, engine] = await Promise.all([
     readJson("dist/data/ledger.json"),
     readJson("dist/data/dfs-projections.json"),
     readJson("dist/data/quickdraw.json"),
