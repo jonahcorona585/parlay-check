@@ -63,9 +63,9 @@ function FeaturedParlay({legs,title,subtitle,tag,legCount}) {
   <p className="featured-disclaimer">Ranked by model probability, then estimated value. Combined hit probability assumes independent legs; actual outcomes, market prices and correlation can differ. Research estimate only—not a guaranteed result.</p>
  </section>;
 }
-function GameCard({bet,live=false,legCount=5,stakeAmount=5}){
+function GameCard({bet,live=false,legCount=5,stakeAmount=5,selectedLegs=null}){
  const pool=live?(bet.latestLiveUpdate?.availableLegs??bet.availableLegs??bet.legs??[]):(bet.availableLegs??bet.legs??[]);
- const legs=pool.slice(0,legCount);
+ const legs=selectedLegs??pool.slice(0,legCount);
  const displayOdds=legs.length?parlaySummary(legs,stakeAmount):(bet.odds??{});
  return <article className={"game-card"+(live?" is-live":"")}>
   <div className="game-head">
@@ -88,10 +88,10 @@ function GameCard({bet,live=false,legCount=5,stakeAmount=5}){
  </article>;
 }
 export default function App(){
- const [ledger,setLedger]=useState(null),[quickDraw,setQuickDraw]=useState(null),[error,setError]=useState(""),[loading,setLoading]=useState(true),[sport,setSport]=useState("NFL"),[minProbability,setMinProbability]=useState(50),[minPayout,setMinPayout]=useState(0),[legCount,setLegCount]=useState(10),[stakeAmount,setStakeAmount]=useState(5),[lastRefresh,setLastRefresh]=useState(null),[featuredMode,setFeaturedMode]=useState("separate"),[page,setPage]=useState("dashboard");
- const load=async(show=true)=>{if(show)setLoading(true);try{const r=await fetch("./data/ledger.json?ts="+Date.now());if(!r.ok)throw new Error("Research ledger is not published yet");const d=await r.json();setLedger(d);setError("");setLastRefresh(new Date().toISOString());}catch(e){setError(e.message);}finally{setLoading(false);}};
- const loadQuick=async()=>{try{const r=await fetch("./data/quickdraw.json?ts="+Date.now());if(r.ok)setQuickDraw(await r.json());}catch{}};
- useEffect(()=>{load();loadQuick();const a=setInterval(()=>load(false),60000),b=setInterval(loadQuick,3600000);return()=>{clearInterval(a);clearInterval(b);};},[]);
+ const [ledger,setLedger]=useState(null),[quickDraw,setQuickDraw]=useState(null),[error,setError]=useState(""),[loading,setLoading]=useState(true),[sport,setSport]=useState("NFL"),[minProbability,setMinProbability]=useState(50),[minPayout,setMinPayout]=useState(0),[legCount,setLegCount]=useState(10),[stakeAmount,setStakeAmount]=useState(5),[lastRefresh,setLastRefresh]=useState(null),[refreshMessage,setRefreshMessage]=useState(""),[featuredMode,setFeaturedMode]=useState("separate"),[page,setPage]=useState("dashboard");
+ const load=async(show=true)=>{if(show)setLoading(true);try{const [lr,qr]=await Promise.all([fetch("./data/ledger.json?ts="+Date.now(),{cache:"no-store"}),fetch("./data/quickdraw.json?ts="+Date.now(),{cache:"no-store"})]);if(!lr.ok)throw new Error("Research ledger is not published yet");const d=await lr.json();setLedger(d);if(qr.ok)setQuickDraw(await qr.json());setError("");setLastRefresh(new Date().toISOString());setRefreshMessage("Published feeds checked. Latest research data: "+(d.updatedAt?new Date(d.updatedAt).toLocaleString():"timestamp unavailable")+".");}catch(e){setError(e.message);setRefreshMessage("Refresh failed: "+e.message);}finally{setLoading(false);}};
+ const loadQuick=async()=>{try{const r=await fetch("./data/quickdraw.json?ts="+Date.now(),{cache:"no-store"});if(r.ok)setQuickDraw(await r.json());}catch{}};
+ useEffect(()=>{load();const a=setInterval(()=>load(false),60000),b=setInterval(loadQuick,3600000);return()=>{clearInterval(a);clearInterval(b);};},[]);
  const all=[...(ledger?.bets??[]),...(ledger?.liveBets??[])].filter(b=>["open","settled","no_bet"].includes(b.status));
  const settled=all.filter(b=>b.status==="settled"),open=all.filter(b=>b.status==="open");
  const wins=settled.filter(b=>b.result==="won").length,losses=settled.filter(b=>b.result==="lost").length;
@@ -102,7 +102,8 @@ export default function App(){
  const sportKey=sport==="NFL"?"football_nfl":"basketball_nba";
  const pregame=useMemo(()=>[...(ledger?.bets??[])].filter(b=>b.sportKey===sportKey&&["open","settled","no_bet"].includes(b.status)).sort((a,b)=>new Date(a.commenceTime)-new Date(b.commenceTime)),[ledger,sportKey]);
  const live=useMemo(()=>[...(ledger?.liveBets??[])].filter(b=>b.sportKey===sportKey&&["open","settled","no_bet"].includes(b.status)).sort((a,b)=>new Date(b.liveSnapshotAt??b.createdAt)-new Date(a.liveSnapshotAt??a.createdAt)),[ledger,sportKey]);
- const qualifies=b=>{if(b.status==="no_bet")return true;const pool=b.latestLiveUpdate?.availableLegs??b.availableLegs??b.legs??[];const selected=pool.slice(0,legCount);if(selected.length!==legCount)return false;const summary=parlaySummary(selected,stakeAmount);return selected.every(l=>(l.probability??0)>=minProbability/100)&&(summary.potentialPayout??0)>=minPayout;};
+ const selectQualifiedLegs=b=>{const pool=b.latestLiveUpdate?.availableLegs??b.availableLegs??b.legs??[];const eligible=pool.filter(l=>Number.isFinite(Number(l.probability))&&Number(l.probability)>=minProbability/100&&Number.isFinite(Number(l.price))&&Number(l.price)!==0).sort((a,b)=>Number(b.probability)-Number(a.probability)||Number(b.expectedValue??-Infinity)-Number(a.expectedValue??-Infinity));const selected=eligible.slice(0,legCount);if(selected.length!==legCount)return null;return parlaySummary(selected,stakeAmount).potentialPayout>=minPayout?selected:null;};
+ const qualifies=b=>b.status==="no_bet"||selectQualifiedLegs(b)!==null;
  const shownPregame=pregame.filter(qualifies),shownLive=live.filter(qualifies);
  const liveOpen=live.filter(b=>b.status==="open").length;
  const model=ledger?.model?.version??"Awaiting model run";
@@ -133,23 +134,24 @@ export default function App(){
    <p className="note">{(quickDraw?.totalDraws??0).toLocaleString()} draws analyzed. Historical frequency is descriptive only and does not improve the odds of a future random draw. <a href="https://data.ny.gov/Government-Finance/Lottery-Quick-Draw-Winning-Numbers-Beginning-2013/7sqk-ycpk" target="_blank" rel="noreferrer">Source: NY Open Data</a>.</p>
   </section>
   <section className="featured-controls">
-   <div><div className="eyebrow">DAILY TOP PARLAYS</div><h2>Choose your featured lineup</h2><p>Each featured selection uses a fixed $10 stake and exactly 10 unique players.</p></div>
+   <div><div className="eyebrow">DAILY TOP PARLAYS</div><h2>Choose your featured lineup</h2><p>Each featured selection uses a fixed $10 stake and exactly {legCount} unique players.</p></div>
    <div className="featured-mode" role="group" aria-label="Featured parlay format">
     <button className={featuredMode==="separate"?"active":""} onClick={()=>setFeaturedMode("separate")}>Separate NBA + NFL</button>
     <button className={featuredMode==="combined"?"active":""} onClick={()=>setFeaturedMode("combined")}>Combined NBA + NFL</button>
    </div>
   </section>
   {featuredMode==="separate"?<div className="featured-stack">
-   <FeaturedParlay legs={featuredNba} legCount={legCount} title="Today’s top NBA Parlay" subtitle="NBA only" tag="NBA · TOP {legCount}-LEG DAILY PICK"/>
-   <FeaturedParlay legs={featuredNfl} legCount={legCount} title="Today’s top NFL Parlay" subtitle="NFL only" tag="NFL · TOP {legCount}-LEG DAILY PICK"/>
-  </div>:<FeaturedParlay legs={featuredCombined} legCount={legCount} title="Today’s top Combined Parlay" subtitle="NBA + NFL" tag="NBA + NFL · TOP {legCount}-LEG DAILY PICK"/>}
+   <FeaturedParlay legs={featuredNba} legCount={legCount} title="Today’s top NBA Parlay" subtitle="NBA only" tag={`NBA · TOP ${legCount}-LEG DAILY PICK`}/>
+   <FeaturedParlay legs={featuredNfl} legCount={legCount} title="Today’s top NFL Parlay" subtitle="NFL only" tag={`NFL · TOP ${legCount}-LEG DAILY PICK`}/>
+  </div>:<FeaturedParlay legs={featuredCombined} legCount={legCount} title="Today’s top Combined Parlay" subtitle="NBA + NFL" tag={`NBA + NFL · TOP ${legCount}-LEG DAILY PICK`}/>}
   <section className="metrics">
    <Metric label="PAPER BANKROLL" value={money((ledger?.bankrollStart??100)+profit)} detail={"Starting balance "+money(ledger?.bankrollStart??100)}/>
    <Metric label="TOTAL WAGERED" value={money(wagered)} detail={open.length+" open · "+settled.length+" settled"}/>
    <Metric label="PARLAY RECORD" value={wins+"–"+losses} detail={settled.length?pct(wins/settled.length)+" win rate":"No settled results yet"}/>
    <Metric label="NET PROFIT" value={(profit>=0?"+":"")+money(profit)} detail={settled.length?"ROI "+pct(profit/(wagered||1)):"ROI unavailable"}/>
   </section>
-  <section className="section-heading"><div><div className="eyebrow">PICK BOARD</div><h2>Player stat predictions</h2></div><button className="refresh" onClick={()=>load()}>↻ Refresh data</button></section>
+  <section className="section-heading"><div><div className="eyebrow">PICK BOARD</div><h2>Player stat predictions</h2></div><button className="refresh" onClick={()=>load()} disabled={loading}>↻ {loading?"Checking feeds…":"Refresh published data"}</button></section>
+  {refreshMessage&&<p className="refresh-status" role="status">{refreshMessage} This checks published snapshots; the research engine runs separately every 10 minutes.</p>}
   <nav className="sport-tabs" aria-label="Sports"><button className={sport==="NFL"?"selected":""} onClick={()=>setSport("NFL")}>NFL <span>PARLAYS</span></button><button className={sport==="NBA"?"selected":""} onClick={()=>setSport("NBA")}>NBA <span>PARLAYS</span></button></nav>
   <section className="filters">
    <div className="filter-title"><b>Pick filters</b><small>Adjust which model picks are displayed</small></div>
@@ -174,7 +176,7 @@ export default function App(){
    <Metric label="MODEL VERSION" value={model} detail="Recent box-score forecast"/>
   </section>
 
-  <footer><span>Last dashboard refresh: {lastRefresh?new Date(lastRefresh).toLocaleTimeString():"—"}</span><span>Last engine run: {lastRun?.at?time(lastRun.at):"—"}</span><span>Automated paper research · No real-money wagers</span></footer>
+  <footer><span>Last checked: {lastRefresh?new Date(lastRefresh).toLocaleTimeString():"—"}</span><span>Research data updated: {ledger?.updatedAt?time(ledger.updatedAt):"—"}</span><span>Last engine run: {lastRun?.at?time(lastRun.at):"—"}</span><span>Automated paper research · No real-money wagers</span></footer>
   </>:<ShowdownOptimizer/>}
  </main>;
 }
