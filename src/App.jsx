@@ -65,18 +65,31 @@ function parlaySummary(legs,stake=5){
 function MarketConsensusParlay({propsData,sportKey,legCount,stakeAmount}){
  const source=propsData?.sports?.[sportKey];
  const feedAge=Date.now()-Date.parse(propsData?.generatedAt??"");
- const props=source?.status==="fresh"&&Number.isFinite(feedAge)&&feedAge>=0&&feedAge<=15*60*1000?(source.props??[]):[];
+ const fresh=source?.status==="fresh"&&Number.isFinite(feedAge)&&feedAge>=0&&feedAge<=15*60*1000;
+ const props=fresh?(source.props??[]):[];
  const marketPool=props.filter(p=>Date.parse(p.commenceTime??"")>Date.now()&&Number(p.maxAgeSeconds)<=900).map(p=>({...p,displaySide:p.side,displayProbability:p.probability,displayPrice:p.price,displayBookmaker:p.bookmaker,displayProjection:null}));
  const modelPool=marketPool.filter(p=>p.model&&Number(p.model.probability)>=.52&&Number.isFinite(Number(p.model.price))&&Math.abs(Number(p.model.price))<=500&&p.model.bookmaker).map(p=>({...p,displaySide:p.model.side,displayProbability:Number(p.model.probability),displayPrice:Number(p.model.price),displayBookmaker:p.model.bookmaker,displayProjection:Number(p.model.projectedStat)}));
  const uniqueCount=pool=>new Set(pool.map(p=>String(p.player).toLowerCase().replace(/[^a-z0-9]/g,""))).size;
  const usingModel=uniqueCount(modelPool)>=legCount;
  const pool=usingModel?modelPool:marketPool;
- const chosen=[],players=new Set();
- for(const p of [...pool].sort((a,b)=>b.displayProbability-a.displayProbability)){
-  const k=String(p.player).toLowerCase().replace(/[^a-z0-9]/g,"");
-  if(!k||players.has(k))continue;
-  chosen.push(p);players.add(k);
-  if(chosen.length===legCount)break;
+ const choose=items=>{
+  const chosen=[],players=new Set();
+  for(const p of [...items].sort((a,b)=>b.displayProbability-a.displayProbability)){
+   const k=String(p.player).toLowerCase().replace(/[^a-z0-9]/g,"");
+   if(!k||players.has(k))continue;
+   chosen.push(p);players.add(k);
+   if(chosen.length===legCount)break;
+  }
+  return chosen;
+ };
+ const chosen=choose(pool);
+ if(chosen.length!==legCount&&source?.status==="fresh"&&feedAge>15*60*1000){
+  const historical=(source.props??[]).filter(p=>Date.parse(p.commenceTime??"")>Date.now()&&Number(p.maxAgeSeconds)<=900);
+  const historicalMarket=historical.map(p=>({...p,displaySide:p.side,displayProbability:p.probability,displayProjection:null}));
+  const historicalModel=historical.filter(p=>p.model&&Number(p.model.probability)>=.52).map(p=>({...p,displaySide:p.model.side,displayProbability:Number(p.model.probability),displayProjection:Number(p.model.projectedStat)}));
+  const expiredUsingModel=uniqueCount(historicalModel)>=legCount;
+  const expiredChosen=choose(expiredUsingModel?historicalModel:historicalMarket);
+  if(expiredChosen.length===legCount)return <section className="featured-parlay featured-unavailable"><div className="featured-top"><div><div className="eyebrow">EXPIRED SNAPSHOT · {sportKey==="football_nfl"?"NFL":"NBA"}</div><h2>Last {legCount}-leg {expiredUsingModel?"ESPN model":"market"} shortlist</h2><p>Snapshot from {time(propsData.generatedAt)} · historical reference only · sportsbook prices hidden</p></div><div className="featured-stake"><small>STATUS</small><strong>Not live</strong></div></div><div className="featured-legs">{expiredChosen.map((p,i)=><div className="featured-leg" key={p.id}><span className="featured-number">{String(i+1).padStart(2,"0")}</span><div><b>{p.player}</b><small>{label(p.market)} {p.displaySide} vs snapshot line {p.point}{p.model?" · projected "+p.displayProjection+" · L5 "+p.model.last5+" / L10 "+p.model.last10+" / L20 "+p.model.last20:""}</small></div><div className="featured-leg-odds"><b>{pct(p.displayProbability)}</b><small>Historical estimate</small></div></div>)}</div><p className="featured-disclaimer">These are archived projections against the line captured at the timestamp above. Lines and prices may have changed; do not use this as a current bet slip. Verify the live line and odds at the sportsbook. Fresh prices are scheduled at 7 AM, noon and 5 PM Eastern.</p></section>;
  }
  if(chosen.length!==legCount)return <section className="featured-parlay featured-unavailable"><div className="eyebrow">SPORTSBOOK MARKET CONSENSUS</div><h2>Market-based {sportKey==="football_nfl"?"NFL":"NBA"} picks</h2><p>{source?.status==="incomplete"?"The provider marked this feed incomplete; picks are withheld.":feedAge>15*60*1000?"The latest snapshot from "+time(propsData?.generatedAt)+" has expired. Quotes are not presented as current until a fresh refresh completes.":"Waiting for "+legCount+" distinct players with fresh two-sided prices from approved sportsbooks. Current qualified props: "+pool.length+"."}</p></section>;
  const summary=parlaySummary(chosen.map(p=>({price:p.displayPrice,probability:p.displayProbability})),stakeAmount);
