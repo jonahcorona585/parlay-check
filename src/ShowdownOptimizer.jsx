@@ -41,19 +41,25 @@ function bestProjectionLineups(pool,count=3){
  if(players.length<6)return [];
  const candidates=[];
  for(const captain of players){
-  const captainId=playerIdentity(captain);
+  const captainId=playerIdentity(captain),captainCost=playerSalary(captain)*1.5;
+  if(captainCost>SHOWDOWN_SALARY_CAP)continue;
   const flexPool=players.filter(p=>playerIdentity(p)!==captainId).sort((a,b)=>b.projection-a.projection);
-  let flex=flexPool.slice(0,5);
-  if(new Set([captain.team,...flex.map(p=>p.team)]).size<2){
-   const opponent=flexPool.find(p=>p.team!==captain.team);
+  let flex=[],spent=captainCost;
+  // Select the highest-projection FLEX players while enforcing the adjusted cap.
+  for(const player of flexPool){
+   const cost=playerSalary(player);
+   if(flex.length<5&&spent+cost<=SHOWDOWN_SALARY_CAP){flex.push(player);spent+=cost;}
+  }
+  // A Showdown lineup must include players from both teams.
+  if(flex.length===5&&!flex.some(p=>p.team!==captain.team)){
+   const opponent=flexPool.find(p=>p.team!==captain.team&&spent-playerSalary(flex[4])+playerSalary(p)<=SHOWDOWN_SALARY_CAP);
    if(!opponent)continue;
-   flex=[...flex.slice(0,4),opponent];
+   spent=spent-playerSalary(flex[4])+playerSalary(opponent);
+   flex[4]=opponent;
   }
   const identities=[captain,...flex].map(playerIdentity);
   if(flex.length!==5||new Set(identities).size!==6)continue;
-  const salary=playerSalary(captain)*1.5+flex.reduce((sum,p)=>sum+playerSalary(p),0);
-  if(salary>SHOWDOWN_SALARY_CAP)continue;
-  candidates.push({captain,flex,salary,remainingSalary:SHOWDOWN_SALARY_CAP-salary,points:captain.projection*1.5+flex.reduce((sum,p)=>sum+p.projection,0)});
+  candidates.push({captain,flex,salary:spent,remainingSalary:SHOWDOWN_SALARY_CAP-spent,points:captain.projection*1.5+flex.reduce((sum,p)=>sum+p.projection,0)});
  }
  const unique=new Map();
  for(const line of candidates.sort((a,b)=>b.points-a.points)){
