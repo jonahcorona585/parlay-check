@@ -4,27 +4,29 @@ const key=process.env.PARLAY_API_KEY?.trim();
 if(!key) throw new Error("Missing PARLAY_API_KEY");
 const books=new Set(["draftkings","fanduel","betmgm","betrivers","bovada"]);
 const sports=[
- {key:"basketball_nba",label:"NBA",api:"basketball_nba",markets:["player_points","player_rebounds","player_assists","player_threes","player_steals","player_blocks","player_turnovers","player_pra"]},
- {key:"football_nfl",label:"NFL",api:"americanfootball_nfl",markets:["player_pass_yds","player_pass_tds","player_pass_completions","player_rush_yds","player_rec_yds","player_receptions","player_anytime_td","player_interceptions","player_longest_rec"]}
+ {key:"basketball_nba",label:"NBA",api:"basketball_nba",plans:[{bookmakers:[...books],markets:["player_points","player_rebounds","player_assists","player_threes","player_steals","player_blocks","player_turnovers","player_pra"]}]},
+ {key:"football_nfl",label:"NFL",api:"americanfootball_nfl",plans:[{bookmakers:["draftkings"],markets:["player_pass_yds","player_pass_tds","player_pass_completions","player_rush_yds","player_rec_yds","player_receptions","player_anytime_td","player_interceptions","player_longest_rec"]},{bookmakers:["fanduel"],markets:["player_pass_yds","player_pass_tds","player_pass_completions","player_rush_yds","player_rec_yds","player_receptions","player_anytime_td","player_interceptions","player_longest_rec"]}]}
 ];
 const now=new Date().toISOString();
 const sportsOut={};
 for(const sport of sports){
- let rows=[],offset=0,truncated=false;
- for(let page=0;page<4;page++){
-  const params=new URLSearchParams({markets:sport.markets.join(","),bookmakers:[...books].join(","),maxAgeSec:"900",limit:"10000",offset:String(offset)});
+ let rows=[],truncated=false,hasMore=false;
+ const diagnostics=[];
+ for(const plan of sport.plans){
+  const params=new URLSearchParams({markets:plan.markets.join(","),bookmakers:plan.bookmakers.join(","),maxAgeSec:"900",limit:"10000",offset:"0"});
   const response=await fetch("https://parlay-api.com/v1/sports/"+sport.api+"/props?"+params,{headers:{"X-API-Key":key,Accept:"application/json"},signal:AbortSignal.timeout(30000)});
   const body=await response.json().catch(()=>null);
   if(!response.ok)throw new Error(sport.label+" ParlayAPI HTTP "+response.status+": "+String(body?.message??body?.error??"request failed").slice(0,180));
   const pageRows=Array.isArray(body)?body:Array.isArray(body?.data)?body.data:Array.isArray(body?.props)?body.props:Array.isArray(body?.results)?body.results:[];
   rows.push(...pageRows);
-  const hasMore=response.headers.get("x-result-has-more")==="true";
-  truncated=truncated||response.headers.get("x-result-truncated")==="true"||response.headers.get("x-result-degraded")==="true";
-  if(!hasMore)break;
-  const next=Number(response.headers.get("x-next-offset"));
-  if(!Number.isFinite(next)||next<=offset){truncated=true;break;}
-  offset=next;
-  if(page===3)truncated=true;
+  const pageHasMore=response.headers.get("x-result-has-more")==="true";
+  const pageTruncated=response.headers.get("x-result-truncated")==="true";
+  const degraded=response.headers.get("x-result-degraded")??"";
+  const pageIncomplete=pageTruncated||pageHasMore||Boolean(degraded&&degraded!=="false");
+  truncated=truncated||pageIncomplete;
+  hasMore=hasMore||pageHasMore;
+  diagnostics.push({bookmakers:plan.bookmakers,markets:plan.markets,rows:pageRows.length,hasMore:pageHasMore,truncated:pageTruncated,degraded:degraded||null,hint:response.headers.get("x-result-truncated-hint")??null});
+  console.log(sport.label+" ParlayAPI query "+plan.bookmakers.join(",")+" rows="+pageRows.length+" hasMore="+pageHasMore+" truncated="+pageTruncated+" degraded="+(degraded||"none")+" hint="+(response.headers.get("x-result-truncated-hint")??"none"));
  }
  const grouped=new Map();
  for(const row of rows){
@@ -56,7 +58,7 @@ for(const sport of sports){
   })[0];
   props.push({id:[g.eventId,g.player,g.market,g.line].join(":"),sportKey:sport.key,sportLabel:sport.label,eventId:g.eventId,player:g.player,market:g.market,point:g.line,side,price:best[priceKey],bookmaker:best.book,probability:Number(probability.toFixed(4)),bookCount:g.quotes.length,books:g.quotes.map(q=>q.book),maxAgeSeconds:Math.max(...g.quotes.map(q=>q.ageSeconds)),commenceTime:g.commenceTime,homeTeam:g.homeTeam,awayTeam:g.awayTeam,lastUpdate:g.lastUpdate,probabilitySource:"average no-vig sportsbook consensus; not an independent player projection"});
  }
- sportsOut[sport.key]={status:truncated?"incomplete":"fresh",rowsReceived:rows.length,qualifiedProps:props.length,truncated,props:props.sort((a,b)=>b.probability-a.probability)};
+ sportsOut[sport.key]={status:truncated?"incomplete":"fresh",rowsReceived:rows.length,qualifiedProps:props.length,truncated,hasMore,queryDiagnostics:diagnostics,props:props.sort((a,b)=>b.probability-a.probability)};
 }
 await fs.mkdir("public/data",{recursive:true});
 await fs.writeFile("public/data/player-props.json",JSON.stringify({provider:"ParlayAPI",generatedAt:now,maxAgeSeconds:900,books:[...books],sports:sportsOut},null,2)+"\n");
