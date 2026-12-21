@@ -50,6 +50,57 @@ try {
   for (const sport of ["basketball_nba", "football_nfl"]) {
     if (!(dfs.sports[sport]??[]).some(row => row.sampleSize >= 6 && row.method === "ESPN recent game logs with DraftKings fantasy scoring")) fail("No valid history-based DraftKings fantasy projections are published for " + sport + ".");
   }
+  const normalizePlayer = value => String(value??"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g,"");
+  const estimatedSalary = (player,sport) => {
+    const position=String(player.position??"").toUpperCase(),projection=Number(player.projection);
+    const l5=Number(player.last5),l10=Number(player.last10),l20=Number(player.last20);
+    const blended=[l5,l10,l20].every(Number.isFinite)?.65*projection+.25*l10+.10*l20:projection;
+    let base,rate;
+    if(sport==="NBA"){base=2500;rate=position==="C"?172:position==="G"?166:164;}
+    else if(position==="QB"){base=4000;rate=142;}
+    else if(position==="RB"){base=2800;rate=190;}
+    else if(position==="WR"){base=2800;rate=178;}
+    else if(position==="TE"){base=2500;rate=172;}
+    else{base=2500;rate=145;}
+    return Math.max(sport==="NBA"?3000:2500,Math.min(sport==="NBA"?12000:10000,Math.round((base+rate*blended)/100)*100));
+  };
+  const hasCaptainLineup = sportKey => {
+    const sport=sportKey==="basketball_nba"?"NBA":"NFL";
+    const projections=new Map((dfs.sports?.[sportKey]??[]).map(row=>[normalizePlayer(row.name),row]));
+    const events=(dfs.research?.sports?.[sportKey]?.events??[]).filter(event=>Date.parse(event.commence_time)>Date.now()&&Date.parse(event.commence_time)<=Date.now()+72*60*60*1000);
+    for(const event of events){
+      const teams=new Set([normalizePlayer(event.home_team),normalizePlayer(event.away_team)]);
+      const pool=(dfs.research?.sports?.[sportKey]?.rosters??[]).filter(row=>teams.has(normalizePlayer(row.team))).map(row=>{
+        const model=projections.get(normalizePlayer(row.name??row.player_name));
+        return model?{...model,name:row.name??row.player_name,team:row.team,position:row.position,salary:estimatedSalary({...model,position:row.position},sport)}:null;
+      }).filter(Boolean);
+      const ranked=pool.sort((a,b)=>Number(b.projection)-Number(a.projection));
+      const candidates=new Map(ranked.slice(0,24).map(player=>[normalizePlayer(player.name),player]));
+      for(const player of [...ranked].sort((a,b)=>a.salary-b.salary).slice(0,6))candidates.set(normalizePlayer(player.name),player);
+      const players=[...candidates.values()];
+      for(const captain of players){
+        const flex=players.filter(player=>normalizePlayer(player.name)!==normalizePlayer(captain.name)).sort((a,b)=>Number(b.projection)-Number(a.projection));
+        const chosen=[];
+        const search=(start,spent,opponent)=>{
+          if(chosen.length===5)return opponent&&spent<=50000;
+          const needed=5-chosen.length;
+          for(let index=start;index<=flex.length-needed;index++){
+            const player=flex[index],next=spent+player.salary;
+            if(next>50000)continue;
+            chosen.push(player);
+            if(search(index+1,next,opponent||normalizePlayer(player.team)!==normalizePlayer(captain.team)))return true;
+            chosen.pop();
+          }
+          return false;
+        };
+        if(search(0,captain.salary*1.5,false))return true;
+      }
+    }
+    return false;
+  };
+  for (const sport of ["basketball_nba", "football_nfl"]) {
+    if (!hasCaptainLineup(sport)) fail("Captain Mode cannot build a valid six-player " + sport + " lineup under the estimated $50,000 salary cap.");
+  }
   for (const sport of ["basketball_nba", "football_nfl"]) {
     if (!Array.isArray(dfs.research?.sports?.[sport]?.events) || dfs.research.sports[sport].events.length === 0) {
       fail("Automatic Showdown game discovery has no published " + sport + " schedule.");
