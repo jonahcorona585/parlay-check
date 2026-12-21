@@ -166,6 +166,17 @@ async function main(){
    current.score=Math.max(current.score,Number(prop.probability)||0);
    playerScores.set(key,current);
   }
+  // If odds feeds are absent or empty, select athletes from upcoming ESPN rosters and cached fantasy-point history instead.
+  const upcomingTeams=new Set((dfs.research?.sports?.[sportKey]?.events??[]).filter(event=>{
+   const start=Date.parse(event.commence_time);return Number.isFinite(start)&&start>Date.now()&&start<=Date.now()+72*60*60*1000;
+  }).flatMap(event=>[norm(event.home_team),norm(event.away_team)]));
+  const historyProjection=new Map((dfs.sports?.[sportKey]??[]).map(row=>[norm(row.name),Number(row.projection)||0]));
+  for(const roster of rosters.filter(p=>p.espn_athlete_id&&(!upcomingTeams.size||upcomingTeams.has(norm(p.team))))){
+   const key=String(roster.espn_athlete_id);
+   const saved=cache.players?.[sportKey]?.[key];
+   const historyScore=historyProjection.get(norm(roster.name))??(saved?.games?.length??0)*0.01;
+   if(!playerScores.has(key))playerScores.set(key,{roster,score:historyScore});
+  }
   const selected=[...playerScores.values()].sort((a,b)=>b.score-a.score).slice(0,MAX_PLAYERS_PER_SPORT);
   const bucket=cache.players[sportKey]??(cache.players[sportKey]={});
   const cfg=sportConfig[sportKey];
