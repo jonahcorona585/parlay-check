@@ -56,7 +56,7 @@ function liveStatForLeg(leg,liveStats){
  const row=rows.find(item=>aliases.includes(normalize(item.stat_type)));
  return row?Number(row.stat_value):null;
 }
-async function playerGames(sportKey,player,cache,key){const cacheKey=sportKey+":"+normalize(player),cached=cache[cacheKey];if(cached&&Date.now()-Date.parse(cached.fetchedAt)<8*60*60*1000)return cached.games??[];const path="/sports/"+sportKey+"/players/"+encodeURIComponent(player)+"/games?limit=20";try{const {data}=await api(path,key);const games=Array.isArray(data.games)?data.games.filter(g=>g.status==="final"&&g.stats&&typeof g.stats==="object"):[];cache[cacheKey]={fetchedAt:now(),playerName:data.player_name??player,games};return games;}catch(error){cache[cacheKey]={fetchedAt:new Date(Date.now()-7*60*60*1000).toISOString(),games:[],error:error.message};return [];}}
+async function playerGames(sportKey,player,cache,key){const cacheKey=sportKey+":"+normalize(player),cached=cache[cacheKey];if(cached&&Date.now()-Date.parse(cached.fetchedAt)<8*60*60*1000){cached.playerName??=player;return cached.games??[];}const path="/sports/"+sportKey+"/players/"+encodeURIComponent(player)+"/games?limit=20";try{const {data}=await api(path,key);const games=Array.isArray(data.games)?data.games.filter(g=>g.status==="final"&&g.stats&&typeof g.stats==="object"):[];cache[cacheKey]={fetchedAt:now(),playerName:data.player_name??player,games};return games;}catch(error){cache[cacheKey]={fetchedAt:new Date(Date.now()-7*60*60*1000).toISOString(),games:[],error:error.message};return [];}}
 async function projectCandidate(candidate,sportKey,homeTeam,awayTeam,cache,key){
  const games=await playerGames(sportKey,candidate.player,cache,key);
  const rows=games.map(g=>({game:g,value:statFromGame(g,candidate.market)})).filter(x=>Number.isFinite(x.value));
@@ -135,6 +135,8 @@ async function fetchDfsResearch(key,cache){
   const marketEvents=marketResult.status==="fulfilled"?normalizeOddsRows(marketResult.value.data):[];
   const rosterPayload=rosterResult.status==="fulfilled"?rosterResult.value.data:[];
   const rosters=Array.isArray(rosterPayload)?rosterPayload:(Array.isArray(rosterPayload?.players)?rosterPayload.players:[]);
+  for(const player of rosters){const entry=cache[sportKey+":"+normalize(player.name)];if(entry)entry.playerName??=player.name;}
+  for(const game of games)for(const team of game.teams??[])for(const player of team.players??[]){const entry=cache[sportKey+":"+normalize(player.player_name)];if(entry)entry.playerName??=player.player_name;}
   const seen=new Set(),eligible=[];
   const addPlayer=name=>{const playerName=String(name??"").trim(),keyName=normalize(playerName);if(playerName&&keyName&&!seen.has(keyName)){seen.add(keyName);eligible.push(playerName);}};
   for(const game of games)for(const team of game.teams??[])for(const player of team.players??[]){
