@@ -63,7 +63,10 @@ function bestProjectionLineups(pool,count=3){
   const existing=uniquePlayers.get(identity);
   if(!existing||Number(player.projection)>Number(existing.projection))uniquePlayers.set(identity,player);
  }
- const players=[...uniquePlayers.values()];
+ const ranked=[...uniquePlayers.values()].sort((a,b)=>Number(b.projection)-Number(a.projection));
+ const candidateSet=new Map(ranked.slice(0,24).map(player=>[playerIdentity(player),player]));
+ for(const player of [...ranked].sort((a,b)=>playerSalary(a)-playerSalary(b)).slice(0,6))candidateSet.set(playerIdentity(player),player);
+ const players=[...candidateSet.values()];
  if(players.length<6)return [];
  const results=[];
  for(const captain of players){
