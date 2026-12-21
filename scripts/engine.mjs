@@ -4,8 +4,8 @@ const API="https://api.prop-line.com/v1";
 const STAKE=5;
 const MAX_AGE_SECONDS=15*60;
 const SPORT_CONFIG={
-  basketball_nba:{label:"NBA",markets:["player_points","player_rebounds","player_assists","player_threes","player_steals","player_blocks","player_turnovers","player_points_rebounds_assists"]},
-  football_nfl:{label:"NFL",markets:["player_pass_yds","player_pass_tds","player_pass_completions","player_rush_yds","player_rush_tds","player_reception_yds","player_receptions","player_reception_tds","player_pass_interceptions","player_sacks","player_kicking_points"]}
+  basketball_nba:{label:"NBA",markets:["player_points","player_rebounds","player_assists","player_threes","player_steals","player_blocks","player_turnovers","player_points_rebounds_assists","player_blocks_steals"]},
+  football_nfl:{label:"NFL",markets:["player_pass_yds","player_pass_tds","player_pass_completions","player_rush_yds","player_rush_tds","player_reception_yds","player_receptions","player_reception_tds","player_pass_interceptions","player_pass_attempts","player_longest_completion","player_rush_attempts","player_rush_longest","player_reception_longest","player_pass_rush_yds","player_rush_reception_yds","player_sacks","player_field_goals_made","player_extra_points_made","player_fumbles_lost","player_kicking_points"]}
 };
 const ALLOWED_BOOKS=new Set(["draftkings","fanduel","betmgm","betrivers","bovada","pinnacle"]);
 const STAT_ALIASES={
@@ -119,10 +119,19 @@ function calcParlay(legs){
   return {decimalOdds:dec,americanOdds:dec>=2?Math.round((dec-1)*100):-Math.round(100/(dec-1)),estimatedHitProbability:prob,potentialPayout:Number((STAKE*dec).toFixed(2)),potentialProfit:Number((STAKE*(dec-1)).toFixed(2)),expectedNet:Number((prob*STAKE*dec-STAKE).toFixed(2))};
 }
 function settleLeg(leg,stats){
-  const aliases=STAT_ALIASES[leg.market]??[];
-  const row=stats.find(s=>normalize(s.player_name)===normalize(leg.player)&&aliases.includes(normalize(s.stat_type)));
-  if(!row||!Number.isFinite(Number(row.stat_value)))return null;
-  const value=Number(row.stat_value),line=Number(leg.point);
+  const playerRows=stats.filter(s=>normalize(s.player_name)===normalize(leg.player));
+  let value=null;
+  if(leg.market==="player_blocks_steals"){
+    const blocks=playerRows.find(s=>normalize(s.stat_type)==="blocks");
+    const steals=playerRows.find(s=>normalize(s.stat_type)==="steals");
+    if(blocks&&steals)value=Number(blocks.stat_value)+Number(steals.stat_value);
+  }else{
+    const aliases=STAT_ALIASES[leg.market]??[];
+    const row=playerRows.find(s=>aliases.includes(normalize(s.stat_type)));
+    if(row)value=Number(row.stat_value);
+  }
+  if(!Number.isFinite(value))return null;
+  const line=Number(leg.point);
   return {actual:value,result:value===line?"push":(leg.side==="Over"?value>line:value<line)?"won":"lost"};
 }
 async function run(){
