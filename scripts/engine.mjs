@@ -26,6 +26,8 @@ const STAT_ALIASES={
   player_extra_points_made:["extra_points_made"], player_fumbles_lost:["fumbles_lost"],
   player_kicking_points:["kicking_points"]
 };
+const STAT_LABELS={player_points:"points",player_rebounds:"rebounds",player_assists:"assists",player_threes:"three-pointers made",player_steals:"steals",player_blocks:"blocks",player_turnovers:"turnovers",player_points_rebounds_assists:"points + rebounds + assists",player_pass_yds:"passing yards",player_pass_tds:"passing touchdowns",player_pass_completions:"pass completions",player_rush_yds:"rushing yards",player_rush_tds:"rushing touchdowns",player_reception_yds:"receiving yards",player_receptions:"receptions",player_reception_tds:"receiving touchdowns",player_pass_interceptions:"interceptions",player_pass_attempts:"pass attempts",player_longest_completion:"longest completion (yards)",player_rush_attempts:"rush attempts",player_rush_longest:"longest rush (yards)",player_reception_longest:"longest reception (yards)",player_pass_rush_yds:"passing + rushing yards",player_rush_reception_yds:"rushing + receiving yards",player_sacks:"sacks",player_field_goals_made:"field goals made",player_extra_points_made:"extra points made",player_fumbles_lost:"fumbles lost",player_kicking_points:"kicking points",player_blocks_steals:"blocks + steals"};
+function projectedStat(market,line){const counts=new Set(["player_points","player_rebounds","player_assists","player_threes","player_steals","player_blocks","player_turnovers","player_pass_tds","player_pass_completions","player_rush_tds","player_receptions","player_reception_tds","player_pass_interceptions","player_pass_attempts","player_rush_attempts","player_sacks","player_field_goals_made","player_extra_points_made","player_fumbles_lost"]);return counts.has(market)?Math.round(line):Number(line.toFixed(1));}
 const now=()=>new Date().toISOString();
 const normalize=s=>String(s??"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const americanToDecimal=p=>p>0?1+p/100:1+100/Math.abs(p);
@@ -98,7 +100,7 @@ function buildCandidates(event,sportKey,adjustments={},mode="pregame"){
     const expectedValue=prob*americanToDecimal(price)-1;
     out.push({
       id:[g.market,normalize(g.player),g.point,side].join(":"),
-      market:g.market,player:g.player,playerId:g.playerId??null,side,point:g.point,price,rawProbability:rawProb,expectedValue,
+      market:g.market,marketLabel:STAT_LABELS[g.market]??g.market.replace(/^player_/,'').replaceAll('_',' '),player:g.player,playerId:g.playerId??null,side,point:g.point,projectedStat:projectedStat(g.market,g.point),price,rawProbability:rawProb,expectedValue,
       bookmaker:best.book,bookTitle:best.bookTitle,probability:prob,
       books:books.size,marketAgeSeconds:Math.round(Math.min(...g.quotes.map(q=>q.age))),
       consensus:liveOnly?"Median no-vig probability from fresh in-play quotes":"Median no-vig probability from available approved-book quotes",
