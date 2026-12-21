@@ -1,7 +1,7 @@
 {
   "version": 1,
   "createdAt": "2026-12-20T00:00:00.000Z",
-  "updatedAt": "2026-12-21T13:09:18.743Z",
+  "updatedAt": "2026-12-21T13:12:07.948Z",
   "bankrollStart": 100,
   "bets": [
     {
@@ -2253,7 +2253,7 @@
       "Probabilities begin with multi-book no-vig market consensus.",
       "Calibration is updated only from fully settled tracked legs."
     ],
-    "updatedAt": "2026-12-21T13:09:18.743Z"
+    "updatedAt": "2026-12-21T13:12:07.948Z"
   },
   "runs": [
     {
@@ -4949,6 +4949,24 @@
     },
     {
       "at": "2026-12-21T13:09:18.010Z",
+      "sports": {
+        "NBA": {
+          "error": "PropLine 429: daily_limit_exceeded"
+        },
+        "NFL": {
+          "error": "PropLine 429: daily_limit_exceeded"
+        }
+      },
+      "errors": [
+        "NBA: PropLine 429: daily_limit_exceeded",
+        "NFL: PropLine 429: daily_limit_exceeded",
+        "Grade basketball_nba:994087: PropLine 429: daily_limit_exceeded",
+        "Grade live:football_nfl:997538: PropLine 429: daily_limit_exceeded",
+        "Grade live:basketball_nba:994087: PropLine 429: daily_limit_exceeded"
+      ]
+    },
+    {
+      "at": "2026-12-21T13:12:07.517Z",
       "sports": {
         "NBA": {
           "error": "PropLine 429: daily_limit_exceeded"
