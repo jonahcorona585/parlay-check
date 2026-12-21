@@ -77,7 +77,7 @@ try {
   }
   for (const sport of ["basketball_nba", "football_nfl"]) {
     const upcoming = (props.sports[sport].props ?? []).filter(prop => prop.model && Date.parse(prop.commenceTime) > Date.now() && Date.parse(prop.commenceTime) <= Date.now() + 48 * 60 * 60 * 1000);
-    const uniquePlayers = new Set(upcoming.map(prop => String(prop.player).replace(/\s*\([A-Z]{2,3}\)$/ "").toLowerCase().replace(/[^a-z0-9]/g, "")));
+    const uniquePlayers = new Set(upcoming.map(prop => String(prop.player).replace(/\s*\([A-Z]{2,3}\)$/, "").toLowerCase().replace(/[^a-z0-9]/g, "")));
     if (uniquePlayers.size < 10) fail("History-based " + sport + " parlay pool has fewer than 10 distinct upcoming players.");
   }
   console.log("Production smoke test passed:", {
