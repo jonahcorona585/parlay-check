@@ -596,7 +596,7 @@ async function run(){
   dfsResearch??={fetchedAt:null,provider:"ESPN public schedule/roster fallback",sports:{}};
   dfsResearch.sports??={};
   for(const sportKey of Object.keys(SPORT_CONFIG)){
-    const prior=dfsResearch.sports[sportKey]??previousDfs?.research?.sports?.[sportKey]??{};
+    const prior={...(previousDfs?.research?.sports?.[sportKey]??{}),...(dfsResearch.sports[sportKey]??{})};
     try{
       const espn=await fetchEspnFallback(sportKey,prior);
       const priorUpcoming=(prior.events??[]).filter(event=>Date.parse(event.commence_time)>Date.now()&&Date.parse(event.commence_time)<=Date.now()+48*60*60*1000);
