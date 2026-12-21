@@ -600,11 +600,11 @@ async function run(){
     try{
       const espn=await fetchEspnFallback(sportKey,prior);
       const priorUpcoming=(prior.events??[]).filter(event=>Date.parse(event.commence_time)>Date.now()&&Date.parse(event.commence_time)<=Date.now()+48*60*60*1000);
-      const useEspnEvents=priorUpcoming.length===0&&espn.events.length>0;
+      const useEspnEvents=espn.events.length>0;
       const mergedRosters=new Map([...(prior.rosters??[]),...espn.rosters].map(player=>[normalize(player.team)+"|"+normalize(player.name??player.player_name),player]));
       dfsResearch.sports[sportKey]={
         ...prior,
-        events:useEspnEvents?espn.events:(prior.events??[]),
+        events:useEspnEvents?espn.events:prior.events??[],
         rosters:[...mergedRosters.values()],
         espnRosterCache:espn.rosterCache,
         espnFetchedAt:espn.fetchedAt,
