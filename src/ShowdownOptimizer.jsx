@@ -252,9 +252,7 @@ export default function ShowdownOptimizer(){
   });
  },[research.events,research.lineups,research.marketEvents,research.rosters,projectionMap,injuryMap,playerNames,ledgerData,sportKey,salaryMap]);
  const available=games.filter(g=>g.lineupGame).length,projected=games.filter(g=>g.lineups.length>0).length;
- const latestEngineRun=ledgerData?.runs?.at(-1);
- const quotaBlocked=Object.values(latestEngineRun?.sports??{}).some(s=>s.skipped&&/daily_limit_exceeded|daily request limit reached/i.test(String(s.error??"")));
- const quotaNotice=quotaBlocked?"The odds provider reached its free daily limit. ESPN schedules and rosters continue refreshing, but sportsbook prices are paused until reset; older prices are not treated as current picks.":(research.errors??[]).some(e=>/daily_limit_exceeded|daily request limit reached/i.test(String(e)))?"Some research feeds have reached the free daily request limit. Cached player history is retained, and the provider will be retried after reset.":"";
+ const quotaNotice="Player projections and estimated DraftKings salaries use recent game history; actual slate salaries can differ. No sportsbook odds feed is required for Captain Mode.";
  return <section className="showdown-page">
   <div className="showdown-hero"><div><div className="eyebrow">DRAFTKINGS · CAPTAIN MODE</div><h1>Showdown <em>Optimizer</em></h1><p>Every upcoming game is discovered automatically. Player logs, starters, injuries and recent DraftKings-scoring production are combined to rank Captain + FLEX combinations.</p></div><div className="showdown-cap"><small>DRAFTKINGS SHOWDOWN CAP</small><b>$50,000</b><small>Exactly 6 players · 1 CPT + 5 FLEX · CPT salary ×1.5</small></div></div>
   <div className="showdown-tabs"><button className={sport==="NBA"?"active":""} onClick={()=>setSport("NBA")}>NBA SHOWDOWN</button><button className={sport==="NFL"?"active":""} onClick={()=>setSport("NFL")}>NFL SHOWDOWN</button></div>
