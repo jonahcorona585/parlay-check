@@ -504,8 +504,17 @@ async function run(){
       runRecord.sports[cfg.label]={events:current.length,newBets:created,noBet:skipped,liveEvents:liveEvents.length,liveBets:liveCreated,liveNoBet,liveCandidates:liveEvents.map(x=>({id:x.id,team:x.away_team+" @ "+x.home_team,status:scoreMap.get(String(x.id))?.status??(x.live?"live_flag":"unknown"),liveMarkets:buildCandidates(x,sportKey,ledger.model.adjustments,"live").length})),quotaRemaining:headers.get("x-daily-remaining")??null};
     }catch(e){runRecord.errors.push(cfg.label+": "+e.message);runRecord.sports[cfg.label]={error:e.message};}
   }
+  if(providerBudget.blocked){
+    ledger.staleBets??=[];
+    for(const collection of [ledger.bets,ledger.liveBets])for(const bet of collection.filter(b=>b.status==="open")){
+      bet.status="stale";bet.staleAt=now();bet.stake=0;
+      bet.reason="Archived because PropLine returned a daily quota error during this research cycle; current prices could not be verified.";
+      ledger.staleBets.push({...bet});
+    }
+    ledger.staleBets=ledger.staleBets.slice(-200);
+  }
   // Grade open bets using free official box-score stats. Keep each prediction snapshot immutable.
-  for(const bet of (pauseSportsUntilReset?[]:[...ledger.bets,...ledger.liveBets].filter(b=>b.status==="open"&&Date.parse(b.commenceTime)<Date.now()))){
+  for(const bet of ((pauseSportsUntilReset||providerBudget.blocked)?[]:[...ledger.bets,...ledger.liveBets].filter(b=>b.status==="open"&&Date.parse(b.commenceTime)<Date.now()))){
     try{
       if(bet.lastGradeCheckAt&&Date.now()-Date.parse(bet.lastGradeCheckAt)<60*60*1000)continue;
       const {data}=await api("/sports/"+bet.sportKey+"/events/"+bet.eventId+"/stats",key);
