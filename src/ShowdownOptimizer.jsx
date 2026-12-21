@@ -31,6 +31,28 @@ function formatGameTime(value){
  const date=new Date(value);
  return Number.isNaN(date.getTime())?"Time TBA":date.toLocaleString(undefined,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
 }
+function median(values){
+ const sorted=values.filter(Number.isFinite).sort((a,b)=>a-b);
+ if(!sorted.length)return null;
+ const middle=Math.floor(sorted.length/2);
+ return sorted.length%2?sorted[middle]:(sorted[middle-1]+sorted[middle])/2;
+}
+function summarizeMarket(event){
+ if(!event)return null;
+ const spreads=new Map(),totals=[];
+ for(const book of event.bookmakers??[])for(const market of book.markets??[]){
+  if(market.key==="spreads")for(const outcome of market.outcomes??[]){
+   if(!Number.isFinite(Number(outcome.point)))continue;
+   const team=outcome.name??outcome.description??"Team";
+   if(!spreads.has(team))spreads.set(team,[]);
+   spreads.get(team).push(Number(outcome.point));
+  }
+  if(market.key==="totals")for(const outcome of market.outcomes??[]){
+   if(String(outcome.name).toLowerCase()==="over"&&Number.isFinite(Number(outcome.point)))totals.push(Number(outcome.point));
+  }
+ }
+ return {total:median(totals),spreads:[...spreads].map(([team,values])=>({team,point:median(values)}))};
+}
 export default function ShowdownOptimizer(){
  const [sport,setSport]=useState("NBA"),[projectionData,setProjectionData]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[refresh,setRefresh]=useState(0);
  useEffect(()=>{
@@ -47,8 +69,9 @@ export default function ShowdownOptimizer(){
  const games=useMemo(()=>{
   const events=(research.events??[]).filter(e=>e.id&&e.commence_time&&Date.parse(e.commence_time)>Date.now()-4*60*60*1000);
   const lineupMap=new Map((research.lineups??[]).map(g=>[String(g.event_id),g]));
+  const marketMap=new Map((research.marketEvents??[]).map(e=>[String(e.id),e]));
   return events.sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time)).map(event=>{
-   const lineupGame=lineupMap.get(String(event.id)),pool=[];
+   const lineupGame=lineupMap.get(String(event.id)),market=summarizeMarket(marketMap.get(String(event.id))),pool=[];
    for(const team of lineupGame?.teams??[])for(const player of team.players??[]){
     const model=projectionMap.get(norm(player.player_name));if(!model)continue;
     const injury=injuryMap.get(norm(player.player_name))??null;
@@ -57,7 +80,7 @@ export default function ShowdownOptimizer(){
     if(["out","inactive","suspended"].includes(status)||lineupStatus==="inactive"||role==="inactive")continue;
     pool.push({id:String(player.player_id??norm(player.player_name)),name:player.player_name,team:team.team_abbr??model.team??"—",position:player.position??"",role:player.role??"",lineupStatus:player.status??"",projection:Number(model.projection),last5:model.last5,last10:model.last10,last20:model.last20,sampleSize:model.sampleSize,confidence:model.confidence,injury});
    }
-   return {...event,lineupGame,pool,lineups:bestProjectionLineups(pool,3)};
+   return {...event,lineupGame,market,pool,lineups:bestProjectionLineups(pool,3)};
   });
  },[research.events,research.lineups,projectionMap,injuryMap]);
  const available=games.filter(g=>g.lineupGame).length,projected=games.filter(g=>g.lineups.length>0).length;
@@ -70,7 +93,7 @@ export default function ShowdownOptimizer(){
   {!loading&&error&&<div className="empty error"><b>Research feed unavailable</b><p>{error}</p></div>}
   {!loading&&!error&&games.length===0&&<div className="empty"><b>No upcoming {sport} games were returned.</b><p>The page checks the live schedule feed automatically. Try refreshing the research snapshot shortly.</p></div>}
   {!loading&&games.map(game=><article className="showdown-game-card" key={game.id}>
-   <div className="showdown-game-title"><div><div className="eyebrow">{sport} · GAME {game.id}</div><h2>{game.away_team} <span>@</span> {game.home_team}</h2><p>{formatGameTime(game.commence_time)}</p></div><div className="showdown-game-state">{game.lineupGame?(game.lineupGame.teams??[]).every(t=>(t.status??"").toLowerCase()==="confirmed")?"LINEUPS CONFIRMED":"LINEUPS EXPECTED":"WAITING FOR LINEUPS"}</div></div>
+   <div className="showdown-game-title"><div><div className="eyebrow">{sport} · GAME {game.id}</div><h2>{game.away_team} <span>@</span> {game.home_team}</h2><p>{formatGameTime(game.commence_time)}{game.market?.total!==null&&game.market?.total!==undefined?" · Total "+game.market.total.toFixed(1):""}</p>{game.market?.spreads?.length>0&&<small className="showdown-market-spread">{game.market.spreads.map(s=>s.team+" "+(s.point>0?"+":"")+s.point.toFixed(1)).join(" · ")}</small>}</div><div className="showdown-game-state">{game.lineupGame?(game.lineupGame.teams??[]).every(t=>(t.status??"").toLowerCase()==="confirmed")?"LINEUPS CONFIRMED":"LINEUPS EXPECTED":"WAITING FOR LINEUPS"}</div></div>
    {game.lineups.length>0?<div className="showdown-game-results"><div className="showdown-game-summary"><b>{game.pool.length} projected players</b><span>Top projection combinations · captain receives 1.5×</span></div>{game.lineups.map((line,i)=><div className="showdown-lineup" key={line.captain.id+"-"+i}><div className="showdown-lineup-head"><div><span>PROJECTION {String(i+1).padStart(2,"0")}</span><h3>{line.captain.name} · CAPTAIN</h3></div><div><b>{line.points.toFixed(1)}</b><small>PROJECTED DK POINTS</small></div></div><div className="showdown-roster"><PlayerLine player={line.captain} captain/>{line.flex.map(p=><PlayerLine key={p.id} player={p}/>)}</div></div>)}</div>:<div className="showdown-game-wait">{game.lineupGame?"Lineups are available, but fewer than six players have enough recent game-log data for a responsible projection.":"Official player lineups have not been published yet. ParlayCheck will include this matchup when the feed updates."}</div>}
   </article>)}
   <div className="showdown-method"><b>How lineups are ranked</b><span>50% weighted L5 + 30% weighted L10 + 20% weighted L20</span><small>DraftKings scoring is applied to actual player game logs. Out/inactive players are removed. Players without at least six completed games are excluded. NBA starters and NFL QB/RB/WR/TE/K starters are researched automatically. The current free feed does not provide official DraftKings salary/CPT eligibility, so these are projection-ranked combinations—not salary-cap-validated contest entries.</small></div>
