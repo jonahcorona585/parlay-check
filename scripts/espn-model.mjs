@@ -190,12 +190,15 @@ const PROP_MARKETS={
  basketball_nba:["player_points","player_rebounds","player_assists","player_threes","player_pra","player_turnovers","player_steals","player_blocks"],
  football_nfl:["player_pass_yds","player_pass_tds","player_pass_completions","player_rush_yds","player_rec_yds","player_receptions","player_anytime_td","player_interceptions"]
 };
-function buildHistoryProps(bucket,sportKey,rosters,events){
+function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
  const nowMs=Date.now(),upcoming=events.filter(e=>{const t=Date.parse(e.commence_time);return t>nowMs&&t<=nowMs+72*60*60*1000;});
  const teamEvents=new Map();
  for(const event of upcoming){for(const team of [event.home_team,event.away_team])teamEvents.set(norm(team),event);}
  const output=[];
+ const unavailable=new Set(injuries.filter(item=>["out","ir","injured reserve","suspended","inactive"].includes(norm(item.status_code??item.status))).map(item=>norm(item.player_name??item.playerName??item.name)));
  for(const roster of rosters){
+  if(roster.status&&norm(roster.status)!=="active")continue;
+  if(unavailable.has(norm(roster.name)))continue;
   const event=teamEvents.get(norm(roster.team));
   if(!event||!roster.espn_athlete_id)continue;
   const saved=bucket[String(roster.espn_athlete_id)];
@@ -330,7 +333,7 @@ async function main(){
    modeled++;
   }
   const historyProjections=buildDkHistoryProjections(bucket,sportKey,rosters,dfs.research?.sports?.[sportKey]?.events??[]);
-  const historyProps=buildHistoryProps(bucket,sportKey,rosters,dfs.research?.sports?.[sportKey]?.events??[]);
+  const historyProps=buildHistoryProps(bucket,sportKey,rosters,dfs.research?.sports?.[sportKey]?.events??[],dfs.research?.sports?.[sportKey]?.injuries??[]);
   propsData.sports??={};
   propsData.sports[sportKey]={status:"history-estimated",source:"ESPN player game logs",props:historyProps,qualifiedProps:historyProps.length,estimatedLines:true};
 
@@ -342,6 +345,7 @@ async function main(){
  propsData.provider="ESPN public athlete gamelog";
  propsData.modelProvider="ESPN public athlete gamelog";
  propsData.estimatedLines=true;
+ propsData.generatedAt=now();
  propsData.modelGeneratedAt=now();
  await fs.writeFile(PROP_FILE,JSON.stringify(propsData,null,2)+"\n");
  dfs.generatedAt=now();dfs.historyProjectionProvider="ESPN recent game logs + DraftKings fantasy scoring";dfs.historyProjectionGeneratedAt=now();
