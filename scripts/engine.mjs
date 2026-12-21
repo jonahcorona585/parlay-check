@@ -7,7 +7,8 @@ const SPORT_CONFIG={
   basketball_nba:{label:"NBA",markets:["player_points","player_rebounds","player_assists","player_threes","player_steals","player_blocks","player_turnovers","player_points_rebounds_assists"]},
   football_nfl:{label:"NFL",markets:["player_pass_yds","player_pass_tds","player_pass_completions","player_rush_yds","player_rush_tds","player_reception_yds","player_receptions","player_reception_tds","player_pass_interceptions","player_sacks","player_kicking_points"]}
 };
-const ALLOWED_BOOKS=new Set(["draftkings","fanduel","betmgm","betrivers","bovada","pinnacle"]);\nconst STAT_ALIASES={
+const ALLOWED_BOOKS=new Set(["draftkings","fanduel","betmgm","betrivers","bovada","pinnacle"]);
+const STAT_ALIASES={
   player_points:["points"], player_rebounds:["rebounds"], player_assists:["assists"],
   player_threes:["three_pointers_made","three_pointers","threes"], player_steals:["steals"],
   player_blocks:["blocks"], player_turnovers:["turnovers"],
@@ -38,6 +39,7 @@ function normalizeOddsRows(payload){
 function buildCandidates(event,sportKey,adjustments={}){
   const cfg=SPORT_CONFIG[sportKey], groups=new Map();
   for(const book of event.bookmakers??[]){
+    if(!ALLOWED_BOOKS.has(book.key))continue;
     for(const market of book.markets??[]){
       if(!cfg.markets.includes(market.key))continue;
       if(market.period!=null)continue;
