@@ -185,8 +185,8 @@ export default function App(){
   </section>
   <div className="featured-stack">
    {sport==="NBA"
-    ?(featuredNba.length===legCount?<FeaturedParlay legs={featuredNba} legCount={legCount} stakeAmount={stakeAmount} title="Today’s top NBA Parlay" subtitle="NBA only" tag={`NBA · TOP ${legCount}-LEG DAILY PICK`}/>:<MarketConsensusParlay propsData={propsFeed} sportKey="basketball_nba" legCount={legCount} stakeAmount={stakeAmount}/>)
-    :(featuredNfl.length===legCount?<FeaturedParlay legs={featuredNfl} legCount={legCount} stakeAmount={stakeAmount} title="Today’s top NFL Parlay" subtitle="NFL only" tag={`NFL · TOP ${legCount}-LEG DAILY PICK`}/>:<MarketConsensusParlay propsData={propsFeed} sportKey="football_nfl" legCount={legCount} stakeAmount={stakeAmount}/>)}
+    ?<MarketConsensusParlay propsData={propsFeed} sportKey="basketball_nba" legCount={legCount} stakeAmount={stakeAmount}/>
+    :<MarketConsensusParlay propsData={propsFeed} sportKey="football_nfl" legCount={legCount} stakeAmount={stakeAmount}/>
   </div>
   <section className="metrics">
    <Metric label="PAPER BANKROLL" value={money((ledger?.bankrollStart??100)+profit)} detail={"Starting balance "+money(ledger?.bankrollStart??100)}/>
