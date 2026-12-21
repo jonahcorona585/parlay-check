@@ -39,8 +39,10 @@ function median(values){
 }
 function summarizeMarket(event){
  if(!event)return null;
- const spreads=new Map(),totals=[];
- for(const book of event.bookmakers??[])for(const market of book.markets??[]){
+ const spreads=new Map(),totals=[],books=new Map();
+ for(const book of event.bookmakers??[]){
+  if((book.markets??[]).some(m=>["h2h","spreads","totals"].includes(m.key)))books.set(book.key,book.title??book.key);
+  for(const market of book.markets??[]){
   if(market.key==="spreads")for(const outcome of market.outcomes??[]){
    if(!Number.isFinite(Number(outcome.point)))continue;
    const team=outcome.name??outcome.description??"Team";
@@ -50,8 +52,9 @@ function summarizeMarket(event){
   if(market.key==="totals")for(const outcome of market.outcomes??[]){
    if(String(outcome.name).toLowerCase()==="over"&&Number.isFinite(Number(outcome.point)))totals.push(Number(outcome.point));
   }
+  }
  }
- return {total:median(totals),spreads:[...spreads].map(([team,values])=>({team,point:median(values)}))};
+ return {total:median(totals),spreads:[...spreads].map(([team,values])=>({team,point:median(values)})),books:[...books.values()],bookCount:books.size};
 }
 export default function ShowdownOptimizer(){
  const [sport,setSport]=useState("NBA"),[projectionData,setProjectionData]=useState(null),[ledgerData,setLedgerData]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[refresh,setRefresh]=useState(0);
@@ -125,7 +128,7 @@ export default function ShowdownOptimizer(){
   {!loading&&error&&<div className="empty error"><b>Research feed unavailable</b><p>{error}</p></div>}
   {!loading&&!error&&games.length===0&&<div className="empty"><b>No upcoming {sport} games were returned.</b><p>The page checks the live schedule feed automatically. Try refreshing the research snapshot shortly.</p></div>}
   {!loading&&games.map(game=><article className="showdown-game-card" key={game.id}>
-   <div className="showdown-game-title"><div><div className="eyebrow">{sport} · GAME {game.id}</div><h2>{game.away_team} <span>@</span> {game.home_team}</h2><p>{formatGameTime(game.commence_time)}{game.market?.total!==null&&game.market?.total!==undefined?" · Total "+game.market.total.toFixed(1):""}</p>{game.market?.spreads?.length>0&&<small className="showdown-market-spread">{game.market.spreads.map(s=>s.team+" "+(s.point>0?"+":"")+s.point.toFixed(1)).join(" · ")}</small>}</div><div className="showdown-game-state">{game.lineupGame?(game.lineupGame.teams??[]).every(t=>(t.status??"").toLowerCase()==="confirmed")?"LINEUPS CONFIRMED":"LINEUPS EXPECTED":game.pool.length?(research.rosters?.length?"ACTIVE ROSTERS · STARTERS PENDING":"RECENT PLAYER DATA · STARTERS PENDING"):"ROSTER DATA PENDING"}</div></div>
+   <div className="showdown-game-title"><div><div className="eyebrow">{sport} · GAME {game.id}</div><h2>{game.away_team} <span>@</span> {game.home_team}</h2><p>{formatGameTime(game.commence_time)}{game.market?.total!==null&&game.market?.total!==undefined?" · Total "+game.market.total.toFixed(1):""}</p>{game.market?.spreads?.length>0&&<small className="showdown-market-spread">Consensus spread: {game.market.spreads.map(s=>s.team+" "+(s.point>0?"+":"")+s.point.toFixed(1)).join(" · ")}</small>}{game.market?.bookCount>0&&<small className="showdown-market-sources">Compared {game.market.bookCount} books: {game.market.books.join(" · ")}</small>}</div><div className="showdown-game-state">{game.lineupGame?(game.lineupGame.teams??[]).every(t=>(t.status??"").toLowerCase()==="confirmed")?"LINEUPS CONFIRMED":"LINEUPS EXPECTED":game.pool.length?(research.rosters?.length?"ACTIVE ROSTERS · STARTERS PENDING":"RECENT PLAYER DATA · STARTERS PENDING"):"ROSTER DATA PENDING"}</div></div>
    {game.lineups.length>0?<div className="showdown-game-results"><div className="showdown-game-summary"><b>{game.pool.length} projected players</b><span>{game.lineupGame?"Official lineup feed · captain receives 1.5×":research.rosters?.length?"Active roster projection · starter roles not confirmed":"Recent game-log projection · roster verification pending"}</span></div>{game.lineups.map((line,i)=><div className="showdown-lineup" key={line.captain.id+"-"+i}><div className="showdown-lineup-head"><div><span>PROJECTION {String(i+1).padStart(2,"0")}</span><h3>{line.captain.name} · CAPTAIN</h3></div><div><b>{line.points.toFixed(1)}</b><small>PROJECTED DK POINTS</small></div></div><div className="showdown-roster"><PlayerLine player={line.captain} captain/>{line.flex.map(p=><PlayerLine key={p.id} player={p}/>)}</div></div>)}</div>:<div className="showdown-game-wait">{game.lineupGame?"Lineups are available, but fewer than six players have enough recent game-log data for a responsible projection.":game.pool.length?"Recent player history is available, but fewer than six players have enough data for a responsible projection.":"No verified player pool is available for this matchup yet. ParlayCheck will retry on the next research cycle."}</div>}
   </article>)}
   <div className="showdown-method"><b>How lineups are ranked</b><span>50% weighted L5 + 30% weighted L10 + 20% weighted L20</span><small>DraftKings scoring is applied to actual player game logs. Out/inactive players are removed. Players without at least six completed games are excluded. NBA and NFL active rosters and recent-game-history players are researched automatically before official starters post; confirmed lineup roles replace roster-only status when available. The current free feed does not provide official DraftKings salary/CPT eligibility, so these are projection-ranked combinations—not salary-cap-validated contest entries.</small></div>
