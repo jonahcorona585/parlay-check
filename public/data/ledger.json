@@ -1,16 +1,428 @@
 {
   "version": 1,
   "createdAt": "2026-12-20T00:00:00.000Z",
-  "updatedAt": null,
+  "updatedAt": "2026-12-21T01:27:07.829Z",
   "bankrollStart": 100,
-  "bets": [],
+  "bets": [
+    {
+      "id": "basketball_nba:994087",
+      "status": "open",
+      "sportKey": "basketball_nba",
+      "eventId": "994087",
+      "homeTeam": "Los Angeles Clippers",
+      "awayTeam": "Indiana Pacers",
+      "commenceTime": "2026-12-21T03:00:00Z",
+      "stake": 5,
+      "legs": [
+        {
+          "id": "player_rebounds:tjmcconnell:5.5:Under",
+          "market": "player_rebounds",
+          "player": "T.J. McConnell",
+          "side": "Under",
+          "point": 5.5,
+          "price": -1900,
+          "rawProbability": 0.9514563106796117,
+          "bookmaker": "polymarket_us",
+          "bookTitle": "Polymarket US",
+          "probability": 0.9514563106796118,
+          "books": 2,
+          "marketAgeSeconds": 32,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_points:maxstrus:19.5:Under",
+          "market": "player_points",
+          "player": "Max Strus",
+          "side": "Under",
+          "point": 19.5,
+          "price": -2400,
+          "rawProbability": 0.9504950495049505,
+          "bookmaker": "polymarket_us",
+          "bookTitle": "Polymarket US",
+          "probability": 0.9504950495049505,
+          "books": 2,
+          "marketAgeSeconds": 32,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_assists:keatonwagler:5.5:Under",
+          "market": "player_assists",
+          "player": "Keaton Wagler",
+          "side": "Under",
+          "point": 5.5,
+          "price": -1567,
+          "rawProbability": 0.9307132380110419,
+          "bookmaker": "polymarket_us",
+          "bookTitle": "Polymarket US",
+          "probability": 0.9307132380110419,
+          "books": 2,
+          "marketAgeSeconds": 26,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_points_rebounds_assists:kobesanders:24.5:Under",
+          "market": "player_points_rebounds_assists",
+          "player": "Kobe Sanders",
+          "side": "Under",
+          "point": 24.5,
+          "price": -1150,
+          "rawProbability": 0.9108829715181976,
+          "bookmaker": "polymarket_us",
+          "bookTitle": "Polymarket US",
+          "probability": 0.9108829715181976,
+          "books": 2,
+          "marketAgeSeconds": 32,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_assists:obitoppin:3.5:Under",
+          "market": "player_assists",
+          "player": "Obi Toppin",
+          "side": "Under",
+          "point": 3.5,
+          "price": -1329,
+          "rawProbability": 0.9029146001766424,
+          "bookmaker": "kalshi",
+          "bookTitle": "Kalshi",
+          "probability": 0.9029146001766424,
+          "books": 2,
+          "marketAgeSeconds": 26,
+          "consensus": "Median no-vig probability from two or more books"
+        }
+      ],
+      "odds": {
+        "decimalOdds": 1.3632992178045387,
+        "americanOdds": -275,
+        "estimatedHitProbability": 0.6922514279756945,
+        "potentialPayout": 6.82,
+        "potentialProfit": 1.82
+      },
+      "createdAt": "2026-12-21T01:27:06.565Z",
+      "modelVersion": "market-consensus-v1",
+      "probabilityMethod": "Product of median no-vig per-leg market probabilities; independence approximation, not a calibrated SGP probability.",
+      "priceMethod": "Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote."
+    },
+    {
+      "id": "basketball_nba:997965",
+      "status": "open",
+      "sportKey": "basketball_nba",
+      "eventId": "997965",
+      "homeTeam": "Brooklyn Nets",
+      "awayTeam": "Portland Trail Blazers",
+      "commenceTime": "2026-12-22T00:30:00Z",
+      "stake": 5,
+      "legs": [
+        {
+          "id": "player_threes:dayronsharpe:0.5:Under",
+          "market": "player_threes",
+          "player": "Day'Ron Sharpe",
+          "side": "Under",
+          "point": 0.5,
+          "price": -250,
+          "rawProbability": 0.7154471544715446,
+          "bookmaker": "dabble",
+          "bookTitle": "Dabble",
+          "probability": 0.7154471544715446,
+          "books": 2,
+          "marketAgeSeconds": 12,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_rebounds:treymurphyiii:3.5:Over",
+          "market": "player_rebounds",
+          "player": "Trey Murphy III",
+          "side": "Over",
+          "point": 3.5,
+          "price": -137,
+          "rawProbability": 0.5770191507077436,
+          "bookmaker": "dabble",
+          "bookTitle": "Dabble",
+          "probability": 0.5770191507077436,
+          "books": 2,
+          "marketAgeSeconds": 12,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_points:robertwilliams:6.5:Under",
+          "market": "player_points",
+          "player": "Robert Williams",
+          "side": "Under",
+          "point": 6.5,
+          "price": -127,
+          "rawProbability": 0.5605544370450674,
+          "bookmaker": "dabble",
+          "bookTitle": "Dabble",
+          "probability": 0.5605544370450674,
+          "books": 2,
+          "marketAgeSeconds": 12,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_blocks:donovanclingan:1.5:Under",
+          "market": "player_blocks",
+          "player": "Donovan Clingan",
+          "side": "Under",
+          "point": 1.5,
+          "price": -112,
+          "rawProbability": 0.5306411618845199,
+          "bookmaker": "dabble",
+          "bookTitle": "Dabble",
+          "probability": 0.5306411618845199,
+          "books": 2,
+          "marketAgeSeconds": 12,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_points:jaysonkent:8.5:Under",
+          "market": "player_points",
+          "player": "Jayson Kent",
+          "side": "Under",
+          "point": 8.5,
+          "price": -112,
+          "rawProbability": 0.5306411618845199,
+          "bookmaker": "dabble",
+          "bookTitle": "Dabble",
+          "probability": 0.5306411618845199,
+          "books": 2,
+          "marketAgeSeconds": 12,
+          "consensus": "Median no-vig probability from two or more books"
+        }
+      ],
+      "odds": {
+        "decimalOdds": 15.510065336267273,
+        "americanOdds": 1451,
+        "estimatedHitProbability": 0.06516095683067528,
+        "potentialPayout": 77.55,
+        "potentialProfit": 72.55
+      },
+      "createdAt": "2026-12-21T01:27:06.566Z",
+      "modelVersion": "market-consensus-v1",
+      "probabilityMethod": "Product of median no-vig per-leg market probabilities; independence approximation, not a calibrated SGP probability.",
+      "priceMethod": "Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote."
+    },
+    {
+      "id": "football_nfl:53203",
+      "status": "open",
+      "sportKey": "football_nfl",
+      "eventId": "53203",
+      "homeTeam": "Kansas City Chiefs",
+      "awayTeam": "New England Patriots",
+      "commenceTime": "2026-12-22T01:15:00Z",
+      "stake": 5,
+      "legs": [
+        {
+          "id": "player_receptions:noahgray:3.5:Under",
+          "market": "player_receptions",
+          "player": "Noah Gray",
+          "side": "Under",
+          "point": 3.5,
+          "price": -2400,
+          "rawProbability": 0.9504950495049505,
+          "bookmaker": "polymarket_us",
+          "bookTitle": "Polymarket US",
+          "probability": 0.9504950495049505,
+          "books": 2,
+          "marketAgeSeconds": 8,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_reception_tds:kylewilliams:0.5:Under",
+          "market": "player_reception_tds",
+          "player": "Kyle Williams",
+          "side": "Under",
+          "point": 0.5,
+          "price": -10000,
+          "rawProbability": 0.9439200444197668,
+          "bookmaker": "bet99",
+          "bookTitle": "Bet99",
+          "probability": 0.9439200444197668,
+          "books": 2,
+          "marketAgeSeconds": 133,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_rush_tds:tommydevito:0.5:Under",
+          "market": "player_rush_tds",
+          "player": "Tommy DeVito",
+          "side": "Under",
+          "point": 0.5,
+          "price": -1000,
+          "rawProbability": 0.8794326241134752,
+          "bookmaker": "dabble",
+          "bookTitle": "Dabble",
+          "probability": 0.8794326241134753,
+          "books": 4,
+          "marketAgeSeconds": 21,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_rush_yds:rhamondrestevenson:89.5:Under",
+          "market": "player_rush_yds",
+          "player": "Rhamondre Stevenson",
+          "side": "Under",
+          "point": 89.5,
+          "price": -1011,
+          "rawProbability": 0.8598733254862396,
+          "bookmaker": "kalshi",
+          "bookTitle": "Kalshi",
+          "probability": 0.8598733254862395,
+          "books": 2,
+          "marketAgeSeconds": 10,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_reception_tds:mackhollins:0.5:Under",
+          "market": "player_reception_tds",
+          "player": "Mack Hollins",
+          "side": "Under",
+          "point": 0.5,
+          "price": -714,
+          "rawProbability": 0.8562780940964938,
+          "bookmaker": "dabble",
+          "bookTitle": "Dabble",
+          "probability": 0.8562780940964938,
+          "books": 3,
+          "marketAgeSeconds": 23,
+          "consensus": "Median no-vig probability from two or more books"
+        }
+      ],
+      "odds": {
+        "decimalOdds": 1.4498795433933547,
+        "americanOdds": -222,
+        "estimatedHitProbability": 0.5809475851264763,
+        "potentialPayout": 7.25,
+        "potentialProfit": 2.25
+      },
+      "createdAt": "2026-12-21T01:27:07.823Z",
+      "modelVersion": "market-consensus-v1",
+      "probabilityMethod": "Product of median no-vig per-leg market probabilities; independence approximation, not a calibrated SGP probability.",
+      "priceMethod": "Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote."
+    },
+    {
+      "id": "football_nfl:32697",
+      "status": "open",
+      "sportKey": "football_nfl",
+      "eventId": "32697",
+      "homeTeam": "Philadelphia Eagles",
+      "awayTeam": "Houston Texans",
+      "commenceTime": "2026-12-25T01:15:00Z",
+      "stake": 5,
+      "legs": [
+        {
+          "id": "player_receptions:marvinharrisonjr:2.5:Over",
+          "market": "player_receptions",
+          "player": "Marvin Harrison Jr.",
+          "side": "Over",
+          "point": 2.5,
+          "price": -174,
+          "rawProbability": 0.5997896704837579,
+          "bookmaker": "courtside",
+          "bookTitle": "Courtside",
+          "probability": 0.5997896704837579,
+          "books": 2,
+          "marketAgeSeconds": 67,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_pass_tds:tannermckee:0.5:Over",
+          "market": "player_pass_tds",
+          "player": "Tanner McKee",
+          "side": "Over",
+          "point": 0.5,
+          "price": -169,
+          "rawProbability": 0.593090094996067,
+          "bookmaker": "courtside",
+          "bookTitle": "Courtside",
+          "probability": 0.593090094996067,
+          "books": 3,
+          "marketAgeSeconds": 57,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_pass_completions:cjstroud:22.5:Under",
+          "market": "player_pass_completions",
+          "player": "C.J. Stroud",
+          "side": "Under",
+          "point": 22.5,
+          "price": 100,
+          "rawProbability": 0.5217643644805572,
+          "bookmaker": "prizepicks",
+          "bookTitle": "PrizePicks",
+          "probability": 0.5217643644805572,
+          "books": 4,
+          "marketAgeSeconds": 67,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_receptions:xavierhutchinson:2.5:Over",
+          "market": "player_receptions",
+          "player": "Xavier Hutchinson",
+          "side": "Over",
+          "point": 2.5,
+          "price": -152,
+          "rawProbability": 0.5691423881821913,
+          "bookmaker": "courtside",
+          "bookTitle": "Courtside",
+          "probability": 0.5691423881821913,
+          "books": 2,
+          "marketAgeSeconds": 67,
+          "consensus": "Median no-vig probability from two or more books"
+        },
+        {
+          "id": "player_receptions:nicocollins:4.5:Over",
+          "market": "player_receptions",
+          "player": "Nico Collins",
+          "side": "Over",
+          "point": 4.5,
+          "price": -149,
+          "rawProbability": 0.5638007147361783,
+          "bookmaker": "courtside",
+          "bookTitle": "Courtside",
+          "probability": 0.5638007147361783,
+          "books": 2,
+          "marketAgeSeconds": 67,
+          "consensus": "Median no-vig probability from two or more books"
+        }
+      ],
+      "odds": {
+        "decimalOdds": 13.88887013377052,
+        "americanOdds": 1289,
+        "estimatedHitProbability": 0.059558070770944216,
+        "potentialPayout": 69.44,
+        "potentialProfit": 64.44
+      },
+      "createdAt": "2026-12-21T01:27:07.826Z",
+      "modelVersion": "market-consensus-v1",
+      "probabilityMethod": "Product of median no-vig per-leg market probabilities; independence approximation, not a calibrated SGP probability.",
+      "priceMethod": "Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote."
+    }
+  ],
   "model": {
     "version": "market-consensus-v1",
     "adjustments": {},
     "notes": [
       "Probabilities begin with multi-book no-vig market consensus.",
       "Calibration is updated only from fully settled tracked legs."
-    ]
+    ],
+    "updatedAt": "2026-12-21T01:27:07.829Z"
   },
-  "runs": []
+  "runs": [
+    {
+      "at": "2026-12-21T01:27:04.807Z",
+      "sports": {
+        "NBA": {
+          "events": 2,
+          "newBets": 2,
+          "noBet": 0,
+          "quotaRemaining": "986"
+        },
+        "NFL": {
+          "error": "existing is not defined"
+        }
+      },
+      "errors": [
+        "NFL: existing is not defined"
+      ]
+    }
+  ]
 }
