@@ -386,6 +386,18 @@ async function run(){
     }
   }
   const runRecord={at:now(),sports:{},errors:[]};
+  const utcDate=new Date().toISOString().slice(0,10);
+  const savedUsage=ledger.providerUsage?.date===utcDate?ledger.providerUsage:{date:utcDate,used:0};
+  providerBudget={
+    date:utcDate,
+    used:Math.max(0,Number(savedUsage.used)||0),
+    runUsed:0,
+    dailyLimit:MAX_PROPLINE_REQUESTS_PER_DAY,
+    runLimit:MAX_PROPLINE_REQUESTS_PER_RUN,
+    allowedTotal:MAX_PROPLINE_REQUESTS_PER_DAY,
+    blocked:false,
+    remainingReported:null
+  };
   const previousRun=(ledger.runs??[]).at(-1);
   const previousRunErrors=[...(previousRun?.errors??[]),...Object.values(previousRun?.sports??{}).map(sport=>sport.error??"")];
   const previousQuotaBlock=previousRunErrors.some(error=>/daily_limit_exceeded|daily request limit reached/i.test(String(error)));
