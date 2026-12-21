@@ -136,7 +136,7 @@ async function fetchDfsResearch(key,cache,remainingQuota=0){
    api("/sports/"+sportKey+"/injuries",key),
    api("/sports/"+sportKey+"/lineups",key),
    api("/sports/"+sportKey+"/events",key),
-   api("/sports/"+sportKey+"/odds?markets=h2h,spreads,totals&bookmakers=draftkings,fanduel,betmgm,betrivers,bovada,pinnacle",key),
+   api("/sports/"+sportKey+"/odds?markets=h2h,spreads,totals&bookmakers=draftkings,fanduel,betmgm,betrivers,bovada,pinnacle,unibet,ballybet,betparx,polymarket_us",key),
    api("/sports/"+sportKey+"/players/ids",key)
   ])
  })));
