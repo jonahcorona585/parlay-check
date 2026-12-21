@@ -30,6 +30,7 @@ try {
     readJson("dist/data/dfs-projections.json"),
     readJson("dist/data/quickdraw.json"),
     readJson("dist/data/player-props.json"),
+    readJson("dist/data/player-game-logs.json"),
     readFile("scripts/engine.mjs", "utf8")
   ]);
   if (!engine.includes("quotaBlockedToday") || !engine.includes("!sport.skipped")) fail("Quota history does not distinguish real provider 429s from synthetic pause records.");
