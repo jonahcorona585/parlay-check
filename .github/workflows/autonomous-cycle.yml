@@ -1,7 +1,7 @@
 name: Autonomous betting cycle and deploy
 on:
   schedule:
-    # Refresh Quick Draw hourly; sportsbook props refresh at 7 AM, noon, and 5 PM Eastern to stay within the free API allowance.
+    # Refresh Quick Draw hourly; sportsbook props refresh at 7 AM and noon Eastern to stay within the free API allowance.
     - cron: "0 * * * *"
   workflow_dispatch:
   push:
@@ -61,7 +61,7 @@ jobs:
         shell: bash
         run: |
           local_hour="$(TZ=America/New_York date +%H)"
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && { [ "$local_hour" = "07" ] || [ "$local_hour" = "12" ] || [ "$local_hour" = "17" ]; }; then
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && { [ "$local_hour" = "07" ] || [ "$local_hour" = "12" ]; }; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "Scheduled provider refresh authorized for ${local_hour}:00 Eastern."
           elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
@@ -69,7 +69,7 @@ jobs:
             echo "Manual research run authorized."
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Outside the three scheduled Eastern provider windows; provider calls skipped."
+            echo "Outside the two scheduled Eastern provider windows; provider calls skipped."
           fi
       - name: Refresh fresh NBA and NFL sportsbook props
         if: ${{ env.PARLAY_API_KEY != '' && (steps.research-window.outputs.run == 'true' || (github.event_name == 'push' && github.event.head_commit.message == 'Run one-time ParlayAPI market feed validation')) }}
