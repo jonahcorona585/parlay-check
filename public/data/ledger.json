@@ -1,7 +1,7 @@
 {
   "version": 1,
   "createdAt": "2026-12-20T00:00:00.000Z",
-  "updatedAt": "2026-12-21T03:10:23.163Z",
+  "updatedAt": "2026-12-21T03:12:25.258Z",
   "bankrollStart": 100,
   "bets": [
     {
@@ -189,7 +189,7 @@
       "commenceTime": "2026-12-22T00:30:00Z",
       "reason": "Fewer than five players had enough recent official box-score history to produce a numeric forecast and a usable current price.",
       "createdAt": "2026-12-21T01:27:06.566Z",
-      "lastCheckedAt": "2026-12-21T03:10:21.432Z"
+      "lastCheckedAt": "2026-12-21T03:12:23.565Z"
     },
     {
       "id": "football_nfl:53203",
@@ -1458,7 +1458,7 @@
       "commenceTime": "2026-12-22T00:00:00Z",
       "reason": "Fewer than five players had enough recent official box-score history to produce a numeric forecast and a usable current price.",
       "createdAt": "2026-12-21T02:59:05.542Z",
-      "lastCheckedAt": "2026-12-21T03:10:21.432Z"
+      "lastCheckedAt": "2026-12-21T03:12:23.565Z"
     },
     {
       "id": "basketball_nba:997976",
@@ -1820,12 +1820,25 @@
   ],
   "model": {
     "version": "player-boxscore-forecast-v1",
-    "adjustments": {},
+    "adjustments": {
+      "0.75": {
+        "n": 2,
+        "wins": 0
+      },
+      "0.85": {
+        "n": 2,
+        "wins": 1
+      },
+      "0.7": {
+        "n": 1,
+        "wins": 0
+      }
+    },
     "notes": [
       "Probabilities begin with multi-book no-vig market consensus.",
       "Calibration is updated only from fully settled tracked legs."
     ],
-    "updatedAt": "2026-12-21T03:10:23.163Z"
+    "updatedAt": "2026-12-21T03:12:25.258Z"
   },
   "runs": [
     {
@@ -3273,6 +3286,58 @@
             }
           ],
           "quotaRemaining": "534"
+        }
+      },
+      "errors": []
+    },
+    {
+      "at": "2026-12-21T03:12:21.882Z",
+      "sports": {
+        "NBA": {
+          "events": 4,
+          "newBets": 0,
+          "noBet": 2,
+          "liveEvents": 3,
+          "liveBets": 3,
+          "liveNoBet": 0,
+          "liveCandidates": [
+            {
+              "id": "994067",
+              "team": "Detroit Pistons @ Boston Celtics",
+              "status": "in_progress",
+              "liveMarkets": 54
+            },
+            {
+              "id": "994078",
+              "team": "Golden State Warriors @ Milwaukee Bucks",
+              "status": "in_progress",
+              "liveMarkets": 64
+            },
+            {
+              "id": "994087",
+              "team": "Indiana Pacers @ Los Angeles Clippers",
+              "status": "in_progress",
+              "liveMarkets": 80
+            }
+          ],
+          "quotaRemaining": "531"
+        },
+        "NFL": {
+          "events": 5,
+          "newBets": 0,
+          "noBet": 0,
+          "liveEvents": 1,
+          "liveBets": 1,
+          "liveNoBet": 0,
+          "liveCandidates": [
+            {
+              "id": "997538",
+              "team": "Detroit Lions @ Minnesota Vikings",
+              "status": "in_progress",
+              "liveMarkets": 29
+            }
+          ],
+          "quotaRemaining": "528"
         }
       },
       "errors": []
@@ -7189,7 +7254,7 @@
     },
     {
       "id": "live:basketball_nba:994066",
-      "status": "open",
+      "status": "settled",
       "betType": "live",
       "sportKey": "basketball_nba",
       "eventId": "994066",
@@ -7388,7 +7453,7 @@
       "modelVersion": "player-boxscore-forecast-v1",
       "probabilityMethod": "Player box-score projection with a current in-play quote; cumulative live stats and score/clock are shown as context. Live slips contain one to five distinct-player legs depending on available verified markets; combined probability is an independence approximation.",
       "priceMethod": "Live in-play prices only; pregame-only book quotes excluded. Theoretical combined price is not a same-book live SGP quote.",
-      "lastGradeCheckAt": "2026-12-21T02:11:40.032Z",
+      "lastGradeCheckAt": "2026-12-21T03:12:25.034Z",
       "lastCheckedAt": "2026-12-21T02:20:47.758Z",
       "latestLiveUpdate": {
         "at": "2026-12-21T02:20:47.758Z",
@@ -7578,7 +7643,39 @@
           "updatedAt": "2026-12-21T02:20:45.582590Z"
         },
         "liveStatsAt": null
-      }
+      },
+      "result": "lost",
+      "payout": 0,
+      "gradedAt": "2026-12-21T03:12:25.036Z",
+      "legResults": [
+        {
+          "legId": "player_threes:shaigilgeousalexander:0.5:Over",
+          "actual": 0,
+          "result": "lost"
+        },
+        {
+          "legId": "player_points:jaredmccain:25.5:Under",
+          "actual": 25,
+          "result": "won"
+        },
+        {
+          "legId": "player_rebounds:dysondaniels:6.5:Over",
+          "actual": 6,
+          "result": "lost"
+        },
+        {
+          "legId": "player_points:onyekaokongwu:23.5:Under",
+          "actual": 28,
+          "result": "lost"
+        },
+        {
+          "legId": "player_assists:nickeilalexanderwalker:2.5:Over",
+          "actual": 2,
+          "result": "lost"
+        }
+      ],
+      "voidOrPushCount": 0,
+      "net": -5
     },
     {
       "id": "live:basketball_nba:994067",
@@ -7781,10 +7878,10 @@
       "modelVersion": "player-boxscore-forecast-v1",
       "probabilityMethod": "Player box-score projection with a current in-play quote; cumulative live stats and score/clock are shown as context. Live slips contain one to five distinct-player legs depending on available verified markets; combined probability is an independence approximation.",
       "priceMethod": "Live in-play prices only; pregame-only book quotes excluded. Theoretical combined price is not a same-book live SGP quote.",
-      "lastGradeCheckAt": "2026-12-21T02:11:40.072Z",
-      "lastCheckedAt": "2026-12-21T03:10:21.569Z",
+      "lastGradeCheckAt": "2026-12-21T03:12:25.156Z",
+      "lastCheckedAt": "2026-12-21T03:12:23.672Z",
       "latestLiveUpdate": {
-        "at": "2026-12-21T03:10:21.569Z",
+        "at": "2026-12-21T03:12:23.672Z",
         "legs": [
           {
             "id": "player_assists:duncanrobinson:6.5:Under",
@@ -7795,14 +7892,14 @@
             "side": "Under",
             "point": 6.5,
             "projectedStat": 6.3,
-            "price": -275,
+            "price": -230,
             "rawProbability": 0.8911774862559046,
-            "expectedValue": 0.2152420267125974,
+            "expectedValue": 0.27864595854108054,
             "bookmaker": "bovada",
             "bookTitle": "Bovada",
             "probability": 0.8911774862559046,
             "books": 2,
-            "marketAgeSeconds": 19,
+            "marketAgeSeconds": 23,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -7813,14 +7910,14 @@
               "last20": 2.2,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.434Z",
+              "updatedAt": "2026-12-21T03:12:23.567Z",
               "baseProjection": 2.3,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 6
             },
             "liveStatValue": 6,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_threes:paulgeorge:6.5:Under",
@@ -7831,14 +7928,14 @@
             "side": "Under",
             "point": 6.5,
             "projectedStat": 6.3,
-            "price": -290,
+            "price": -280,
             "rawProbability": 0.8813423123727344,
-            "expectedValue": 0.18525345457022913,
+            "expectedValue": 0.19610742393442537,
             "bookmaker": "fanduel",
             "bookTitle": "FanDuel",
             "probability": 0.8813423123727344,
-            "books": 2,
-            "marketAgeSeconds": 61,
+            "books": 1,
+            "marketAgeSeconds": 23,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -7849,14 +7946,14 @@
               "last20": 2.8,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.434Z",
+              "updatedAt": "2026-12-21T03:12:23.568Z",
               "baseProjection": 2.6,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 6
             },
             "liveStatValue": 6,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_points:mitchellrobinson:11.5:Under",
@@ -7874,7 +7971,7 @@
             "bookTitle": "Bovada",
             "probability": 0.8532285418867258,
             "books": 2,
-            "marketAgeSeconds": 103,
+            "marketAgeSeconds": 135,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -7885,14 +7982,14 @@
               "last20": 5.3,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.434Z",
+              "updatedAt": "2026-12-21T03:12:23.567Z",
               "baseProjection": 6.8,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 11
             },
             "liveStatValue": 11,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_points:baylorscheierman:0.5:Over",
@@ -7910,7 +8007,7 @@
             "bookTitle": "Bovada",
             "probability": 0.8522819736049172,
             "books": 1,
-            "marketAgeSeconds": 58,
+            "marketAgeSeconds": 135,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -7921,14 +8018,14 @@
               "last20": 9.6,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.434Z",
+              "updatedAt": "2026-12-21T03:12:23.568Z",
               "baseProjection": 14.2,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 2
             },
             "liveStatValue": 2,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_threes:isaiahjoe:0.5:Over",
@@ -7939,14 +8036,14 @@
             "side": "Over",
             "point": 0.5,
             "projectedStat": 0.4,
-            "price": 310,
+            "price": 320,
             "rawProbability": 0.8509203932331417,
-            "expectedValue": 2.488773612255881,
+            "expectedValue": 2.5738656515791956,
             "bookmaker": "fanduel",
             "bookTitle": "FanDuel",
             "probability": 0.8509203932331417,
             "books": 1,
-            "marketAgeSeconds": 20,
+            "marketAgeSeconds": 23,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -7957,14 +8054,14 @@
               "last20": 2.9,
               "opponentGames": 2,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.435Z",
+              "updatedAt": "2026-12-21T03:12:23.568Z",
               "baseProjection": 3.4,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 0
             },
             "liveStatValue": 0,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           }
         ],
         "availableLegs": [
@@ -7977,14 +8074,14 @@
             "side": "Under",
             "point": 6.5,
             "projectedStat": 6.3,
-            "price": -275,
+            "price": -230,
             "rawProbability": 0.8911774862559046,
-            "expectedValue": 0.2152420267125974,
+            "expectedValue": 0.27864595854108054,
             "bookmaker": "bovada",
             "bookTitle": "Bovada",
             "probability": 0.8911774862559046,
             "books": 2,
-            "marketAgeSeconds": 19,
+            "marketAgeSeconds": 23,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -7995,14 +8092,14 @@
               "last20": 2.2,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.434Z",
+              "updatedAt": "2026-12-21T03:12:23.567Z",
               "baseProjection": 2.3,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 6
             },
             "liveStatValue": 6,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_threes:paulgeorge:6.5:Under",
@@ -8013,14 +8110,14 @@
             "side": "Under",
             "point": 6.5,
             "projectedStat": 6.3,
-            "price": -290,
+            "price": -280,
             "rawProbability": 0.8813423123727344,
-            "expectedValue": 0.18525345457022913,
+            "expectedValue": 0.19610742393442537,
             "bookmaker": "fanduel",
             "bookTitle": "FanDuel",
             "probability": 0.8813423123727344,
-            "books": 2,
-            "marketAgeSeconds": 61,
+            "books": 1,
+            "marketAgeSeconds": 23,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8031,14 +8128,14 @@
               "last20": 2.8,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.434Z",
+              "updatedAt": "2026-12-21T03:12:23.568Z",
               "baseProjection": 2.6,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 6
             },
             "liveStatValue": 6,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_points:mitchellrobinson:11.5:Under",
@@ -8056,7 +8153,7 @@
             "bookTitle": "Bovada",
             "probability": 0.8532285418867258,
             "books": 2,
-            "marketAgeSeconds": 103,
+            "marketAgeSeconds": 135,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8067,14 +8164,14 @@
               "last20": 5.3,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.434Z",
+              "updatedAt": "2026-12-21T03:12:23.567Z",
               "baseProjection": 6.8,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 11
             },
             "liveStatValue": 11,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_points:baylorscheierman:0.5:Over",
@@ -8092,7 +8189,7 @@
             "bookTitle": "Bovada",
             "probability": 0.8522819736049172,
             "books": 1,
-            "marketAgeSeconds": 58,
+            "marketAgeSeconds": 135,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8103,14 +8200,14 @@
               "last20": 9.6,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.434Z",
+              "updatedAt": "2026-12-21T03:12:23.568Z",
               "baseProjection": 14.2,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 2
             },
             "liveStatValue": 2,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_threes:isaiahjoe:0.5:Over",
@@ -8121,14 +8218,14 @@
             "side": "Over",
             "point": 0.5,
             "projectedStat": 0.4,
-            "price": 310,
+            "price": 320,
             "rawProbability": 0.8509203932331417,
-            "expectedValue": 2.488773612255881,
+            "expectedValue": 2.5738656515791956,
             "bookmaker": "fanduel",
             "bookTitle": "FanDuel",
             "probability": 0.8509203932331417,
             "books": 1,
-            "marketAgeSeconds": 20,
+            "marketAgeSeconds": 23,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8139,14 +8236,14 @@
               "last20": 2.9,
               "opponentGames": 2,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.435Z",
+              "updatedAt": "2026-12-21T03:12:23.568Z",
               "baseProjection": 3.4,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 0
             },
             "liveStatValue": 0,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_rebounds:danissjenkins:0.5:Over",
@@ -8157,14 +8254,14 @@
             "side": "Over",
             "point": 0.5,
             "projectedStat": 0.3,
-            "price": 120,
+            "price": 118,
             "rawProbability": 0.847408410816208,
-            "expectedValue": 0.8642985037956576,
+            "expectedValue": 0.8473503355793333,
             "bookmaker": "fanduel",
             "bookTitle": "FanDuel",
             "probability": 0.847408410816208,
             "books": 2,
-            "marketAgeSeconds": 20,
+            "marketAgeSeconds": 23,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8175,14 +8272,14 @@
               "last20": 3,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.434Z",
+              "updatedAt": "2026-12-21T03:12:23.567Z",
               "baseProjection": 2.4,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 0
             },
             "liveStatValue": 0,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_rebounds:johncollins:11.5:Under",
@@ -8193,14 +8290,14 @@
             "side": "Under",
             "point": 11.5,
             "projectedStat": 10.8,
-            "price": -120,
+            "price": -110,
             "rawProbability": 0.8303268368778847,
-            "expectedValue": 0.5222658676094554,
+            "expectedValue": 0.5851694158577798,
             "bookmaker": "bovada",
             "bookTitle": "Bovada",
             "probability": 0.8303268368778847,
             "books": 2,
-            "marketAgeSeconds": 19,
+            "marketAgeSeconds": 23,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8211,14 +8308,14 @@
               "last20": 5.5,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.434Z",
+              "updatedAt": "2026-12-21T03:12:23.567Z",
               "baseProjection": 6.3,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 10
             },
             "liveStatValue": 10,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_assists:jaysontatum:4.5:Over",
@@ -8236,7 +8333,7 @@
             "bookTitle": "DraftKings",
             "probability": 0.7881099116098271,
             "books": 2,
-            "marketAgeSeconds": 19,
+            "marketAgeSeconds": 23,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8247,14 +8344,14 @@
               "last20": 7.1,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.434Z",
+              "updatedAt": "2026-12-21T03:12:23.569Z",
               "baseProjection": 7.8,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 4
             },
             "liveStatValue": 4,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_points:ausarthompson:15.5:Under",
@@ -8272,7 +8369,7 @@
             "bookTitle": "Bovada",
             "probability": 0.7270428130037568,
             "books": 1,
-            "marketAgeSeconds": 103,
+            "marketAgeSeconds": 135,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8283,14 +8380,14 @@
               "last20": 12.4,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.434Z",
+              "updatedAt": "2026-12-21T03:12:23.568Z",
               "baseProjection": 12.3,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 12
             },
             "liveStatValue": 12,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_assists:paytonpritchard:2.5:Over",
@@ -8308,7 +8405,7 @@
             "bookTitle": "Bovada",
             "probability": 0.721601643052981,
             "books": 1,
-            "marketAgeSeconds": 58,
+            "marketAgeSeconds": 135,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8319,14 +8416,14 @@
               "last20": 4.5,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.435Z",
+              "updatedAt": "2026-12-21T03:12:23.568Z",
               "baseProjection": 4.7,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 3
             },
             "liveStatValue": 3,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_threes:derrickwhite:3.5:Under",
@@ -8344,7 +8441,7 @@
             "bookTitle": "FanDuel",
             "probability": 0.6969170253215733,
             "books": 1,
-            "marketAgeSeconds": 71,
+            "marketAgeSeconds": 57,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8355,14 +8452,14 @@
               "last20": 2.5,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.435Z",
+              "updatedAt": "2026-12-21T03:12:23.568Z",
               "baseProjection": 3,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 3
             },
             "liveStatValue": 3,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           },
           {
             "id": "player_assists:kevinhuerter:4.5:Under",
@@ -8380,7 +8477,7 @@
             "bookTitle": "Bovada",
             "probability": 0.642858153190935,
             "books": 1,
-            "marketAgeSeconds": 103,
+            "marketAgeSeconds": 135,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8391,23 +8488,23 @@
               "last20": 3.6,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.435Z",
+              "updatedAt": "2026-12-21T03:12:23.568Z",
               "baseProjection": 3.3,
               "liveAdjusted": true,
               "elapsedFraction": 0.874,
               "liveStat": 4
             },
             "liveStatValue": 4,
-            "liveStatAsOf": "2026-12-21T03:10:21.569Z"
+            "liveStatAsOf": "2026-12-21T03:12:23.672Z"
           }
         ],
         "odds": {
-          "decimalOdds": 33.7321102878313,
-          "americanOdds": 3273,
+          "decimalOdds": 36.69065217391305,
+          "americanOdds": 3569,
           "estimatedHitProbability": 0.48601137838653563,
-          "potentialPayout": 168.66,
-          "potentialProfit": 163.66,
-          "expectedNet": 76.97
+          "potentialPayout": 183.45,
+          "potentialProfit": 178.45,
+          "expectedNet": 84.16
         },
         "gameContext": {
           "status": "in_progress",
@@ -8417,14 +8514,14 @@
           "clock": "6:04",
           "situation": null,
           "lastPlay": {
-            "id": "619",
-            "type": "timeout",
-            "text": "BOS Timeout",
-            "at": "2026-12-21T03:09:09.060Z"
+            "id": "621",
+            "type": "substitution",
+            "text": "SUB in: K. Huerter",
+            "at": "2026-12-21T03:11:52.118Z"
           },
-          "updatedAt": "2026-12-21T03:10:20.487059Z"
+          "updatedAt": "2026-12-21T03:12:21.942226Z"
         },
-        "liveStatsAt": "2026-12-21T03:10:21.569Z"
+        "liveStatsAt": "2026-12-21T03:12:23.672Z"
       }
     },
     {
@@ -8628,39 +8725,39 @@
       "modelVersion": "player-boxscore-forecast-v1",
       "probabilityMethod": "Player box-score projection with a current in-play quote; cumulative live stats and score/clock are shown as context. Live slips contain one to five distinct-player legs depending on available verified markets; combined probability is an independence approximation.",
       "priceMethod": "Live in-play prices only; pregame-only book quotes excluded. Theoretical combined price is not a same-book live SGP quote.",
-      "lastGradeCheckAt": "2026-12-21T02:11:40.110Z",
-      "lastCheckedAt": "2026-12-21T03:10:21.572Z",
+      "lastGradeCheckAt": "2026-12-21T03:12:25.258Z",
+      "lastCheckedAt": "2026-12-21T03:12:23.675Z",
       "latestLiveUpdate": {
-        "at": "2026-12-21T03:10:21.572Z",
+        "at": "2026-12-21T03:12:23.675Z",
         "legs": [
           {
-            "id": "player_points_rebounds_assists:braydenburries:10.5:Over",
-            "market": "player_points_rebounds_assists",
-            "marketLabel": "points + rebounds + assists",
-            "player": "Brayden Burries",
-            "playerId": "nba:1643415",
-            "side": "Over",
-            "point": 10.5,
-            "projectedStat": 27,
-            "price": -136,
-            "rawProbability": 0.8393767915900436,
-            "expectedValue": 0.456565608935664,
-            "bookmaker": "fanduel",
-            "bookTitle": "FanDuel",
-            "probability": 0.8393767915900436,
+            "id": "player_rebounds:charlesbassey:13.5:Under",
+            "market": "player_rebounds",
+            "marketLabel": "rebounds",
+            "player": "Charles Bassey",
+            "playerId": "nba:1629646",
+            "side": "Under",
+            "point": 13.5,
+            "projectedStat": 6.2,
+            "price": -160,
+            "rawProbability": 0.8836675259383744,
+            "expectedValue": 0.4359597296498583,
+            "bookmaker": "draftkings",
+            "bookTitle": "DraftKings",
+            "probability": 0.8836675259383744,
             "books": 1,
-            "marketAgeSeconds": 15,
+            "marketAgeSeconds": 42,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
               "method": "weighted_recent_box_score_model_v1",
               "sampleSize": 19,
-              "last5": 25.9,
-              "last10": 24.2,
-              "last20": 23.3,
+              "last5": 5.6,
+              "last10": 6.7,
+              "last20": 6.8,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
+              "updatedAt": "2026-12-21T03:12:23.674Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -8681,7 +8778,7 @@
             "bookTitle": "Bovada",
             "probability": 0.8393499322137259,
             "books": 1,
-            "marketAgeSeconds": 292,
+            "marketAgeSeconds": 414,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8692,7 +8789,39 @@
               "last20": 1.7,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
+              "updatedAt": "2026-12-21T03:12:23.674Z"
+            },
+            "liveStatValue": null,
+            "liveStatAsOf": null
+          },
+          {
+            "id": "player_points:braydenburries:3.5:Over",
+            "market": "player_points",
+            "marketLabel": "points",
+            "player": "Brayden Burries",
+            "playerId": "nba:1643415",
+            "side": "Over",
+            "point": 3.5,
+            "projectedStat": 17,
+            "price": -175,
+            "rawProbability": 0.8393096216858976,
+            "expectedValue": 0.3189151197921247,
+            "bookmaker": "draftkings",
+            "bookTitle": "DraftKings",
+            "probability": 0.8393096216858976,
+            "books": 1,
+            "marketAgeSeconds": 42,
+            "consensus": "Median no-vig probability from fresh in-play quotes",
+            "live": true,
+            "aiProjection": {
+              "method": "weighted_recent_box_score_model_v1",
+              "sampleSize": 19,
+              "last5": 16.6,
+              "last10": 15,
+              "last20": 14.2,
+              "opponentGames": 0,
+              "confidence": "medium",
+              "updatedAt": "2026-12-21T03:12:23.674Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -8713,7 +8842,7 @@
             "bookTitle": "Bovada",
             "probability": 0.8355737635887889,
             "books": 1,
-            "marketAgeSeconds": 58,
+            "marketAgeSeconds": 135,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8724,39 +8853,7 @@
               "last20": 9.7,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
-            },
-            "liveStatValue": null,
-            "liveStatAsOf": null
-          },
-          {
-            "id": "player_points:charlesbassey:15.5:Under",
-            "market": "player_points",
-            "marketLabel": "points",
-            "player": "Charles Bassey",
-            "playerId": "nba:1629646",
-            "side": "Under",
-            "point": 15.5,
-            "projectedStat": 9.1,
-            "price": -165,
-            "rawProbability": 0.8311026301629743,
-            "expectedValue": 0.33480119389811014,
-            "bookmaker": "bovada",
-            "bookTitle": "Bovada",
-            "probability": 0.8311026301629743,
-            "books": 2,
-            "marketAgeSeconds": 13,
-            "consensus": "Median no-vig probability from fresh in-play quotes",
-            "live": true,
-            "aiProjection": {
-              "method": "weighted_recent_box_score_model_v1",
-              "sampleSize": 19,
-              "last5": 8.3,
-              "last10": 9.8,
-              "last20": 9.9,
-              "opponentGames": 0,
-              "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
+              "updatedAt": "2026-12-21T03:12:23.674Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -8777,7 +8874,7 @@
             "bookTitle": "Bovada",
             "probability": 0.8257358441792144,
             "books": 4,
-            "marketAgeSeconds": 13,
+            "marketAgeSeconds": 50,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8788,7 +8885,7 @@
               "last20": 2.4,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
+              "updatedAt": "2026-12-21T03:12:23.673Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -8796,33 +8893,33 @@
         ],
         "availableLegs": [
           {
-            "id": "player_points_rebounds_assists:braydenburries:10.5:Over",
-            "market": "player_points_rebounds_assists",
-            "marketLabel": "points + rebounds + assists",
-            "player": "Brayden Burries",
-            "playerId": "nba:1643415",
-            "side": "Over",
-            "point": 10.5,
-            "projectedStat": 27,
-            "price": -136,
-            "rawProbability": 0.8393767915900436,
-            "expectedValue": 0.456565608935664,
-            "bookmaker": "fanduel",
-            "bookTitle": "FanDuel",
-            "probability": 0.8393767915900436,
+            "id": "player_rebounds:charlesbassey:13.5:Under",
+            "market": "player_rebounds",
+            "marketLabel": "rebounds",
+            "player": "Charles Bassey",
+            "playerId": "nba:1629646",
+            "side": "Under",
+            "point": 13.5,
+            "projectedStat": 6.2,
+            "price": -160,
+            "rawProbability": 0.8836675259383744,
+            "expectedValue": 0.4359597296498583,
+            "bookmaker": "draftkings",
+            "bookTitle": "DraftKings",
+            "probability": 0.8836675259383744,
             "books": 1,
-            "marketAgeSeconds": 15,
+            "marketAgeSeconds": 42,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
               "method": "weighted_recent_box_score_model_v1",
               "sampleSize": 19,
-              "last5": 25.9,
-              "last10": 24.2,
-              "last20": 23.3,
+              "last5": 5.6,
+              "last10": 6.7,
+              "last20": 6.8,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
+              "updatedAt": "2026-12-21T03:12:23.674Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -8843,7 +8940,7 @@
             "bookTitle": "Bovada",
             "probability": 0.8393499322137259,
             "books": 1,
-            "marketAgeSeconds": 292,
+            "marketAgeSeconds": 414,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8854,7 +8951,39 @@
               "last20": 1.7,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
+              "updatedAt": "2026-12-21T03:12:23.674Z"
+            },
+            "liveStatValue": null,
+            "liveStatAsOf": null
+          },
+          {
+            "id": "player_points:braydenburries:3.5:Over",
+            "market": "player_points",
+            "marketLabel": "points",
+            "player": "Brayden Burries",
+            "playerId": "nba:1643415",
+            "side": "Over",
+            "point": 3.5,
+            "projectedStat": 17,
+            "price": -175,
+            "rawProbability": 0.8393096216858976,
+            "expectedValue": 0.3189151197921247,
+            "bookmaker": "draftkings",
+            "bookTitle": "DraftKings",
+            "probability": 0.8393096216858976,
+            "books": 1,
+            "marketAgeSeconds": 42,
+            "consensus": "Median no-vig probability from fresh in-play quotes",
+            "live": true,
+            "aiProjection": {
+              "method": "weighted_recent_box_score_model_v1",
+              "sampleSize": 19,
+              "last5": 16.6,
+              "last10": 15,
+              "last20": 14.2,
+              "opponentGames": 0,
+              "confidence": "medium",
+              "updatedAt": "2026-12-21T03:12:23.674Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -8875,7 +9004,7 @@
             "bookTitle": "Bovada",
             "probability": 0.8355737635887889,
             "books": 1,
-            "marketAgeSeconds": 58,
+            "marketAgeSeconds": 135,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8886,39 +9015,7 @@
               "last20": 9.7,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
-            },
-            "liveStatValue": null,
-            "liveStatAsOf": null
-          },
-          {
-            "id": "player_points:charlesbassey:15.5:Under",
-            "market": "player_points",
-            "marketLabel": "points",
-            "player": "Charles Bassey",
-            "playerId": "nba:1629646",
-            "side": "Under",
-            "point": 15.5,
-            "projectedStat": 9.1,
-            "price": -165,
-            "rawProbability": 0.8311026301629743,
-            "expectedValue": 0.33480119389811014,
-            "bookmaker": "bovada",
-            "bookTitle": "Bovada",
-            "probability": 0.8311026301629743,
-            "books": 2,
-            "marketAgeSeconds": 13,
-            "consensus": "Median no-vig probability from fresh in-play quotes",
-            "live": true,
-            "aiProjection": {
-              "method": "weighted_recent_box_score_model_v1",
-              "sampleSize": 19,
-              "last5": 8.3,
-              "last10": 9.8,
-              "last20": 9.9,
-              "opponentGames": 0,
-              "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
+              "updatedAt": "2026-12-21T03:12:23.674Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -8939,7 +9036,7 @@
             "bookTitle": "Bovada",
             "probability": 0.8257358441792144,
             "books": 4,
-            "marketAgeSeconds": 13,
+            "marketAgeSeconds": 50,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8950,7 +9047,7 @@
               "last20": 2.4,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
+              "updatedAt": "2026-12-21T03:12:23.673Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -8971,7 +9068,7 @@
             "bookTitle": "DraftKings",
             "probability": 0.824243345553208,
             "books": 2,
-            "marketAgeSeconds": 13,
+            "marketAgeSeconds": 17,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -8982,7 +9079,7 @@
               "last20": 1.1,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
+              "updatedAt": "2026-12-21T03:12:23.674Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -8996,14 +9093,14 @@
             "side": "Under",
             "point": 4.5,
             "projectedStat": 1.6,
-            "price": -238,
+            "price": -270,
             "rawProbability": 0.8215228864852582,
-            "expectedValue": 0.16670056988242554,
-            "bookmaker": "draftkings",
-            "bookTitle": "DraftKings",
+            "expectedValue": 0.12579062222053894,
+            "bookmaker": "fanduel",
+            "bookTitle": "FanDuel",
             "probability": 0.8215228864852582,
             "books": 2,
-            "marketAgeSeconds": 13,
+            "marketAgeSeconds": 42,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9014,7 +9111,39 @@
               "last20": 1.9,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
+              "updatedAt": "2026-12-21T03:12:23.673Z"
+            },
+            "liveStatValue": null,
+            "liveStatAsOf": null
+          },
+          {
+            "id": "player_points_rebounds_assists:brandinpodziemski:19.5:Over",
+            "market": "player_points_rebounds_assists",
+            "marketLabel": "points + rebounds + assists",
+            "player": "Brandin Podziemski",
+            "playerId": "nba:1641764",
+            "side": "Over",
+            "point": 19.5,
+            "projectedStat": 27.9,
+            "price": -144,
+            "rawProbability": 0.774426768505776,
+            "expectedValue": 0.312223135523676,
+            "bookmaker": "fanduel",
+            "bookTitle": "FanDuel",
+            "probability": 0.774426768505776,
+            "books": 1,
+            "marketAgeSeconds": 24,
+            "consensus": "Median no-vig probability from fresh in-play quotes",
+            "live": true,
+            "aiProjection": {
+              "method": "weighted_recent_box_score_model_v1",
+              "sampleSize": 19,
+              "last5": 28.7,
+              "last10": 27.2,
+              "last20": 25.9,
+              "opponentGames": 0,
+              "confidence": "medium",
+              "updatedAt": "2026-12-21T03:12:23.674Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -9035,7 +9164,7 @@
             "bookTitle": "Bovada",
             "probability": 0.7722263090319783,
             "books": 1,
-            "marketAgeSeconds": 58,
+            "marketAgeSeconds": 135,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9046,7 +9175,7 @@
               "last20": 2.7,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
+              "updatedAt": "2026-12-21T03:12:23.674Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -9067,7 +9196,7 @@
             "bookTitle": "Bovada",
             "probability": 0.7627715433680043,
             "books": 3,
-            "marketAgeSeconds": 13,
+            "marketAgeSeconds": 17,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9078,98 +9207,66 @@
               "last20": 4,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.570Z"
+              "updatedAt": "2026-12-21T03:12:23.673Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
           },
           {
-            "id": "player_points:brandinpodziemski:12.5:Over",
+            "id": "player_points:yaxellendeborg:23.5:Under",
             "market": "player_points",
             "marketLabel": "points",
-            "player": "Brandin Podziemski",
-            "playerId": "nba:1641764",
-            "side": "Over",
-            "point": 12.5,
-            "projectedStat": 17.8,
-            "price": 104,
-            "rawProbability": 0.7190467395111981,
-            "expectedValue": 0.46685534860284417,
-            "bookmaker": "fanduel",
-            "bookTitle": "FanDuel",
-            "probability": 0.7190467395111981,
-            "books": 4,
-            "marketAgeSeconds": 13,
-            "consensus": "Median no-vig probability from fresh in-play quotes",
-            "live": true,
-            "aiProjection": {
-              "method": "weighted_recent_box_score_model_v1",
-              "sampleSize": 19,
-              "last5": 17.9,
-              "last10": 17.7,
-              "last20": 17,
-              "opponentGames": 0,
-              "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
-            },
-            "liveStatValue": null,
-            "liveStatAsOf": null
-          },
-          {
-            "id": "player_rebounds:yaxellendeborg:5.5:Over",
-            "market": "player_rebounds",
-            "marketLabel": "rebounds",
             "player": "Yaxel Lendeborg",
             "playerId": "nba:1642865",
-            "side": "Over",
-            "point": 5.5,
-            "projectedStat": 6.4,
-            "price": -245,
-            "rawProbability": 0.6879369555370178,
-            "expectedValue": -0.031272450366240157,
-            "bookmaker": "fanduel",
-            "bookTitle": "FanDuel",
-            "probability": 0.6879369555370178,
-            "books": 1,
-            "marketAgeSeconds": 13,
+            "side": "Under",
+            "point": 23.5,
+            "projectedStat": 16.4,
+            "price": -110,
+            "rawProbability": 0.7170501122308479,
+            "expectedValue": 0.3689138506225278,
+            "bookmaker": "draftkings",
+            "bookTitle": "DraftKings",
+            "probability": 0.7170501122308479,
+            "books": 2,
+            "marketAgeSeconds": 17,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
               "method": "weighted_recent_box_score_model_v1",
               "sampleSize": 19,
-              "last5": 5.9,
-              "last10": 6.8,
-              "last20": 7,
+              "last5": 16.2,
+              "last10": 16.7,
+              "last20": 16.7,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.571Z"
+              "updatedAt": "2026-12-21T03:12:23.673Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
           }
         ],
         "odds": {
-          "decimalOdds": 12.513908568995983,
-          "americanOdds": 1151,
-          "estimatedHitProbability": 0.4039992934429992,
-          "potentialPayout": 62.57,
-          "potentialProfit": 57.57,
-          "expectedNet": 20.28
+          "decimalOdds": 11.46584228528673,
+          "americanOdds": 1047,
+          "estimatedHitProbability": 0.42951673436351473,
+          "potentialPayout": 57.33,
+          "potentialProfit": 52.33,
+          "expectedNet": 19.62
         },
         "gameContext": {
           "status": "in_progress",
           "homeScore": 88,
-          "awayScore": 97,
+          "awayScore": 99,
           "period": "Q4",
-          "clock": "5:55",
+          "clock": "5:05",
           "situation": null,
           "lastPlay": {
-            "id": "663",
-            "type": "rebound",
-            "text": "C. Bassey REBOUND (Off:4 Def:6)",
-            "at": "2026-12-21T03:10:02.999Z"
+            "id": "677",
+            "type": "timeout",
+            "text": "MIL Timeout",
+            "at": "2026-12-21T03:11:21.205Z"
           },
-          "updatedAt": "2026-12-21T03:10:20.516178Z"
+          "updatedAt": "2026-12-21T03:12:21.898506Z"
         },
         "liveStatsAt": null
       }
@@ -9390,9 +9487,9 @@
       "probabilityMethod": "Player box-score projection with a current in-play quote; cumulative live stats and score/clock are shown as context. Live slips contain one to five distinct-player legs depending on available verified markets; combined probability is an independence approximation.",
       "priceMethod": "Live in-play prices only; pregame-only book quotes excluded. Theoretical combined price is not a same-book live SGP quote.",
       "lastGradeCheckAt": "2026-12-21T02:12:53.804Z",
-      "lastCheckedAt": "2026-12-21T03:10:23.161Z",
+      "lastCheckedAt": "2026-12-21T03:12:24.895Z",
       "latestLiveUpdate": {
-        "at": "2026-12-21T03:10:23.161Z",
+        "at": "2026-12-21T03:12:24.895Z",
         "legs": [
           {
             "id": "player_pass_tds:jaredgoff:0.5:Over",
@@ -9403,14 +9500,14 @@
             "side": "Over",
             "point": 0.5,
             "projectedStat": 1.7,
-            "price": 138,
+            "price": 143,
             "rawProbability": 0.823005055689041,
-            "expectedValue": 0.9587520325399175,
+            "expectedValue": 0.9999022853243695,
             "bookmaker": "betrivers",
             "bookTitle": "BetRivers",
             "probability": 0.823005055689041,
             "books": 5,
-            "marketAgeSeconds": 22,
+            "marketAgeSeconds": 47,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9421,10 +9518,10 @@
               "last20": 1.8,
               "opponentGames": 2,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.001Z"
+              "updatedAt": "2026-12-21T03:12:24.758Z"
             },
             "liveStatValue": null,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           },
           {
             "id": "player_receptions:jamesonwilliams:6.5:Under",
@@ -9435,14 +9532,14 @@
             "side": "Under",
             "point": 6.5,
             "projectedStat": 6.7,
-            "price": 100,
+            "price": 125,
             "rawProbability": 0.8201095819909346,
-            "expectedValue": 0.6402191639818693,
+            "expectedValue": 0.845246559479603,
             "bookmaker": "draftkings",
             "bookTitle": "DraftKings",
             "probability": 0.8201095819909346,
             "books": 3,
-            "marketAgeSeconds": 33,
+            "marketAgeSeconds": 39,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9453,46 +9550,46 @@
               "last20": 4.1,
               "opponentGames": 2,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.001Z",
+              "updatedAt": "2026-12-21T03:12:24.758Z",
               "baseProjection": 4.1,
               "liveAdjusted": true,
               "elapsedFraction": 0.596,
               "liveStat": 5
             },
             "liveStatValue": 5,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           },
           {
-            "id": "player_pass_tds:kirkcousins:2.5:Under",
-            "market": "player_pass_tds",
-            "marketLabel": "passing touchdowns",
+            "id": "player_pass_completions:kirkcousins:28.5:Under",
+            "market": "player_pass_completions",
+            "marketLabel": "pass completions",
             "player": "Kirk Cousins",
             "playerId": "espn:14880",
             "side": "Under",
-            "point": 2.5,
-            "projectedStat": 1.2,
-            "price": -285,
-            "rawProbability": 0.7840023226825785,
-            "expectedValue": 0.05909085695716754,
-            "bookmaker": "bovada",
-            "bookTitle": "Bovada",
-            "probability": 0.7840023226825785,
+            "point": 28.5,
+            "projectedStat": 23.1,
+            "price": -145,
+            "rawProbability": 0.8062631778724277,
+            "expectedValue": 0.36230674881892977,
+            "bookmaker": "draftkings",
+            "bookTitle": "DraftKings",
+            "probability": 0.8062631778724277,
             "books": 1,
-            "marketAgeSeconds": 181,
+            "marketAgeSeconds": 68,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
               "method": "weighted_recent_box_score_model_v1",
               "sampleSize": 19,
-              "last5": 1,
-              "last10": 1.3,
-              "last20": 1.5,
+              "last5": 23.7,
+              "last10": 23,
+              "last20": 21.7,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.002Z"
+              "updatedAt": "2026-12-21T03:12:24.759Z"
             },
             "liveStatValue": null,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           },
           {
             "id": "player_rush_attempts:jahmyrgibbs:25.5:Under",
@@ -9510,7 +9607,7 @@
             "bookTitle": "Bovada",
             "probability": 0.7829227678537918,
             "books": 1,
-            "marketAgeSeconds": 181,
+            "marketAgeSeconds": 303,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9521,10 +9618,10 @@
               "last20": 20.1,
               "opponentGames": 2,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.002Z"
+              "updatedAt": "2026-12-21T03:12:24.758Z"
             },
             "liveStatValue": null,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           },
           {
             "id": "player_rush_attempts:jordanmason:7.5:Over",
@@ -9542,7 +9639,7 @@
             "bookTitle": "DraftKings",
             "probability": 0.7394184848744821,
             "books": 2,
-            "marketAgeSeconds": 37,
+            "marketAgeSeconds": 68,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9553,10 +9650,10 @@
               "last20": 10.5,
               "opponentGames": 2,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.002Z"
+              "updatedAt": "2026-12-21T03:12:24.758Z"
             },
             "liveStatValue": null,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           }
         ],
         "availableLegs": [
@@ -9569,14 +9666,14 @@
             "side": "Over",
             "point": 0.5,
             "projectedStat": 1.7,
-            "price": 138,
+            "price": 143,
             "rawProbability": 0.823005055689041,
-            "expectedValue": 0.9587520325399175,
+            "expectedValue": 0.9999022853243695,
             "bookmaker": "betrivers",
             "bookTitle": "BetRivers",
             "probability": 0.823005055689041,
             "books": 5,
-            "marketAgeSeconds": 22,
+            "marketAgeSeconds": 47,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9587,10 +9684,10 @@
               "last20": 1.8,
               "opponentGames": 2,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.001Z"
+              "updatedAt": "2026-12-21T03:12:24.758Z"
             },
             "liveStatValue": null,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           },
           {
             "id": "player_receptions:jamesonwilliams:6.5:Under",
@@ -9601,14 +9698,14 @@
             "side": "Under",
             "point": 6.5,
             "projectedStat": 6.7,
-            "price": 100,
+            "price": 125,
             "rawProbability": 0.8201095819909346,
-            "expectedValue": 0.6402191639818693,
+            "expectedValue": 0.845246559479603,
             "bookmaker": "draftkings",
             "bookTitle": "DraftKings",
             "probability": 0.8201095819909346,
             "books": 3,
-            "marketAgeSeconds": 33,
+            "marketAgeSeconds": 39,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9619,46 +9716,46 @@
               "last20": 4.1,
               "opponentGames": 2,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.001Z",
+              "updatedAt": "2026-12-21T03:12:24.758Z",
               "baseProjection": 4.1,
               "liveAdjusted": true,
               "elapsedFraction": 0.596,
               "liveStat": 5
             },
             "liveStatValue": 5,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           },
           {
-            "id": "player_pass_tds:kirkcousins:2.5:Under",
-            "market": "player_pass_tds",
-            "marketLabel": "passing touchdowns",
+            "id": "player_pass_completions:kirkcousins:28.5:Under",
+            "market": "player_pass_completions",
+            "marketLabel": "pass completions",
             "player": "Kirk Cousins",
             "playerId": "espn:14880",
             "side": "Under",
-            "point": 2.5,
-            "projectedStat": 1.2,
-            "price": -285,
-            "rawProbability": 0.7840023226825785,
-            "expectedValue": 0.05909085695716754,
-            "bookmaker": "bovada",
-            "bookTitle": "Bovada",
-            "probability": 0.7840023226825785,
+            "point": 28.5,
+            "projectedStat": 23.1,
+            "price": -145,
+            "rawProbability": 0.8062631778724277,
+            "expectedValue": 0.36230674881892977,
+            "bookmaker": "draftkings",
+            "bookTitle": "DraftKings",
+            "probability": 0.8062631778724277,
             "books": 1,
-            "marketAgeSeconds": 181,
+            "marketAgeSeconds": 68,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
               "method": "weighted_recent_box_score_model_v1",
               "sampleSize": 19,
-              "last5": 1,
-              "last10": 1.3,
-              "last20": 1.5,
+              "last5": 23.7,
+              "last10": 23,
+              "last20": 21.7,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.002Z"
+              "updatedAt": "2026-12-21T03:12:24.759Z"
             },
             "liveStatValue": null,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           },
           {
             "id": "player_rush_attempts:jahmyrgibbs:25.5:Under",
@@ -9676,7 +9773,7 @@
             "bookTitle": "Bovada",
             "probability": 0.7829227678537918,
             "books": 1,
-            "marketAgeSeconds": 181,
+            "marketAgeSeconds": 303,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9687,10 +9784,10 @@
               "last20": 20.1,
               "opponentGames": 2,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.002Z"
+              "updatedAt": "2026-12-21T03:12:24.758Z"
             },
             "liveStatValue": null,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           },
           {
             "id": "player_rush_attempts:jordanmason:7.5:Over",
@@ -9708,7 +9805,7 @@
             "bookTitle": "DraftKings",
             "probability": 0.7394184848744821,
             "books": 2,
-            "marketAgeSeconds": 37,
+            "marketAgeSeconds": 68,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9719,10 +9816,10 @@
               "last20": 10.5,
               "opponentGames": 2,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.002Z"
+              "updatedAt": "2026-12-21T03:12:24.758Z"
             },
             "liveStatValue": null,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           },
           {
             "id": "player_reception_yds:codywhite:16.5:Under",
@@ -9740,7 +9837,7 @@
             "bookTitle": "FanDuel",
             "probability": 0.6857560887888381,
             "books": 1,
-            "marketAgeSeconds": 22,
+            "marketAgeSeconds": 69,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9751,42 +9848,10 @@
               "last20": 9.7,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.002Z"
+              "updatedAt": "2026-12-21T03:12:24.758Z"
             },
             "liveStatValue": null,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
-          },
-          {
-            "id": "player_rush_yds:aaronjones:28.5:Over",
-            "market": "player_rush_yds",
-            "marketLabel": "rushing yards",
-            "player": "Aaron Jones",
-            "playerId": "espn:3042519",
-            "side": "Over",
-            "point": 28.5,
-            "projectedStat": 43.8,
-            "price": -137,
-            "rawProbability": 0.6831109953232565,
-            "expectedValue": 0.18173215979278678,
-            "bookmaker": "betrivers",
-            "bookTitle": "BetRivers",
-            "probability": 0.6831109953232565,
-            "books": 1,
-            "marketAgeSeconds": 28,
-            "consensus": "Median no-vig probability from fresh in-play quotes",
-            "live": true,
-            "aiProjection": {
-              "method": "weighted_recent_box_score_model_v1",
-              "sampleSize": 19,
-              "last5": 41.4,
-              "last10": 44.9,
-              "last20": 48,
-              "opponentGames": 2,
-              "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.002Z"
-            },
-            "liveStatValue": null,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           },
           {
             "id": "player_rush_attempts:jacobsaylors:1.5:Under",
@@ -9804,7 +9869,7 @@
             "bookTitle": "Bovada",
             "probability": 0.6736775281722402,
             "books": 1,
-            "marketAgeSeconds": 181,
+            "marketAgeSeconds": 303,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9815,46 +9880,10 @@
               "last20": 1.3,
               "opponentGames": 2,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.002Z"
+              "updatedAt": "2026-12-21T03:12:24.758Z"
             },
             "liveStatValue": null,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
-          },
-          {
-            "id": "player_receptions:isaacteslaa:1.5:Under",
-            "market": "player_receptions",
-            "marketLabel": "receptions",
-            "player": "Isaac TeSlaa",
-            "playerId": "espn:5123663",
-            "side": "Under",
-            "point": 1.5,
-            "projectedStat": 1.4,
-            "price": 102,
-            "rawProbability": 0.6703668712289533,
-            "expectedValue": 0.3541410798824858,
-            "bookmaker": "fanduel",
-            "bookTitle": "FanDuel",
-            "probability": 0.6703668712289533,
-            "books": 3,
-            "marketAgeSeconds": 22,
-            "consensus": "Median no-vig probability from fresh in-play quotes",
-            "live": true,
-            "aiProjection": {
-              "method": "weighted_recent_box_score_model_v1",
-              "sampleSize": 19,
-              "last5": 0.8,
-              "last10": 0.9,
-              "last20": 1.1,
-              "opponentGames": 2,
-              "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.001Z",
-              "baseProjection": 0.9,
-              "liveAdjusted": true,
-              "elapsedFraction": 0.596,
-              "liveStat": 1
-            },
-            "liveStatValue": 1,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           },
           {
             "id": "player_sacks:djwonnum:0.25:Over",
@@ -9872,7 +9901,7 @@
             "bookTitle": "DraftKings",
             "probability": 0.6327744374929726,
             "books": 1,
-            "marketAgeSeconds": 37,
+            "marketAgeSeconds": 39,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9883,14 +9912,46 @@
               "last20": 0.8,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.002Z",
+              "updatedAt": "2026-12-21T03:12:24.758Z",
               "baseProjection": 0.9,
               "liveAdjusted": true,
               "elapsedFraction": 0.596,
               "liveStat": 0
             },
             "liveStatValue": 0,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
+          },
+          {
+            "id": "player_rush_attempts:aaronjones:8.5:Over",
+            "market": "player_rush_attempts",
+            "marketLabel": "rush attempts",
+            "player": "Aaron Jones",
+            "playerId": "espn:3042519",
+            "side": "Over",
+            "point": 8.5,
+            "projectedStat": 10.4,
+            "price": -155,
+            "rawProbability": 0.6227367733330337,
+            "expectedValue": 0.024502433547894054,
+            "bookmaker": "draftkings",
+            "bookTitle": "DraftKings",
+            "probability": 0.6227367733330337,
+            "books": 1,
+            "marketAgeSeconds": 68,
+            "consensus": "Median no-vig probability from fresh in-play quotes",
+            "live": true,
+            "aiProjection": {
+              "method": "weighted_recent_box_score_model_v1",
+              "sampleSize": 19,
+              "last5": 9.8,
+              "last10": 10.6,
+              "last20": 11.7,
+              "opponentGames": 2,
+              "confidence": "medium",
+              "updatedAt": "2026-12-21T03:12:24.758Z"
+            },
+            "liveStatValue": null,
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           },
           {
             "id": "player_reception_yds:benyurosek:0.5:Over",
@@ -9908,7 +9969,7 @@
             "bookTitle": "DraftKings",
             "probability": 0.6056693652062698,
             "books": 3,
-            "marketAgeSeconds": 22,
+            "marketAgeSeconds": 68,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9919,10 +9980,10 @@
               "last20": 6.9,
               "opponentGames": 3,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.001Z"
+              "updatedAt": "2026-12-21T03:12:24.758Z"
             },
             "liveStatValue": null,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           },
           {
             "id": "player_receptions:mylesprice:1.5:Under",
@@ -9940,7 +10001,7 @@
             "bookTitle": "Bovada",
             "probability": 0.593883144280286,
             "books": 1,
-            "marketAgeSeconds": 181,
+            "marketAgeSeconds": 303,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9951,14 +10012,14 @@
               "last20": 1.1,
               "opponentGames": 2,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.002Z",
+              "updatedAt": "2026-12-21T03:12:24.758Z",
               "baseProjection": 1.3,
               "liveAdjusted": true,
               "elapsedFraction": 0.596,
               "liveStat": 2
             },
             "liveStatValue": 2,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           },
           {
             "id": "player_sacks:dallasturner:0.25:Over",
@@ -9969,14 +10030,14 @@
             "side": "Over",
             "point": 0.25,
             "projectedStat": 0.2,
-            "price": 330,
+            "price": 340,
             "rawProbability": 0.5568663386352146,
-            "expectedValue": 1.394525256131423,
+            "expectedValue": 1.4502118899949443,
             "bookmaker": "draftkings",
             "bookTitle": "DraftKings",
             "probability": 0.5568663386352146,
             "books": 1,
-            "marketAgeSeconds": 37,
+            "marketAgeSeconds": 39,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -9987,23 +10048,55 @@
               "last20": 0.6,
               "opponentGames": 2,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:23.002Z",
+              "updatedAt": "2026-12-21T03:12:24.758Z",
               "baseProjection": 0.4,
               "liveAdjusted": true,
               "elapsedFraction": 0.596,
               "liveStat": 0
             },
             "liveStatValue": 0,
-            "liveStatAsOf": "2026-12-21T03:10:23.160Z"
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
+          },
+          {
+            "id": "player_reception_yds:isaacteslaa:8.5:Over",
+            "market": "player_reception_yds",
+            "marketLabel": "receiving yards",
+            "player": "Isaac TeSlaa",
+            "playerId": "espn:5123663",
+            "side": "Over",
+            "point": 8.5,
+            "projectedStat": 14,
+            "price": 105,
+            "rawProbability": 0.5294486210933828,
+            "expectedValue": 0.08536967324143463,
+            "bookmaker": "bovada",
+            "bookTitle": "Bovada",
+            "probability": 0.5294486210933828,
+            "books": 1,
+            "marketAgeSeconds": 303,
+            "consensus": "Median no-vig probability from fresh in-play quotes",
+            "live": true,
+            "aiProjection": {
+              "method": "weighted_recent_box_score_model_v1",
+              "sampleSize": 19,
+              "last5": 11.9,
+              "last10": 15.1,
+              "last20": 17.8,
+              "opponentGames": 2,
+              "confidence": "medium",
+              "updatedAt": "2026-12-21T03:12:24.758Z"
+            },
+            "liveStatValue": null,
+            "liveStatAsOf": "2026-12-21T03:12:24.894Z"
           }
         ],
         "odds": {
-          "decimalOdds": 20.14788304093567,
-          "americanOdds": 1915,
-          "estimatedHitProbability": 0.306338064946042,
-          "potentialPayout": 100.74,
-          "potentialProfit": 95.74,
-          "expectedNet": 25.86
+          "decimalOdds": 28.946327586206895,
+          "americanOdds": 2795,
+          "estimatedHitProbability": 0.31503618624697016,
+          "potentialPayout": 144.73,
+          "potentialProfit": 139.73,
+          "expectedNet": 40.6
         },
         "gameContext": {
           "status": "in_progress",
@@ -10024,9 +10117,9 @@
             "type": "Official Timeout",
             "text": "Official Timeout at 09:14."
           },
-          "updatedAt": "2026-12-21T03:10:20.901532Z"
+          "updatedAt": "2026-12-21T03:12:22.060469Z"
         },
-        "liveStatsAt": "2026-12-21T03:10:23.160Z"
+        "liveStatsAt": "2026-12-21T03:12:24.894Z"
       }
     },
     {
@@ -10677,10 +10770,42 @@
       "probabilityMethod": "Player box-score projection with a current in-play quote; cumulative live stats and score/clock are shown as context. Live slips contain one to five distinct-player legs depending on available verified markets; combined probability is an independence approximation.",
       "priceMethod": "Live in-play prices only; pregame-only book quotes excluded. Theoretical combined price is not a same-book live SGP quote.",
       "lastGradeCheckAt": "2026-12-21T03:03:53.325Z",
-      "lastCheckedAt": "2026-12-21T03:10:21.580Z",
+      "lastCheckedAt": "2026-12-21T03:12:23.683Z",
       "latestLiveUpdate": {
-        "at": "2026-12-21T03:10:21.580Z",
+        "at": "2026-12-21T03:12:23.683Z",
         "legs": [
+          {
+            "id": "player_rebounds:andrewnembhard:4.5:Under",
+            "market": "player_rebounds",
+            "marketLabel": "rebounds",
+            "player": "Andrew Nembhard",
+            "playerId": "nba:1629614",
+            "side": "Under",
+            "point": 4.5,
+            "projectedStat": 3,
+            "price": -125,
+            "rawProbability": 0.8224049806139265,
+            "expectedValue": 0.48032896510506773,
+            "bookmaker": "fanduel",
+            "bookTitle": "FanDuel",
+            "probability": 0.8224049806139265,
+            "books": 1,
+            "marketAgeSeconds": 17,
+            "consensus": "Median no-vig probability from fresh in-play quotes",
+            "live": true,
+            "aiProjection": {
+              "method": "weighted_recent_box_score_model_v1",
+              "sampleSize": 20,
+              "last5": 3.3,
+              "last10": 2.8,
+              "last20": 2.7,
+              "opponentGames": 0,
+              "confidence": "medium",
+              "updatedAt": "2026-12-21T03:12:23.683Z"
+            },
+            "liveStatValue": null,
+            "liveStatAsOf": null
+          },
           {
             "id": "player_rebounds:babamiller:5.5:Under",
             "market": "player_rebounds",
@@ -10690,14 +10815,14 @@
             "side": "Under",
             "point": 5.5,
             "projectedStat": 2.9,
-            "price": -152,
+            "price": 110,
             "rawProbability": 0.8117768258020864,
-            "expectedValue": 0.34584052698766965,
+            "expectedValue": 0.7047313341843815,
             "bookmaker": "draftkings",
             "bookTitle": "DraftKings",
             "probability": 0.8117768258020864,
-            "books": 2,
-            "marketAgeSeconds": 22,
+            "books": 3,
+            "marketAgeSeconds": 23,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -10708,7 +10833,7 @@
               "last20": 2,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.580Z"
+              "updatedAt": "2026-12-21T03:12:23.681Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -10722,14 +10847,14 @@
             "side": "Under",
             "point": 15.5,
             "projectedStat": 8.6,
-            "price": -132,
+            "price": -130,
             "rawProbability": 0.7983323730291009,
-            "expectedValue": 0.4031296253238743,
+            "expectedValue": 0.4124341984361015,
             "bookmaker": "betrivers",
             "bookTitle": "BetRivers",
             "probability": 0.7983323730291009,
             "books": 1,
-            "marketAgeSeconds": 130,
+            "marketAgeSeconds": 108,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -10740,7 +10865,7 @@
               "last20": 8.7,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.580Z"
+              "updatedAt": "2026-12-21T03:12:23.683Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -10761,7 +10886,7 @@
             "bookTitle": "DraftKings",
             "probability": 0.7945375612884227,
             "books": 1,
-            "marketAgeSeconds": 21,
+            "marketAgeSeconds": 117,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -10772,71 +10897,39 @@
               "last20": 1.2,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.580Z"
+              "updatedAt": "2026-12-21T03:12:23.683Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
           },
           {
-            "id": "player_points_rebounds_assists:andrewnembhard:25.5:Under",
-            "market": "player_points_rebounds_assists",
-            "marketLabel": "points + rebounds + assists",
-            "player": "Andrew Nembhard",
-            "playerId": "nba:1629614",
+            "id": "player_assists:pascalsiakam:4.5:Under",
+            "market": "player_assists",
+            "marketLabel": "assists",
+            "player": "Pascal Siakam",
+            "playerId": "nba:1627783",
             "side": "Under",
-            "point": 25.5,
-            "projectedStat": 18.8,
-            "price": -122,
-            "rawProbability": 0.7521756661455309,
-            "expectedValue": 0.3687130974123596,
-            "bookmaker": "fanduel",
-            "bookTitle": "FanDuel",
-            "probability": 0.7521756661455309,
-            "books": 1,
-            "marketAgeSeconds": 63,
+            "point": 4.5,
+            "projectedStat": 2.9,
+            "price": -160,
+            "rawProbability": 0.7753280322791339,
+            "expectedValue": 0.2599080524535926,
+            "bookmaker": "betmgm",
+            "bookTitle": "BetMGM",
+            "probability": 0.7753280322791339,
+            "books": 2,
+            "marketAgeSeconds": 17,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
               "method": "weighted_recent_box_score_model_v1",
               "sampleSize": 20,
-              "last5": 18.2,
-              "last10": 18.8,
-              "last20": 21.1,
+              "last5": 3,
+              "last10": 3.1,
+              "last20": 3.1,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.580Z"
-            },
-            "liveStatValue": null,
-            "liveStatAsOf": null
-          },
-          {
-            "id": "player_threes:maxstrus:2.5:Under",
-            "market": "player_threes",
-            "marketLabel": "three-pointers made",
-            "player": "Max Strus",
-            "playerId": "nba:1629622",
-            "side": "Under",
-            "point": 2.5,
-            "projectedStat": 1.3,
-            "price": -216,
-            "rawProbability": 0.733928606964539,
-            "expectedValue": 0.07371036944812182,
-            "bookmaker": "pinnacle",
-            "bookTitle": "Pinnacle",
-            "probability": 0.733928606964539,
-            "books": 1,
-            "marketAgeSeconds": 21,
-            "consensus": "Median no-vig probability from fresh in-play quotes",
-            "live": true,
-            "aiProjection": {
-              "method": "weighted_recent_box_score_model_v1",
-              "sampleSize": 20,
-              "last5": 1.2,
-              "last10": 1.5,
-              "last20": 1.6,
-              "opponentGames": 0,
-              "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.580Z"
+              "updatedAt": "2026-12-21T03:12:23.682Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -10844,6 +10937,38 @@
         ],
         "availableLegs": [
           {
+            "id": "player_rebounds:andrewnembhard:4.5:Under",
+            "market": "player_rebounds",
+            "marketLabel": "rebounds",
+            "player": "Andrew Nembhard",
+            "playerId": "nba:1629614",
+            "side": "Under",
+            "point": 4.5,
+            "projectedStat": 3,
+            "price": -125,
+            "rawProbability": 0.8224049806139265,
+            "expectedValue": 0.48032896510506773,
+            "bookmaker": "fanduel",
+            "bookTitle": "FanDuel",
+            "probability": 0.8224049806139265,
+            "books": 1,
+            "marketAgeSeconds": 17,
+            "consensus": "Median no-vig probability from fresh in-play quotes",
+            "live": true,
+            "aiProjection": {
+              "method": "weighted_recent_box_score_model_v1",
+              "sampleSize": 20,
+              "last5": 3.3,
+              "last10": 2.8,
+              "last20": 2.7,
+              "opponentGames": 0,
+              "confidence": "medium",
+              "updatedAt": "2026-12-21T03:12:23.683Z"
+            },
+            "liveStatValue": null,
+            "liveStatAsOf": null
+          },
+          {
             "id": "player_rebounds:babamiller:5.5:Under",
             "market": "player_rebounds",
             "marketLabel": "rebounds",
@@ -10852,14 +10977,14 @@
             "side": "Under",
             "point": 5.5,
             "projectedStat": 2.9,
-            "price": -152,
+            "price": 110,
             "rawProbability": 0.8117768258020864,
-            "expectedValue": 0.34584052698766965,
+            "expectedValue": 0.7047313341843815,
             "bookmaker": "draftkings",
             "bookTitle": "DraftKings",
             "probability": 0.8117768258020864,
-            "books": 2,
-            "marketAgeSeconds": 22,
+            "books": 3,
+            "marketAgeSeconds": 23,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -10870,7 +10995,7 @@
               "last20": 2,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.580Z"
+              "updatedAt": "2026-12-21T03:12:23.681Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -10884,14 +11009,14 @@
             "side": "Under",
             "point": 15.5,
             "projectedStat": 8.6,
-            "price": -132,
+            "price": -130,
             "rawProbability": 0.7983323730291009,
-            "expectedValue": 0.4031296253238743,
+            "expectedValue": 0.4124341984361015,
             "bookmaker": "betrivers",
             "bookTitle": "BetRivers",
             "probability": 0.7983323730291009,
             "books": 1,
-            "marketAgeSeconds": 130,
+            "marketAgeSeconds": 108,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -10902,7 +11027,7 @@
               "last20": 8.7,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.580Z"
+              "updatedAt": "2026-12-21T03:12:23.683Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -10923,7 +11048,7 @@
             "bookTitle": "DraftKings",
             "probability": 0.7945375612884227,
             "books": 1,
-            "marketAgeSeconds": 21,
+            "marketAgeSeconds": 117,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -10934,39 +11059,71 @@
               "last20": 1.2,
               "opponentGames": 1,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.580Z"
+              "updatedAt": "2026-12-21T03:12:23.683Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
           },
           {
-            "id": "player_points_rebounds_assists:andrewnembhard:25.5:Under",
-            "market": "player_points_rebounds_assists",
-            "marketLabel": "points + rebounds + assists",
-            "player": "Andrew Nembhard",
-            "playerId": "nba:1629614",
+            "id": "player_assists:pascalsiakam:4.5:Under",
+            "market": "player_assists",
+            "marketLabel": "assists",
+            "player": "Pascal Siakam",
+            "playerId": "nba:1627783",
             "side": "Under",
-            "point": 25.5,
-            "projectedStat": 18.8,
-            "price": -122,
-            "rawProbability": 0.7521756661455309,
-            "expectedValue": 0.3687130974123596,
-            "bookmaker": "fanduel",
-            "bookTitle": "FanDuel",
-            "probability": 0.7521756661455309,
-            "books": 1,
-            "marketAgeSeconds": 63,
+            "point": 4.5,
+            "projectedStat": 2.9,
+            "price": -160,
+            "rawProbability": 0.7753280322791339,
+            "expectedValue": 0.2599080524535926,
+            "bookmaker": "betmgm",
+            "bookTitle": "BetMGM",
+            "probability": 0.7753280322791339,
+            "books": 2,
+            "marketAgeSeconds": 17,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
               "method": "weighted_recent_box_score_model_v1",
               "sampleSize": 20,
-              "last5": 18.2,
-              "last10": 18.8,
-              "last20": 21.1,
+              "last5": 3,
+              "last10": 3.1,
+              "last20": 3.1,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.580Z"
+              "updatedAt": "2026-12-21T03:12:23.682Z"
+            },
+            "liveStatValue": null,
+            "liveStatAsOf": null
+          },
+          {
+            "id": "player_assists:dariusgarland:5.5:Over",
+            "market": "player_assists",
+            "marketLabel": "assists",
+            "player": "Darius Garland",
+            "playerId": "nba:1629636",
+            "side": "Over",
+            "point": 5.5,
+            "projectedStat": 6.8,
+            "price": -145,
+            "rawProbability": 0.7625407200666277,
+            "expectedValue": 0.2884308718367157,
+            "bookmaker": "draftkings",
+            "bookTitle": "DraftKings",
+            "probability": 0.7625407200666277,
+            "books": 1,
+            "marketAgeSeconds": 24,
+            "consensus": "Median no-vig probability from fresh in-play quotes",
+            "live": true,
+            "aiProjection": {
+              "method": "weighted_recent_box_score_model_v1",
+              "sampleSize": 20,
+              "last5": 6.8,
+              "last10": 7,
+              "last20": 6.8,
+              "opponentGames": 0,
+              "confidence": "medium",
+              "updatedAt": "2026-12-21T03:12:23.683Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -10987,7 +11144,7 @@
             "bookTitle": "Pinnacle",
             "probability": 0.733928606964539,
             "books": 1,
-            "marketAgeSeconds": 21,
+            "marketAgeSeconds": 30,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -10998,39 +11155,7 @@
               "last20": 1.6,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.580Z"
-            },
-            "liveStatValue": null,
-            "liveStatAsOf": null
-          },
-          {
-            "id": "player_points:kellyoubrejr:12.5:Over",
-            "market": "player_points",
-            "marketLabel": "points",
-            "player": "Kelly Oubre Jr",
-            "playerId": "nba:1626162",
-            "side": "Over",
-            "point": 12.5,
-            "projectedStat": 17,
-            "price": -115,
-            "rawProbability": 0.6851620842339828,
-            "expectedValue": 0.28095520095918514,
-            "bookmaker": "fanduel",
-            "bookTitle": "FanDuel",
-            "probability": 0.6851620842339828,
-            "books": 3,
-            "marketAgeSeconds": 22,
-            "consensus": "Median no-vig probability from fresh in-play quotes",
-            "live": true,
-            "aiProjection": {
-              "method": "weighted_recent_box_score_model_v1",
-              "sampleSize": 20,
-              "last5": 16.1,
-              "last10": 15.9,
-              "last20": 15.3,
-              "opponentGames": 0,
-              "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.579Z"
+              "updatedAt": "2026-12-21T03:12:23.683Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -11051,7 +11176,7 @@
             "bookTitle": "Pinnacle",
             "probability": 0.6702632552298381,
             "books": 1,
-            "marketAgeSeconds": 21,
+            "marketAgeSeconds": 30,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -11062,7 +11187,7 @@
               "last20": 16.4,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.580Z"
+              "updatedAt": "2026-12-21T03:12:23.683Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -11076,14 +11201,14 @@
             "side": "Over",
             "point": 1.5,
             "projectedStat": 2.8,
-            "price": -190,
+            "price": -180,
             "rawProbability": 0.6675423593238857,
-            "expectedValue": 0.0188804431785623,
-            "bookmaker": "betrivers",
-            "bookTitle": "BetRivers",
+            "expectedValue": 0.038399225614933474,
+            "bookmaker": "draftkings",
+            "bookTitle": "DraftKings",
             "probability": 0.6675423593238857,
-            "books": 1,
-            "marketAgeSeconds": 130,
+            "books": 3,
+            "marketAgeSeconds": 22,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -11094,7 +11219,71 @@
               "last20": 2,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.580Z"
+              "updatedAt": "2026-12-21T03:12:23.683Z"
+            },
+            "liveStatValue": null,
+            "liveStatAsOf": null
+          },
+          {
+            "id": "player_points:kellyoubrejr:13.5:Over",
+            "market": "player_points",
+            "marketLabel": "points",
+            "player": "Kelly Oubre Jr.",
+            "playerId": "nba:1626162",
+            "side": "Over",
+            "point": 13.5,
+            "projectedStat": 17,
+            "price": 109,
+            "rawProbability": 0.6669419570417843,
+            "expectedValue": 0.393908690217329,
+            "bookmaker": "pinnacle",
+            "bookTitle": "Pinnacle",
+            "probability": 0.6669419570417843,
+            "books": 3,
+            "marketAgeSeconds": 30,
+            "consensus": "Median no-vig probability from fresh in-play quotes",
+            "live": true,
+            "aiProjection": {
+              "method": "weighted_recent_box_score_model_v1",
+              "sampleSize": 20,
+              "last5": 16.1,
+              "last10": 15.9,
+              "last20": 15.3,
+              "opponentGames": 0,
+              "confidence": "medium",
+              "updatedAt": "2026-12-21T03:12:23.683Z"
+            },
+            "liveStatValue": null,
+            "liveStatAsOf": null
+          },
+          {
+            "id": "player_points_rebounds_assists:keatonwagler:19.5:Under",
+            "market": "player_points_rebounds_assists",
+            "marketLabel": "points + rebounds + assists",
+            "player": "Keaton Wagler",
+            "playerId": "nba:1643413",
+            "side": "Under",
+            "point": 19.5,
+            "projectedStat": 17.7,
+            "price": -113,
+            "rawProbability": 0.6635242716579987,
+            "expectedValue": 0.2507138925942807,
+            "bookmaker": "betrivers",
+            "bookTitle": "BetRivers",
+            "probability": 0.6635242716579987,
+            "books": 2,
+            "marketAgeSeconds": 42,
+            "consensus": "Median no-vig probability from fresh in-play quotes",
+            "live": true,
+            "aiProjection": {
+              "method": "weighted_recent_box_score_model_v1",
+              "sampleSize": 20,
+              "last5": 17.7,
+              "last10": 17.4,
+              "last20": 16.7,
+              "opponentGames": 0,
+              "confidence": "medium",
+              "updatedAt": "2026-12-21T03:12:23.682Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -11115,7 +11304,7 @@
             "bookTitle": "BetRivers",
             "probability": 0.6464845838376629,
             "books": 1,
-            "marketAgeSeconds": 130,
+            "marketAgeSeconds": 128,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -11126,7 +11315,7 @@
               "last20": 4.6,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.580Z"
+              "updatedAt": "2026-12-21T03:12:23.683Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -11147,7 +11336,7 @@
             "bookTitle": "BetRivers",
             "probability": 0.6365221372960651,
             "books": 3,
-            "marketAgeSeconds": 21,
+            "marketAgeSeconds": 30,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -11158,103 +11347,7 @@
               "last20": 3.5,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.579Z"
-            },
-            "liveStatValue": null,
-            "liveStatAsOf": null
-          },
-          {
-            "id": "player_assists:dariusgarland:6.5:Over",
-            "market": "player_assists",
-            "marketLabel": "assists",
-            "player": "Darius Garland",
-            "playerId": "nba:1629636",
-            "side": "Over",
-            "point": 6.5,
-            "projectedStat": 6.8,
-            "price": 105,
-            "rawProbability": 0.635940572287307,
-            "expectedValue": 0.3036781731889793,
-            "bookmaker": "bovada",
-            "bookTitle": "Bovada",
-            "probability": 0.635940572287307,
-            "books": 6,
-            "marketAgeSeconds": 21,
-            "consensus": "Median no-vig probability from fresh in-play quotes",
-            "live": true,
-            "aiProjection": {
-              "method": "weighted_recent_box_score_model_v1",
-              "sampleSize": 20,
-              "last5": 6.8,
-              "last10": 7,
-              "last20": 6.8,
-              "opponentGames": 0,
-              "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.575Z"
-            },
-            "liveStatValue": null,
-            "liveStatAsOf": null
-          },
-          {
-            "id": "player_assists:keatonwagler:2.5:Under",
-            "market": "player_assists",
-            "marketLabel": "assists",
-            "player": "Keaton Wagler",
-            "playerId": "nba:1643413",
-            "side": "Under",
-            "point": 2.5,
-            "projectedStat": 1.8,
-            "price": 100,
-            "rawProbability": 0.6351937643526694,
-            "expectedValue": 0.2703875287053388,
-            "bookmaker": "betmgm",
-            "bookTitle": "BetMGM",
-            "probability": 0.6351937643526694,
-            "books": 5,
-            "marketAgeSeconds": 22,
-            "consensus": "Median no-vig probability from fresh in-play quotes",
-            "live": true,
-            "aiProjection": {
-              "method": "weighted_recent_box_score_model_v1",
-              "sampleSize": 20,
-              "last5": 1.6,
-              "last10": 1.7,
-              "last20": 2,
-              "opponentGames": 0,
-              "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.579Z"
-            },
-            "liveStatValue": null,
-            "liveStatAsOf": null
-          },
-          {
-            "id": "player_assists:pascalsiakam:3.5:Under",
-            "market": "player_assists",
-            "marketLabel": "assists",
-            "player": "Pascal Siakam",
-            "playerId": "nba:1627783",
-            "side": "Under",
-            "point": 3.5,
-            "projectedStat": 2.9,
-            "price": -150,
-            "rawProbability": 0.629269732215876,
-            "expectedValue": 0.04878288702645994,
-            "bookmaker": "betmgm",
-            "bookTitle": "BetMGM",
-            "probability": 0.629269732215876,
-            "books": 6,
-            "marketAgeSeconds": 21,
-            "consensus": "Median no-vig probability from fresh in-play quotes",
-            "live": true,
-            "aiProjection": {
-              "method": "weighted_recent_box_score_model_v1",
-              "sampleSize": 20,
-              "last5": 3,
-              "last10": 3.1,
-              "last20": 3.1,
-              "opponentGames": 0,
-              "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.579Z"
+              "updatedAt": "2026-12-21T03:12:23.682Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
@@ -11275,7 +11368,7 @@
             "bookTitle": "BetRivers",
             "probability": 0.6076057359293378,
             "books": 5,
-            "marketAgeSeconds": 22,
+            "marketAgeSeconds": 17,
             "consensus": "Median no-vig probability from fresh in-play quotes",
             "live": true,
             "aiProjection": {
@@ -11286,29 +11379,34 @@
               "last20": 2.1,
               "opponentGames": 0,
               "confidence": "medium",
-              "updatedAt": "2026-12-21T03:10:21.579Z"
+              "updatedAt": "2026-12-21T03:12:23.682Z"
             },
             "liveStatValue": null,
             "liveStatAsOf": null
           }
         ],
         "odds": {
-          "decimalOdds": 11.504440751186449,
-          "americanOdds": 1050,
-          "estimatedHitProbability": 0.2842548726486166,
-          "potentialPayout": 57.52,
-          "potentialProfit": 52.52,
-          "expectedNet": 11.35
+          "decimalOdds": 16.1175,
+          "americanOdds": 1512,
+          "estimatedHitProbability": 0.32832657853613634,
+          "potentialPayout": 80.59,
+          "potentialProfit": 75.59,
+          "expectedNet": 21.46
         },
         "gameContext": {
           "status": "in_progress",
           "homeScore": 0,
-          "awayScore": 0,
-          "period": null,
-          "clock": null,
+          "awayScore": 4,
+          "period": "Q1",
+          "clock": "10:39",
           "situation": null,
-          "lastPlay": null,
-          "updatedAt": null
+          "lastPlay": {
+            "id": "19",
+            "type": "foul",
+            "text": "B. Ingram  FOUL (1 PF)",
+            "at": "2026-12-21T03:11:55.137Z"
+          },
+          "updatedAt": "2026-12-21T03:12:21.961200Z"
         },
         "liveStatsAt": null
       }
