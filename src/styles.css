@@ -170,3 +170,10 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 @keyframes fadeRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:680px){.builder-hero{padding:16px 12px;margin:17px 0 24px;border-radius:17px}.hero-matchup{grid-template-columns:minmax(66px,.72fr) minmax(150px,1.5fr) minmax(66px,.72fr);gap:2px;min-height:170px}.hero-helmet svg{width:100%;max-width:120px}.hero-title h1{font-size:clamp(29px,8vw,44px)}.hero-title>span{font-size:7px;letter-spacing:.13em}.hero-title p{font-size:9px;line-height:1.45}.hero-tags{gap:4px;margin-top:11px}.hero-tags span{font-size:6px;padding:5px 6px}.hero-bottom{gap:14px;font-size:6px;letter-spacing:.1em}.hero-vs{width:23px;height:23px}.hero-live{font-size:7px;padding:5px 7px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Matchup roster cards: free ESPN schedule and player availability */
+.matchup-rosters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:14px 0 4px}
+.matchup-rosters>.forecast-list{min-width:0}
+.roster-note{padding:10px 0 2px;font-size:12px;line-height:1.5}
+@media(max-width:700px){.matchup-rosters{grid-template-columns:1fr;gap:12px}}
