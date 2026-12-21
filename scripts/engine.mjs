@@ -302,7 +302,7 @@ async function run(){
         const score=scoreMap.get(eventId);
         if(score?.status&&score.status!=="in_progress")continue;
         const marketCandidates=buildCandidates(event,sportKey,ledger.model.adjustments,"live");
-        const candidates=await applyPlayerModel(marketCandidates,sportKey,event.away_team,ledger.playerGameCache,key);
+        const candidates=await applyPlayerModel(marketCandidates,sportKey,event.home_team,event.away_team,ledger.playerGameCache,key);
         const legs=chooseLiveLegs(candidates);
         if(!legs){
           liveNoBet++;
