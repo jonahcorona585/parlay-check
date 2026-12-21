@@ -56,7 +56,7 @@ function liveStatForLeg(leg,liveStats){
  const row=rows.find(item=>aliases.includes(normalize(item.stat_type)));
  return row?Number(row.stat_value):null;
 }
-async function playerGames(sportKey,player,cache,key){const cacheKey=sportKey+":"+normalize(player),cached=cache[cacheKey];if(cached&&Date.now()-Date.parse(cached.fetchedAt)<8*60*60*1000){cached.playerName??=player;return cached.games??[];}const path="/sports/"+sportKey+"/players/"+encodeURIComponent(player)+"/games?limit=20";try{const {data}=await api(path,key);const games=Array.isArray(data.games)?data.games.filter(g=>g.status==="final"&&g.stats&&typeof g.stats==="object"):[];cache[cacheKey]={fetchedAt:now(),playerName:data.player_name??player,games};return games;}catch(error){cache[cacheKey]={fetchedAt:new Date(Date.now()-7*60*60*1000).toISOString(),games:[],error:error.message};return [];}}
+async function playerGames(sportKey,player,cache,key){const cacheKey=sportKey+":"+normalize(player),cached=cache[cacheKey];if(cached&&Date.now()-Date.parse(cached.fetchedAt)<12*60*60*1000){cached.playerName??=player;return cached.games??[];}const path="/sports/"+sportKey+"/players/"+encodeURIComponent(player)+"/games?limit=20";try{const {data}=await api(path,key);const games=Array.isArray(data.games)?data.games.filter(g=>g.status==="final"&&g.stats&&typeof g.stats==="object"):[];cache[cacheKey]={fetchedAt:now(),playerName:data.player_name??player,games};return games;}catch(error){cache[cacheKey]={fetchedAt:new Date(Date.now()-7*60*60*1000).toISOString(),games:[],error:error.message};return [];}}
 async function projectCandidate(candidate,sportKey,homeTeam,awayTeam,cache,key){
  const games=await playerGames(sportKey,candidate.player,cache,key);
  const rows=games.map(g=>({game:g,value:statFromGame(g,candidate.market)})).filter(x=>Number.isFinite(x.value));
@@ -127,7 +127,7 @@ async function fetchDfsResearch(key,cache,remainingQuota=0){
   }
   const nextUtcReset=Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth(),new Date().getUTCDate()+1);
   const complete=["basketball_nba","football_nfl"].every(k=>Array.isArray(previous.research?.sports?.[k]?.events)&&Array.isArray(previous.research?.sports?.[k]?.lineups)&&Array.isArray(previous.research?.sports?.[k]?.marketEvents));
-  if(complete&&((Number.isFinite(age)&&age>=0&&age<4*60*60*1000)||(quotaBlocked&&Date.now()<nextUtcReset)||Number(remainingQuota)<150))return previous.research;
+  if(complete&&((Number.isFinite(age)&&age>=0&&age<12*60*60*1000)||(quotaBlocked&&Date.now()<nextUtcReset)||Number(remainingQuota)<150))return previous.research;
  }catch{}
  const sports={};
  const sourceResults=await Promise.all(Object.keys(SPORT_CONFIG).map(async sportKey=>({
