@@ -118,17 +118,25 @@ async function fetchDfsResearch(key,cache){
  try{
   const previous=JSON.parse(await fs.readFile(path,"utf8"));
   const age=Date.now()-Date.parse(previous?.research?.fetchedAt??"");
-  if(Number.isFinite(age)&&age>=0&&age<18*60*1000&&["basketball_nba","football_nfl"].every(k=>Array.isArray(previous.research?.sports?.[k]?.events)&&Array.isArray(previous.research?.sports?.[k]?.lineups)&&Array.isArray(previous.research?.sports?.[k]?.marketEvents)&&Array.isArray(previous.research?.sports?.[k]?.rosters)))return previous.research;
+  const researchErrors=Object.values(previous.research?.sports??{}).flatMap(s=>s.errors??[]);
+  const quotaBlocked=researchErrors.some(e=>String(e).includes("daily_limit_exceeded"));
+  const nextUtcReset=Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth(),new Date().getUTCDate()+1);
+  const complete=["basketball_nba","football_nfl"].every(k=>Array.isArray(previous.research?.sports?.[k]?.events)&&Array.isArray(previous.research?.sports?.[k]?.lineups)&&Array.isArray(previous.research?.sports?.[k]?.marketEvents)&&Array.isArray(previous.research?.sports?.[k]?.rosters));
+  if(complete&&((Number.isFinite(age)&&age>=0&&age<18*60*1000)||(quotaBlocked&&Date.now()<nextUtcReset)))return previous.research;
  }catch{}
  const sports={};
- for(const sportKey of Object.keys(SPORT_CONFIG)){
-  const [injuryResult,lineupResult,eventResult,marketResult,rosterResult]=await Promise.allSettled([
+ const sourceResults=await Promise.all(Object.keys(SPORT_CONFIG).map(async sportKey=>({
+  sportKey,
+  results:await Promise.allSettled([
    api("/sports/"+sportKey+"/injuries",key),
    api("/sports/"+sportKey+"/lineups",key),
    api("/sports/"+sportKey+"/events",key),
    api("/sports/"+sportKey+"/odds?markets=h2h,spreads,totals&bookmakers=draftkings,fanduel,betmgm,betrivers,bovada,pinnacle",key),
    api("/sports/"+sportKey+"/players/ids",key)
-  ]);
+  ])
+ })));
+ for(const {sportKey,results} of sourceResults){
+  const [injuryResult,lineupResult,eventResult,marketResult,rosterResult]=results;
   const injuries=injuryResult.status==="fulfilled"?(injuryResult.value.data.players??[]):[];
   const games=lineupResult.status==="fulfilled"?(lineupResult.value.data.games??[]):[];
   const events=eventResult.status==="fulfilled"?safeArray(eventResult.value.data):[];
@@ -162,9 +170,10 @@ async function fetchDfsResearch(key,cache){
     }
    }
   }
-  const requestLimit=sportKey==="basketball_nba"?160:120;
-  for(let i=0;i<Math.min(eligible.length,requestLimit);i+=5){
-   await Promise.all(eligible.slice(i,i+5).map(name=>playerGames(sportKey,name,cache,key)));
+  const missing=eligible.filter(name=>{const entry=cache[sportKey+":"+normalize(name)];return !entry||Date.now()-Date.parse(entry.fetchedAt)>=8*60*60*1000;});
+  const requestLimit=20;
+  for(let i=0;i<Math.min(missing.length,requestLimit);i+=5){
+   await Promise.all(missing.slice(i,i+5).map(name=>playerGames(sportKey,name,cache,key)));
   }
   sports[sportKey]={
    injurySource:"ESPN injury feed; NBA rows also include official NBA designations",
@@ -174,7 +183,7 @@ async function fetchDfsResearch(key,cache){
    eventsFetchedAt:eventResult.status==="fulfilled"?now():null,
    marketContextFetchedAt:marketResult.status==="fulfilled"?now():null,
    rosterFetchedAt:rosterResult.status==="fulfilled"?now():null,
-   playerLogsWarmed:Math.min(eligible.length,requestLimit),
+   playerLogsWarmed:Math.min(missing.length,requestLimit),
    errors:[
     ...(injuryResult.status==="rejected"?["Injury feed: "+injuryResult.reason.message]:[]),
     ...(lineupResult.status==="rejected"?["Lineup feed: "+lineupResult.reason.message]:[]),
