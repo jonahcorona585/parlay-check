@@ -46,7 +46,7 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Validate engine and smoke-test syntax
-        run: node --check scripts/engine.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlayapi-probe.mjs && node --check scripts/parlayapi-refresh.mjs
+        run: node --check scripts/engine.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlayapi-probe.mjs && node --check scripts/parlayapi-refresh.mjs && node --check scripts/espn-model.mjs
       - name: Check SportsGameOdds player props on manual runs
         if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'Run one-time SportsGameOdds connectivity probe') }}
         run: node scripts/sportsgameodds-probe.mjs
@@ -87,9 +87,16 @@ jobs:
           if [ ! -f public/data/dfs-projections.json ]; then
             echo '{"generatedAt":null,"sports":{"basketball_nba":[],"football_nfl":[]}}' > public/data/dfs-projections.json
           fi
+          if [ ! -f public/data/player-game-logs.json ]; then
+            echo '{"generatedAt":null,"provider":"ESPN public athlete gamelog API","players":{"basketball_nba":{},"football_nfl":{}}}' > public/data/player-game-logs.json
+          fi
       - name: Refresh free ESPN game schedules and team rosters
         timeout-minutes: 4
         run: node scripts/espn-refresh.mjs
+        continue-on-error: true
+      - name: Build independent ESPN recent-game player projections
+        timeout-minutes: 5
+        run: node scripts/espn-model.mjs
         continue-on-error: true
       - name: Refresh New York Quick Draw frequency data
         timeout-minutes: 2
@@ -102,7 +109,7 @@ jobs:
           if [ ! -f public/data/quickdraw.json ]; then
             echo '{"windowDays":365,"totalDraws":0,"leaders":[],"note":"Waiting for the first successful New York Open Data refresh."}' > public/data/quickdraw.json
           fi
-          if [ ! -f public/data/player-props.json ]; then
+          if [ ! -f public/data/player-props.json public/data/player-game-logs.json ]; then
             echo '{"provider":"ParlayAPI","generatedAt":null,"sports":{"basketball_nba":{"status":"unavailable","props":[]},"football_nfl":{"status":"unavailable","props":[]}}}' > public/data/player-props.json
           fi
       - name: Persist immutable ledger and Quick Draw snapshots
