@@ -31,7 +31,8 @@ try {
     readJson("dist/data/quickdraw.json"),
     readFile("scripts/engine.mjs", "utf8")
   ]);
-  if (!engine.includes("previousRunUtcDate===utcDate")) fail("Sports provider quota pause does not reset on the next UTC day.");
+  if (!engine.includes("quotaBlockedToday") || !engine.includes("!sport.skipped")) fail("Quota history does not distinguish real provider 429s from synthetic pause records.");
+  if (!engine.includes("slice(0,10)!==utcDate")) fail("Sports provider quota pause does not reset on the next UTC day.");
   if (!engine.includes("MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN=30")) fail("Player-history research budget is too small to build a multi-leg candidate pool.");
   if (!engine.includes("MAX_PROPLINE_REQUESTS_PER_RUN=40") || !engine.includes("MAX_PROPLINE_REQUESTS_PER_DAY=100")) fail("Sports provider safety budgets are not configured as expected.");
   if (!engine.includes("providerUsedReported") || !engine.includes("providerResetAt")) fail("Provider quota diagnostics are not persisted.");
