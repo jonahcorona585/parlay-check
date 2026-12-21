@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 
+// One-time validation marker: run a fresh full-game market and coverage snapshot.
 const key=process.env.PARLAY_API_KEY?.trim();
 if(!key) throw new Error("Missing PARLAY_API_KEY");
 const books=new Set(["draftkings","fanduel","betmgm","betrivers","bovada"]);
