@@ -134,7 +134,7 @@ async function fetchDfsResearch(key,cache){
   const events=eventResult.status==="fulfilled"?safeArray(eventResult.value.data):[];
   const marketEvents=marketResult.status==="fulfilled"?normalizeOddsRows(marketResult.value.data):[];
   const rosterPayload=rosterResult.status==="fulfilled"?rosterResult.value.data:[];
-  const rosters=Array.isArray(rosterPayload)?rosterPayload:(Array.isArray(rosterPayload?.players)?rosterPayload.players:[]);
+  const rosters=Array.isArray(rosterPayload)?rosterPayload:(Array.isArray(rosterPayload?.players)?rosterPayload.players:(Array.isArray(rosterPayload?.data?.players)?rosterPayload.data.players:safeArray(rosterPayload)));
   for(const player of rosters){const entry=cache[sportKey+":"+normalize(player.name)];if(entry)entry.playerName??=player.name;}
   for(const game of games)for(const team of game.teams??[])for(const player of team.players??[]){const entry=cache[sportKey+":"+normalize(player.player_name)];if(entry)entry.playerName??=player.player_name;}
   const seen=new Set(),eligible=[];
