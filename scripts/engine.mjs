@@ -92,7 +92,7 @@ async function applyPlayerModel(candidates,sportKey,homeTeam,awayTeam,cache,key)
   const batch=await Promise.all(candidates.slice(i,i+5).map(candidate=>projectCandidate(candidate,sportKey,homeTeam,awayTeam,cache,key)));
   out.push(...batch.filter(Boolean));
  }
- return out.sort((a,b)=>b.expectedValue-a.expectedValue||b.probability-a.probability);
+ return out.sort((a,b)=>b.probability-a.probability||b.expectedValue-a.expectedValue);
 }
 
 const now=()=>new Date().toISOString();
