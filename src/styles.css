@@ -116,3 +116,5 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
  .showdown-player{grid-template-columns:38px minmax(0,1fr) 75px}
  .showdown-player>em{grid-column:2/4;text-align:left}
 }
+
+.showdown-market-spread{display:block;margin-top:5px;color:#8ce0b7;font:8px 'DM Mono',monospace;line-height:1.5}
