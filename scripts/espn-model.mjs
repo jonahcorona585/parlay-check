@@ -31,8 +31,7 @@ function parseGameLog(payload){
  const games=new Map();
  for(const season of payload?.seasonTypes??[]){
   for(const category of season.categories??[]){
-   const categoryName=norm(category.name??category.displayName);
-   const labels=category.labels??season.labels??payload.labels??[];
+   const fallbackName=norm(category.name??category.displayName);
    for(const row of category.events??[]){
     const eventId=String(row.eventId??row.id??"");
     if(!eventId||!Array.isArray(row.stats))continue;
@@ -42,12 +41,31 @@ function parseGameLog(payload){
     if(!date||!Number.isFinite(Date.parse(date)))continue;
     if(!games.has(eventId))games.set(eventId,{eventId,date,opponent:meta.opponent?.displayName??meta.opponent?.abbreviation??meta.opponent?.name??null,gameResult:meta.gameResult??null,categories:{}});
     const game=games.get(eventId);
-    const values={};
-    labels.forEach((label,index)=>{
-     const value=numberFromStat(row.stats[index]);
-     if(value!==null)values[norm(label)]=value;
-    });
-    game.categories[categoryName]={...(game.categories[categoryName]??{}),...values};
+    const groups=Array.isArray(payload.categories)&&Array.isArray(payload.labels)
+      ?payload.categories.filter(group=>Number(group.count)>0)
+      :[];
+    if(groups.length&&groups.reduce((sum,group)=>sum+Number(group.count),0)<=row.stats.length){
+     let offset=0;
+     for(const group of groups){
+      const count=Number(group.count);
+      const values={};
+      payload.labels.slice(offset,offset+count).forEach((label,index)=>{
+       const value=numberFromStat(row.stats[offset+index]);
+       if(value!==null)values[norm(label)]=value;
+      });
+      const key=norm(group.name??group.displayName);
+      game.categories[key]={...(game.categories[key]??{}),...values};
+      offset+=count;
+     }
+    }else{
+     const labels=category.labels??season.labels??payload.labels??[];
+     const values={};
+     labels.forEach((label,index)=>{
+      const value=numberFromStat(row.stats[index]);
+      if(value!==null)values[norm(label)]=value;
+     });
+     game.categories[fallbackName]={...(game.categories[fallbackName]??{}),...values};
+    }
    }
   }
  }
@@ -79,18 +97,20 @@ function statFor(game,sportKey,marketRaw,position=""){
   }
   return null;
  }
- const stats=Object.assign({},...Object.values(game.categories??{}));
- const get=(...keys)=>{for(const key of keys){const value=stats[norm(key)];if(Number.isFinite(value))return value;}return null;};
- const pos=String(position??"").toUpperCase();
- if(market==="player_pass_yds")return get("PASSYDS","PASSINGYARDS","PASSYARDS")??(pos==="QB"?get("YDS"):null);
- if(market==="player_pass_tds")return get("PASSTD","PASSINGTD","PASSINGTOUCHDOWNS")??(pos==="QB"?get("TD","TDS"):null);
- if(market==="player_pass_completions")return get("CMP","COMP","COMPLETIONS","C/ATT");
- if(market==="player_rush_yds")return get("RUSHYDS","RUSHINGYARDS")??(["RB","FB"].includes(pos)?get("YDS"):get("RUSHYDS"));
- if(market==="player_rec_yds")return get("RECYDS","RECEIVINGYARDS")??(["WR","TE"].includes(pos)?get("YDS"):null);
- if(market==="player_receptions")return get("REC","RECEPTIONS");
- if(market==="player_anytime_td")return get("RUSHTD","RECEIVINGTD","TOTALTD")??(["RB","FB","WR","TE"].includes(pos)?get("TD","TDS"):null);
- if(market==="player_interceptions")return get("INT","INTS","INTERCEPTIONS");
- if(market==="player_longest_rec")return get("LONGREC","LONGESTRECEPTION")??(["WR","TE"].includes(pos)?get("LNG","LONG"):null);
+ const passing=category(game,"passing"),rushing=category(game,"rushing"),receiving=category(game,"receiving");
+ const get=(obj,...keys)=>{for(const key of keys){const value=obj[norm(key)];if(Number.isFinite(value))return value;}return null;};
+ if(market==="player_pass_yds")return get(passing,"YDS","PASS YDS","PASSING YARDS");
+ if(market==="player_pass_tds")return get(passing,"TD","TDS","PASS TD");
+ if(market==="player_pass_completions")return get(passing,"CMP","COMP","COMPLETIONS","C/ATT");
+ if(market==="player_rush_yds")return get(rushing,"YDS","RUSH YDS","RUSHING YARDS");
+ if(market==="player_rec_yds")return get(receiving,"YDS","REC YDS","RECEIVING YARDS");
+ if(market==="player_receptions")return get(receiving,"REC","RECEPTIONS");
+ if(market==="player_anytime_td"){
+  const r=get(rushing,"TD","TDS"),c=get(receiving,"TD","TDS");
+  return r===null&&c===null?null:(r??0)+(c??0);
+ }
+ if(market==="player_interceptions")return get(passing,"INT","INTS","INTERCEPTIONS");
+ if(market==="player_longest_rec")return get(receiving,"LONG","LNG","LONG REC","LONGEST","LONGEST RECEPTION");
  return null;
 }
 function weightedMean(values){
