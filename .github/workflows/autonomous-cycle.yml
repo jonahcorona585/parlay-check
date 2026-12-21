@@ -31,6 +31,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     env:
       PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+      SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -45,6 +46,9 @@ jobs:
         run: npm install
       - name: Validate engine and smoke-test syntax
         run: node --check scripts/engine.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs
+      - name: Check SportsGameOdds player props on manual runs
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: node scripts/sportsgameodds-probe.mjs
       - name: Check twice-daily Eastern research window
         id: research-window
         shell: bash
