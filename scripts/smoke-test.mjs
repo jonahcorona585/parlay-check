@@ -60,26 +60,24 @@ try {
   if (!Array.isArray(quick.latestDraws) || quick.latestDraws.length < 10) fail("Quick Draw is missing the ten latest published results.");
   if (!playerLogs.players || !playerLogs.players.basketball_nba || !playerLogs.players.football_nfl) fail("ESPN player game-log cache is missing sport buckets.");
   let modeledProps = 0;
+  const historyPropCounts = {};
   for (const sport of ["basketball_nba", "football_nfl"]) {
-    if (!Array.isArray(props.sports?.[sport]?.props)) fail("ParlayAPI snapshot is missing " + sport + " props.");
-    for (const prop of props.sports[sport].props) {
-      if (prop.bookCount < 1 || Math.abs(prop.price) > 500 || prop.maxAgeSeconds > 900) fail("Market props include an invalid source count, extreme price, or stale quote.");
-      if (prop.period && prop.period !== "FULL") fail("Market props include a non-full-game period.");
-      if (prop.bookCount === 1 && !String(prop.probabilitySource).includes("single-book")) fail("Single-book market props are not explicitly labeled.");
-      if (prop.model) {
-        modeledProps++;
-        if (prop.model.sampleSize < 6 || prop.model.probability < 0 || prop.model.probability > 1 || Math.abs(prop.model.price) > 500 || !prop.model.bookmaker) fail("ESPN model contains an invalid sample, probability, or price.");
-        for (const window of ["hit5", "hit10", "hit20"]) {
-          const record = prop.model[window];
-          if (record && (record.hits < 0 || record.total < 0 || record.hits > record.total || (record.rate !== null && (record.rate < 0 || record.rate > 1)))) fail("ESPN model contains an invalid recent hit record.");
-        }
+    const rows = props.sports?.[sport]?.props;
+    if (!Array.isArray(rows)) { fail("History-based prop data is missing " + sport + "."); continue; }
+    if (props.sports[sport].status !== "history-estimated" || props.sports[sport].estimatedLines !== true) fail("Player props are still dependent on sportsbook feed status for " + sport + ".");
+    for (const prop of rows) {
+      if (!prop.estimatedLine || !prop.model || prop.model.sampleSize < 8 || !Number.isFinite(Number(prop.point)) || !Number.isFinite(Number(prop.model.probability)) || prop.model.probability < .5 || prop.model.probability > .95 || !Number.isFinite(Number(prop.model.price)) || Math.abs(prop.model.price) > 500 || prop.model.bookmaker !== "Model fair odds") fail("History-estimated prop contains an invalid line, probability, sample, or fair price.");
+      if (prop.period && prop.period !== "FULL") fail("History-estimated props include a non-full-game period.");
+      for (const window of ["hit5", "hit10", "hit20"]) {
+        const record = prop.model[window];
+        if (record && (record.hits < 0 || record.total < 0 || record.hits > record.total || (record.rate !== null && (record.rate < 0 || record.rate > 1)))) fail("ESPN model contains an invalid recent hit record.");
       }
+      modeledProps++;
     }
-  }
-  for (const sport of ["basketball_nba", "football_nfl"]) {
-    const upcoming = (props.sports[sport].props ?? []).filter(prop => prop.model && Date.parse(prop.commenceTime) > Date.now() && Date.parse(prop.commenceTime) <= Date.now() + 48 * 60 * 60 * 1000);
-    const uniquePlayers = new Set(upcoming.map(prop => String(prop.player).split("(")[0].toLowerCase().replace(/[^a-z0-9]/g, "")));
+    const upcoming = rows.filter(prop => prop.model && Date.parse(prop.commenceTime) > Date.now() && Date.parse(prop.commenceTime) <= Date.now() + 48 * 60 * 60 * 1000);
+    const uniquePlayers = new Set(upcoming.map(prop => String(prop.player).toLowerCase().replace(/\\s*\\([a-z]{2,3}\\)\\s*$/i, "").replace(/[^a-z0-9]/g, "")));
     if (uniquePlayers.size < 10) fail("History-based " + sport + " parlay pool has fewer than 10 distinct upcoming players.");
+    historyPropCounts[sport] = {props:rows.length,upcoming:upcoming.length,uniquePlayers:uniquePlayers.size};
   }
   console.log("Production smoke test passed:", {
     jsBundle: js, cssBundle: css,
@@ -89,9 +87,9 @@ try {
     nbaGames: dfs.research?.sports?.basketball_nba?.events?.length ?? 0,
     nflGames: dfs.research?.sports?.football_nfl?.events?.length ?? 0,
     quickDrawLeaders: quick.leaders.length,
-    nbaMarketProps: props.sports.basketball_nba.props.length,
-    nflMarketProps: props.sports.football_nfl.props.length,
-    nflMarketStatus: props.sports.football_nfl.status,
+    nbaHistoryProps: props.sports.basketball_nba.props.length,
+    nflHistoryProps: props.sports.football_nfl.props.length,
+    historyPropCounts,
     modeledProps,
     cachedEspnPlayers: Object.values(playerLogs.players).reduce((sum, bucket) => sum + Object.keys(bucket).length, 0)
   });
