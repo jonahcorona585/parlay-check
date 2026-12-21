@@ -7,24 +7,6 @@ const odds=n=>Number(n)>0?"+"+n:String(n??"—");
 const time=n=>n?new Date(n).toLocaleString():"—";
 const label=s=>String(s??"").replaceAll("_"," ").replace(/^player /,"");
 function Metric({label,value,detail}){return <div className="metric"><span>{label}</span><strong>{value}</strong><small>{detail}</small></div>}
-function Helmet({team}){
- const giants=team==="giants";
- return <div className={"hero-helmet "+(giants?"helmet-giants":"helmet-49ers")} aria-label={giants?"New York Giants helmet":"San Francisco 49ers helmet"}>
-  <svg viewBox="0 0 220 150" role="img" aria-hidden="true">
-   <defs><linearGradient id={giants?"blueShell":"goldShell"} x1="0" y1="0" x2="1" y2="1"><stop stopColor={giants?"#4b8fff":"#fff0a1"}/><stop offset=".48" stopColor={giants?"#0750b8":"#d8a63e"}/><stop offset="1" stopColor={giants?"#061c58":"#76501a"}/></linearGradient></defs>
-   <path d="M24 91C17 42 59 14 116 18c46 3 78 28 79 67l-9 19-37 12H54C37 114 27 105 24 91Z" fill={"url(#"+(giants?"blueShell":"goldShell")+")"} stroke="#dce7f5" strokeWidth="3"/>
-   <path d="M57 24c23-10 51-9 72-1l-5 14c-24-7-42-6-61 2Z" fill="#fff" opacity=".8"/>
-   <path d="M111 20l14 3 20 87h-17Z" fill={giants?"#fff":"#fff4cf"}/>
-   <path d="M132 21l10 4 21 77-13 5Z" fill="#c62836"/>
-   <path d="M26 79c-8 23 7 46 30 48h89c-3 8-11 13-24 14H62c-30-2-48-21-47-46 0-8 4-14 11-16Z" fill="#d9e1ea" stroke="#9ba9b9" strokeWidth="3"/>
-   <path d="M37 91h113c25 0 40 11 43 24-17 10-34 15-56 15H63c-20 0-31-13-26-39Z" fill="none" stroke="#e8edf4" strokeWidth="7" strokeLinecap="round"/>
-   <path d="M44 96l-7 31m44-31-2 35m45-34 9 31m34-29 15 19" stroke="#f3f6fa" strokeWidth="5" strokeLinecap="round"/>
-   <rect x="78" y="51" width="70" height="35" rx="17" fill={giants?"#fff":"#9e1825"} stroke={giants?"#d51f36":"#fff0c1"} strokeWidth="3"/>
-   <text x="113" y="75" textAnchor="middle" fontSize={giants?"23":"25"} fontWeight="900" fontFamily="Arial" fill={giants?"#0b3478":"#fff"}>{giants?"ny":"SF"}</text>
-  </svg>
- </div>;
-}
-
 function ResearchSchedule({events=[],players=[],sportLabel}){
  const upcoming=(events??[]).filter(event=>Date.parse(event.commence_time)>Date.now()).sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time)).slice(0,20);
  if(!upcoming.length)return null;
@@ -164,8 +146,7 @@ export default function App(){
   <section className="builder-hero">
    <div className="hero-glow"/>
    <div className="hero-topline"><span className="hero-dot"/> NFL + NBA INTELLIGENCE <span className="hero-live">DATA-DRIVEN BUILDER</span></div>
-   <div className="hero-matchup"><Helmet team="giants"/><div className="hero-title"><span>BUILD YOUR EDGE</span><h1>Parlay <em>Builder</em></h1><p>Build smarter combinations with player research, market data and model confidence.</p><div className="hero-tags"><span>LIVE + UPCOMING</span><span>FREE DATA</span><span>PAPER TRACKING</span></div></div><Helmet team="49ers"/></div>
-   <div className="hero-bottom"><span>NEW YORK GIANTS</span><span className="hero-vs">VS</span><span>SAN FRANCISCO 49ERS</span></div>
+   <div className="hero-matchup hero-matchup-clean"><div className="hero-title"><span>BUILD YOUR EDGE</span><h1>Parlay <em>Builder</em></h1><p>Build smarter combinations with player research, market data and model confidence.</p><div className="hero-tags"><span>LIVE + UPCOMING</span><span>FREE DATA</span><span>PAPER TRACKING</span></div></div></div>
   </section>
   <section className="featured-controls">
    <div><div className="eyebrow">DAILY TOP PARLAYS</div><h2>Choose your featured lineup</h2><p>Each featured selection uses a fixed $10 stake and exactly {legCount} unique players.</p></div>
