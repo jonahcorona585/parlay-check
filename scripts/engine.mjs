@@ -83,7 +83,6 @@ function buildCandidates(event,sportKey,adjustments={}){
     const price=best[priceKey];
     if(Math.abs(price)>500)continue;
     const expectedValue=prob*americanToDecimal(price)-1;
-    if(expectedValue<0.005)continue;
     out.push({
       id:[g.market,normalize(g.player),g.point,side].join(":"),
       market:g.market,player:g.player,side,point:g.point,price,rawProbability:rawProb,expectedValue,
@@ -156,7 +155,7 @@ async function run(){
         const legs=chooseFive(candidates);
         if(!legs){
           skipped++;
-          const noBet={id:sportKey+":"+eventId,status:"no_bet",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"Fewer than five fresh, two-sided player props with positive market-consensus expected value from at least two approved sportsbooks.",createdAt:existing?.createdAt??now(),lastCheckedAt:now()};
+          const noBet={id:sportKey+":"+eventId,status:"no_bet",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"Fewer than five fresh, two-sided player props with at least two approved sportsbooks and usable prices.",createdAt:existing?.createdAt??now(),lastCheckedAt:now()};
           if(existingIndex>=0)ledger.bets[existingIndex]=noBet;else ledger.bets.push(noBet);
           continue;
         }
