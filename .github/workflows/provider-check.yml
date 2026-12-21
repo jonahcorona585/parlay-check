@@ -1,5 +1,7 @@
 name: Provider connection check
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
