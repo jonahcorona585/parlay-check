@@ -20,8 +20,7 @@ const sameTeam=(a,b)=>teamKey(a)===teamKey(b);
 
 function playerKey(value){
  const tokens=String(value??"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().split(/\s+/).filter(Boolean);
- while(tokens.length&&/^(jr|sr|ii|iii|iv|v|2nd|3rd|4th|5th)$/.test(tokens[tokens.length-1]))tokens.pop();
- if(tokens.length>1&&tokens[tokens.length-2]==="the"&&/^(ii|iii|iv|2nd|3rd|4th)$/.test(tokens[tokens.length-1]))tokens.splice(-2);
+ while(tokens.length&&/^(jr|sr|ii|iii|iv|v|2nd|3rd|4th|5th)$/.test(tokens[tokens.length-1])){tokens.pop();if(tokens[tokens.length-1]==="the")tokens.pop();}
  return tokens.join("");
 }
 function playerIdentity(player){
