@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-20T00:00:00.000Z",
+  "updatedAt": null,
+  "bankrollStart": 100,
+  "bets": [],
+  "model": {
+    "version": "market-consensus-v1",
+    "adjustments": {},
+    "notes": [
+      "Probabilities begin with multi-book no-vig market consensus.",
+      "Calibration is updated only from fully settled tracked legs."
+    ]
+  },
+  "runs": []
+}
