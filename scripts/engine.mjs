@@ -120,6 +120,9 @@ async function fetchDfsResearch(key,cache){
   const age=Date.now()-Date.parse(previous?.research?.fetchedAt??"");
   const researchErrors=Object.values(previous.research?.sports??{}).flatMap(s=>s.errors??[]);
   const quotaBlocked=researchErrors.some(e=>String(e).includes("daily_limit_exceeded"));
+  for(const sport of Object.values(previous.research?.sports??{})){
+   sport.errors=(sport.errors??[]).map(e=>String(e).includes("daily_limit_exceeded")?"Free provider daily request limit reached; retry after UTC reset.":String(e).replace(/([?&]email=)[^&\\s"]+/gi,"$1redacted").slice(0,180));
+  }
   const nextUtcReset=Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth(),new Date().getUTCDate()+1);
   const complete=["basketball_nba","football_nfl"].every(k=>Array.isArray(previous.research?.sports?.[k]?.events)&&Array.isArray(previous.research?.sports?.[k]?.lineups)&&Array.isArray(previous.research?.sports?.[k]?.marketEvents)&&Array.isArray(previous.research?.sports?.[k]?.rosters));
   if(complete&&((Number.isFinite(age)&&age>=0&&age<18*60*1000)||(quotaBlocked&&Date.now()<nextUtcReset)))return previous.research;
@@ -216,7 +219,7 @@ function buildDfsProjectionSnapshot(cache,research=null){
 
 async function api(path,key){
   const r=await fetch(API+path,{headers:{"X-API-Key":key,"Accept":"application/json","Accept-Encoding":"gzip"},signal:AbortSignal.timeout(12000)});
-  if(!r.ok){const body=await r.text();throw new Error("PropLine "+r.status+": "+body.slice(0,300));}
+  if(!r.ok){const body=await r.text();let code="";try{const parsed=JSON.parse(body);code=parsed?.detail?.error??parsed?.error??"";}catch{}throw new Error("PropLine "+r.status+(code?": "+code:" request failed"));}
   return {data:await r.json(),headers:r.headers};
 }
 function normalizeOddsRows(payload){
