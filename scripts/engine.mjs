@@ -122,14 +122,16 @@ async function fetchDfsResearch(key,cache){
  }catch{}
  const sports={};
  for(const sportKey of Object.keys(SPORT_CONFIG)){
-  const [injuryResult,lineupResult,eventResult]=await Promise.allSettled([
+  const [injuryResult,lineupResult,eventResult,marketResult]=await Promise.allSettled([
    api("/sports/"+sportKey+"/injuries",key),
    api("/sports/"+sportKey+"/lineups",key),
-   api("/sports/"+sportKey+"/events",key)
+   api("/sports/"+sportKey+"/events",key),
+   api("/sports/"+sportKey+"/odds?markets=h2h,spreads,totals&bookmakers=draftkings,fanduel,betmgm,betrivers,bovada,pinnacle",key)
   ]);
   const injuries=injuryResult.status==="fulfilled"?(injuryResult.value.data.players??[]):[];
   const games=lineupResult.status==="fulfilled"?(lineupResult.value.data.games??[]):[];
   const events=eventResult.status==="fulfilled"?safeArray(eventResult.value.data):[];
+  const marketEvents=marketResult.status==="fulfilled"?normalizeOddsRows(marketResult.value.data):[];
   const seen=new Set(),eligible=[];
   for(const game of games)for(const team of game.teams??[])for(const player of team.players??[]){
    const role=String(player.role??"").toLowerCase(),position=String(player.position??"").toUpperCase();
@@ -143,15 +145,17 @@ async function fetchDfsResearch(key,cache){
   }
   sports[sportKey]={
    injurySource:"ESPN injury feed; NBA rows also include official NBA designations",
-   injuries,lineups:games,events,
+   injuries,lineups:games,events,marketEvents,
    injuryFetchedAt:injuryResult.status==="fulfilled"?now():null,
    lineupFetchedAt:lineupResult.status==="fulfilled"?now():null,
    eventsFetchedAt:eventResult.status==="fulfilled"?now():null,
+   marketContextFetchedAt:marketResult.status==="fulfilled"?now():null,
    playerLogsWarmed:Math.min(eligible.length,requestLimit),
    errors:[
     ...(injuryResult.status==="rejected"?["Injury feed: "+injuryResult.reason.message]:[]),
     ...(lineupResult.status==="rejected"?["Lineup feed: "+lineupResult.reason.message]:[]),
-    ...(eventResult.status==="rejected"?["Schedule feed: "+eventResult.reason.message]:[])
+    ...(eventResult.status==="rejected"?["Schedule feed: "+eventResult.reason.message]:[]),
+    ...(marketResult.status==="rejected"?["Game market context: "+marketResult.reason.message]:[])
    ]
   };
  }
