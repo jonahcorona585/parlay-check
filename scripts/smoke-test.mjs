@@ -16,7 +16,7 @@ try {
       readFile(join("dist/assets", js), "utf8"),
       readFile(join("dist/assets", css), "utf8")
     ]);
-    for (const label of ["DraftKings Showdown", "NEW YORK QUICK DRAW", "Top projected lineups"]) {
+    for (const label of ["DraftKings Showdown", "NEW YORK QUICK DRAW", "No slate selection or CSV required", "Every upcoming game"]) {
       if (!bundle.includes(label)) fail("Built app is missing expected interface section: " + label);
     }
     if (!styles.includes("#39e75f")) fail("Bright-green live card styling is missing from the production CSS.");
@@ -29,12 +29,20 @@ try {
   ]);
   if (!Array.isArray(ledger.bets) || !Array.isArray(ledger.liveBets)) fail("Ledger JSON is missing pregame/live bet arrays.");
   if (!Array.isArray(dfs.sports?.basketball_nba) || !Array.isArray(dfs.sports?.football_nfl)) fail("DFS snapshot is missing NBA or NFL projection arrays.");
+  for (const sport of ["basketball_nba", "football_nfl"]) {
+    const research = dfs.research?.sports?.[sport];
+    if (research && (!Array.isArray(research.events) || !Array.isArray(research.lineups) || !Array.isArray(research.injuries))) {
+      fail("Automatic " + sport + " research is missing events, lineups or injury arrays.");
+    }
+  }
   if (!Array.isArray(quick.leaders)) fail("Quick Draw JSON is missing its leaders array.");
   console.log("Production smoke test passed:", {
     jsBundle: js, cssBundle: css,
     pregameBets: ledger.bets.length, liveBets: ledger.liveBets.length,
     nbaProjections: dfs.sports.basketball_nba.length,
     nflProjections: dfs.sports.football_nfl.length,
+    nbaGames: dfs.research?.sports?.basketball_nba?.events?.length ?? 0,
+    nflGames: dfs.research?.sports?.football_nfl?.events?.length ?? 0,
     quickDrawLeaders: quick.leaders.length
   });
 } catch (error) {
