@@ -1,7 +1,7 @@
 {
   "version": 1,
   "createdAt": "2026-12-20T00:00:00.000Z",
-  "updatedAt": "2026-12-21T01:33:25.426Z",
+  "updatedAt": "2026-12-21T01:38:13.709Z",
   "bankrollStart": 100,
   "bets": [
     {
@@ -117,7 +117,7 @@
       "commenceTime": "2026-12-22T00:30:00Z",
       "reason": "Fewer than five fresh, two-sided player props with usable prices from approved sportsbooks.",
       "createdAt": "2026-12-21T01:27:06.566Z",
-      "lastCheckedAt": "2026-12-21T01:33:23.521Z"
+      "lastCheckedAt": "2026-12-21T01:38:12.417Z"
     },
     {
       "id": "football_nfl:53203",
@@ -646,7 +646,7 @@
       "Probabilities begin with multi-book no-vig market consensus.",
       "Calibration is updated only from fully settled tracked legs."
     ],
-    "updatedAt": "2026-12-21T01:33:25.426Z"
+    "updatedAt": "2026-12-21T01:38:13.709Z"
   },
   "runs": [
     {
@@ -770,6 +770,30 @@
           "newBets": 0,
           "noBet": 0,
           "quotaRemaining": "944"
+        }
+      },
+      "errors": []
+    },
+    {
+      "at": "2026-12-21T01:38:10.810Z",
+      "sports": {
+        "NBA": {
+          "events": 2,
+          "newBets": 0,
+          "noBet": 1,
+          "liveEvents": 4,
+          "liveBets": 0,
+          "liveNoBet": 4,
+          "quotaRemaining": "941"
+        },
+        "NFL": {
+          "events": 5,
+          "newBets": 0,
+          "noBet": 0,
+          "liveEvents": 1,
+          "liveBets": 0,
+          "liveNoBet": 1,
+          "quotaRemaining": "939"
         }
       },
       "errors": []
@@ -1175,6 +1199,108 @@
       "priceMethod": "Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote.",
       "invalidatedAt": "2026-12-21T01:29:42.038Z",
       "reason": "Generated before approved sportsbook filtering was enforced; excluded from performance."
+    }
+  ],
+  "liveBets": [
+    {
+      "id": "live:basketball_nba:991646",
+      "status": "no_bet",
+      "betType": "live",
+      "sportKey": "basketball_nba",
+      "eventId": "991646",
+      "homeTeam": "New Orleans Pelicans",
+      "awayTeam": "San Antonio Spurs",
+      "commenceTime": "2026-12-21T00:00:00Z",
+      "reason": "Fewer than five fresh, two-sided player props confirmed as repriced in-play at approved sportsbooks.",
+      "createdAt": "2026-12-21T01:38:12.418Z",
+      "liveSnapshotAt": "2026-12-21T01:38:12.418Z",
+      "gameContext": {
+        "status": "in_progress",
+        "homeScore": 54,
+        "awayScore": 69,
+        "period": "Q3",
+        "clock": "6:49"
+      }
+    },
+    {
+      "id": "live:basketball_nba:994066",
+      "status": "no_bet",
+      "betType": "live",
+      "sportKey": "basketball_nba",
+      "eventId": "994066",
+      "homeTeam": "Atlanta Hawks",
+      "awayTeam": "Oklahoma City Thunder",
+      "commenceTime": "2026-12-21T00:00:00Z",
+      "reason": "Fewer than five fresh, two-sided player props confirmed as repriced in-play at approved sportsbooks.",
+      "createdAt": "2026-12-21T01:38:12.418Z",
+      "liveSnapshotAt": "2026-12-21T01:38:12.418Z",
+      "gameContext": {
+        "status": "in_progress",
+        "homeScore": 74,
+        "awayScore": 74,
+        "period": "Q3",
+        "clock": "5:04"
+      }
+    },
+    {
+      "id": "live:basketball_nba:994067",
+      "status": "no_bet",
+      "betType": "live",
+      "sportKey": "basketball_nba",
+      "eventId": "994067",
+      "homeTeam": "Boston Celtics",
+      "awayTeam": "Detroit Pistons",
+      "commenceTime": "2026-12-21T01:00:00Z",
+      "reason": "Fewer than five fresh, two-sided player props confirmed as repriced in-play at approved sportsbooks.",
+      "createdAt": "2026-12-21T01:38:12.418Z",
+      "liveSnapshotAt": "2026-12-21T01:38:12.418Z",
+      "gameContext": {
+        "status": "in_progress",
+        "homeScore": 23,
+        "awayScore": 33,
+        "period": "Q1",
+        "clock": "1:42"
+      }
+    },
+    {
+      "id": "live:basketball_nba:994078",
+      "status": "no_bet",
+      "betType": "live",
+      "sportKey": "basketball_nba",
+      "eventId": "994078",
+      "homeTeam": "Milwaukee Bucks",
+      "awayTeam": "Golden State Warriors",
+      "commenceTime": "2026-12-21T01:00:00Z",
+      "reason": "Fewer than five fresh, two-sided player props confirmed as repriced in-play at approved sportsbooks.",
+      "createdAt": "2026-12-21T01:38:12.419Z",
+      "liveSnapshotAt": "2026-12-21T01:38:12.419Z",
+      "gameContext": {
+        "status": "in_progress",
+        "homeScore": 30,
+        "awayScore": 26,
+        "period": "Q2",
+        "clock": "9:11"
+      }
+    },
+    {
+      "id": "live:football_nfl:997538",
+      "status": "no_bet",
+      "betType": "live",
+      "sportKey": "football_nfl",
+      "eventId": "997538",
+      "homeTeam": "Minnesota Vikings",
+      "awayTeam": "Detroit Lions",
+      "commenceTime": "2026-12-21T01:20:00Z",
+      "reason": "Fewer than five fresh, two-sided player props confirmed as repriced in-play at approved sportsbooks.",
+      "createdAt": "2026-12-21T01:38:13.709Z",
+      "liveSnapshotAt": "2026-12-21T01:38:13.709Z",
+      "gameContext": {
+        "status": "in_progress",
+        "homeScore": 0,
+        "awayScore": 3,
+        "period": "Q1",
+        "clock": "6:52"
+      }
     }
   ]
 }
