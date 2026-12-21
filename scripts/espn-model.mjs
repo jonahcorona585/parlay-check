@@ -18,7 +18,11 @@ const marketAliases={
  player_pts_rebs_asts:"player_pra",
  player_rushing_yards:"player_rush_yds",
  player_receiving_yards:"player_rec_yds",
- player_longest_reception:"player_longest_rec"
+ player_longest_reception:"player_longest_rec",
+ player_passing_yards:"player_pass_yds",
+ player_passing_touchdowns:"player_pass_tds",
+ player_passing_completions:"player_pass_completions",
+ player_interceptions_thrown:"player_interceptions"
 };
 function numberFromStat(value){
  if(value===null||value===undefined||value==="")return null;
