@@ -72,8 +72,9 @@ jobs:
             echo "Outside the two scheduled Eastern provider windows; provider calls skipped."
           fi
       - name: Refresh fresh NBA and NFL sportsbook props
-        if: ${{ env.PARLAY_API_KEY != '' && (steps.research-window.outputs.run == 'true' || (github.event_name == 'push' && github.event.head_commit.message == 'Run one-time ParlayAPI market feed validation')) }}
+        if: ${{ env.PARLAY_API_KEY != '' && steps.research-window.outputs.run == 'true' }}
         run: node scripts/parlayapi-refresh.mjs
+        continue-on-error: true
       - name: Run autonomous research and grading
         if: ${{ env.PROPLINE_API_KEY != '' && steps.research-window.outputs.run == 'true' }}
         run: node scripts/engine.mjs
@@ -103,7 +104,7 @@ jobs:
       - name: Build independent ESPN recent-game player projections
         timeout-minutes: 5
         env:
-          ESPN_FORCE_REFRESH: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Run one-time ParlayAPI market feed validation' && '1' || '0' }}
+          ESPN_FORCE_REFRESH: '0'
         run: node scripts/espn-model.mjs
         continue-on-error: true
       - name: Refresh New York Quick Draw frequency data
