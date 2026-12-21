@@ -103,7 +103,7 @@ export default function App(){
  const pregame=useMemo(()=>[...(ledger?.bets??[])].filter(b=>b.sportKey===sportKey&&["open","settled","no_bet"].includes(b.status)).sort((a,b)=>new Date(a.commenceTime)-new Date(b.commenceTime)),[ledger,sportKey]);
  const live=useMemo(()=>[...(ledger?.liveBets??[])].filter(b=>b.sportKey===sportKey&&["open","settled","no_bet"].includes(b.status)).sort((a,b)=>new Date(b.liveSnapshotAt??b.createdAt)-new Date(a.liveSnapshotAt??a.createdAt)),[ledger,sportKey]);
  const selectQualifiedLegs=b=>{const pool=b.latestLiveUpdate?.availableLegs??b.availableLegs??b.legs??[];const eligible=pool.filter(l=>Number.isFinite(Number(l.probability))&&Number(l.probability)>=minProbability/100&&Number.isFinite(Number(l.price))&&Number(l.price)!==0).sort((a,b)=>Number(b.probability)-Number(a.probability)||Number(b.expectedValue??-Infinity)-Number(a.expectedValue??-Infinity));const selected=eligible.slice(0,legCount);if(selected.length!==legCount)return null;return parlaySummary(selected,stakeAmount).potentialPayout>=minPayout?selected:null;};
- const qualifies=b=>b.status==="open"&&selectQualifiedLegs(b)!==null;
+ const qualifies=b=>(b.status==="open"||b.status==="settled")&&selectQualifiedLegs(b)!==null;
  const shownPregame=pregame.filter(qualifies),shownLive=live.filter(qualifies);
  const liveOpen=live.filter(b=>b.status==="open").length;
  const model=ledger?.model?.version??"Awaiting model run";
