@@ -47,7 +47,7 @@ for(const sport of sports){
  }
  const props=[];
  for(const g of grouped.values()){
-  if(!g.quotes.length)continue;
+  if(g.quotes.length<2)continue;
   const pOver=g.quotes.reduce((s,q)=>s+q.overProbability,0)/g.quotes.length;
   const pUnder=g.quotes.reduce((s,q)=>s+q.underProbability,0)/g.quotes.length;
   const side=pOver>=pUnder?"Over":"Under",probability=Math.max(pOver,pUnder);
