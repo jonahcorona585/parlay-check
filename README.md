@@ -27,3 +27,12 @@ Copy `.env.example` to `.env` and configure the provider keys described there. N
 
 ## Deployment status
 This repository is the project source. It is not live or autonomously operating until data-provider credentials, persistent storage, and a deployment target are configured and tested. GitHub Actions can run scheduled research/grading jobs, but a static GitHub Pages site alone cannot securely store API keys or provide a durable transactional database.
+
+
+## Prediction and pricing methodology
+
+The free-tier engine currently uses full-game two-way player props from DraftKings, FanDuel, BetMGM, BetRivers, Bovada, and Pinnacle only. It requires both Over and Under prices, a fresh market timestamp, at least two approved books on the same player/market/line, and a positive estimated edge versus the median no-vig market probability. It rejects extreme quoted prices and does not treat DFS pick'em prices or exchange contracts as sportsbook odds.
+
+The initial probability is a de-vigged multi-book consensus. After a tracked leg settles from an official free box score, the engine updates a probability-bucket calibration record and shrinks future estimates toward that observed history. This is a small-sample calibration mechanism, not proof of predictive advantage. The app does not currently incorporate a complete injury feed or paid player trend/history endpoint; it must not imply that it has done so.
+
+Combined five-leg odds and hit probability are independent-leg approximations. Same-game correlations can materially alter both. The app does not claim a true sportsbook SGP price. It paper-trades $5 per game, and marks games NO BET when five qualified positive-EV legs cannot be found.
