@@ -1,7 +1,7 @@
 {
   "version": 1,
   "createdAt": "2026-12-20T00:00:00.000Z",
-  "updatedAt": "2026-12-21T01:31:17.554Z",
+  "updatedAt": "2026-12-21T01:31:55.831Z",
   "bankrollStart": 100,
   "bets": [
     {
@@ -117,7 +117,7 @@
       "commenceTime": "2026-12-22T00:30:00Z",
       "reason": "Fewer than five fresh, two-sided player props with usable prices from approved sportsbooks.",
       "createdAt": "2026-12-21T01:27:06.566Z",
-      "lastCheckedAt": "2026-12-21T01:31:16.875Z"
+      "lastCheckedAt": "2026-12-21T01:31:54.539Z"
     },
     {
       "id": "football_nfl:53203",
@@ -646,7 +646,7 @@
       "Probabilities begin with multi-book no-vig market consensus.",
       "Calibration is updated only from fully settled tracked legs."
     ],
-    "updatedAt": "2026-12-21T01:31:17.554Z"
+    "updatedAt": "2026-12-21T01:31:55.831Z"
   },
   "runs": [
     {
@@ -716,6 +716,24 @@
           "newBets": 4,
           "noBet": 0,
           "quotaRemaining": "955"
+        }
+      },
+      "errors": []
+    },
+    {
+      "at": "2026-12-21T01:31:52.855Z",
+      "sports": {
+        "NBA": {
+          "events": 2,
+          "newBets": 0,
+          "noBet": 1,
+          "quotaRemaining": "954"
+        },
+        "NFL": {
+          "events": 5,
+          "newBets": 0,
+          "noBet": 0,
+          "quotaRemaining": "953"
         }
       },
       "errors": []
