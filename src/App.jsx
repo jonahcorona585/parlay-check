@@ -150,7 +150,7 @@ export default function App(){
    <Metric label="PARLAY RECORD" value={wins+"–"+losses} detail={settled.length?pct(wins/settled.length)+" win rate":"No settled results yet"}/>
    <Metric label="NET PROFIT" value={(profit>=0?"+":"")+money(profit)} detail={settled.length?"ROI "+pct(profit/(wagered||1)):"ROI unavailable"}/>
   </section>
-  <section className="section-heading"><div><div className="eyebrow">PICK BOARD</div><h2>Player stat predictions</h2></div><button className="refresh" onClick={()=>load()} disabled={loading}>↻ {loading?"Checking feeds…":"Refresh published data"}</button></section>
+  <section className="section-heading"><div><div className="eyebrow">PICK BOARD</div><h2>Player stat predictions</h2></div><div className="refresh-actions"><a className="refresh" href="https://github.com/jonahcorona585/parlay-check/actions/workflows/autonomous-cycle.yml" target="_blank" rel="noreferrer">↻ Run fresh research</a><button className="refresh" onClick={()=>load()} disabled={loading}>{loading?"Checking feeds…":"Check published data"}</button></div></section>
   {refreshMessage&&<p className="refresh-status" role="status">{refreshMessage} This checks published snapshots; the research engine runs separately every 10 minutes.</p>}
   <nav className="sport-tabs" aria-label="Sports"><button className={sport==="NFL"?"selected":""} onClick={()=>setSport("NFL")}>NFL <span>PARLAYS</span></button><button className={sport==="NBA"?"selected":""} onClick={()=>setSport("NBA")}>NBA <span>PARLAYS</span></button></nav>
   <section className="filters">
