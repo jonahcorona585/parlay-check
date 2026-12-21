@@ -97,8 +97,8 @@ function weightedMean(values){
  values.forEach((value,index)=>{const w=Math.pow(.90,index);sum+=value*w;weight+=w;});
  return weight?sum/weight:null;
 }
-function modelProjection(games,sportKey,market,line){
- const values=games.map(game=>statFor(game,sportKey,market)).filter(Number.isFinite).slice(0,20);
+function modelProjection(games,sportKey,market,line,position){
+ const values=games.map(game=>statFor(game,sportKey,market,position)).filter(Number.isFinite).slice(0,20);
  if(values.length<6)return null;
  const last5=weightedMean(values.slice(0,5)),last10=weightedMean(values.slice(0,10)),last20=weightedMean(values.slice(0,20));
  if(last5===null||last10===null||last20===null)return null;
