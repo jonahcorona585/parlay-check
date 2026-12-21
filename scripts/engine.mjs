@@ -56,9 +56,12 @@ function liveStatForLeg(leg,liveStats){
  const row=rows.find(item=>aliases.includes(normalize(item.stat_type)));
  return row?Number(row.stat_value):null;
 }
-const MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN=12;
+const MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN=4;
+const MAX_PROPLINE_REQUESTS_PER_DAY=24;
+const MAX_PROPLINE_REQUESTS_PER_RUN=12;
+let providerBudget=null;
 let playerGameLogRequestsThisRun=0;
-async function playerGames(sportKey,player,cache,key){const cacheKey=sportKey+":"+normalize(player),cached=cache[cacheKey];if(cached&&Date.now()-Date.parse(cached.fetchedAt)<12*60*60*1000){cached.playerName??=player;return cached.games??[];}if(playerGameLogRequestsThisRun>=MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN)return [];playerGameLogRequestsThisRun++;const path="/sports/"+sportKey+"/players/"+encodeURIComponent(player)+"/games?limit=20";try{const {data}=await api(path,key);const games=Array.isArray(data.games)?data.games.filter(g=>g.status==="final"&&g.stats&&typeof g.stats==="object"):[];cache[cacheKey]={fetchedAt:now(),playerName:data.player_name??player,games};return games;}catch(error){cache[cacheKey]={fetchedAt:new Date(Date.now()-7*60*60*1000).toISOString(),games:[],error:error.message};return [];}}
+async function playerGames(sportKey,player,cache,key){const cacheKey=sportKey+":"+normalize(player),cached=cache[cacheKey];if(cached&&Date.now()-Date.parse(cached.fetchedAt)<24*60*60*1000){cached.playerName??=player;return cached.games??[];}if(playerGameLogRequestsThisRun>=MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN)return [];playerGameLogRequestsThisRun++;const path="/sports/"+sportKey+"/players/"+encodeURIComponent(player)+"/games?limit=20";try{const {data}=await api(path,key);const games=Array.isArray(data.games)?data.games.filter(g=>g.status==="final"&&g.stats&&typeof g.stats==="object"):[];cache[cacheKey]={fetchedAt:now(),playerName:data.player_name??player,games};return games;}catch(error){cache[cacheKey]={fetchedAt:new Date(Date.now()-7*60*60*1000).toISOString(),games:[],error:error.message};return [];}}
 async function projectCandidate(candidate,sportKey,homeTeam,awayTeam,cache,key){
  const games=await playerGames(sportKey,candidate.player,cache,key);
  const rows=games.map(g=>({game:g,value:statFromGame(g,candidate.market)})).filter(x=>Number.isFinite(x.value));
@@ -115,94 +118,17 @@ function draftKingsFantasyPoints(game,sportKey){
  const passYds=numStat(s,"passing_yards","pass_yds"),passTd=numStat(s,"passing_tds","passing_touchdowns"),ints=numStat(s,"interceptions"),rushYds=numStat(s,"rushing_yards","rush_yds"),rushTd=numStat(s,"rushing_tds"),recYds=numStat(s,"receiving_yards","reception_yds"),rec=numStat(s,"receptions"),recTd=numStat(s,"receiving_tds"),fum=numStat(s,"fumbles_lost");
  return passYds*.04+passTd*4-ints+rushYds*.1+rushTd*6+recYds*.1+rec+recTd*6-fum+(passYds>=300?3:0)+(rushYds>=100?3:0)+(recYds>=100?3:0);
 }
-async function fetchDfsResearch(key,cache,remainingQuota=0){
- const path="public/data/dfs-projections.json";
- let previousResearch=null;
- try{
-  const previous=JSON.parse(await fs.readFile(path,"utf8"));
-  previousResearch=previous.research??null;
-  const age=Date.now()-Date.parse(previous?.research?.fetchedAt??"");
-  const researchErrors=Object.values(previous.research?.sports??{}).flatMap(s=>s.errors??[]);
-  const quotaBlocked=researchErrors.some(e=>/daily_limit_exceeded|daily request limit reached/i.test(String(e)));
-  for(const sport of Object.values(previous.research?.sports??{})){
-   sport.errors=(sport.errors??[]).map(e=>String(e).includes("daily_limit_exceeded")?"Free provider daily request limit reached; retry after UTC reset.":String(e).replace(/([?&]email=)[^&\\s"]+/gi,"$1redacted").slice(0,180));
+async function fetchDfsResearch(){
+  // PropLine's separate injuries/lineups/events/odds/player-ID bundle duplicated
+  // the primary research calls. Keep the last snapshot and refresh schedules/rosters
+  // through the free ESPN fallback below instead of spending ten extra requests.
+  try{
+    const previous=JSON.parse(await fs.readFile("public/data/dfs-projections.json","utf8"));
+    return previous.research??{fetchedAt:null,provider:"ESPN public schedule/roster fallback",sports:{}};
+  }catch{
+    return {fetchedAt:null,provider:"ESPN public schedule/roster fallback",sports:{}};
   }
-  const nextUtcReset=Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth(),new Date().getUTCDate()+1);
-  const complete=["basketball_nba","football_nfl"].every(k=>Array.isArray(previous.research?.sports?.[k]?.events)&&Array.isArray(previous.research?.sports?.[k]?.lineups)&&Array.isArray(previous.research?.sports?.[k]?.marketEvents));
-  if(complete&&((Number.isFinite(age)&&age>=0&&age<12*60*60*1000)||(quotaBlocked&&Date.now()<nextUtcReset)||Number(remainingQuota)<150))return previous.research;
- }catch{}
- const sports={};
- const sourceResults=await Promise.all(Object.keys(SPORT_CONFIG).map(async sportKey=>({
-  sportKey,
-  results:await Promise.allSettled([
-   api("/sports/"+sportKey+"/injuries",key),
-   api("/sports/"+sportKey+"/lineups",key),
-   api("/sports/"+sportKey+"/events",key),
-   api("/sports/"+sportKey+"/odds?markets=h2h,spreads,totals&bookmakers=draftkings,fanduel,betmgm,betrivers,bovada,pinnacle,unibet,ballybet,betparx,polymarket_us",key),
-   api("/sports/"+sportKey+"/players/ids",key)
-  ])
- })));
- for(const {sportKey,results} of sourceResults){
-  const [injuryResult,lineupResult,eventResult,marketResult,rosterResult]=results;
-  const previousSport=previousResearch?.sports?.[sportKey]??{};
-  const quotaError=result=>result.status==="rejected"&&/daily_limit_exceeded/i.test(String(result.reason?.message??""));
-  const injuries=injuryResult.status==="fulfilled"?(injuryResult.value.data.players??[]):(quotaError(injuryResult)?previousSport.injuries??[]:[]);
-  const games=lineupResult.status==="fulfilled"?(lineupResult.value.data.games??[]):(quotaError(lineupResult)?previousSport.lineups??[]:[]);
-  const events=eventResult.status==="fulfilled"?safeArray(eventResult.value.data):(quotaError(eventResult)?previousSport.events??[]:[]);
-  const marketEvents=marketResult.status==="fulfilled"?normalizeOddsRows(marketResult.value.data):(quotaError(marketResult)?previousSport.marketEvents??[]:[]);
-  const rosterPayload=rosterResult.status==="fulfilled"?rosterResult.value.data:[];
-  const freshRosters=Array.isArray(rosterPayload)?rosterPayload:(Array.isArray(rosterPayload?.players)?rosterPayload.players:(Array.isArray(rosterPayload?.data?.players)?rosterPayload.data.players:safeArray(rosterPayload)));
-  const rosters=rosterResult.status==="fulfilled"?freshRosters:(quotaError(rosterResult)?previousSport.rosters??[]:[]);
-  for(const player of rosters){const entry=cache[sportKey+":"+normalize(player.name)];if(entry)entry.playerName??=player.name;}
-  for(const game of games)for(const team of game.teams??[])for(const player of team.players??[]){const entry=cache[sportKey+":"+normalize(player.player_name)];if(entry)entry.playerName??=player.player_name;}
-  const seen=new Set(),eligible=[];
-  const addPlayer=name=>{const playerName=String(name??"").trim(),keyName=normalize(playerName);if(playerName&&keyName&&!seen.has(keyName)){seen.add(keyName);eligible.push(playerName);}};
-  const upcoming=events.filter(e=>Date.parse(e.commence_time)>Date.now()&&Date.parse(e.commence_time)<=Date.now()+48*60*60*1000);
-  const matchingLineups=games.filter(game=>upcoming.some(event=>{
-   if(String(game.event_id)===String(event.id))return true;
-   const teams=new Set((game.teams??[]).map(team=>normalize(team.team)));
-   return teams.has(normalize(event.home_team))&&teams.has(normalize(event.away_team));
-  }));
-  for(const game of matchingLineups)for(const team of game.teams??[])for(const player of team.players??[]){
-   const role=String(player.role??"").toLowerCase(),position=String(player.position??"").toUpperCase();
-   const relevant=sportKey==="basketball_nba"?role==="starter":["QB","RB","WR","TE","K"].includes(position)&&role!=="inactive";
-   if(relevant)addPlayer(player.player_name);
-  }
-  const perPosition=sportKey==="football_nfl"?{QB:1,RB:2,WR:3,TE:2,K:1}:{};
-  for(const event of upcoming)for(const teamName of [event.home_team,event.away_team]){
-   let teamPlayers=rosters.filter(p=>normalize(p.team)===normalize(teamName));
-   teamPlayers.sort((a,b)=>Number(Boolean(cache[sportKey+":"+normalize(b.name)]))-Number(Boolean(cache[sportKey+":"+normalize(a.name)])));
-   if(sportKey==="basketball_nba"){
-    for(const player of teamPlayers.slice(0,5))addPlayer(player.name);
-   }else{
-    for(const [position,limit] of Object.entries(perPosition)){
-     for(const player of teamPlayers.filter(p=>String(p.position??"").toUpperCase()===position).slice(0,limit))addPlayer(player.name);
-    }
-   }
-  }
-  // Player game logs are already fetched by the main forecast engine. Do not spend the remaining free API quota duplicating them here.
-  const playerLogsWarmed=0;
-  sports[sportKey]={
-   injurySource:"ESPN injury feed; NBA rows also include official NBA designations",
-   injuries,lineups:games,events,marketEvents,rosters,
-   injuryFetchedAt:injuryResult.status==="fulfilled"?now():null,
-   lineupFetchedAt:lineupResult.status==="fulfilled"?now():null,
-   eventsFetchedAt:eventResult.status==="fulfilled"?now():null,
-   marketContextFetchedAt:marketResult.status==="fulfilled"?now():null,
-   rosterFetchedAt:rosterResult.status==="fulfilled"?now():null,
-   playerLogsWarmed,
-   errors:[
-    ...(injuryResult.status==="rejected"?[quotaError(injuryResult)?"Free provider daily request limit reached; using last available injury report.":"Injury feed unavailable."]:[]),
-    ...(lineupResult.status==="rejected"?[quotaError(lineupResult)?"Free provider daily request limit reached; using last available lineups.":"Lineup feed unavailable."]:[]),
-    ...(eventResult.status==="rejected"?[quotaError(eventResult)?"Free provider daily request limit reached; using last available schedule.":"Schedule feed unavailable."]:[]),
-    ...(marketResult.status==="rejected"?[quotaError(marketResult)?"Free provider daily request limit reached; using last available game markets.":"Game market context unavailable."]:[]),
-    ...(rosterResult.status==="rejected"?[quotaError(rosterResult)?"Free provider daily request limit reached; using last available active rosters.":"Active roster feed unavailable."]:[])
-   ]
-  };
- }
- return {fetchedAt:now(),provider:"PropLine free research feeds",sports};
 }
-
 async function fetchEspnFallback(sportKey,previousSport={}){
  const config=sportKey==="basketball_nba"?{sport:"basketball",league:"nba"}:{sport:"football",league:"nfl"};
  const base="https://site.api.espn.com/apis/site/v2/sports/"+config.sport+"/"+config.league;
@@ -293,8 +219,23 @@ function buildDfsProjectionSnapshot(cache,research=null,previous=null){
 }
 
 async function api(path,key){
+  if(providerBudget){
+    if(providerBudget.blocked)throw new Error("PropLine requests paused after provider quota response; retry after UTC reset.");
+    if(providerBudget.used>=providerBudget.dailyLimit||providerBudget.runUsed>=providerBudget.runLimit||providerBudget.used>=providerBudget.allowedTotal)throw new Error("PropLine local request budget exhausted; cached data retained until the next research window or UTC reset.");
+    providerBudget.used++;providerBudget.runUsed++;
+  }
   const r=await fetch(API+path,{headers:{"X-API-Key":key,"Accept":"application/json","Accept-Encoding":"gzip"},signal:AbortSignal.timeout(12000)});
-  if(!r.ok){const body=await r.text();let code="";try{const parsed=JSON.parse(body);code=parsed?.detail?.error??parsed?.error??"";}catch{}throw new Error("PropLine "+r.status+(code?": "+code:" request failed"));}
+  if(!r.ok){
+    const body=await r.text();let code="";
+    try{const parsed=JSON.parse(body);code=parsed?.detail?.error??parsed?.error??"";}catch{}
+    if(/daily_limit_exceeded|daily request limit reached/i.test(code+" "+body))providerBudget&&(providerBudget.blocked=true);
+    throw new Error("PropLine "+r.status+(code?": "+code:" request failed"));
+  }
+  const remaining=Number(r.headers.get("x-daily-remaining"));
+  if(providerBudget&&Number.isFinite(remaining)&&r.headers.get("x-daily-remaining")!==null){
+    providerBudget.remainingReported=remaining;
+    providerBudget.allowedTotal=Math.min(providerBudget.dailyLimit,providerBudget.used+Math.max(0,remaining));
+  }
   return {data:await r.json(),headers:r.headers};
 }
 function normalizeOddsRows(payload){
@@ -603,7 +544,7 @@ async function run(){
   const remainingQuota=Math.min(Number(runRecord.sports?.NBA?.quotaRemaining??0),Number(runRecord.sports?.NFL?.quotaRemaining??0));
   let previousDfs=null;
   try{previousDfs=JSON.parse(await fs.readFile("public/data/dfs-projections.json","utf8"));}catch{}
-  let dfsResearch=pauseSportsUntilReset?(previousDfs?.research??null):await fetchDfsResearch(key,ledger.playerGameCache,remainingQuota);
+  let dfsResearch=pauseSportsUntilReset?(previousDfs?.research??null):await fetchDfsResearch();
   dfsResearch??={fetchedAt:null,provider:"ESPN public schedule/roster fallback",sports:{}};
   dfsResearch.sports??={};
   for(const sportKey of Object.keys(SPORT_CONFIG)){
@@ -627,6 +568,6 @@ async function run(){
     }
   }
   await fs.writeFile("public/data/dfs-projections.json",JSON.stringify(buildDfsProjectionSnapshot(ledger.playerGameCache,dfsResearch,previousDfs),null,2)+"\n");
-  console.log(JSON.stringify({model:ledger.model.version,playerGameLogRequestsThisRun,playerGameLogRequestLimit:MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN,sports:runRecord.sports,errors:runRecord.errors,bets:ledger.bets.length,cachedPlayers:Object.keys(ledger.playerGameCache).length},null,2));
+  console.log(JSON.stringify({model:ledger.model.version,playerGameLogRequestsThisRun,playerGameLogRequestLimit:MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN,providerUsage:ledger.providerUsage,sports:runRecord.sports,errors:runRecord.errors,bets:ledger.bets.length,cachedPlayers:Object.keys(ledger.playerGameCache).length},null,2));
 }
 run().catch(e=>{console.error(e);process.exit(1);});
