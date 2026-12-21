@@ -9,7 +9,19 @@ const sports=[
 ];
 const now=new Date().toISOString();
 const sportsOut={};
+async function freeCoverageDiagnostics(sport){
+ const headers={"X-API-Key":key,Accept:"application/json"};
+ for(const endpoint of ["props/markets","props/coverage"]){
+  try{
+   const response=await fetch("https://parlay-api.com/v1/sports/"+sport.api+"/"+endpoint,{headers,signal:AbortSignal.timeout(15000)});
+   const body=await response.json().catch(()=>null);
+   if(!response.ok){console.log(sport.label+" free "+endpoint+" HTTP "+response.status);continue;}
+   console.log(sport.label+" free "+endpoint+": "+JSON.stringify(body).slice(0,5000));
+  }catch(error){console.log(sport.label+" free "+endpoint+" unavailable: "+String(error?.message??error).slice(0,160));}
+ }
+}
 for(const sport of sports){
+ await freeCoverageDiagnostics(sport);
  let rows=[],truncated=false,hasMore=false;
  const diagnostics=[];
  for(const plan of sport.plans){
