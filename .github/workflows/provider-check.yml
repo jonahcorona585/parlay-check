@@ -2,6 +2,9 @@ name: Provider connection check
 on:
   push:
     branches: [main]
+    paths:
+      - "scripts/check-provider.mjs"
+      - ".github/workflows/provider-check.yml"
   workflow_dispatch:
 
 jobs:
