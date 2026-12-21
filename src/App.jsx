@@ -133,8 +133,7 @@ export default function App(){
  const model=ledger?.model?.version??"Awaiting model run";
  const lastRun=ledger?.runs?.at(-1);
  const sportsFeedWarnings=Object.entries(lastRun?.sports??{}).filter(([,v])=>v.error).map(([k,v])=>`${k.replace("_"," ").toUpperCase()}: ${v.error}`);
- const todayKey=new Date().toLocaleDateString();
- const featuredPool=(ledger?.bets??[]).filter(b=>b.status==="open"&&b.commenceTime&&new Date(b.commenceTime)>new Date()&&new Date(b.commenceTime).toLocaleDateString()===todayKey).flatMap(b=>(b.availableLegs??b.legs??[]).map(leg=>({...leg,awayTeam:b.awayTeam,homeTeam:b.homeTeam,commenceTime:b.commenceTime,sportKey:b.sportKey,sportLabel:b.sportKey==="football_nfl"?"NFL":"NBA"}))).filter(l=>Number(l.expectedValue)>0&&Number.isFinite(Number(l.price))&&Number(l.price)!==0);
+ const featuredPool=(ledger?.bets??[]).filter(b=>b.status==="open"&&b.commenceTime&&Date.parse(b.commenceTime)>Date.now()&&Date.parse(b.commenceTime)<=Date.now()+48*60*60*1000).flatMap(b=>(b.availableLegs??b.legs??[]).map(leg=>({...leg,awayTeam:b.awayTeam,homeTeam:b.homeTeam,commenceTime:b.commenceTime,sportKey:b.sportKey,sportLabel:b.sportKey==="football_nfl"?"NFL":"NBA"}))).filter(l=>Number(l.expectedValue)>0&&Number.isFinite(Number(l.price))&&Number(l.price)!==0);
  const rankFeatured=(pool,count=10)=>{const chosen=[],players=new Set();for(const l of [...pool].sort((x,y)=>Number(y.probability)-Number(x.probability)||Number(y.expectedValue)-Number(x.expectedValue))){const key=String(l.player??"").toLowerCase().replace(/[^a-z0-9]/g,"");if(!key||players.has(key))continue;chosen.push(l);players.add(key);if(chosen.length===count)break;}if(chosen.length!==count)return [];return chosen;};
  const featuredNba=rankFeatured(featuredPool.filter(l=>l.sportKey==="basketball_nba"),legCount);
  const featuredNfl=rankFeatured(featuredPool.filter(l=>l.sportKey==="football_nfl"),legCount);
