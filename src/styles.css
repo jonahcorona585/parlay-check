@@ -94,3 +94,25 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 .showdown-total b{color:#8ce0b7}
 .showdown-disclaimer{margin:16px 0 0;color:#8098a2;font-size:8px;line-height:1.65}
 @media(max-width:620px){.showdown-hero{align-items:flex-start;flex-direction:column}.showdown-cap{width:100%;text-align:left}.showdown-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.showdown-player{grid-template-columns:40px minmax(0,1fr) 75px 68px;gap:5px}.showdown-player>b{font-size:9px}.showdown-player>small{font-size:7px}.showdown-player>strong,.showdown-player>em{font-size:8px}.showdown-total{flex-direction:column}.main-nav button{flex:1;padding:10px 7px;font-size:8px}}
+
+.showdown-auto{margin-bottom:12px}
+.showdown-game-card{margin:14px 0;padding:15px;border:1px solid #2b424d;background:linear-gradient(145deg,#12242e,#101b25);border-radius:13px}
+.showdown-game-title{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:12px;border-bottom:1px solid #29404a}
+.showdown-game-title h2{font-size:17px;letter-spacing:-.035em;margin:5px 0}
+.showdown-game-title h2 span{color:#75dfcb}
+.showdown-game-title p{font:9px 'DM Mono',monospace;color:#8ca5ae;margin:0}
+.showdown-game-state{font:8px 'DM Mono',monospace;color:#9ce8d9;border:1px solid #345b58;background:#16332f;border-radius:20px;padding:7px 9px;white-space:nowrap}
+.showdown-game-summary{display:flex;justify-content:space-between;gap:10px;padding:12px 0;color:#9bb0b9;font:8px 'DM Mono',monospace}
+.showdown-game-summary b{color:#dcebe7}
+.showdown-game-results .showdown-lineup{margin:8px 0;background:#0e1a23}
+.showdown-game-wait{padding:18px 8px;color:#a0b4ba;font-size:10px;line-height:1.6}
+.showdown-player{grid-template-columns:48px minmax(0,1fr) 100px 105px}
+.showdown-player>em{font-size:8px;color:#9eb1b6}
+@media(max-width:620px){
+ .showdown-game-card{padding:11px}
+ .showdown-game-title{align-items:flex-start;flex-direction:column}
+ .showdown-game-state{white-space:normal}
+ .showdown-game-summary{flex-direction:column}
+ .showdown-player{grid-template-columns:38px minmax(0,1fr) 75px}
+ .showdown-player>em{grid-column:2/4;text-align:left}
+}
