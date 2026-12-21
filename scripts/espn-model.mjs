@@ -255,6 +255,11 @@ function buildHistoryProps(bucket,sportKey,rosters,events){
 
 async function main(){
  const propsData=JSON.parse(await fs.readFile(PROP_FILE,"utf8"));
+ // Preserve the newest raw sportsbook snapshot separately. The prediction board below is rebuilt from player history,
+ // while future model runs can compare those historical estimates against newly imported prices and lines.
+ if(propsData.provider==="ParlayAPI"&&propsData.sports&&Object.values(propsData.sports).some(s=>s.status!=="history-estimated")){
+  propsData.marketSnapshots={generatedAt:propsData.generatedAt??now(),provider:propsData.provider,books:propsData.books??[],sports:propsData.sports};
+ }
  // Game-log projections are generated from cached ESPN history even when sportsbook feeds are stale or unavailable.
  const dfs=JSON.parse(await fs.readFile(DFS_FILE,"utf8"));
  let cache={generatedAt:null,provider:"ESPN public athlete gamelog API",players:{basketball_nba:{},football_nfl:{}}};
