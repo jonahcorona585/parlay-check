@@ -88,7 +88,7 @@ function buildCandidates(event,sportKey,adjustments={}){
       market:g.market,player:g.player,side,point:g.point,price,rawProbability:rawProb,expectedValue,
       bookmaker:best.book,bookTitle:best.bookTitle,probability:prob,
       books:books.size,marketAgeSeconds:Math.round(Math.min(...g.quotes.map(q=>q.age))),
-      consensus:"Median no-vig probability from two or more books"
+      consensus:"Median no-vig probability from available approved-book quotes"
     });
   }
   return out.sort((a,b)=>b.expectedValue-a.expectedValue||b.probability-a.probability);
@@ -163,7 +163,7 @@ async function run(){
         const newBet={
           id:sportKey+":"+eventId,status:"open",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,
           commenceTime:event.commence_time,stake:STAKE,legs,odds,createdAt:now(),
-          modelVersion:ledger.model.version,probabilityMethod:"Product of calibrated median no-vig probabilities from at least two approved sportsbooks; independence approximation, not a calibrated SGP probability.",
+          modelVersion:ledger.model.version,probabilityMethod:"Product of calibrated median no-vig probabilities from one or more approved sportsbooks; independence approximation, not a calibrated SGP probability.",
           priceMethod:"Best individual price among DraftKings, FanDuel, BetMGM, BetRivers, Bovada and Pinnacle; combined price is theoretical and is not a guaranteed same-book SGP quote."
         };
         if(existingIndex>=0)ledger.bets[existingIndex]=newBet;else ledger.bets.push(newBet);
