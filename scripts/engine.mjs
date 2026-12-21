@@ -76,7 +76,7 @@ function buildCandidates(event,sportKey,adjustments={}){
     const best=[...g.quotes].sort((a,b)=>americanToDecimal(b[priceKey])-americanToDecimal(a[priceKey]))[0];
     out.push({
       id:[g.market,normalize(g.player),g.point,side].join(":"),
-      market:g.market,player:g.player,side,point:g.point,price:best[priceKey],
+      market:g.market,player:g.player,side,point:g.point,price:best[priceKey],rawProbability:rawProb,
       bookmaker:best.book,bookTitle:best.bookTitle,probability:prob,
       books:books.size,marketAgeSeconds:Math.round(Math.min(...g.quotes.map(q=>q.age))),
       consensus:"Median no-vig probability from two or more books"
@@ -135,7 +135,7 @@ async function run(){
         if(ledger.bets.some(b=>b.eventId===eventId&&b.sportKey===sportKey))continue;
         const candidates=buildCandidates(event,sportKey,ledger.model.adjustments);
         const legs=chooseFive(candidates);
-        if(!legs){skipped++;ledger.bets.push({id:sportKey+":"+eventId,status:"no_bet",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"Fewer than five verified, fresh two-way player props across at least two books.",createdAt:now()});continue;}
+        if(!legs){skipped++;const noBet={id:sportKey+":"+eventId,status:"no_bet",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"Fewer than five verified, fresh two-way player props across at least two books.",createdAt:existing?.createdAt??now(),lastCheckedAt:now()};if(existingIndex>=0)ledger.bets[existingIndex]=noBet;else ledger.bets.push(noBet);continue;}
         const odds=calcParlay(legs);
         ledger.bets.push({
           id:sportKey+":"+eventId,status:"open",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,
