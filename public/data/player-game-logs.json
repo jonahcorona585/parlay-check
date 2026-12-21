@@ -1,13 +1,14 @@
 {
-  "generatedAt": "2026-12-21T16:43:36.489Z",
+  "generatedAt": "2026-12-21T16:44:28.943Z",
   "provider": "ESPN public athlete gamelog API",
   "players": {
     "basketball_nba": {
       "3995": {
         "playerName": "Jrue Holiday",
         "team": "Portland Trail Blazers",
+        "position": "G",
         "athleteId": "3995",
-        "fetchedAt": "2026-12-21T16:41:32.384Z",
+        "fetchedAt": "2026-12-21T16:44:28.749Z",
         "games": [
           {
             "eventId": "401910145",
@@ -587,8 +588,9 @@
       "6475": {
         "playerName": "Klay Thompson",
         "team": "Miami Heat",
+        "position": "G",
         "athleteId": "6475",
-        "fetchedAt": "2026-12-21T16:41:32.395Z",
+        "fetchedAt": "2026-12-21T16:44:28.790Z",
         "games": [
           {
             "eventId": "401910153",
@@ -1256,8 +1258,9 @@
       "3064290": {
         "playerName": "Aaron Gordon",
         "team": "LA Clippers",
+        "position": "F",
         "athleteId": "3064290",
-        "fetchedAt": "2026-12-21T16:41:32.269Z",
+        "fetchedAt": "2026-12-21T16:44:28.640Z",
         "games": [
           {
             "eventId": "401910116",
@@ -1859,8 +1862,9 @@
       "3064440": {
         "playerName": "Zach LaVine",
         "team": "Sacramento Kings",
+        "position": "G",
         "athleteId": "3064440",
-        "fetchedAt": "2026-12-21T16:41:32.433Z",
+        "fetchedAt": "2026-12-21T16:44:28.786Z",
         "games": [
           {
             "eventId": "401910153",
@@ -2396,8 +2400,9 @@
       "3134907": {
         "playerName": "Kyle Kuzma",
         "team": "Milwaukee Bucks",
+        "position": "F",
         "athleteId": "3134907",
-        "fetchedAt": "2026-12-21T16:41:32.387Z",
+        "fetchedAt": "2026-12-21T16:44:28.761Z",
         "games": [
           {
             "eventId": "401910157",
@@ -3021,8 +3026,9 @@
       "3138196": {
         "playerName": "Cameron Johnson",
         "team": "Denver Nuggets",
+        "position": "F",
         "athleteId": "3138196",
-        "fetchedAt": "2026-12-21T16:41:32.479Z",
+        "fetchedAt": "2026-12-21T16:44:28.788Z",
         "games": [
           {
             "eventId": "401910148",
@@ -3643,11 +3649,374 @@
         ],
         "error": null
       },
+      "3907497": {
+        "playerName": "Dejounte Murray",
+        "team": "Phoenix Suns",
+        "position": "G",
+        "athleteId": "3907497",
+        "fetchedAt": "2026-12-21T16:44:28.631Z",
+        "games": [
+          {
+            "eventId": "401910151",
+            "date": "2026-12-20T21:00:00.000+00:00",
+            "opponent": "Memphis Grizzlies",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 32,
+                "fg": 46.7,
+                "3pt": 1,
+                "3p": 16.7,
+                "ft": 0,
+                "reb": 3,
+                "ast": 5,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 1,
+                "pts": 15
+              }
+            }
+          },
+          {
+            "eventId": "401910141",
+            "date": "2026-12-19T01:00:00.000+00:00",
+            "opponent": "Milwaukee Bucks",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 27,
+                "fg": 33.3,
+                "3pt": 1,
+                "3p": 50,
+                "ft": 100,
+                "reb": 4,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 3,
+                "pts": 9
+              }
+            }
+          },
+          {
+            "eventId": "401910119",
+            "date": "2026-12-17T00:00:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 25,
+                "fg": 33.3,
+                "3pt": 1,
+                "3p": 50,
+                "ft": 0,
+                "reb": 4,
+                "ast": 1,
+                "blk": 0,
+                "stl": 1,
+                "pf": 2,
+                "to": 2,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401910112",
+            "date": "2026-12-15T02:00:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 18,
+                "fg": 55.6,
+                "3pt": 1,
+                "3p": 25,
+                "ft": 0,
+                "reb": 2,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 4,
+                "pts": 11
+              }
+            }
+          },
+          {
+            "eventId": "401910095",
+            "date": "2026-12-13T02:00:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 20,
+                "fg": 25,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 80,
+                "reb": 6,
+                "ast": 4,
+                "blk": 0,
+                "stl": 0,
+                "pf": 4,
+                "to": 1,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401937113",
+            "date": "2026-12-11T02:00:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 18,
+                "fg": 50,
+                "3pt": 1,
+                "3p": 50,
+                "ft": 100,
+                "reb": 2,
+                "ast": 2,
+                "blk": 0,
+                "stl": 2,
+                "pf": 1,
+                "to": 1,
+                "pts": 12
+              }
+            }
+          },
+          {
+            "eventId": "401909972",
+            "date": "2026-11-12T01:00:00.000+00:00",
+            "opponent": "Brooklyn Nets",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 28,
+                "fg": 33.3,
+                "3pt": 1,
+                "3p": 33.3,
+                "ft": 0,
+                "reb": 2,
+                "ast": 4,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 2,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401909959",
+            "date": "2026-11-10T03:00:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 18,
+                "fg": 50,
+                "3pt": 2,
+                "3p": 66.7,
+                "ft": 0,
+                "reb": 3,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 5,
+                "to": 1,
+                "pts": 12
+              }
+            }
+          },
+          {
+            "eventId": "401909950",
+            "date": "2026-11-09T02:00:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 28,
+                "fg": 16.7,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 3,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 1,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401909293",
+            "date": "2026-11-07T01:00:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 35,
+                "fg": 27.3,
+                "3pt": 1,
+                "3p": 50,
+                "ft": 0,
+                "reb": 2,
+                "ast": 4,
+                "blk": 1,
+                "stl": 1,
+                "pf": 3,
+                "to": 2,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401909928",
+            "date": "2026-11-05T01:00:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 45,
+                "fg": 57.1,
+                "3pt": 1,
+                "3p": 33.3,
+                "ft": 100,
+                "reb": 8,
+                "ast": 4,
+                "blk": 0,
+                "stl": 4,
+                "pf": 2,
+                "to": 4,
+                "pts": 20
+              }
+            }
+          },
+          {
+            "eventId": "401909889",
+            "date": "2026-10-29T00:00:00.000+00:00",
+            "opponent": "Denver Nuggets",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 30,
+                "fg": 36.4,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 8,
+                "ast": 5,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 2,
+                "pts": 10
+              }
+            }
+          },
+          {
+            "eventId": "401909859",
+            "date": "2026-10-25T01:00:00.000+00:00",
+            "opponent": "Denver Nuggets",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 35,
+                "fg": 50,
+                "3pt": 1,
+                "3p": 16.7,
+                "ft": 75,
+                "reb": 6,
+                "ast": 6,
+                "blk": 1,
+                "stl": 2,
+                "pf": 2,
+                "to": 2,
+                "pts": 22
+              }
+            }
+          },
+          {
+            "eventId": "401909849",
+            "date": "2026-10-24T01:30:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 30,
+                "fg": 46.7,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 6,
+                "ast": 6,
+                "blk": 0,
+                "stl": 3,
+                "pf": 2,
+                "to": 3,
+                "pts": 16
+              }
+            }
+          },
+          {
+            "eventId": "401909839",
+            "date": "2026-10-22T00:00:00.000+00:00",
+            "opponent": "Indiana Pacers",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 34,
+                "fg": 50,
+                "3pt": 2,
+                "3p": 40,
+                "ft": 100,
+                "reb": 3,
+                "ast": 7,
+                "blk": 3,
+                "stl": 2,
+                "pf": 2,
+                "to": 4,
+                "pts": 23
+              }
+            }
+          },
+          {
+            "eventId": "401898389",
+            "date": "2026-10-07T00:00:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "W",
+            "categories": {
+              "preseason": {
+                "min": 19,
+                "fg": 25,
+                "3pt": 1,
+                "3p": 33.3,
+                "ft": 50,
+                "reb": 4,
+                "ast": 6,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 6
+              }
+            }
+          }
+        ],
+        "error": null
+      },
       "4017837": {
         "playerName": "Ivica Zubac",
         "team": "Indiana Pacers",
+        "position": "C",
         "athleteId": "4017837",
-        "fetchedAt": "2026-12-21T16:41:32.468Z",
+        "fetchedAt": "2026-12-21T16:44:28.825Z",
         "games": [
           {
             "eventId": "401910158",
@@ -4249,8 +4618,9 @@
       "4066218": {
         "playerName": "Grant Williams",
         "team": "Charlotte Hornets",
+        "position": "F",
         "athleteId": "4066218",
-        "fetchedAt": "2026-12-21T16:41:32.425Z",
+        "fetchedAt": "2026-12-21T16:44:28.814Z",
         "games": [
           {
             "eventId": "401910145",
@@ -4566,8 +4936,9 @@
       "4066261": {
         "playerName": "Bam Adebayo",
         "team": "Miami Heat",
+        "position": "C",
         "athleteId": "4066261",
-        "fetchedAt": "2026-12-21T16:41:32.434Z",
+        "fetchedAt": "2026-12-21T16:44:28.827Z",
         "games": [
           {
             "eventId": "401910153",
@@ -5816,8 +6187,9 @@
       "4066757": {
         "playerName": "Sam Merrill",
         "team": "Cleveland Cavaliers",
+        "position": "G",
         "athleteId": "4066757",
-        "fetchedAt": "2026-12-21T16:41:32.430Z",
+        "fetchedAt": "2026-12-21T16:44:28.784Z",
         "games": [
           {
             "eventId": "401910152",
@@ -6365,6 +6737,676 @@
                 "stl": 0,
                 "pf": 1,
                 "to": 0,
+                "pts": 8
+              }
+            }
+          }
+        ],
+        "error": null
+      },
+      "4395628": {
+        "playerName": "Zion Williamson",
+        "team": "New Orleans Pelicans",
+        "position": "F",
+        "athleteId": "4395628",
+        "fetchedAt": "2026-12-21T16:44:28.794Z",
+        "games": [
+          {
+            "eventId": "401910155",
+            "date": "2026-12-21T00:00:00.000+00:00",
+            "opponent": "San Antonio Spurs",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 40,
+                "fg": 43.8,
+                "3pt": 1,
+                "3p": 100,
+                "ft": 50,
+                "reb": 4,
+                "ast": 3,
+                "blk": 2,
+                "stl": 1,
+                "pf": 4,
+                "to": 2,
+                "pts": 17
+              }
+            }
+          },
+          {
+            "eventId": "401910143",
+            "date": "2026-12-19T01:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 36,
+                "fg": 26.7,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 6,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 2,
+                "pts": 20
+              }
+            }
+          },
+          {
+            "eventId": "401910126",
+            "date": "2026-12-17T01:00:00.000+00:00",
+            "opponent": "New York Knicks",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 36,
+                "fg": 56.3,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 83.3,
+                "reb": 5,
+                "ast": 2,
+                "blk": 1,
+                "stl": 0,
+                "pf": 4,
+                "to": 4,
+                "pts": 28
+              }
+            }
+          },
+          {
+            "eventId": "401910114",
+            "date": "2026-12-15T03:00:00.000+00:00",
+            "opponent": "Los Angeles Lakers",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 34,
+                "fg": 57.1,
+                "3pt": 2,
+                "3p": 66.7,
+                "ft": 60,
+                "reb": 5,
+                "ast": 3,
+                "blk": 2,
+                "stl": 0,
+                "pf": 6,
+                "to": 1,
+                "pts": 24
+              }
+            }
+          },
+          {
+            "eventId": "401910103",
+            "date": "2026-12-14T02:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 35,
+                "fg": 57.9,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 50,
+                "reb": 3,
+                "ast": 3,
+                "blk": 3,
+                "stl": 0,
+                "pf": 2,
+                "to": 4,
+                "pts": 23
+              }
+            }
+          },
+          {
+            "eventId": "401937110",
+            "date": "2026-12-11T00:30:00.000+00:00",
+            "opponent": "Brooklyn Nets",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 39,
+                "fg": 55.6,
+                "3pt": 1,
+                "3p": 33.3,
+                "ft": 90.9,
+                "reb": 5,
+                "ast": 6,
+                "blk": 1,
+                "stl": 4,
+                "pf": 3,
+                "to": 4,
+                "pts": 31
+              }
+            }
+          },
+          {
+            "eventId": "401937106",
+            "date": "2026-12-08T01:00:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 32,
+                "fg": 58.8,
+                "3pt": 2,
+                "3p": 50,
+                "ft": 70,
+                "reb": 9,
+                "ast": 3,
+                "blk": 1,
+                "stl": 1,
+                "pf": 5,
+                "to": 3,
+                "pts": 29
+              }
+            }
+          },
+          {
+            "eventId": "401910081",
+            "date": "2026-12-03T01:00:00.000+00:00",
+            "opponent": "Los Angeles Lakers",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 35,
+                "fg": 66.7,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 33.3,
+                "reb": 5,
+                "ast": 5,
+                "blk": 5,
+                "stl": 1,
+                "pf": 1,
+                "to": 1,
+                "pts": 18
+              }
+            }
+          },
+          {
+            "eventId": "401910067",
+            "date": "2026-12-01T03:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 38,
+                "fg": 73.7,
+                "3pt": 2,
+                "3p": 100,
+                "ft": 50,
+                "reb": 12,
+                "ast": 5,
+                "blk": 0,
+                "stl": 1,
+                "pf": 2,
+                "to": 2,
+                "pts": 34
+              }
+            }
+          },
+          {
+            "eventId": "401909335",
+            "date": "2026-11-28T02:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 31,
+                "fg": 73.3,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 60,
+                "reb": 7,
+                "ast": 5,
+                "blk": 1,
+                "stl": 1,
+                "pf": 3,
+                "to": 3,
+                "pts": 25
+              }
+            }
+          },
+          {
+            "eventId": "401910042",
+            "date": "2026-11-24T01:00:00.000+00:00",
+            "opponent": "Phoenix Suns",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 40,
+                "fg": 55.6,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 4,
+                "ast": 0,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 6,
+                "pts": 25
+              }
+            }
+          },
+          {
+            "eventId": "401909310",
+            "date": "2026-11-21T01:00:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 37,
+                "fg": 47.4,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 66.7,
+                "reb": 6,
+                "ast": 7,
+                "blk": 0,
+                "stl": 2,
+                "pf": 4,
+                "to": 1,
+                "pts": 22
+              }
+            }
+          },
+          {
+            "eventId": "401910013",
+            "date": "2026-11-19T01:00:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 32,
+                "fg": 64.3,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 66.7,
+                "reb": 7,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 3,
+                "pts": 24
+              }
+            }
+          },
+          {
+            "eventId": "401910000",
+            "date": "2026-11-17T01:00:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 25,
+                "fg": 46.2,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 80,
+                "reb": 6,
+                "ast": 2,
+                "blk": 0,
+                "stl": 2,
+                "pf": 2,
+                "to": 0,
+                "pts": 16
+              }
+            }
+          },
+          {
+            "eventId": "401909980",
+            "date": "2026-11-15T00:00:00.000+00:00",
+            "opponent": "Denver Nuggets",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 31,
+                "fg": 56.3,
+                "3pt": 2,
+                "3p": 50,
+                "ft": 50,
+                "reb": 6,
+                "ast": 2,
+                "blk": 2,
+                "stl": 0,
+                "pf": 3,
+                "to": 2,
+                "pts": 24
+              }
+            }
+          },
+          {
+            "eventId": "401909300",
+            "date": "2026-11-14T01:00:00.000+00:00",
+            "opponent": "Memphis Grizzlies",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 33,
+                "fg": 46.7,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 5,
+                "ast": 4,
+                "blk": 1,
+                "stl": 3,
+                "pf": 4,
+                "to": 2,
+                "pts": 22
+              }
+            }
+          },
+          {
+            "eventId": "401909972",
+            "date": "2026-11-12T01:00:00.000+00:00",
+            "opponent": "Brooklyn Nets",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 30,
+                "fg": 57.1,
+                "3pt": 1,
+                "3p": 100,
+                "ft": 85.7,
+                "reb": 4,
+                "ast": 2,
+                "blk": 1,
+                "stl": 0,
+                "pf": 4,
+                "to": 2,
+                "pts": 29
+              }
+            }
+          },
+          {
+            "eventId": "401909950",
+            "date": "2026-11-09T02:00:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 31,
+                "fg": 100,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 77.8,
+                "reb": 4,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 2,
+                "pts": 25
+              }
+            }
+          },
+          {
+            "eventId": "401909293",
+            "date": "2026-11-07T01:00:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 36,
+                "fg": 50,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 75,
+                "reb": 8,
+                "ast": 4,
+                "blk": 0,
+                "stl": 2,
+                "pf": 2,
+                "to": 0,
+                "pts": 13
+              }
+            }
+          },
+          {
+            "eventId": "401909928",
+            "date": "2026-11-05T01:00:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 38,
+                "fg": 42.9,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 84.6,
+                "reb": 4,
+                "ast": 2,
+                "blk": 2,
+                "stl": 1,
+                "pf": 4,
+                "to": 2,
+                "pts": 23
+              }
+            }
+          },
+          {
+            "eventId": "401909914",
+            "date": "2026-11-03T01:00:00.000+00:00",
+            "opponent": "Memphis Grizzlies",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 35,
+                "fg": 60,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 77.8,
+                "reb": 11,
+                "ast": 4,
+                "blk": 0,
+                "stl": 0,
+                "pf": 4,
+                "to": 0,
+                "pts": 25
+              }
+            }
+          },
+          {
+            "eventId": "401909898",
+            "date": "2026-10-31T23:00:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 30,
+                "fg": 62.5,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 62.5,
+                "reb": 6,
+                "ast": 4,
+                "blk": 0,
+                "stl": 3,
+                "pf": 2,
+                "to": 3,
+                "pts": 15
+              }
+            }
+          },
+          {
+            "eventId": "401909894",
+            "date": "2026-10-30T00:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 31,
+                "fg": 83.3,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 50,
+                "reb": 6,
+                "ast": 2,
+                "blk": 1,
+                "stl": 5,
+                "pf": 0,
+                "to": 3,
+                "pts": 22
+              }
+            }
+          },
+          {
+            "eventId": "401909889",
+            "date": "2026-10-29T00:00:00.000+00:00",
+            "opponent": "Denver Nuggets",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 32,
+                "fg": 71.4,
+                "3pt": 1,
+                "3p": 100,
+                "ft": 66.7,
+                "reb": 5,
+                "ast": 2,
+                "blk": 0,
+                "stl": 3,
+                "pf": 3,
+                "to": 1,
+                "pts": 25
+              }
+            }
+          },
+          {
+            "eventId": "401909859",
+            "date": "2026-10-25T01:00:00.000+00:00",
+            "opponent": "Denver Nuggets",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 33,
+                "fg": 63.6,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 60,
+                "reb": 1,
+                "ast": 2,
+                "blk": 2,
+                "stl": 2,
+                "pf": 5,
+                "to": 3,
+                "pts": 17
+              }
+            }
+          },
+          {
+            "eventId": "401909849",
+            "date": "2026-10-24T01:30:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 33,
+                "fg": 66.7,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 87.5,
+                "reb": 5,
+                "ast": 2,
+                "blk": 0,
+                "stl": 3,
+                "pf": 5,
+                "to": 2,
+                "pts": 23
+              }
+            }
+          },
+          {
+            "eventId": "401909839",
+            "date": "2026-10-22T00:00:00.000+00:00",
+            "opponent": "Indiana Pacers",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 32,
+                "fg": 43.8,
+                "3pt": 2,
+                "3p": 50,
+                "ft": 100,
+                "reb": 3,
+                "ast": 3,
+                "blk": 0,
+                "stl": 3,
+                "pf": 3,
+                "to": 3,
+                "pts": 22
+              }
+            }
+          },
+          {
+            "eventId": "401906509",
+            "date": "2026-10-17T00:00:00.000+00:00",
+            "opponent": "Washington Wizards",
+            "gameResult": "W",
+            "categories": {
+              "preseason": {
+                "min": 22,
+                "fg": 35.7,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 50,
+                "reb": 5,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 4,
+                "to": 2,
+                "pts": 11
+              }
+            }
+          },
+          {
+            "eventId": "401901825",
+            "date": "2026-10-15T00:00:00.000+00:00",
+            "opponent": "Dallas Mavericks",
+            "gameResult": "W",
+            "categories": {
+              "preseason": {
+                "min": 18,
+                "fg": 100,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 0,
+                "reb": 0,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 10
+              }
+            }
+          },
+          {
+            "eventId": "401898393",
+            "date": "2026-10-08T23:30:00.000+00:00",
+            "opponent": "Miami Heat",
+            "gameResult": "L",
+            "categories": {
+              "preseason": {
+                "min": 16,
+                "fg": 33.3,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 1,
+                "pf": 2,
+                "to": 1,
                 "pts": 8
               }
             }
@@ -7044,8 +8086,9 @@
       "4396971": {
         "playerName": "Naz Reid",
         "team": "Charlotte Hornets",
+        "position": "C",
         "athleteId": "4396971",
-        "fetchedAt": "2026-12-21T16:41:32.341Z",
+        "fetchedAt": "2026-12-21T16:44:28.706Z",
         "games": [
           {
             "eventId": "401910145",
@@ -7713,8 +8756,9 @@
       "4397002": {
         "playerName": "Ayo Dosunmu",
         "team": "Minnesota Timberwolves",
+        "position": "G",
         "athleteId": "4397002",
-        "fetchedAt": "2026-12-21T16:41:32.334Z",
+        "fetchedAt": "2026-12-21T16:44:28.715Z",
         "games": [
           {
             "eventId": "401910142",
@@ -8382,8 +9426,9 @@
       "4431687": {
         "playerName": "Patrick Williams",
         "team": "Chicago Bulls",
+        "position": "F",
         "athleteId": "4431687",
-        "fetchedAt": "2026-12-21T16:41:32.273Z",
+        "fetchedAt": "2026-12-21T16:44:28.644Z",
         "games": [
           {
             "eventId": "401910147",
@@ -9632,8 +10677,9 @@
       "4432158": {
         "playerName": "Evan Mobley",
         "team": "Cleveland Cavaliers",
+        "position": "C",
         "athleteId": "4432158",
-        "fetchedAt": "2026-12-21T16:41:32.428Z",
+        "fetchedAt": "2026-12-21T16:44:28.697Z",
         "games": [
           {
             "eventId": "401910152",
@@ -10103,8 +11149,9 @@
       "4433225": {
         "playerName": "Tyler Kolek",
         "team": "New York Knicks",
+        "position": "G",
         "athleteId": "4433225",
-        "fetchedAt": "2026-12-21T16:41:32.280Z",
+        "fetchedAt": "2026-12-21T16:44:28.702Z",
         "games": [
           {
             "eventId": "401910135",
@@ -10725,11 +11772,1286 @@
         ],
         "error": null
       },
+      "4433247": {
+        "playerName": "Jonathan Kuminga",
+        "team": "Minnesota Timberwolves",
+        "position": "F",
+        "athleteId": "4433247",
+        "fetchedAt": "2026-12-21T16:44:28.830Z",
+        "games": [
+          {
+            "eventId": "401910142",
+            "date": "2026-12-19T01:00:00.000+00:00",
+            "opponent": "Los Angeles Lakers",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 37,
+                "fg": 66.7,
+                "3pt": 3,
+                "3p": 100,
+                "ft": 50,
+                "reb": 7,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 2,
+                "pts": 20
+              }
+            }
+          },
+          {
+            "eventId": "401910129",
+            "date": "2026-12-17T02:47:00.000+00:00",
+            "opponent": "Los Angeles Lakers",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 34,
+                "fg": 54.5,
+                "3pt": 3,
+                "3p": 50,
+                "ft": 50,
+                "reb": 5,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 3,
+                "pts": 18
+              }
+            }
+          },
+          {
+            "eventId": "401910113",
+            "date": "2026-12-15T02:00:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 29,
+                "fg": 23.1,
+                "3pt": 1,
+                "3p": 14.3,
+                "ft": 0,
+                "reb": 3,
+                "ast": 1,
+                "blk": 1,
+                "stl": 1,
+                "pf": 4,
+                "to": 4,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401910095",
+            "date": "2026-12-13T02:00:00.000+00:00",
+            "opponent": "Phoenix Suns",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 35,
+                "fg": 64.3,
+                "3pt": 5,
+                "3p": 71.4,
+                "ft": 100,
+                "reb": 6,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 1,
+                "pts": 25
+              }
+            }
+          },
+          {
+            "eventId": "401937116",
+            "date": "2026-12-11T03:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 28,
+                "fg": 25,
+                "3pt": 1,
+                "3p": 20,
+                "ft": 66.7,
+                "reb": 4,
+                "ast": 2,
+                "blk": 1,
+                "stl": 0,
+                "pf": 3,
+                "to": 0,
+                "pts": 9
+              }
+            }
+          },
+          {
+            "eventId": "401937100",
+            "date": "2026-12-07T00:00:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 38,
+                "fg": 41.2,
+                "3pt": 1,
+                "3p": 50,
+                "ft": 60,
+                "reb": 5,
+                "ast": 3,
+                "blk": 0,
+                "stl": 2,
+                "pf": 5,
+                "to": 1,
+                "pts": 21
+              }
+            }
+          },
+          {
+            "eventId": "401910084",
+            "date": "2026-12-03T03:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 34,
+                "fg": 37.5,
+                "3pt": 2,
+                "3p": 50,
+                "ft": 100,
+                "reb": 9,
+                "ast": 4,
+                "blk": 0,
+                "stl": 0,
+                "pf": 5,
+                "to": 2,
+                "pts": 16
+              }
+            }
+          },
+          {
+            "eventId": "401910074",
+            "date": "2026-12-02T04:00:00.000+00:00",
+            "opponent": "Portland Trail Blazers",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 35,
+                "fg": 46.7,
+                "3pt": 2,
+                "3p": 50,
+                "ft": 66.7,
+                "reb": 7,
+                "ast": 4,
+                "blk": 0,
+                "stl": 3,
+                "pf": 5,
+                "to": 4,
+                "pts": 20
+              }
+            }
+          },
+          {
+            "eventId": "401910060",
+            "date": "2026-11-30T02:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 32,
+                "fg": 35.7,
+                "3pt": 2,
+                "3p": 33.3,
+                "ft": 100,
+                "reb": 5,
+                "ast": 3,
+                "blk": 1,
+                "stl": 1,
+                "pf": 5,
+                "to": 1,
+                "pts": 14
+              }
+            }
+          },
+          {
+            "eventId": "401909331",
+            "date": "2026-11-28T01:30:00.000+00:00",
+            "opponent": "Memphis Grizzlies",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 40,
+                "fg": 57.1,
+                "3pt": 1,
+                "3p": 25,
+                "ft": 50,
+                "reb": 6,
+                "ast": 1,
+                "blk": 0,
+                "stl": 1,
+                "pf": 2,
+                "to": 4,
+                "pts": 19
+              }
+            }
+          },
+          {
+            "eventId": "401909320",
+            "date": "2026-11-26T00:30:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 32,
+                "fg": 37.5,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 50,
+                "reb": 5,
+                "ast": 1,
+                "blk": 1,
+                "stl": 1,
+                "pf": 3,
+                "to": 3,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401910040",
+            "date": "2026-11-24T00:30:00.000+00:00",
+            "opponent": "Brooklyn Nets",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 26,
+                "fg": 41.7,
+                "3pt": 1,
+                "3p": 20,
+                "ft": 66.7,
+                "reb": 5,
+                "ast": 4,
+                "blk": 0,
+                "stl": 1,
+                "pf": 3,
+                "to": 1,
+                "pts": 15
+              }
+            }
+          },
+          {
+            "eventId": "401910026",
+            "date": "2026-11-22T01:00:00.000+00:00",
+            "opponent": "Memphis Grizzlies",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 37,
+                "fg": 66.7,
+                "3pt": 2,
+                "3p": 66.7,
+                "ft": 100,
+                "reb": 4,
+                "ast": 2,
+                "blk": 1,
+                "stl": 0,
+                "pf": 3,
+                "to": 4,
+                "pts": 16
+              }
+            }
+          },
+          {
+            "eventId": "401910021",
+            "date": "2026-11-20T01:00:00.000+00:00",
+            "opponent": "New York Knicks",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 35,
+                "fg": 53.8,
+                "3pt": 2,
+                "3p": 50,
+                "ft": 100,
+                "reb": 3,
+                "ast": 3,
+                "blk": 3,
+                "stl": 0,
+                "pf": 1,
+                "to": 5,
+                "pts": 23
+              }
+            }
+          },
+          {
+            "eventId": "401909999",
+            "date": "2026-11-17T01:00:00.000+00:00",
+            "opponent": "Portland Trail Blazers",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 29,
+                "fg": 41.7,
+                "3pt": 1,
+                "3p": 50,
+                "ft": 100,
+                "reb": 9,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 1,
+                "pts": 13
+              }
+            }
+          },
+          {
+            "eventId": "401909984",
+            "date": "2026-11-15T01:00:00.000+00:00",
+            "opponent": "Chicago Bulls",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 35,
+                "fg": 30,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 83.3,
+                "reb": 3,
+                "ast": 3,
+                "blk": 0,
+                "stl": 1,
+                "pf": 2,
+                "to": 1,
+                "pts": 11
+              }
+            }
+          },
+          {
+            "eventId": "401909978",
+            "date": "2026-11-13T01:00:00.000+00:00",
+            "opponent": "Dallas Mavericks",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 24,
+                "fg": 54.5,
+                "3pt": 1,
+                "3p": 33.3,
+                "ft": 50,
+                "reb": 8,
+                "ast": 5,
+                "blk": 0,
+                "stl": 2,
+                "pf": 2,
+                "to": 3,
+                "pts": 14
+              }
+            }
+          },
+          {
+            "eventId": "401909947",
+            "date": "2026-11-09T00:00:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 25,
+                "fg": 40,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 4,
+                "to": 3,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401909293",
+            "date": "2026-11-07T01:00:00.000+00:00",
+            "opponent": "New Orleans Pelicans",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 34,
+                "fg": 41.7,
+                "3pt": 1,
+                "3p": 16.7,
+                "ft": 50,
+                "reb": 8,
+                "ast": 4,
+                "blk": 0,
+                "stl": 1,
+                "pf": 4,
+                "to": 2,
+                "pts": 17
+              }
+            }
+          },
+          {
+            "eventId": "401909930",
+            "date": "2026-11-05T01:30:00.000+00:00",
+            "opponent": "Houston Rockets",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 32,
+                "fg": 50,
+                "3pt": 4,
+                "3p": 57.1,
+                "ft": 50,
+                "reb": 8,
+                "ast": 5,
+                "blk": 1,
+                "stl": 1,
+                "pf": 2,
+                "to": 1,
+                "pts": 16
+              }
+            }
+          },
+          {
+            "eventId": "401909915",
+            "date": "2026-11-03T01:00:00.000+00:00",
+            "opponent": "Milwaukee Bucks",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 33,
+                "fg": 37.5,
+                "3pt": 2,
+                "3p": 50,
+                "ft": 0,
+                "reb": 10,
+                "ast": 3,
+                "blk": 4,
+                "stl": 0,
+                "pf": 2,
+                "to": 4,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401909901",
+            "date": "2026-11-01T00:00:00.000+00:00",
+            "opponent": "San Antonio Spurs",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 40,
+                "fg": 42.1,
+                "3pt": 2,
+                "3p": 33.3,
+                "ft": 100,
+                "reb": 6,
+                "ast": 3,
+                "blk": 1,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 19
+              }
+            }
+          },
+          {
+            "eventId": "401909284",
+            "date": "2026-10-31T00:00:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 22,
+                "fg": 33.3,
+                "3pt": 1,
+                "3p": 33.3,
+                "ft": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 1,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401909888",
+            "date": "2026-10-29T00:00:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 32,
+                "fg": 46.7,
+                "3pt": 3,
+                "3p": 50,
+                "ft": 60,
+                "reb": 4,
+                "ast": 5,
+                "blk": 0,
+                "stl": 2,
+                "pf": 2,
+                "to": 0,
+                "pts": 20
+              }
+            }
+          },
+          {
+            "eventId": "401909869",
+            "date": "2026-10-26T23:00:00.000+00:00",
+            "opponent": "Cleveland Cavaliers",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 36,
+                "fg": 40,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 50,
+                "reb": 10,
+                "ast": 1,
+                "blk": 1,
+                "stl": 1,
+                "pf": 2,
+                "to": 0,
+                "pts": 10
+              }
+            }
+          },
+          {
+            "eventId": "401909864",
+            "date": "2026-10-25T23:00:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 26,
+                "fg": 50,
+                "3pt": 3,
+                "3p": 75,
+                "ft": 100,
+                "reb": 4,
+                "ast": 1,
+                "blk": 0,
+                "stl": 2,
+                "pf": 3,
+                "to": 0,
+                "pts": 13
+              }
+            }
+          },
+          {
+            "eventId": "401909845",
+            "date": "2026-10-23T23:00:00.000+00:00",
+            "opponent": "Orlando Magic",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 27,
+                "fg": 42.9,
+                "3pt": 2,
+                "3p": 66.7,
+                "ft": 37.5,
+                "reb": 8,
+                "ast": 5,
+                "blk": 0,
+                "stl": 1,
+                "pf": 4,
+                "to": 0,
+                "pts": 11
+              }
+            }
+          },
+          {
+            "eventId": "401909091",
+            "date": "2026-10-21T23:30:00.000+00:00",
+            "opponent": "Miami Heat",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 30,
+                "fg": 50,
+                "3pt": 2,
+                "3p": 50,
+                "ft": 0,
+                "reb": 1,
+                "ast": 3,
+                "blk": 1,
+                "stl": 4,
+                "pf": 4,
+                "to": 1,
+                "pts": 12
+              }
+            }
+          },
+          {
+            "eventId": "401914125",
+            "date": "2026-10-15T00:00:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "preseason": {
+                "min": 22,
+                "fg": 83.3,
+                "3pt": 2,
+                "3p": 66.7,
+                "ft": 80,
+                "reb": 4,
+                "ast": 3,
+                "blk": 0,
+                "stl": 1,
+                "pf": 3,
+                "to": 1,
+                "pts": 16
+              }
+            }
+          },
+          {
+            "eventId": "401914123",
+            "date": "2026-10-07T23:00:00.000+00:00",
+            "opponent": "Indiana Pacers",
+            "gameResult": "L",
+            "categories": {
+              "preseason": {
+                "min": 19,
+                "fg": 11.1,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 0,
+                "reb": 1,
+                "ast": 3,
+                "blk": 0,
+                "stl": 1,
+                "pf": 0,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          }
+        ],
+        "error": null
+      },
+      "4433249": {
+        "playerName": "Moussa Diabate",
+        "team": "Charlotte Hornets",
+        "position": "F",
+        "athleteId": "4433249",
+        "fetchedAt": "2026-12-21T16:44:28.829Z",
+        "games": [
+          {
+            "eventId": "401910145",
+            "date": "2026-12-19T23:00:00.000+00:00",
+            "opponent": "Portland Trail Blazers",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 36,
+                "fg": 40,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 50,
+                "reb": 9,
+                "ast": 4,
+                "blk": 3,
+                "stl": 0,
+                "pf": 2,
+                "to": 1,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401910133",
+            "date": "2026-12-19T00:00:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 16,
+                "fg": 100,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 4,
+                "ast": 0,
+                "blk": 0,
+                "stl": 1,
+                "pf": 5,
+                "to": 3,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401910118",
+            "date": "2026-12-17T00:00:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 25,
+                "fg": 55.6,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 0,
+                "reb": 10,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 10
+              }
+            }
+          },
+          {
+            "eventId": "401910104",
+            "date": "2026-12-15T00:00:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 26,
+                "fg": 50,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 80,
+                "reb": 16,
+                "ast": 2,
+                "blk": 2,
+                "stl": 0,
+                "pf": 4,
+                "to": 1,
+                "pts": 10
+              }
+            }
+          },
+          {
+            "eventId": "401910091",
+            "date": "2026-12-13T00:00:00.000+00:00",
+            "opponent": "Washington Wizards",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 30,
+                "fg": 62.5,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 50,
+                "reb": 10,
+                "ast": 1,
+                "blk": 1,
+                "stl": 2,
+                "pf": 0,
+                "to": 1,
+                "pts": 11
+              }
+            }
+          },
+          {
+            "eventId": "401937107",
+            "date": "2026-12-11T00:00:00.000+00:00",
+            "opponent": "New York Knicks",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 36,
+                "fg": 100,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 75,
+                "reb": 9,
+                "ast": 3,
+                "blk": 0,
+                "stl": 1,
+                "pf": 4,
+                "to": 2,
+                "pts": 15
+              }
+            }
+          },
+          {
+            "eventId": "401937104",
+            "date": "2026-12-08T00:30:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 31,
+                "fg": 50,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 75,
+                "reb": 11,
+                "ast": 2,
+                "blk": 1,
+                "stl": 2,
+                "pf": 2,
+                "to": 2,
+                "pts": 19
+              }
+            }
+          },
+          {
+            "eventId": "401910078",
+            "date": "2026-12-03T00:30:00.000+00:00",
+            "opponent": "Boston Celtics",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 31,
+                "fg": 80,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 9,
+                "ast": 3,
+                "blk": 1,
+                "stl": 1,
+                "pf": 1,
+                "to": 1,
+                "pts": 10
+              }
+            }
+          },
+          {
+            "eventId": "401910061",
+            "date": "2026-12-01T00:00:00.000+00:00",
+            "opponent": "Washington Wizards",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 30,
+                "fg": 75,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 7,
+                "ast": 6,
+                "blk": 0,
+                "stl": 2,
+                "pf": 3,
+                "to": 1,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401909318",
+            "date": "2026-11-26T00:00:00.000+00:00",
+            "opponent": "Chicago Bulls",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 38,
+                "fg": 55.6,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 14,
+                "ast": 2,
+                "blk": 0,
+                "stl": 1,
+                "pf": 4,
+                "to": 2,
+                "pts": 14
+              }
+            }
+          },
+          {
+            "eventId": "401910036",
+            "date": "2026-11-24T00:00:00.000+00:00",
+            "opponent": "Memphis Grizzlies",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 35,
+                "fg": 75,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 10,
+                "ast": 3,
+                "blk": 2,
+                "stl": 2,
+                "pf": 2,
+                "to": 1,
+                "pts": 10
+              }
+            }
+          },
+          {
+            "eventId": "401909305",
+            "date": "2026-11-21T00:00:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 30,
+                "fg": 75,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 60,
+                "reb": 15,
+                "ast": 2,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 4,
+                "pts": 21
+              }
+            }
+          },
+          {
+            "eventId": "401910005",
+            "date": "2026-11-18T04:00:00.000+00:00",
+            "opponent": "Los Angeles Lakers",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 38,
+                "fg": 100,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 50,
+                "reb": 16,
+                "ast": 2,
+                "blk": 1,
+                "stl": 0,
+                "pf": 4,
+                "to": 2,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401909987",
+            "date": "2026-11-15T21:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 26,
+                "fg": 55.6,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 12,
+                "ast": 2,
+                "blk": 3,
+                "stl": 0,
+                "pf": 1,
+                "to": 2,
+                "pts": 12
+              }
+            }
+          },
+          {
+            "eventId": "401909979",
+            "date": "2026-11-13T02:00:00.000+00:00",
+            "opponent": "Phoenix Suns",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 32,
+                "fg": 42.9,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 50,
+                "reb": 13,
+                "ast": 2,
+                "blk": 1,
+                "stl": 0,
+                "pf": 1,
+                "to": 4,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401909925",
+            "date": "2026-11-05T00:30:00.000+00:00",
+            "opponent": "Brooklyn Nets",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 29,
+                "fg": 50,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 60,
+                "reb": 6,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 5,
+                "to": 2,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401909908",
+            "date": "2026-11-03T00:30:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 24,
+                "fg": 50,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 9,
+                "ast": 2,
+                "blk": 1,
+                "stl": 3,
+                "pf": 1,
+                "to": 0,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401909897",
+            "date": "2026-10-31T22:00:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 28,
+                "fg": 100,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 0,
+                "reb": 8,
+                "ast": 3,
+                "blk": 2,
+                "stl": 0,
+                "pf": 3,
+                "to": 1,
+                "pts": 10
+              }
+            }
+          },
+          {
+            "eventId": "401909277",
+            "date": "2026-10-30T23:00:00.000+00:00",
+            "opponent": "Washington Wizards",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 31,
+                "fg": 45.5,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 0,
+                "reb": 12,
+                "ast": 1,
+                "blk": 0,
+                "stl": 2,
+                "pf": 3,
+                "to": 1,
+                "pts": 10
+              }
+            }
+          },
+          {
+            "eventId": "401909883",
+            "date": "2026-10-28T23:00:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 35,
+                "fg": 75,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 75,
+                "reb": 9,
+                "ast": 2,
+                "blk": 1,
+                "stl": 0,
+                "pf": 3,
+                "to": 5,
+                "pts": 9
+              }
+            }
+          },
+          {
+            "eventId": "401909868",
+            "date": "2026-10-26T23:00:00.000+00:00",
+            "opponent": "Washington Wizards",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 35,
+                "fg": 66.7,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 75,
+                "reb": 17,
+                "ast": 3,
+                "blk": 3,
+                "stl": 1,
+                "pf": 3,
+                "to": 1,
+                "pts": 11
+              }
+            }
+          },
+          {
+            "eventId": "401909853",
+            "date": "2026-10-24T22:00:00.000+00:00",
+            "opponent": "Miami Heat",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 22,
+                "fg": 66.7,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 0,
+                "reb": 5,
+                "ast": 1,
+                "blk": 0,
+                "stl": 2,
+                "pf": 3,
+                "to": 1,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401909843",
+            "date": "2026-10-23T23:00:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 21,
+                "fg": 100,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 50,
+                "reb": 8,
+                "ast": 1,
+                "blk": 1,
+                "stl": 1,
+                "pf": 0,
+                "to": 1,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401909836",
+            "date": "2026-10-21T23:30:00.000+00:00",
+            "opponent": "Brooklyn Nets",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 34,
+                "fg": 63.6,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 8,
+                "ast": 3,
+                "blk": 0,
+                "stl": 5,
+                "pf": 4,
+                "to": 4,
+                "pts": 17
+              }
+            }
+          },
+          {
+            "eventId": "401898405",
+            "date": "2026-10-14T23:30:00.000+00:00",
+            "opponent": "Boston Celtics",
+            "gameResult": "L",
+            "categories": {
+              "preseason": {
+                "min": 23,
+                "fg": 50,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 50,
+                "reb": 5,
+                "ast": 0,
+                "blk": 2,
+                "stl": 0,
+                "pf": 3,
+                "to": 0,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401901821",
+            "date": "2026-10-11T23:00:00.000+00:00",
+            "opponent": "Milwaukee Bucks",
+            "gameResult": "W",
+            "categories": {
+              "preseason": {
+                "min": 20,
+                "fg": 60,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 50,
+                "reb": 11,
+                "ast": 2,
+                "blk": 2,
+                "stl": 1,
+                "pf": 2,
+                "to": 1,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401901820",
+            "date": "2026-10-06T23:00:00.000+00:00",
+            "opponent": "Brooklyn Nets",
+            "gameResult": "L",
+            "categories": {
+              "preseason": {
+                "min": 20,
+                "fg": 100,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 50,
+                "reb": 4,
+                "ast": 1,
+                "blk": 2,
+                "stl": 2,
+                "pf": 3,
+                "to": 4,
+                "pts": 4
+              }
+            }
+          }
+        ],
+        "error": null
+      },
       "4592492": {
         "playerName": "Bones Hyland",
         "team": "Minnesota Timberwolves",
+        "position": "G",
         "athleteId": "4592492",
-        "fetchedAt": "2026-12-21T16:41:32.475Z",
+        "fetchedAt": "2026-12-21T16:44:28.792Z",
         "games": [
           {
             "eventId": "401910142",
@@ -11397,8 +13719,9 @@
       "4592691": {
         "playerName": "Jake LaRavia",
         "team": "Los Angeles Lakers",
+        "position": "F",
         "athleteId": "4592691",
-        "fetchedAt": "2026-12-21T16:41:32.283Z",
+        "fetchedAt": "2026-12-21T16:44:28.656Z",
         "games": [
           {
             "eventId": "401910148",
@@ -12066,8 +14389,9 @@
       "4594327": {
         "playerName": "Keegan Murray",
         "team": "Sacramento Kings",
+        "position": "F",
         "athleteId": "4594327",
-        "fetchedAt": "2026-12-21T16:41:32.429Z",
+        "fetchedAt": "2026-12-21T16:44:28.818Z",
         "games": [
           {
             "eventId": "401910127",
@@ -12512,11 +14836,594 @@
         ],
         "error": null
       },
+      "4601025": {
+        "playerName": "Pelle Larsson",
+        "team": "Miami Heat",
+        "position": "G",
+        "athleteId": "4601025",
+        "fetchedAt": "2026-12-21T16:44:28.648Z",
+        "games": [
+          {
+            "eventId": "401910153",
+            "date": "2026-12-20T23:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 30,
+                "fg": 50,
+                "3pt": 1,
+                "3p": 50,
+                "ft": 75,
+                "reb": 4,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 1,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401910134",
+            "date": "2026-12-19T01:00:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 26,
+                "fg": 66.7,
+                "3pt": 1,
+                "3p": 33.3,
+                "ft": 100,
+                "reb": 3,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 3,
+                "pts": 18
+              }
+            }
+          },
+          {
+            "eventId": "401910125",
+            "date": "2026-12-17T01:00:00.000+00:00",
+            "opponent": "Memphis Grizzlies",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 30,
+                "fg": 22.2,
+                "3pt": 2,
+                "3p": 33.3,
+                "ft": 100,
+                "reb": 4,
+                "ast": 5,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 4,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401910108",
+            "date": "2026-12-15T01:00:00.000+00:00",
+            "opponent": "Chicago Bulls",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 28,
+                "fg": 60,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 2,
+                "ast": 3,
+                "blk": 0,
+                "stl": 3,
+                "pf": 0,
+                "to": 1,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401937111",
+            "date": "2026-12-11T00:30:00.000+00:00",
+            "opponent": "Cleveland Cavaliers",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 23,
+                "fg": 66.7,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 1,
+                "ast": 1,
+                "blk": 1,
+                "stl": 1,
+                "pf": 3,
+                "to": 0,
+                "pts": 10
+              }
+            }
+          },
+          {
+            "eventId": "401937103",
+            "date": "2026-12-08T00:00:00.000+00:00",
+            "opponent": "Indiana Pacers",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 29,
+                "fg": 44.4,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 6,
+                "ast": 2,
+                "blk": 0,
+                "stl": 2,
+                "pf": 0,
+                "to": 1,
+                "pts": 14
+              }
+            }
+          },
+          {
+            "eventId": "401910086",
+            "date": "2026-12-04T00:30:00.000+00:00",
+            "opponent": "Washington Wizards",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 17,
+                "fg": 0,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 0,
+                "reb": 1,
+                "ast": 2,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 1,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401910070",
+            "date": "2026-12-02T00:30:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 29,
+                "fg": 50,
+                "3pt": 1,
+                "3p": 33.3,
+                "ft": 100,
+                "reb": 1,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 4,
+                "pts": 13
+              }
+            }
+          },
+          {
+            "eventId": "401910054",
+            "date": "2026-11-29T20:30:00.000+00:00",
+            "opponent": "Cleveland Cavaliers",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 30,
+                "fg": 50,
+                "3pt": 2,
+                "3p": 40,
+                "ft": 0,
+                "reb": 4,
+                "ast": 5,
+                "blk": 1,
+                "stl": 0,
+                "pf": 2,
+                "to": 1,
+                "pts": 12
+              }
+            }
+          },
+          {
+            "eventId": "401909326",
+            "date": "2026-11-28T00:00:00.000+00:00",
+            "opponent": "New York Knicks",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 30,
+                "fg": 50,
+                "3pt": 1,
+                "3p": 33.3,
+                "ft": 100,
+                "reb": 1,
+                "ast": 3,
+                "blk": 0,
+                "stl": 1,
+                "pf": 5,
+                "to": 3,
+                "pts": 11
+              }
+            }
+          },
+          {
+            "eventId": "401909317",
+            "date": "2026-11-25T22:00:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 28,
+                "fg": 42.9,
+                "3pt": 1,
+                "3p": 25,
+                "ft": 50,
+                "reb": 4,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 0,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401910030",
+            "date": "2026-11-22T23:00:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 30,
+                "fg": 64.3,
+                "3pt": 3,
+                "3p": 42.9,
+                "ft": 0,
+                "reb": 3,
+                "ast": 5,
+                "blk": 0,
+                "stl": 3,
+                "pf": 1,
+                "to": 3,
+                "pts": 21
+              }
+            }
+          },
+          {
+            "eventId": "401910009",
+            "date": "2026-11-19T00:00:00.000+00:00",
+            "opponent": "Milwaukee Bucks",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 15,
+                "fg": 50,
+                "3pt": 1,
+                "3p": 50,
+                "ft": 50,
+                "reb": 2,
+                "ast": 2,
+                "blk": 0,
+                "stl": 1,
+                "pf": 5,
+                "to": 3,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401909963",
+            "date": "2026-11-11T02:00:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 31,
+                "fg": 57.1,
+                "3pt": 2,
+                "3p": 66.7,
+                "ft": 100,
+                "reb": 7,
+                "ast": 2,
+                "blk": 0,
+                "stl": 1,
+                "pf": 0,
+                "to": 4,
+                "pts": 14
+              }
+            }
+          },
+          {
+            "eventId": "401909951",
+            "date": "2026-11-09T02:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 22,
+                "fg": 57.1,
+                "3pt": 3,
+                "3p": 75,
+                "ft": 0,
+                "reb": 3,
+                "ast": 3,
+                "blk": 0,
+                "stl": 1,
+                "pf": 6,
+                "to": 1,
+                "pts": 11
+              }
+            }
+          },
+          {
+            "eventId": "401909937",
+            "date": "2026-11-06T03:00:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 29,
+                "fg": 44.4,
+                "3pt": 3,
+                "3p": 60,
+                "ft": 100,
+                "reb": 1,
+                "ast": 4,
+                "blk": 0,
+                "stl": 3,
+                "pf": 4,
+                "to": 5,
+                "pts": 13
+              }
+            }
+          },
+          {
+            "eventId": "401909935",
+            "date": "2026-11-05T03:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 35,
+                "fg": 28.6,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 75,
+                "reb": 3,
+                "ast": 4,
+                "blk": 0,
+                "stl": 1,
+                "pf": 0,
+                "to": 1,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401909921",
+            "date": "2026-11-03T03:00:00.000+00:00",
+            "opponent": "Los Angeles Lakers",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 30,
+                "fg": 33.3,
+                "3pt": 1,
+                "3p": 33.3,
+                "ft": 100,
+                "reb": 3,
+                "ast": 2,
+                "blk": 0,
+                "stl": 1,
+                "pf": 5,
+                "to": 4,
+                "pts": 9
+              }
+            }
+          },
+          {
+            "eventId": "401909282",
+            "date": "2026-10-31T00:00:00.000+00:00",
+            "opponent": "Indiana Pacers",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 24,
+                "fg": 100,
+                "3pt": 1,
+                "3p": 100,
+                "ft": 87.5,
+                "reb": 3,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 1,
+                "pts": 18
+              }
+            }
+          },
+          {
+            "eventId": "401909881",
+            "date": "2026-10-28T23:00:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 31,
+                "fg": 50,
+                "3pt": 2,
+                "3p": 66.7,
+                "ft": 75,
+                "reb": 6,
+                "ast": 8,
+                "blk": 0,
+                "stl": 1,
+                "pf": 3,
+                "to": 2,
+                "pts": 17
+              }
+            }
+          },
+          {
+            "eventId": "401909871",
+            "date": "2026-10-26T23:30:00.000+00:00",
+            "opponent": "Dallas Mavericks",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 34,
+                "fg": 50,
+                "3pt": 1,
+                "3p": 33.3,
+                "ft": 83.3,
+                "reb": 0,
+                "ast": 4,
+                "blk": 0,
+                "stl": 3,
+                "pf": 3,
+                "to": 0,
+                "pts": 12
+              }
+            }
+          },
+          {
+            "eventId": "401909853",
+            "date": "2026-10-24T22:00:00.000+00:00",
+            "opponent": "Charlotte Hornets",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 36,
+                "fg": 55.6,
+                "3pt": 1,
+                "3p": 33.3,
+                "ft": 100,
+                "reb": 7,
+                "ast": 4,
+                "blk": 0,
+                "stl": 1,
+                "pf": 3,
+                "to": 2,
+                "pts": 15
+              }
+            }
+          },
+          {
+            "eventId": "401909847",
+            "date": "2026-10-24T00:00:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 29,
+                "fg": 14.3,
+                "3pt": 1,
+                "3p": 25,
+                "ft": 100,
+                "reb": 2,
+                "ast": 1,
+                "blk": 0,
+                "stl": 1,
+                "pf": 2,
+                "to": 1,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401909091",
+            "date": "2026-10-21T23:30:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "october": {
+                "min": 24,
+                "fg": 0,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 3,
+                "ast": 4,
+                "blk": 1,
+                "stl": 1,
+                "pf": 3,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401898397",
+            "date": "2026-10-11T00:00:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "preseason": {
+                "min": 25,
+                "fg": 26.7,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 85.7,
+                "reb": 3,
+                "ast": 5,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 4,
+                "pts": 14
+              }
+            }
+          },
+          {
+            "eventId": "401902644",
+            "date": "2026-10-03T23:00:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "W",
+            "categories": {
+              "preseason": {
+                "min": 11,
+                "fg": 100,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 100,
+                "reb": 2,
+                "ast": 2,
+                "blk": 0,
+                "stl": 2,
+                "pf": 0,
+                "to": 1,
+                "pts": 13
+              }
+            }
+          }
+        ],
+        "error": null
+      },
       "4683021": {
         "playerName": "Deni Avdija",
         "team": "Portland Trail Blazers",
+        "position": "F",
         "athleteId": "4683021",
-        "fetchedAt": "2026-12-21T16:41:32.392Z",
+        "fetchedAt": "2026-12-21T16:44:28.759Z",
         "games": [
           {
             "eventId": "401910145",
@@ -13831,8 +16738,9 @@
       "4711294": {
         "playerName": "Matas Buzelis",
         "team": "Chicago Bulls",
+        "position": "F",
         "athleteId": "4711294",
-        "fetchedAt": "2026-12-21T16:41:32.346Z",
+        "fetchedAt": "2026-12-21T16:44:28.756Z",
         "games": [
           {
             "eventId": "401910147",
@@ -14500,8 +17408,9 @@
       "5037871": {
         "playerName": "Dylan Harper",
         "team": "San Antonio Spurs",
+        "position": "G",
         "athleteId": "5037871",
-        "fetchedAt": "2026-12-21T16:41:32.329Z",
+        "fetchedAt": "2026-12-21T16:44:28.663Z",
         "games": [
           {
             "eventId": "401910155",
@@ -15125,8 +18034,9 @@
       "5104157": {
         "playerName": "Victor Wembanyama",
         "team": "San Antonio Spurs",
+        "position": "F",
         "athleteId": "5104157",
-        "fetchedAt": "2026-12-21T16:41:32.344Z",
+        "fetchedAt": "2026-12-21T16:44:28.710Z",
         "games": [
           {
             "eventId": "401910155",
@@ -15794,8 +18704,9 @@
       "5105565": {
         "playerName": "Donovan Clingan",
         "team": "Portland Trail Blazers",
+        "position": "C",
         "athleteId": "5105565",
-        "fetchedAt": "2026-12-21T16:41:32.339Z",
+        "fetchedAt": "2026-12-21T16:44:28.719Z",
         "games": [
           {
             "eventId": "401910145",
@@ -16463,8 +19374,9 @@
       "5105623": {
         "playerName": "Kel'el Ware",
         "team": "Milwaukee Bucks",
+        "position": "C",
         "athleteId": "5105623",
-        "fetchedAt": "2026-12-21T16:41:32.286Z",
+        "fetchedAt": "2026-12-21T16:44:28.763Z",
         "games": [
           {
             "eventId": "401910157",
@@ -17735,8 +20647,9 @@
       "5144091": {
         "playerName": "Jeremiah Fears",
         "team": "New Orleans Pelicans",
+        "position": "G",
         "athleteId": "5144091",
-        "fetchedAt": "2026-12-21T16:41:32.390Z",
+        "fetchedAt": "2026-12-21T16:44:28.753Z",
         "games": [
           {
             "eventId": "401910155",
@@ -18406,8 +21319,9 @@
       "15847": {
         "playerName": "Travis Kelce",
         "team": "Kansas City Chiefs",
+        "position": "TE",
         "athleteId": "15847",
-        "fetchedAt": "2026-12-21T16:41:32.527Z",
+        "fetchedAt": "2026-12-21T16:44:28.921Z",
         "games": [
           {
             "eventId": "401873119",
@@ -18661,11 +21575,193 @@
         ],
         "error": null
       },
+      "2991662": {
+        "playerName": "Mack Hollins",
+        "team": "New England Patriots",
+        "position": "WR",
+        "athleteId": "2991662",
+        "fetchedAt": "2026-12-21T16:44:28.896Z",
+        "games": [
+          {
+            "eventId": "401873109",
+            "date": "2026-12-11T01:15:00.000+00:00",
+            "opponent": "Minnesota Vikings",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 9,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873105",
+            "date": "2026-12-06T21:25:00.000+00:00",
+            "opponent": "Buffalo Bills",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 5,
+                "tgts": 5,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873093",
+            "date": "2026-11-29T21:05:00.000+00:00",
+            "opponent": "Los Angeles Chargers",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 3,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873053",
+            "date": "2026-11-15T14:30:00.000+00:00",
+            "opponent": "Detroit Lions",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 5,
+                "tgts": 6,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873049",
+            "date": "2026-11-08T21:25:00.000+00:00",
+            "opponent": "Green Bay Packers",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 3,
+                "tgts": 6,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872971",
+            "date": "2026-10-04T17:00:00.000+00:00",
+            "opponent": "Buffalo Bills",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 3,
+                "tgts": 4,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872957",
+            "date": "2026-09-27T17:00:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 6,
+                "tgts": 9,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872946",
+            "date": "2026-09-20T17:00:00.000+00:00",
+            "opponent": "Pittsburgh Steelers",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872656",
+            "date": "2026-09-10T00:20:00.000+00:00",
+            "opponent": "Seattle Seahawks",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 4,
+                "tgts": 5,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          }
+        ],
+        "error": null
+      },
       "3046439": {
         "playerName": "Hunter Henry",
         "team": "New England Patriots",
+        "position": "TE",
         "athleteId": "3046439",
-        "fetchedAt": "2026-12-21T16:41:32.525Z",
+        "fetchedAt": "2026-12-21T16:44:28.920Z",
         "games": [
           {
             "eventId": "401873109",
@@ -18910,6 +22006,282 @@
               "regularseasonstats": {
                 "rec": 3,
                 "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          }
+        ],
+        "error": null
+      },
+      "3051876": {
+        "playerName": "Evan Engram",
+        "team": "Denver Broncos",
+        "position": "TE",
+        "athleteId": "3051876",
+        "fetchedAt": "2026-12-21T16:44:28.876Z",
+        "games": [
+          {
+            "eventId": "401873137",
+            "date": "2026-12-20T21:25:00.000+00:00",
+            "opponent": "Las Vegas Raiders",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873112",
+            "date": "2026-12-13T18:00:00.000+00:00",
+            "opponent": "New York Jets",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873103",
+            "date": "2026-12-06T21:05:00.000+00:00",
+            "opponent": "Miami Dolphins",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 1,
+                "avg": 1,
+                "td": 1,
+                "lng": 1,
+                "car": 1,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873083",
+            "date": "2026-11-27T20:00:00.000+00:00",
+            "opponent": "Pittsburgh Steelers",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873075",
+            "date": "2026-11-22T21:25:00.000+00:00",
+            "opponent": "Las Vegas Raiders",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 6,
+                "tgts": 8,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873041",
+            "date": "2026-11-08T18:00:00.000+00:00",
+            "opponent": "Carolina Panthers",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 4,
+                "tgts": 5,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873033",
+            "date": "2026-11-01T21:25:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873019",
+            "date": "2026-10-25T20:05:00.000+00:00",
+            "opponent": "Arizona Cardinals",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872995",
+            "date": "2026-10-16T00:15:00.000+00:00",
+            "opponent": "Seattle Seahawks",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872989",
+            "date": "2026-10-11T20:05:00.000+00:00",
+            "opponent": "Los Angeles Chargers",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 4,
+                "tgts": 4,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872975",
+            "date": "2026-10-04T20:25:00.000+00:00",
+            "opponent": "San Francisco 49ers",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 5,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872962",
+            "date": "2026-09-28T00:20:00.000+00:00",
+            "opponent": "Los Angeles Rams",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872940",
+            "date": "2026-09-20T20:05:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872931",
+            "date": "2026-09-15T00:15:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 4,
+                "tgts": 5,
                 "yds": 0,
                 "avg": 0,
                 "td": 0,
@@ -19199,7 +22571,7 @@
         "team": "Houston Texans",
         "position": "TE",
         "athleteId": "3117256",
-        "fetchedAt": "2026-12-21T16:43:36.473Z",
+        "fetchedAt": "2026-12-21T16:44:28.919Z",
         "games": [
           {
             "eventId": "401873132",
@@ -19474,12 +22846,298 @@
         ],
         "error": null
       },
+      "3911853": {
+        "playerName": "Adam Trautman",
+        "team": "Denver Broncos",
+        "position": "TE",
+        "athleteId": "3911853",
+        "fetchedAt": "2026-12-21T16:44:28.857Z",
+        "games": [
+          {
+            "eventId": "401873137",
+            "date": "2026-12-20T21:25:00.000+00:00",
+            "opponent": "Las Vegas Raiders",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 3,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873112",
+            "date": "2026-12-13T18:00:00.000+00:00",
+            "opponent": "New York Jets",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 3,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873103",
+            "date": "2026-12-06T21:05:00.000+00:00",
+            "opponent": "Miami Dolphins",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873083",
+            "date": "2026-11-27T20:00:00.000+00:00",
+            "opponent": "Pittsburgh Steelers",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873075",
+            "date": "2026-11-22T21:25:00.000+00:00",
+            "opponent": "Las Vegas Raiders",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873041",
+            "date": "2026-11-08T18:00:00.000+00:00",
+            "opponent": "Carolina Panthers",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873033",
+            "date": "2026-11-01T21:25:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873019",
+            "date": "2026-10-25T20:05:00.000+00:00",
+            "opponent": "Arizona Cardinals",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872995",
+            "date": "2026-10-16T00:15:00.000+00:00",
+            "opponent": "Seattle Seahawks",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872989",
+            "date": "2026-10-11T20:05:00.000+00:00",
+            "opponent": "Los Angeles Chargers",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872975",
+            "date": "2026-10-04T20:25:00.000+00:00",
+            "opponent": "San Francisco 49ers",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872962",
+            "date": "2026-09-28T00:20:00.000+00:00",
+            "opponent": "Los Angeles Rams",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872940",
+            "date": "2026-09-20T20:05:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872931",
+            "date": "2026-09-15T00:15:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          }
+        ],
+        "error": null
+      },
       "3915411": {
         "playerName": "Ty Johnson",
         "team": "Buffalo Bills",
         "position": "RB",
         "athleteId": "3915411",
-        "fetchedAt": "2026-12-21T16:43:36.437Z",
+        "fetchedAt": "2026-12-21T16:44:28.855Z",
         "games": [
           {
             "eventId": "401873126",
@@ -19714,12 +23372,254 @@
         ],
         "error": null
       },
+      "3915416": {
+        "playerName": "DJ Moore",
+        "team": "Buffalo Bills",
+        "position": "WR",
+        "athleteId": "3915416",
+        "fetchedAt": "2026-12-21T16:44:28.917Z",
+        "games": [
+          {
+            "eventId": "401873126",
+            "date": "2026-12-20T01:20:00.000+00:00",
+            "opponent": "Chicago Bears",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 6,
+                "tgts": 8,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873122",
+            "date": "2026-12-14T01:20:00.000+00:00",
+            "opponent": "Green Bay Packers",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 7,
+                "tgts": 8,
+                "yds": -8,
+                "avg": -8,
+                "td": 0,
+                "lng": -8,
+                "car": 1,
+                "fum": 1,
+                "lst": 1
+              }
+            }
+          },
+          {
+            "eventId": "401873105",
+            "date": "2026-12-06T21:25:00.000+00:00",
+            "opponent": "New England Patriots",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 4,
+                "tgts": 5,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873082",
+            "date": "2026-11-27T01:20:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 6,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873070",
+            "date": "2026-11-22T18:00:00.000+00:00",
+            "opponent": "Miami Dolphins",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 8,
+                "tgts": 10,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873054",
+            "date": "2026-11-15T18:00:00.000+00:00",
+            "opponent": "New York Jets",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 4,
+                "tgts": 6,
+                "yds": 4,
+                "avg": 4,
+                "td": 0,
+                "lng": 4,
+                "car": 1,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873051",
+            "date": "2026-11-10T01:15:00.000+00:00",
+            "opponent": "Minnesota Vikings",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 3,
+                "tgts": 5,
+                "yds": 11,
+                "avg": 11,
+                "td": 0,
+                "lng": 11,
+                "car": 1,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873026",
+            "date": "2026-11-01T18:00:00.000+00:00",
+            "opponent": "Baltimore Ravens",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 4,
+                "tgts": 7,
+                "yds": 4,
+                "avg": 4,
+                "td": 0,
+                "lng": 4,
+                "car": 1,
+                "fum": 1,
+                "lst": 1
+              }
+            }
+          },
+          {
+            "eventId": "401872971",
+            "date": "2026-10-04T17:00:00.000+00:00",
+            "opponent": "New England Patriots",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 2,
+                "yds": 6,
+                "avg": 6,
+                "td": 0,
+                "lng": 6,
+                "car": 1,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872953",
+            "date": "2026-09-27T17:00:00.000+00:00",
+            "opponent": "Los Angeles Chargers",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 6,
+                "tgts": 10,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872932",
+            "date": "2026-09-18T00:15:00.000+00:00",
+            "opponent": "Detroit Lions",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": -1,
+                "avg": -1,
+                "td": 0,
+                "lng": -1,
+                "car": 1,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872660",
+            "date": "2026-09-13T17:00:00.000+00:00",
+            "opponent": "Houston Texans",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 5,
+                "tgts": 8,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          }
+        ],
+        "error": null
+      },
       "3930086": {
         "playerName": "Dawson Knox",
         "team": "Buffalo Bills",
         "position": "TE",
         "athleteId": "3930086",
-        "fetchedAt": "2026-12-21T16:43:36.458Z",
+        "fetchedAt": "2026-12-21T16:44:28.901Z",
         "games": [
           {
             "eventId": "401873126",
@@ -19999,7 +23899,7 @@
         "team": "Seattle Seahawks",
         "position": "WR",
         "athleteId": "4032473",
-        "fetchedAt": "2026-12-21T16:43:36.472Z",
+        "fetchedAt": "2026-12-21T16:44:28.916Z",
         "games": [
           {
             "eventId": "401873125",
@@ -20241,7 +24141,7 @@
         "team": "Green Bay Packers",
         "position": "RB",
         "athleteId": "4047365",
-        "fetchedAt": "2026-12-21T16:43:36.431Z",
+        "fetchedAt": "2026-12-21T16:44:28.873Z",
         "games": [
           {
             "eventId": "401873133",
@@ -20360,12 +24260,273 @@
         ],
         "error": null
       },
+      "4240472": {
+        "playerName": "Noah Gray",
+        "team": "Kansas City Chiefs",
+        "position": "TE",
+        "athleteId": "4240472",
+        "fetchedAt": "2026-12-21T16:44:28.878Z",
+        "games": [
+          {
+            "eventId": "401873119",
+            "date": "2026-12-13T18:00:00.000+00:00",
+            "opponent": "Cincinnati Bengals",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873096",
+            "date": "2026-12-04T01:15:00.000+00:00",
+            "opponent": "Los Angeles Rams",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873082",
+            "date": "2026-11-27T01:20:00.000+00:00",
+            "opponent": "Buffalo Bills",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 3,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873067",
+            "date": "2026-11-22T18:00:00.000+00:00",
+            "opponent": "Arizona Cardinals",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 3,
+                "tgts": 5,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873058",
+            "date": "2026-11-15T18:00:00.000+00:00",
+            "opponent": "Atlanta Falcons",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873045",
+            "date": "2026-11-08T18:00:00.000+00:00",
+            "opponent": "New York Jets",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873033",
+            "date": "2026-11-01T21:25:00.000+00:00",
+            "opponent": "Denver Broncos",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873022",
+            "date": "2026-10-26T00:20:00.000+00:00",
+            "opponent": "Seattle Seahawks",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 3,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873006",
+            "date": "2026-10-18T20:25:00.000+00:00",
+            "opponent": "Los Angeles Chargers",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 3,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872976",
+            "date": "2026-10-04T20:25:00.000+00:00",
+            "opponent": "Las Vegas Raiders",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872952",
+            "date": "2026-09-27T17:00:00.000+00:00",
+            "opponent": "Miami Dolphins",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 3,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872945",
+            "date": "2026-09-21T00:20:00.000+00:00",
+            "opponent": "Indianapolis Colts",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872931",
+            "date": "2026-09-15T00:15:00.000+00:00",
+            "opponent": "Denver Broncos",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          }
+        ],
+        "error": null
+      },
       "4248528": {
         "playerName": "Christian Watson",
         "team": "Green Bay Packers",
         "position": "WR",
         "athleteId": "4248528",
-        "fetchedAt": "2026-12-21T16:43:36.476Z",
+        "fetchedAt": "2026-12-21T16:44:28.941Z",
         "games": [
           {
             "eventId": "401873133",
@@ -20881,7 +25042,7 @@
         "team": "Chicago Bears",
         "position": "RB",
         "athleteId": "4259545",
-        "fetchedAt": "2026-12-21T16:43:36.470Z",
+        "fetchedAt": "2026-12-21T16:44:28.918Z",
         "games": [
           {
             "eventId": "401873126",
@@ -21301,7 +25462,7 @@
         "team": "Denver Broncos",
         "position": "WR",
         "athleteId": "4372016",
-        "fetchedAt": "2026-12-21T16:43:36.487Z",
+        "fetchedAt": "2026-12-21T16:44:28.938Z",
         "games": [
           {
             "eventId": "401873137",
@@ -21583,7 +25744,7 @@
         "team": "Buffalo Bills",
         "position": "WR",
         "athleteId": "4373678",
-        "fetchedAt": "2026-12-21T16:43:36.450Z",
+        "fetchedAt": "2026-12-21T16:44:28.875Z",
         "games": [
           {
             "eventId": "401873126",
@@ -21861,7 +26022,7 @@
         "team": "Buffalo Bills",
         "position": "TE",
         "athleteId": "4385690",
-        "fetchedAt": "2026-12-21T16:43:36.434Z",
+        "fetchedAt": "2026-12-21T16:44:28.859Z",
         "games": [
           {
             "eventId": "401873126",
@@ -22118,8 +26279,9 @@
       "4427095": {
         "playerName": "DeMario Douglas",
         "team": "New England Patriots",
+        "position": "WR",
         "athleteId": "4427095",
-        "fetchedAt": "2026-12-21T16:41:32.526Z",
+        "fetchedAt": "2026-12-21T16:44:28.894Z",
         "games": [
           {
             "eventId": "401873109",
@@ -22641,7 +26803,7 @@
         "team": "Los Angeles Rams",
         "position": "RB",
         "athleteId": "4430737",
-        "fetchedAt": "2026-12-21T16:43:36.475Z",
+        "fetchedAt": "2026-12-21T16:44:28.940Z",
         "games": [
           {
             "eventId": "401873136",
@@ -22906,6 +27068,284 @@
                 "lng": 16,
                 "rec": 3,
                 "tgts": 3,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          }
+        ],
+        "error": null
+      },
+      "4431280": {
+        "playerName": "Troy Franklin",
+        "team": "Denver Broncos",
+        "position": "WR",
+        "athleteId": "4431280",
+        "fetchedAt": "2026-12-21T16:44:28.858Z",
+        "games": [
+          {
+            "eventId": "401873137",
+            "date": "2026-12-20T21:25:00.000+00:00",
+            "opponent": "Las Vegas Raiders",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 4,
+                "tgts": 5,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873112",
+            "date": "2026-12-13T18:00:00.000+00:00",
+            "opponent": "New York Jets",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873103",
+            "date": "2026-12-06T21:05:00.000+00:00",
+            "opponent": "Miami Dolphins",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873083",
+            "date": "2026-11-27T20:00:00.000+00:00",
+            "opponent": "Pittsburgh Steelers",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873075",
+            "date": "2026-11-22T21:25:00.000+00:00",
+            "opponent": "Las Vegas Raiders",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873041",
+            "date": "2026-11-08T18:00:00.000+00:00",
+            "opponent": "Carolina Panthers",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 3,
+                "tgts": 4,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873033",
+            "date": "2026-11-01T21:25:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873019",
+            "date": "2026-10-25T20:05:00.000+00:00",
+            "opponent": "Arizona Cardinals",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872995",
+            "date": "2026-10-16T00:15:00.000+00:00",
+            "opponent": "Seattle Seahawks",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872989",
+            "date": "2026-10-11T20:05:00.000+00:00",
+            "opponent": "Los Angeles Chargers",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872975",
+            "date": "2026-10-04T20:25:00.000+00:00",
+            "opponent": "San Francisco 49ers",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872962",
+            "date": "2026-09-28T00:20:00.000+00:00",
+            "opponent": "Los Angeles Rams",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872940",
+            "date": "2026-09-20T20:05:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872931",
+            "date": "2026-09-15T00:15:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 1,
+                "yds": 5,
+                "avg": 5,
+                "td": 0,
+                "lng": 5,
+                "car": 1,
                 "fum": 0,
                 "lst": 0
               }
@@ -23199,7 +27639,7 @@
         "team": "Green Bay Packers",
         "position": "WR",
         "athleteId": "4431487",
-        "fetchedAt": "2026-12-21T16:43:36.484Z",
+        "fetchedAt": "2026-12-21T16:44:28.936Z",
         "games": [
           {
             "eventId": "401873133",
@@ -23577,8 +28017,9 @@
       "4569173": {
         "playerName": "Rhamondre Stevenson",
         "team": "New England Patriots",
+        "position": "RB",
         "athleteId": "4569173",
-        "fetchedAt": "2026-12-21T16:41:32.524Z",
+        "fetchedAt": "2026-12-21T16:44:28.874Z",
         "games": [
           {
             "eventId": "401873109",
@@ -23837,7 +28278,7 @@
         "team": "Seattle Seahawks",
         "position": "WR",
         "athleteId": "4597703",
-        "fetchedAt": "2026-12-21T16:43:36.454Z",
+        "fetchedAt": "2026-12-21T16:44:28.897Z",
         "games": [
           {
             "eventId": "401873125",
@@ -24106,7 +28547,7 @@
         "team": "Denver Broncos",
         "position": "WR",
         "athleteId": "4600981",
-        "fetchedAt": "2026-12-21T16:43:36.485Z",
+        "fetchedAt": "2026-12-21T16:44:28.937Z",
         "games": [
           {
             "eventId": "401873137",
@@ -24488,11 +28929,269 @@
         ],
         "error": null
       },
+      "4635008": {
+        "playerName": "Keon Coleman",
+        "team": "Buffalo Bills",
+        "position": "WR",
+        "athleteId": "4635008",
+        "fetchedAt": "2026-12-21T16:44:28.942Z",
+        "games": [
+          {
+            "eventId": "401873126",
+            "date": "2026-12-20T01:20:00.000+00:00",
+            "opponent": "Chicago Bears",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 3,
+                "tgts": 6,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873122",
+            "date": "2026-12-14T01:20:00.000+00:00",
+            "opponent": "Green Bay Packers",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 4,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873082",
+            "date": "2026-11-27T01:20:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 0,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873070",
+            "date": "2026-11-22T18:00:00.000+00:00",
+            "opponent": "Miami Dolphins",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 2,
+                "tgts": 4,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873054",
+            "date": "2026-11-15T18:00:00.000+00:00",
+            "opponent": "New York Jets",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873051",
+            "date": "2026-11-10T01:15:00.000+00:00",
+            "opponent": "Minnesota Vikings",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 3,
+                "tgts": 6,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873026",
+            "date": "2026-11-01T18:00:00.000+00:00",
+            "opponent": "Baltimore Ravens",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873005",
+            "date": "2026-10-18T20:25:00.000+00:00",
+            "opponent": "Las Vegas Raiders",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 4,
+                "tgts": 6,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872994",
+            "date": "2026-10-13T00:15:00.000+00:00",
+            "opponent": "Los Angeles Rams",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872971",
+            "date": "2026-10-04T17:00:00.000+00:00",
+            "opponent": "New England Patriots",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 6,
+                "tgts": 7,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872953",
+            "date": "2026-09-27T17:00:00.000+00:00",
+            "opponent": "Los Angeles Chargers",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872932",
+            "date": "2026-09-18T00:15:00.000+00:00",
+            "opponent": "Detroit Lions",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 6,
+                "tgts": 6,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872660",
+            "date": "2026-09-13T17:00:00.000+00:00",
+            "opponent": "Houston Texans",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "car": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          }
+        ],
+        "error": null
+      },
       "4683062": {
         "playerName": "Xavier Worthy",
         "team": "Kansas City Chiefs",
+        "position": "WR",
         "athleteId": "4683062",
-        "fetchedAt": "2026-12-21T16:41:32.522Z",
+        "fetchedAt": "2026-12-21T16:44:28.854Z",
         "games": [
           {
             "eventId": "401873119",
@@ -25033,7 +29732,7 @@
         "team": "Houston Texans",
         "position": "WR",
         "athleteId": "4686422",
-        "fetchedAt": "2026-12-21T16:43:36.436Z",
+        "fetchedAt": "2026-12-21T16:44:28.877Z",
         "games": [
           {
             "eventId": "401873132",
@@ -25309,7 +30008,7 @@
         "team": "Green Bay Packers",
         "position": "WR",
         "athleteId": "4701936",
-        "fetchedAt": "2026-12-21T16:43:36.455Z",
+        "fetchedAt": "2026-12-21T16:44:28.900Z",
         "games": [
           {
             "eventId": "401873133",
@@ -25768,8 +30467,9 @@
       "4831959": {
         "playerName": "Eli Raridon",
         "team": "New England Patriots",
+        "position": "TE",
         "athleteId": "4831959",
-        "fetchedAt": "2026-12-21T16:41:32.523Z",
+        "fetchedAt": "2026-12-21T16:44:28.856Z",
         "games": [
           {
             "eventId": "401873109",
@@ -26003,6 +30703,273 @@
           }
         ],
         "error": null
+      },
+      "4832955": {
+        "playerName": "Emmett Johnson",
+        "team": "Kansas City Chiefs",
+        "position": "RB",
+        "athleteId": "4832955",
+        "fetchedAt": "2026-12-21T16:44:28.899Z",
+        "games": [
+          {
+            "eventId": "401873119",
+            "date": "2026-12-13T18:00:00.000+00:00",
+            "opponent": "Cincinnati Bengals",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "car": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "rec": 0,
+                "tgts": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873096",
+            "date": "2026-12-04T01:15:00.000+00:00",
+            "opponent": "Los Angeles Rams",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "car": 1,
+                "yds": 32,
+                "avg": 10.7,
+                "td": 0,
+                "lng": 19,
+                "rec": 3,
+                "tgts": 3,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873082",
+            "date": "2026-11-27T01:20:00.000+00:00",
+            "opponent": "Buffalo Bills",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "car": 17,
+                "yds": 24,
+                "avg": 6,
+                "td": 0,
+                "lng": 12,
+                "rec": 4,
+                "tgts": 4,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873067",
+            "date": "2026-11-22T18:00:00.000+00:00",
+            "opponent": "Arizona Cardinals",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "car": 23,
+                "yds": 38,
+                "avg": 9.5,
+                "td": 0,
+                "lng": 12,
+                "rec": 4,
+                "tgts": 4,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873058",
+            "date": "2026-11-15T18:00:00.000+00:00",
+            "opponent": "Atlanta Falcons",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "car": 22,
+                "yds": 70,
+                "avg": 11.7,
+                "td": 2,
+                "lng": 34,
+                "rec": 6,
+                "tgts": 7,
+                "fum": 1,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873045",
+            "date": "2026-11-08T18:00:00.000+00:00",
+            "opponent": "New York Jets",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "car": 6,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "rec": 0,
+                "tgts": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873033",
+            "date": "2026-11-01T21:25:00.000+00:00",
+            "opponent": "Denver Broncos",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "car": 1,
+                "yds": 128,
+                "avg": 25.6,
+                "td": 1,
+                "lng": 73,
+                "rec": 5,
+                "tgts": 5,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873022",
+            "date": "2026-10-26T00:20:00.000+00:00",
+            "opponent": "Seattle Seahawks",
+            "gameResult": "L",
+            "categories": {
+              "regularseasonstats": {
+                "car": 0,
+                "yds": 17,
+                "avg": 8.5,
+                "td": 0,
+                "lng": 12,
+                "rec": 2,
+                "tgts": 3,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873006",
+            "date": "2026-10-18T20:25:00.000+00:00",
+            "opponent": "Los Angeles Chargers",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "car": 3,
+                "yds": 18,
+                "avg": 9,
+                "td": 0,
+                "lng": 14,
+                "rec": 2,
+                "tgts": 3,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872976",
+            "date": "2026-10-04T20:25:00.000+00:00",
+            "opponent": "Las Vegas Raiders",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "car": 0,
+                "yds": 10,
+                "avg": 10,
+                "td": 0,
+                "lng": 10,
+                "rec": 1,
+                "tgts": 1,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872952",
+            "date": "2026-09-27T17:00:00.000+00:00",
+            "opponent": "Miami Dolphins",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "car": 6,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "rec": 0,
+                "tgts": 0,
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872945",
+            "date": "2026-09-21T00:20:00.000+00:00",
+            "opponent": "Indianapolis Colts",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "car": 2,
+                "yds": 20,
+                "avg": 10,
+                "td": 0,
+                "lng": 12,
+                "rec": 2,
+                "tgts": 2,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401872931",
+            "date": "2026-09-15T00:15:00.000+00:00",
+            "opponent": "Denver Broncos",
+            "gameResult": "W",
+            "categories": {
+              "regularseasonstats": {
+                "car": 8,
+                "yds": 44,
+                "avg": 22,
+                "td": 0,
+                "lng": 25,
+                "rec": 2,
+                "tgts": 2,
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          }
+        ],
+        "error": null
       }
     }
   },
@@ -26075,6 +31042,142 @@
                 "0",
                 "-",
                 "-"
+              ],
+              "sampleRowKeys": [
+                "eventId",
+                "stats"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "basketball_nba": {
+      "payloadKeys": [
+        "filters",
+        "labels",
+        "names",
+        "displayNames",
+        "events",
+        "seasonTypes",
+        "glossary"
+      ],
+      "rootLabels": [
+        "MIN",
+        "FG",
+        "FG%",
+        "3PT",
+        "3P%",
+        "FT",
+        "FT%",
+        "REB",
+        "AST",
+        "BLK",
+        "STL",
+        "PF",
+        "TO",
+        "PTS"
+      ],
+      "rootCategories": null,
+      "seasonTypes": [
+        {
+          "displayName": "2026-27 Regular Season",
+          "categories": [
+            {
+              "displayName": "december",
+              "labels": null,
+              "sampleStats": [
+                "32",
+                "7-15",
+                "46.7",
+                "1-6",
+                "16.7",
+                "0-0",
+                "0.0",
+                "3",
+                "5",
+                "0",
+                "1",
+                "1",
+                "1",
+                "15"
+              ],
+              "sampleRowKeys": [
+                "eventId",
+                "stats"
+              ]
+            },
+            {
+              "displayName": "november",
+              "labels": null,
+              "sampleStats": [
+                "28",
+                "2-6",
+                "33.3",
+                "1-3",
+                "33.3",
+                "0-1",
+                "0.0",
+                "2",
+                "4",
+                "0",
+                "1",
+                "1",
+                "2",
+                "5"
+              ],
+              "sampleRowKeys": [
+                "eventId",
+                "stats"
+              ]
+            },
+            {
+              "displayName": "october",
+              "labels": null,
+              "sampleStats": [
+                "30",
+                "4-11",
+                "36.4",
+                "0-2",
+                "0.0",
+                "2-2",
+                "100.0",
+                "8",
+                "5",
+                "0",
+                "1",
+                "1",
+                "2",
+                "10"
+              ],
+              "sampleRowKeys": [
+                "eventId",
+                "stats"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "2026-27 Preseason",
+          "categories": [
+            {
+              "displayName": "Preseason",
+              "labels": null,
+              "sampleStats": [
+                "19",
+                "2-8",
+                "25.0",
+                "1-3",
+                "33.3",
+                "1-2",
+                "50.0",
+                "4",
+                "6",
+                "0",
+                "0",
+                "0",
+                "1",
+                "6"
               ],
               "sampleRowKeys": [
                 "eventId",
