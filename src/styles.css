@@ -143,6 +143,7 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 .hero-topline{display:flex;align-items:center;gap:9px;color:#8fb4c8;font:800 9px 'DM Mono',monospace;letter-spacing:.16em}
 .hero-dot{width:7px;height:7px;border-radius:50%;background:#63e3b0;box-shadow:0 0 0 5px rgba(99,227,176,.12),0 0 18px #63e3b0}
 .hero-live{margin-left:auto;color:#80d8c0;border:1px solid rgba(128,216,192,.28);background:rgba(53,132,111,.12);border-radius:99px;padding:7px 10px;letter-spacing:.1em}
+.hero-matchup-clean{grid-template-columns:minmax(0,1fr);min-height:190px;}
 .hero-matchup{display:grid;grid-template-columns:minmax(120px,1fr) minmax(250px,1.2fr) minmax(120px,1fr);align-items:center;gap:clamp(5px,2vw,24px);min-height:230px}
 .hero-helmet{min-width:0;display:grid;place-items:center;animation:helmetFloat 5s ease-in-out infinite;filter:drop-shadow(0 16px 18px rgba(0,0,0,.38))}
 .hero-helmet svg{display:block;width:min(100%,250px);height:auto;overflow:visible}
