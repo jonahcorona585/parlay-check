@@ -52,7 +52,11 @@ try {
     }
   }
   if (!Array.isArray(quick.leaders)) fail("Quick Draw JSON is missing its leaders array.");
-  for (const sport of ["basketball_nba", "football_nfl"]) {\n    if (!Array.isArray(props.sports?.[sport]?.props)) fail("ParlayAPI snapshot is missing " + sport + " props.");\n    for (const prop of props.sports[sport].props) {\n      if (prop.bookCount < 2 || Math.abs(prop.price) > 500 || prop.maxAgeSeconds > 900) fail("Market props include a single-book, extreme-price, or stale quote.");\n    }\n  }
+  for (const sport of ["basketball_nba", "football_nfl"]) {
+    if (!Array.isArray(props.sports?.[sport]?.props)) fail("ParlayAPI snapshot is missing " + sport + " props.");
+    for (const prop of props.sports[sport].props) {\n      if (prop.bookCount < 2 || Math.abs(prop.price) > 500 || prop.maxAgeSeconds > 900) fail("Market props include a single-book, extreme-price, or stale quote.");
+    }
+  }
   console.log("Production smoke test passed:", {
     jsBundle: js, cssBundle: css,
     pregameBets: ledger.bets.length, liveBets: ledger.liveBets.length,
