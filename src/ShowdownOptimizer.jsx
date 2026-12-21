@@ -114,7 +114,7 @@ export default function ShowdownOptimizer(){
   });
  },[research.events,research.lineups,research.marketEvents,research.rosters,projectionMap,injuryMap,playerNames,ledgerData,sportKey]);
  const available=games.filter(g=>g.lineupGame).length,projected=games.filter(g=>g.lineups.length>0).length;
- const quotaNotice=(research.errors??[]).some(e=>/daily_limit_exceeded|daily request limit reached/i.test(String(e)))?"Some research feeds have reached the free daily request limit. ParlayCheck is using the last successful schedule, injury and market snapshots and will retry after the provider resets.":"";
+ const quotaNotice=(research.errors??[]).some(e=>/daily_limit_exceeded|daily request limit reached/i.test(String(e)))?"Some research feeds have reached the free daily request limit. ParlayCheck is using any cached information and existing player projections, and will retry after the provider resets.":"";
  return <section className="showdown-page">
   <div className="showdown-hero"><div><div className="eyebrow">DRAFTKINGS · CAPTAIN MODE</div><h1>Showdown <em>Optimizer</em></h1><p>Every upcoming game is discovered automatically. Player logs, starters, injuries and recent DraftKings-scoring production are combined to rank Captain + FLEX combinations.</p></div><div className="showdown-cap"><small>AUTOMATIC GAME SCAN</small><b>{games.length} GAMES</b><small>NBA + NFL schedules</small></div></div>
   <div className="showdown-tabs"><button className={sport==="NBA"?"active":""} onClick={()=>setSport("NBA")}>NBA SHOWDOWN</button><button className={sport==="NFL"?"active":""} onClick={()=>setSport("NFL")}>NFL SHOWDOWN</button></div>
