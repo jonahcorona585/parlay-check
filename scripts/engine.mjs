@@ -382,7 +382,12 @@ async function run(){
     }
   }
   const runRecord={at:now(),sports:{},errors:[]};
+  const previousRunErrors=(ledger.runs??[]).at(-1)?.errors??[];
+  const previousQuotaBlock=previousRunErrors.some(error=>/daily_limit_exceeded|daily request limit reached/i.test(String(error)));
+  const nextUtcReset=Date.UTC(new Date().getUTCFullYear(),new Date().getUTCMonth(),new Date().getUTCDate()+1);
+  const pauseSportsUntilReset=previousQuotaBlock&&Date.now()<nextUtcReset;
   for(const [sportKey,cfg] of Object.entries(SPORT_CONFIG)){
+    if(pauseSportsUntilReset){runRecord.sports[cfg.label]={error:"PropLine daily_limit_exceeded; sports requests paused until the next UTC reset.",skipped:true};continue;}
     try{
       const path="/sports/"+sportKey+"/odds?markets="+encodeURIComponent(cfg.markets.join(","))+"&max_age=900";
       const {data,headers}=await api(path,key);
@@ -486,7 +491,7 @@ async function run(){
     }catch(e){runRecord.errors.push(cfg.label+": "+e.message);runRecord.sports[cfg.label]={error:e.message};}
   }
   // Grade open bets using free official box-score stats. Keep each prediction snapshot immutable.
-  for(const bet of [...ledger.bets,...ledger.liveBets].filter(b=>b.status==="open"&&Date.parse(b.commenceTime)<Date.now())){
+  for(const bet of (pauseSportsUntilReset?[]:[...ledger.bets,...ledger.liveBets].filter(b=>b.status==="open"&&Date.parse(b.commenceTime)<Date.now()))){
     try{
       if(bet.lastGradeCheckAt&&Date.now()-Date.parse(bet.lastGradeCheckAt)<60*60*1000)continue;
       const {data}=await api("/sports/"+bet.sportKey+"/events/"+bet.eventId+"/stats",key);
@@ -525,7 +530,7 @@ async function run(){
   const remainingQuota=Math.min(Number(runRecord.sports?.NBA?.quotaRemaining??0),Number(runRecord.sports?.NFL?.quotaRemaining??0));
   let previousDfs=null;
   try{previousDfs=JSON.parse(await fs.readFile("public/data/dfs-projections.json","utf8"));}catch{}
-  const dfsResearch=await fetchDfsResearch(key,ledger.playerGameCache,remainingQuota);
+  const dfsResearch=pauseSportsUntilReset?(previousDfs?.research??null):await fetchDfsResearch(key,ledger.playerGameCache,remainingQuota);
   await fs.writeFile("public/data/dfs-projections.json",JSON.stringify(buildDfsProjectionSnapshot(ledger.playerGameCache,dfsResearch,previousDfs),null,2)+"\n");
   console.log(JSON.stringify({model:ledger.model.version,sports:runRecord.sports,errors:runRecord.errors,bets:ledger.bets.length,cachedPlayers:Object.keys(ledger.playerGameCache).length},null,2));
 }
