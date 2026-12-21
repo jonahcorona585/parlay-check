@@ -109,7 +109,7 @@ function GameCard({bet,live=false,legCount=5,stakeAmount=5,selectedLegs=null}){
  </article>;
 }
 export default function App(){
- const [ledger,setLedger]=useState(null),[quickDraw,setQuickDraw]=useState(null),[dfsSnapshot,setDfsSnapshot]=useState(null),[error,setError]=useState(""),[loading,setLoading]=useState(true),[sport,setSport]=useState("NFL"),[minProbability,setMinProbability]=useState(50),[minPayout,setMinPayout]=useState(0),[legCount,setLegCount]=useState(5),[stakeAmount,setStakeAmount]=useState(5),[lastRefresh,setLastRefresh]=useState(null),[refreshMessage,setRefreshMessage]=useState(""),[featuredMode,setFeaturedMode]=useState("separate"),[page,setPage]=useState("dashboard");
+ const [ledger,setLedger]=useState(null),[quickDraw,setQuickDraw]=useState(null),[dfsSnapshot,setDfsSnapshot]=useState(null),[error,setError]=useState(""),[loading,setLoading]=useState(true),[sport,setSport]=useState("NFL"),[minProbability,setMinProbability]=useState(50),[minPayout,setMinPayout]=useState(0),[legCount,setLegCount]=useState(5),[stakeAmount,setStakeAmount]=useState(5),[lastRefresh,setLastRefresh]=useState(null),[refreshMessage,setRefreshMessage]=useState(""),[page,setPage]=useState("dashboard");
  const load=async(show=true)=>{if(show)setLoading(true);const stamp=Date.now();const readFeed=async(path)=>{try{const response=await fetch("./data/"+path+"?ts="+stamp,{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);return await response.json();}catch(error){return {__feedError:error.message};}};try{const [d,q,dfs]=await Promise.all([readFeed("ledger.json"),readFeed("quickdraw.json"),readFeed("dfs-projections.json")]);if(d.__feedError)throw new Error("Sports ledger unavailable ("+d.__feedError+").");setLedger(d);if(!q.__feedError)setQuickDraw(q);if(!dfs.__feedError)setDfsSnapshot(dfs);setError("");setLastRefresh(new Date().toISOString());const describe=(name,value,date)=>name+": "+(value?.__feedError?"unavailable ("+value.__feedError+")":date?new Date(date).toLocaleString():"loaded; timestamp missing");const latestRun=d.runs?.at(-1);const engineErrors=[...(latestRun?.errors??[]),...Object.values(latestRun?.sports??{}).map(s=>s.error).filter(Boolean)];const engineStatus=engineErrors.length?" Last engine cycle warnings: "+engineErrors.join("; "):" Last engine cycle reported no errors.";const quickStatus=q.lastError?" Quick Draw source warning: "+q.lastError:"";setRefreshMessage("Published snapshots reloaded — "+describe("Sports ledger",d,d.updatedAt)+" · "+describe("DFS research",dfs,dfs.research?.espnFetchedAt??dfs.research?.fetchedAt??dfs.generatedAt)+" · "+describe("Quick Draw check",q,q.checkedAt??q.updatedAt)+"."+engineStatus+quickStatus+" Backend research runs separately every 30 minutes.");}catch(e){setError(e.message);setRefreshMessage("Refresh failed: "+e.message);}finally{setLoading(false);}};
  const loadQuick=async()=>{try{const r=await fetch("./data/quickdraw.json?ts="+Date.now(),{cache:"no-store"});if(r.ok)setQuickDraw(await r.json());}catch{}};
  useEffect(()=>{load();const a=setInterval(()=>load(false),60000),b=setInterval(loadQuick,3600000);return()=>{clearInterval(a);clearInterval(b);};},[]);
@@ -135,30 +135,26 @@ export default function App(){
  const rankFeatured=(pool,count=legCount)=>{const chosen=[],players=new Set();for(const l of [...pool].sort((x,y)=>Number(y.probability)-Number(x.probability)||Number(y.expectedValue)-Number(x.expectedValue))){const key=String(l.player??"").toLowerCase().replace(/[^a-z0-9]/g,"");if(!key||players.has(key))continue;chosen.push(l);players.add(key);if(chosen.length===count)break;}if(chosen.length!==count)return [];return parlaySummary(chosen,10).potentialPayout>=minPayout?chosen:[];};
  const featuredNba=rankFeatured(featuredPool.filter(l=>l.sportKey==="basketball_nba"),legCount);
  const featuredNfl=rankFeatured(featuredPool.filter(l=>l.sportKey==="football_nfl"),legCount);
- const featuredCombined=rankFeatured(featuredPool,legCount);
  return <main className="app-shell">
   <header className="header">
    <a className="wordmark" href="./"><span className="logo-mark">P</span><span>PARLAY<span>CHECK</span><small>AI SPORTS RESEARCH LAB</small></span></a>
-   <div className="header-right"><span className="live-indicator"></span><b>PAPER TRADING ONLY</b><span className="header-divider">·</span><span>NBA / NFL / LIVE</span></div>
+   <div className="header-right"><span className="live-indicator"></span><b>PAPER TRADING ONLY</b><span className="header-divider">·</span><span>NFL + NBA · SEPARATE BUILDERS</span></div>
   </header>
   <nav className="main-nav" aria-label="Main pages"><button className={page==="dashboard"?"active":""} onClick={()=>setPage("dashboard")}>Parlay Builder</button><button className={page==="quickdraw"?"active":""} onClick={()=>setPage("quickdraw")}>QuickDraw</button><button className={page==="showdown"?"active":""} onClick={()=>setPage("showdown")}>DraftKings Showdown</button></nav>
   {page==="dashboard"?<>
   <section className="builder-hero">
    <div className="hero-glow"/>
-   <div className="hero-topline"><span className="hero-dot"/> NFL + NBA INTELLIGENCE <span className="hero-live">DATA-DRIVEN BUILDER</span></div>
+   <div className="hero-topline"><span className="hero-dot"/> SPORT-SPECIFIC INTELLIGENCE <span className="hero-live">DATA-DRIVEN BUILDER</span></div>
    <div className="hero-matchup hero-matchup-clean"><div className="hero-title"><span>BUILD YOUR EDGE</span><h1>Parlay <em>Builder</em></h1><p>Build smarter combinations with player research, market data and model confidence.</p><div className="hero-tags"><span>LIVE + UPCOMING</span><span>FREE DATA</span><span>PAPER TRACKING</span></div></div></div>
   </section>
   <section className="featured-controls">
-   <div><div className="eyebrow">DAILY TOP PARLAYS</div><h2>Choose your featured lineup</h2><p>Each featured selection uses a fixed $10 stake and exactly {legCount} unique players.</p></div>
-   <div className="featured-mode" role="group" aria-label="Featured parlay format">
-    <button className={featuredMode==="separate"?"active":""} onClick={()=>setFeaturedMode("separate")}>Separate NBA + NFL</button>
-    <button className={featuredMode==="combined"?"active":""} onClick={()=>setFeaturedMode("combined")}>Combined NBA + NFL</button>
-   </div>
+   <div><div className="eyebrow">DAILY TOP PARLAYS · {sport}</div><h2>{sport} featured parlay</h2><p>This builder only selects {sport} players. NFL and NBA picks are kept completely separate.</p></div>
   </section>
-  {featuredMode==="separate"?<div className="featured-stack">
-   <FeaturedParlay legs={featuredNba} legCount={legCount} stakeAmount={stakeAmount} title="Today’s top NBA Parlay" subtitle="NBA only" tag={`NBA · TOP ${legCount}-LEG DAILY PICK`}/>
-   <FeaturedParlay legs={featuredNfl} legCount={legCount} stakeAmount={stakeAmount} title="Today’s top NFL Parlay" subtitle="NFL only" tag={`NFL · TOP ${legCount}-LEG DAILY PICK`}/>
-  </div>:<FeaturedParlay legs={featuredCombined} legCount={legCount} stakeAmount={stakeAmount} title="Today’s top Combined Parlay" subtitle="NBA + NFL" tag={`NBA + NFL · TOP ${legCount}-LEG DAILY PICK`}/>}
+  <div className="featured-stack">
+   {sport==="NBA"
+    ?<FeaturedParlay legs={featuredNba} legCount={legCount} stakeAmount={stakeAmount} title="Today’s top NBA Parlay" subtitle="NBA only" tag={`NBA · TOP ${legCount}-LEG DAILY PICK`}/>
+    :<FeaturedParlay legs={featuredNfl} legCount={legCount} stakeAmount={stakeAmount} title="Today’s top NFL Parlay" subtitle="NFL only" tag={`NFL · TOP ${legCount}-LEG DAILY PICK`}/>}
+  </div>
   <section className="metrics">
    <Metric label="PAPER BANKROLL" value={money((ledger?.bankrollStart??100)+profit)} detail={"Starting balance "+money(ledger?.bankrollStart??100)}/>
    <Metric label="TOTAL WAGERED" value={money(wagered)} detail={open.length+" open · "+settled.length+" settled"}/>
