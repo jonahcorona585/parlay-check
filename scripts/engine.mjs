@@ -118,7 +118,7 @@ async function fetchDfsResearch(key,cache){
  try{
   const previous=JSON.parse(await fs.readFile(path,"utf8"));
   const age=Date.now()-Date.parse(previous?.research?.fetchedAt??"");
-  if(Number.isFinite(age)&&age>=0&&age<18*60*1000&&Object.values(previous.research?.sports??{}).every(s=>Array.isArray(s.events)&&Array.isArray(s.lineups)))return previous.research;
+  if(Number.isFinite(age)&&age>=0&&age<18*60*1000&&["basketball_nba","football_nfl"].every(k=>Array.isArray(previous.research?.sports?.[k]?.events)&&Array.isArray(previous.research?.sports?.[k]?.lineups)))return previous.research;
  }catch{}
  const sports={};
  for(const sportKey of Object.keys(SPORT_CONFIG)){
