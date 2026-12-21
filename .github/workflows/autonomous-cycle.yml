@@ -1,7 +1,7 @@
 name: Autonomous betting cycle and deploy
 on:
   schedule:
-    # Refresh Quick Draw hourly; sportsbook props refresh at 7 AM and noon Eastern to stay within the free API allowance.
+    # Refresh Quick Draw hourly; history-based player projections run from cached ESPN game logs; Quick Draw refreshes hourly.
     - cron: "0 * * * *"
   workflow_dispatch:
   push:
@@ -48,15 +48,16 @@ jobs:
       - name: Validate engine and smoke-test syntax
         run: node --check scripts/engine.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlayapi-probe.mjs && node --check scripts/parlayapi-refresh.mjs && node --check scripts/espn-model.mjs
       - name: Check SportsGameOdds player props on manual runs
-        if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == 'Run one-time SportsGameOdds connectivity probe') }}
+        if: false
         run: node scripts/sportsgameodds-probe.mjs
       - name: Report missing ParlayAPI secret
-        if: ${{ env.PARLAY_API_KEY == '' }}
+        if: false
         run: |
           echo "::warning::PARLAY_API_KEY is empty in GitHub Actions. ParlayAPI is not connected; player-props probe and builder feed are unavailable."
           echo "### ParlayAPI is not configured" >> "$GITHUB_STEP_SUMMARY"
           echo "GitHub Actions did not receive the `PARLAY_API_KEY` secret. Add it under repository Settings → Secrets and variables → Actions using that exact name." >> "$GITHUB_STEP_SUMMARY"
       - name: Check scheduled Eastern provider window
+        if: false
         id: research-window
         shell: bash
         run: |
@@ -69,14 +70,14 @@ jobs:
             echo "Manual research run authorized."
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Outside the two scheduled Eastern provider windows; provider calls skipped."
+            echo "Provider-based parlay pricing disabled; player props are generated from player history."
           fi
       - name: Refresh fresh NBA and NFL sportsbook props
-        if: ${{ env.PARLAY_API_KEY != '' && steps.research-window.outputs.run == 'true' }}
+        if: false
         run: node scripts/parlayapi-refresh.mjs
         continue-on-error: true
       - name: Run autonomous research and grading
-        if: ${{ env.PROPLINE_API_KEY != '' && steps.research-window.outputs.run == 'true' }}
+        if: false
         run: node scripts/engine.mjs
         continue-on-error: true
       - name: Create empty data files when provider key is missing
