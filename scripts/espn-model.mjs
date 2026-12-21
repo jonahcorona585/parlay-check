@@ -122,6 +122,11 @@ function weightedMean(values){
  values.forEach((value,index)=>{const w=Math.pow(.90,index);sum+=value*w;weight+=w;});
  return weight?sum/weight:null;
 }
+function recentHitRecord(values,line,side){
+ const settled=values.filter(value=>value!==line);
+ const hits=settled.filter(value=>side==="Over"?value>line:value<line).length;
+ return {hits,total:settled.length,rate:settled.length?Number((hits/settled.length).toFixed(4)):null};
+}
 function modelProjection(games,sportKey,market,line,position){
  const values=games.map(game=>statFor(game,sportKey,market,position)).filter(Number.isFinite).slice(0,20);
  if(values.length<6)return null;
@@ -138,7 +143,7 @@ function modelProjection(games,sportKey,market,line,position){
  const overProbability=.60*empiricalOver+.40*normalOver;
  const side=projection>=line?"Over":"Under";
  const probability=side==="Over"?overProbability:1-overProbability;
- return {side,probability:Number(probability.toFixed(4)),projectedStat:Number(projection.toFixed(2)),sampleSize:values.length,last5:Number(last5.toFixed(2)),last10:Number(last10.toFixed(2)),last20:Number(last20.toFixed(2)),standardDeviation:Number(sd.toFixed(2)),method:"ESPN recent game log weighted mean + empirical frequency + normal approximation",updatedAt:now()};
+ return {side,probability:Number(probability.toFixed(4)),projectedStat:Number(projection.toFixed(2)),sampleSize:values.length,last5:Number(last5.toFixed(2)),last10:Number(last10.toFixed(2)),last20:Number(last20.toFixed(2)),hit5:recentHitRecord(values.slice(0,5),line,side),hit10:recentHitRecord(values.slice(0,10),line,side),hit20:recentHitRecord(values.slice(0,20),line,side),standardDeviation:Number(sd.toFixed(2)),method:"ESPN recent game log weighted mean + empirical frequency + normal approximation",updatedAt:now()};
 }
 async function main(){
  const propsData=JSON.parse(await fs.readFile(PROP_FILE,"utf8"));
