@@ -18,6 +18,17 @@ function ResearchSchedule({events=[],players=[],sportLabel}){
  })}</div></section>;
 }
 
+function QuickDrawPage({quickDraw}){
+ const draws=(quickDraw?.latestDraws??[]).slice(0,10);
+ return <section className="quickdraw-page">
+  <div className="intro"><div className="eyebrow">NEW YORK LOTTERY · QUICK DRAW</div><h1>Recent <em>results.</em></h1><p>The ten most recent winning draws published in the New York State Open Data feed.</p><div className="intro-tags"><span>LAST 10 DRAWS</span><span>OFFICIAL DATA SOURCE</span></div></div>
+  <div className="quickdraw-toolbar"><div><div className="eyebrow">LATEST PUBLISHED RESULTS</div><h2>{draws.length} of 10 draws available</h2></div><div className="quickdraw-updated">{quickDraw?.latestDrawDate?"Latest draw · "+new Date(quickDraw.latestDrawDate).toLocaleString():"Waiting for published results"}</div></div>
+  {quickDraw?.lastError&&<div className="feed-alert"><b>Source refresh warning</b><span>{quickDraw.lastError}. Previously published results are shown until the next successful refresh.</span></div>}
+  {draws.length?<div className="quickdraw-results">{draws.map((draw,index)=><article className="quickdraw-result" key={draw.drawNumber??index}><div className="quickdraw-result-head"><div><span className="quickdraw-index">{String(index+1).padStart(2,"0")}</span><b>Draw #{draw.drawNumber}</b></div><time>{draw.drawDate?new Date(draw.drawDate).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"}):"Date unavailable"}{draw.drawTime?" · "+draw.drawTime:""}</time></div><div className="draw-balls">{(draw.winningNumbers??[]).map((number,i)=><span key={i}>{String(number).padStart(2,"0")}</span>)}</div>{draw.extraMultiplier&&<div className="quickdraw-extra">Extra multiplier: <b>{draw.extraMultiplier}</b></div>}</article>)}</div>:<div className="empty">No recent draw results are available in the published dataset yet. Try reloading the published snapshots or check the official New York Lottery results page.</div>}
+  <footer><span>Data source: NY Open Data · refreshed by the free research workflow</span><span>Published snapshot calculated: {quickDraw?.updatedAt?new Date(quickDraw.updatedAt).toLocaleString():"—"}</span><a href="https://nylottery.ny.gov/draw-game/?game=quickdraw" target="_blank" rel="noreferrer">Official New York Lottery results</a></footer>
+ </section>;
+}
+
 function Forecast({leg,index,live=false}){
  const p=leg.aiProjection??{};
  return <div className="forecast-row">
@@ -120,7 +131,6 @@ export default function App(){
  const model=ledger?.model?.version??"Awaiting model run";
  const lastRun=ledger?.runs?.at(-1);
  const sportsFeedWarnings=Object.entries(lastRun?.sports??{}).filter(([,v])=>v.error).map(([k,v])=>`${k.replace("_"," ").toUpperCase()}: ${v.error}`);
- const quickNumbers=quickDraw?.leaders??[];
  const todayKey=new Date().toLocaleDateString();
  const featuredPool=(ledger?.bets??[]).filter(b=>b.status==="open"&&b.commenceTime&&new Date(b.commenceTime)>new Date()&&new Date(b.commenceTime).toLocaleDateString()===todayKey).flatMap(b=>(b.availableLegs??b.legs??[]).map(leg=>({...leg,awayTeam:b.awayTeam,homeTeam:b.homeTeam,commenceTime:b.commenceTime,sportKey:b.sportKey,sportLabel:b.sportKey==="football_nfl"?"NFL":"NBA"}))).filter(l=>Number(l.probability)>=minProbability/100&&Number(l.expectedValue)>0&&Number.isFinite(Number(l.price))&&Number(l.price)!==0);
  const rankFeatured=(pool,count=legCount)=>{const chosen=[],players=new Set();for(const l of [...pool].sort((x,y)=>Number(y.probability)-Number(x.probability)||Number(y.expectedValue)-Number(x.expectedValue))){const key=String(l.player??"").toLowerCase().replace(/[^a-z0-9]/g,"");if(!key||players.has(key))continue;chosen.push(l);players.add(key);if(chosen.length===count)break;}if(chosen.length!==count)return [];return parlaySummary(chosen,10).potentialPayout>=minPayout?chosen:[];};
@@ -132,19 +142,13 @@ export default function App(){
    <a className="wordmark" href="./"><span className="logo-mark">P</span><span>PARLAY<span>CHECK</span><small>AI SPORTS RESEARCH LAB</small></span></a>
    <div className="header-right"><span className="live-indicator"></span><b>PAPER TRADING ONLY</b><span className="header-divider">·</span><span>NBA / NFL / LIVE</span></div>
   </header>
-  <nav className="main-nav" aria-label="Main pages"><button className={page==="dashboard"?"active":""} onClick={()=>setPage("dashboard")}>Parlay dashboard</button><button className={page==="showdown"?"active":""} onClick={()=>setPage("showdown")}>DraftKings Showdown</button></nav>
+  <nav className="main-nav" aria-label="Main pages"><button className={page==="dashboard"?"active":""} onClick={()=>setPage("dashboard")}>Parlay dashboard</button><button className={page==="quickdraw"?"active":""} onClick={()=>setPage("quickdraw")}>QuickDraw</button><button className={page==="showdown"?"active":""} onClick={()=>setPage("showdown")}>DraftKings Showdown</button></nav>
   {page==="dashboard"?<>
   <section className="intro">
    <div className="eyebrow">NBA + NFL · LIVE PLAYER RESEARCH</div>
    <h1>Smarter picks.<br/><em>Less noise.</em></h1>
    <p>Player projections, model confidence and daily parlays in one clean dashboard.</p>
    <div className="intro-tags"><span>LIVE + UPCOMING</span><span>FREE DATA</span><span>PAPER TRACKING</span></div>
-  </section>
-  <section className="quick-panel">
-   <div className="panel-title"><div><div className="eyebrow">NEW YORK QUICK DRAW</div><h2>Most frequent numbers</h2><p>Trailing {quickDraw?.windowDays??365}-day historical frequency · source re-queried every 30 minutes</p></div><span className="updated">{quickDraw?.latestDrawDate?"LATEST DRAW "+new Date(quickDraw.latestDrawDate).toLocaleString():quickDraw?.updatedAt?"CALCULATED "+new Date(quickDraw.updatedAt).toLocaleString():"AWAITING DATA"}</span></div>
-   <div className="quick-grid">{quickNumbers.length?quickNumbers.slice(0,4).map((n,i)=><div className="quick-ball" key={n.number}><small>TOP {i+1}</small><strong>{String(n.number).padStart(2,"0")}</strong><span>{n.frequencyPercent}% of draws</span></div>):<div className="muted">Waiting for the first New York State data refresh.</div>}</div>
-   <div className="quick-recent"><div className="eyebrow">LATEST PUBLISHED DRAWS</div>{quickDraw?.latestDraws?.length?quickDraw.latestDraws.slice(0,4).map(draw=><div className="quick-draw-row" key={draw.drawNumber}><div><b>Draw #{draw.drawNumber}</b><small>{draw.drawDate?new Date(draw.drawDate).toLocaleDateString():"Date pending"} {draw.drawTime??""}</small></div><div className="draw-balls">{draw.winningNumbers?.map((n,i)=><span key={i}>{String(n).padStart(2,"0")}</span>)}</div></div>):<p className="muted">The state dataset has not published recent draw rows yet. Check the official results page for the newest draw.</p>}</div>
-   <p className="note">{(quickDraw?.totalDraws??0).toLocaleString()} draws analyzed · calculation {quickDraw?.updatedAt?new Date(quickDraw.updatedAt).toLocaleString():"not yet refreshed"}. Historical frequency is descriptive only and does not improve the odds of a future random draw. {quickDraw?.lastError&&<span> Latest source check warning: {quickDraw.lastError}. </span>} <a href="https://data.ny.gov/Government-Finance/Lottery-Quick-Draw-Winning-Numbers-Beginning-2013/7sqk-ycpk" target="_blank" rel="noreferrer">Source: NY Open Data</a> · <a href="https://nylottery.ny.gov/draw-game/?game=quickdraw" target="_blank" rel="noreferrer">Official live results</a>.</p>
   </section>
   <section className="featured-controls">
    <div><div className="eyebrow">DAILY TOP PARLAYS</div><h2>Choose your featured lineup</h2><p>Each featured selection uses a fixed $10 stake and exactly {legCount} unique players.</p></div>
@@ -190,6 +194,6 @@ export default function App(){
   </section>
 
   <footer><span>Last checked: {lastRefresh?new Date(lastRefresh).toLocaleTimeString():"—"}</span><span>Sports ledger updated: {ledger?.updatedAt?time(ledger.updatedAt):"—"}</span><span>DFS research source updated: {(dfsSnapshot?.research?.espnFetchedAt??dfsSnapshot?.research?.fetchedAt)?time(dfsSnapshot.research.espnFetchedAt??dfsSnapshot.research.fetchedAt):"—"}</span><span>Last engine run: {lastRun?.at?time(lastRun.at):"—"}</span><span>Automated paper research · No real-money wagers</span></footer>
-  </>:<ShowdownOptimizer/>}
+  </>:page==="quickdraw"?<QuickDrawPage quickDraw={quickDraw}/>:<ShowdownOptimizer/>}
  </main>;
 }
