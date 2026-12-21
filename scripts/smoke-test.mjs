@@ -16,7 +16,7 @@ try {
       readFile(join("dist/assets", js), "utf8"),
       readFile(join("dist/assets", css), "utf8")
     ]);
-    for (const label of ["DraftKings Showdown", "NEW YORK QUICK DRAW", "No slate selection or CSV required", "Every upcoming game", "Compared ", "bookCount"]) {
+    for (const label of ["DraftKings Showdown", "NEW YORK QUICK DRAW", "No slate selection or CSV required", "Every upcoming game", "Compared ", "bookCount", "Moneyline consensus", "L5"]) {
       if (!bundle.includes(label)) fail("Built app is missing expected interface section: " + label);
     }
     if (/Choose a service|Select a provider|Upload a DraftKings CSV/i.test(bundle)) {
