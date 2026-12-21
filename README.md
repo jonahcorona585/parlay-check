@@ -50,7 +50,7 @@ Ten online sources were reviewed for slate data, player history, projections, in
 | [SportsDataIO NBA coverage](https://sportsdata.io/developers/coverages/nba) | DraftKings slate salaries, projections, injuries and fantasy scoring | Strong structured feed, but real production data is paid; excluded from free integration |
 | [BALLDONTLIE NBA DFS API](https://nba.balldontlie.io/) | DraftKings slates, draftables, salary and roster-slot data | Structured feed, but DFS endpoints require GOAT paid tier; excluded |
 
-[STAT-API's DFS documentation](https://stat-api.com/faq/billing/) was also checked as an additional alternative: complete salary pools require its paid Pro tier. No paid service or undocumented DraftKings scraping endpoint has been added. Ten-source research is a comparison framework, not a claim that all ten are live API connections. The app only labels a source as integrated when its data is actually retrieved.
+[STAT-API's DFS documentation](https://stat-api.com/faq/billing/) was also checked as an additional alternative: complete salary pools require its paid Pro tier. No paid service or undocumented DraftKings scraping endpoint has been added. The editorial and rules references in this table are research references, not live API connections; the separate ten-venue market comparison below is the live market-data request.
 
 ## Data and model limits
 
