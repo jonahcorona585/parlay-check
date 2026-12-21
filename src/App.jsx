@@ -7,6 +7,17 @@ const odds=n=>Number(n)>0?"+"+n:String(n??"—");
 const time=n=>n?new Date(n).toLocaleString():"—";
 const label=s=>String(s??"").replaceAll("_"," ").replace(/^player /,"");
 function Metric({label,value,detail}){return <div className="metric"><span>{label}</span><strong>{value}</strong><small>{detail}</small></div>}
+
+function ResearchSchedule({events=[],players=[],sportLabel}){
+ const upcoming=(events??[]).filter(event=>Date.parse(event.commence_time)>Date.now()).sort((a,b)=>Date.parse(a.commence_time)-Date.parse(b.commence_time)).slice(0,20);
+ if(!upcoming.length)return null;
+ const key=value=>String(value??"").toLowerCase().replace(/[^a-z0-9]/g,"");
+ return <section className="research-schedule"><div className="section-heading subhead"><div><div className="eyebrow">LIVE SCHEDULE + PLAYER DATA</div><h2>{sportLabel} games and available projections</h2></div><span className="count">{upcoming.length} upcoming games</span></div><div className="cards">{upcoming.map(event=>{
+  const matchupPlayers=(players??[]).filter(player=>key(player.team)===key(event.home_team)||key(player.team)===key(event.away_team)).sort((a,b)=>Number(b.projection)-Number(a.projection)).slice(0,8);
+  return <article className="game-card" key={event.id}><div className="game-head"><div><div className="kicker">{event.source??"SCHEDULE FEED"} · {time(event.commence_time)}</div><h3>{event.away_team} <i>@</i> {event.home_team}</h3></div><span className="state open">SCHEDULE</span></div><div className="forecast-list">{matchupPlayers.length?matchupPlayers.map((player,index)=><div className="forecast-row" key={player.name+"-"+index}><div className="forecast-index">{String(index+1).padStart(2,"0")}</div><div className="forecast-main"><b>{player.name}</b><div className="forecast-number">{Number(player.projection).toFixed(1)} <span>DraftKings fantasy points</span></div><small>{player.team} · L5 {player.last5??"—"} · L10 {player.last10??"—"} · L20 {player.last20??"—"} · {player.sampleSize??0} games</small></div><div className="forecast-side"><strong>{player.confidence??"—"}</strong><small>Confidence</small></div></div>):<div className="muted">Game schedule is available. Player projections are waiting for the next verified player-history refresh.</div>}</div></article>;
+ })}</div></section>;
+}
+
 function Forecast({leg,index,live=false}){
  const p=leg.aiProjection??{};
  return <div className="forecast-row">
@@ -102,8 +113,8 @@ export default function App(){
  const sportKey=sport==="NFL"?"football_nfl":"basketball_nba";
  const pregame=useMemo(()=>[...(ledger?.bets??[])].filter(b=>b.sportKey===sportKey&&["open","settled","no_bet"].includes(b.status)).sort((a,b)=>new Date(a.commenceTime)-new Date(b.commenceTime)),[ledger,sportKey]);
  const live=useMemo(()=>[...(ledger?.liveBets??[])].filter(b=>b.sportKey===sportKey&&["open","settled","no_bet"].includes(b.status)).sort((a,b)=>new Date(b.liveSnapshotAt??b.createdAt)-new Date(a.liveSnapshotAt??a.createdAt)),[ledger,sportKey]);
- const selectQualifiedLegs=b=>{const pool=b.latestLiveUpdate?.availableLegs??b.availableLegs??b.legs??[];const eligible=pool.filter(l=>Number.isFinite(Number(l.probability))&&Number(l.probability)>=minProbability/100&&Number.isFinite(Number(l.price))&&Number(l.price)!==0).sort((a,b)=>Number(b.probability)-Number(a.probability)||Number(b.expectedValue??-Infinity)-Number(a.expectedValue??-Infinity));const selected=eligible.slice(0,legCount);if(selected.length!==legCount)return null;return parlaySummary(selected,stakeAmount).potentialPayout>=minPayout?selected:null;};
- const qualifies=b=>(b.status==="open"||b.status==="settled")&&selectQualifiedLegs(b)!==null;
+ const selectQualifiedLegs=b=>{const pool=b.latestLiveUpdate?.availableLegs??b.availableLegs??b.legs??[];const eligible=pool.filter(l=>Number.isFinite(Number(l.probability))&&Number(l.probability)>=minProbability/100&&Number.isFinite(Number(l.price))&&Number(l.price)!==0).sort((a,b)=>Number(b.probability)-Number(a.probability)||Number(b.expectedValue??-Infinity)-Number(a.expectedValue??-Infinity));const selected=eligible.slice(0,legCount);if(!selected.length||parlaySummary(selected,stakeAmount).potentialPayout<minPayout)return [];return selected;};
+ const qualifies=b=>b.status==="no_bet"||(b.status==="open"||b.status==="settled")&&selectQualifiedLegs(b).length>0;
  const shownPregame=pregame.filter(qualifies),shownLive=live.filter(qualifies);
  const liveOpen=live.filter(b=>b.status==="open").length;
  const model=ledger?.model?.version??"Awaiting model run";
@@ -150,7 +161,7 @@ export default function App(){
    <Metric label="PARLAY RECORD" value={wins+"–"+losses} detail={settled.length?pct(wins/settled.length)+" win rate":"No settled results yet"}/>
    <Metric label="NET PROFIT" value={(profit>=0?"+":"")+money(profit)} detail={settled.length?"ROI "+pct(profit/(wagered||1)):"ROI unavailable"}/>
   </section>
-  <section className="section-heading"><div><div className="eyebrow">PICK BOARD</div><h2>Player stat predictions</h2></div><div className="refresh-actions"><a className="refresh" href="https://github.com/jonahcorona585/parlay-check/actions/workflows/autonomous-cycle.yml" target="_blank" rel="noreferrer">↻ Open research workflow</a><button className="refresh" onClick={()=>load()} disabled={loading}>{loading?"Refreshing feeds…":"Refresh all data"}</button></div></section>
+  <section className="section-heading"><div><div className="eyebrow">PICK BOARD</div><h2>Player stat predictions</h2></div><div className="refresh-actions"><a className="refresh" href="https://github.com/jonahcorona585/parlay-check/actions/workflows/autonomous-cycle.yml" target="_blank" rel="noreferrer">↻ Open research workflow</a><button className="refresh" onClick={()=>load()} disabled={loading}>{loading?"Reloading snapshots…":"Reload published snapshots"}</button></div></section>
   {refreshMessage&&<p className="refresh-status" role="status">{refreshMessage}</p>}
   <nav className="sport-tabs" aria-label="Sports"><button className={sport==="NFL"?"selected":""} onClick={()=>setSport("NFL")}>NFL <span>PARLAYS</span></button><button className={sport==="NBA"?"selected":""} onClick={()=>setSport("NBA")}>NBA <span>PARLAYS</span></button></nav>
   <section className="filters">
@@ -168,6 +179,7 @@ export default function App(){
    <div className="section-heading subhead"><div><div className="eyebrow">UPCOMING GAMES</div><h2>{sport} pregame predictions</h2></div><span className="count">{shownPregame.length} shown / {pregame.length} total</span></div>
    {shownPregame.length?<div className="cards">{shownPregame.map(b=><GameCard key={b.id} bet={b} legCount={legCount} stakeAmount={stakeAmount} selectedLegs={selectQualifiedLegs(b)}/>)}</div>:<div className="empty"><b>No qualifying upcoming {sport} picks right now.</b><p>The model waits for fresh prices and enough verified player game history. Lower the filters or wait for the next research cycle.</p></div>}
   </>}
+  <ResearchSchedule events={dfsSnapshot?.research?.sports?.[sportKey]?.events??[]} players={dfsSnapshot?.sports?.[sportKey]??[]} sportLabel={sport}/>
   <section className="section-heading subhead"><div><div className="eyebrow">MODEL PERFORMANCE</div><h2>Accuracy & research health</h2></div></section>
   <section className="metrics performance">
    <Metric label="PLAYER-LEG ACCURACY" value={accuracy===null?"—":pct(accuracy)} detail={decided.length+" graded player forecasts"}/>
