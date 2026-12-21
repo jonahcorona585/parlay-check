@@ -20,7 +20,7 @@ for(const sport of sports){
  for(const row of rows){
   const book=String(row.bookmaker??"").toLowerCase(),age=Number(row.age_seconds);
   const line=Number(row.line),over=Number(row.over_price),under=Number(row.under_price);
-  if(!books.has(book)||!row.player||!row.market_key||!Number.isFinite(line)||!Number.isFinite(age)||age<0||age>900||!Number.isFinite(over)||!Number.isFinite(under)||over===0||under===0)continue;
+  if(!books.has(book)||!row.player||!row.market_key||!Number.isFinite(line)||!Number.isFinite(age)||age<0||age>900||!Number.isFinite(over)||!Number.isFinite(under)||over===0||under===0||Math.abs(over)>500||Math.abs(under)>500)continue;
   const event=String(row.canonical_event_id??"");
   if(!event)continue;
   const k=[event,String(row.player).toLowerCase(),row.market_key,line].join("|");
@@ -30,7 +30,7 @@ for(const sport of sports){
   const up=under>0?100/(under+100):Math.abs(under)/(Math.abs(under)+100);
   const noVig=op+up;
   if(noVig<=0)continue;
-  g.quotes.push({book,overPrice:over,underPrice:under,overProbability:op/noVig,underProbability:up/noVig,ageSeconds:age});
+  if(!g.quotes.some(q=>q.book===book))g.quotes.push({book,overPrice:over,underPrice:under,overProbability:op/noVig,underProbability:up/noVig,ageSeconds:age});
   if(row.last_update&&(!g.lastUpdate||Date.parse(row.last_update)>Date.parse(g.lastUpdate)))g.lastUpdate=row.last_update;
  }
  const props=[];
