@@ -56,7 +56,7 @@ function liveStatForLeg(leg,liveStats){
  const row=rows.find(item=>aliases.includes(normalize(item.stat_type)));
  return row?Number(row.stat_value):null;
 }
-const MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN=30;
+const MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN=20;
 const MAX_PROPLINE_REQUESTS_PER_DAY=100;
 const MAX_PROPLINE_REQUESTS_PER_RUN=40;
 let providerBudget=null;
@@ -435,13 +435,34 @@ async function run(){
   for(const [sportKey,cfg] of Object.entries(SPORT_CONFIG)){
     if(pauseSportsUntilReset){runRecord.sports[cfg.label]={error:"PropLine daily_limit_exceeded; sports requests paused until the next UTC reset.",skipped:true};continue;}
     try{
-      const path="/sports/"+sportKey+"/odds?markets="+encodeURIComponent(cfg.markets.join(","))+"&max_age=900";
-      const {data,headers}=await api(path,key);
-      const events=normalizeOddsRows(data);
+      // The bulk /odds route is for game markets. Player props use the
+      // event-specific endpoint and return all available books in one response.
+      const eventResult=await api("/sports/"+sportKey+"/events",key);
+      const listedEvents=safeArray(eventResult.data);
       let scores=[];
       try{const scoreResult=await api("/sports/"+sportKey+"/scores?days_from=1",key);scores=safeArray(scoreResult.data);}catch(e){runRecord.errors.push(cfg.label+" live scores: "+e.message);}
       const scoreMap=new Map(scores.map(x=>[String(x.id),x]));
       const isLiveStatus=value=>["in_progress","inprogress","live","in-play","in_play"].includes(String(value??"").toLowerCase());
+      const eventSlate=listedEvents.filter(e=>{
+        const start=Date.parse(e.commence_time??e.start_time??e.date);
+        const status=scoreMap.get(String(e.id))?.status??e.status;
+        return e.id&&Number.isFinite(start)&&start>Date.now()-4*60*60*1000&&start<=Date.now()+48*60*60*1000&&(start>Date.now()||isLiveStatus(status)||e.live===true);
+      }).sort((a,b)=>Date.parse(a.commence_time??a.start_time??a.date)-Date.parse(b.commence_time??b.start_time??b.date)).slice(0,8);
+      let headers=eventResult.headers;
+      const events=[];
+      for(let i=0;i<eventSlate.length;i+=4){
+        const batch=await Promise.allSettled(eventSlate.slice(i,i+4).map(async event=>{
+          const result=await api("/sports/"+sportKey+"/events/"+encodeURIComponent(String(event.id))+"/odds?markets="+encodeURIComponent(cfg.markets.join(","))+"&max_age=900",key);
+          headers=result.headers??headers;
+          const rows=normalizeOddsRows(result.data);
+          const odds=rows.find(row=>String(row.id??event.id)===String(event.id))??rows[0]??{};
+          return {...event,...odds,id:String(event.id),commence_time:odds.commence_time??event.commence_time??event.start_time??event.date};
+        }));
+        for(const result of batch){
+          if(result.status==="fulfilled")events.push(result.value);
+          else runRecord.errors.push(cfg.label+" event props: "+String(result.reason?.message??result.reason).slice(0,180));
+        }
+      }
       const current=events.filter(e=>e.id&&e.commence_time&&Date.parse(e.commence_time)>Date.now()&&!e.live&&!isLiveStatus(scoreMap.get(String(e.id))?.status));
       let created=0,skipped=0,liveCreated=0,liveNoBet=0,liveStatsRequests=0;
       for(const event of current){
@@ -533,7 +554,7 @@ async function run(){
         if(existingLiveIndex>=0)ledger.liveBets[existingLiveIndex]=newLiveBet;else ledger.liveBets.push(newLiveBet);
         liveCreated++;
       }
-      runRecord.sports[cfg.label]={events:current.length,newBets:created,noBet:skipped,liveEvents:liveEvents.length,liveBets:liveCreated,liveNoBet,liveCandidates:liveEvents.map(x=>({id:x.id,team:x.away_team+" @ "+x.home_team,status:scoreMap.get(String(x.id))?.status??(x.live?"live_flag":"unknown"),liveMarkets:buildCandidates(x,sportKey,ledger.model.adjustments,"live").length})),quotaRemaining:headers.get("x-daily-remaining")??null};
+      runRecord.sports[cfg.label]={listedEvents:listedEvents.length,eventsFetched:events.length,playerPropEndpoint:"event-specific",newBets:created,noBet:skipped,liveEvents:liveEvents.length,liveBets:liveCreated,liveNoBet,liveCandidates:liveEvents.map(x=>({id:x.id,team:x.away_team+" @ "+x.home_team,status:scoreMap.get(String(x.id))?.status??(x.live?"live_flag":"unknown"),liveMarkets:buildCandidates(x,sportKey,ledger.model.adjustments,"live").length})),quotaRemaining:headers.get("x-daily-remaining")??null};
     }catch(e){runRecord.errors.push(cfg.label+": "+e.message);runRecord.sports[cfg.label]={error:e.message};}
   }
   if(providerBudget.blocked||providerBudget.exhausted){
@@ -635,6 +656,6 @@ async function run(){
     }
   }
   await fs.writeFile("public/data/dfs-projections.json",JSON.stringify(buildDfsProjectionSnapshot(ledger.playerGameCache,dfsResearch,previousDfs),null,2)+"\n");
-  console.log(JSON.stringify({model:ledger.model.version,playerGameLogRequestsThisRun,playerGameLogRequestLimit:MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN,providerUsage:ledger.providerUsage,sports:runRecord.sports,errors:runRecord.errors,bets:ledger.bets.length,cachedPlayers:Object.keys(ledger.playerGameCache).length},null,2));
+  console.log(JSON.stringify({model:ledger.model.version,playerGameLogRequestsThisRun,playerGameLogRequestLimit:MAX_PLAYER_GAME_LOG_REQUESTS_PER_RUN,playerPropEndpoint:"event-specific /events/{id}/odds",providerUsage:ledger.providerUsage,sports:runRecord.sports,errors:runRecord.errors,bets:ledger.bets.length,cachedPlayers:Object.keys(ledger.playerGameCache).length},null,2));
 }
 run().catch(e=>{console.error(e);process.exit(1);});
