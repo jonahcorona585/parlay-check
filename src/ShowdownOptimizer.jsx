@@ -36,7 +36,7 @@ function estimateDraftKingsSalary(projection,sport,position="",history={}){
  const pos=String(position??"").toUpperCase();
  // Blend the projection with recent DraftKings fantasy-point history to reduce one-week noise.
  const l5=Number(history.last5),l10=Number(history.last10),l20=Number(history.last20);
- const blended=[l5,l10,l20].every(Number.isFinite) ? 0.60*points+0.20*l5+0.12*l10+0.08*l20 : points;
+ const blended=[l5,l10,l20].every(Number.isFinite) ? 0.65*points+0.25*l10+0.10*l20 : points;
  let base,rate;
  if(sport==="NBA"){base=2500;rate=pos==="C"?172:pos==="G"?166:164;}
  else if(pos==="QB"){base=4000;rate=142;}
