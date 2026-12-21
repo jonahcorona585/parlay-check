@@ -51,6 +51,14 @@ jobs:
         run: mkdir -p public/data && test -f public/data/ledger.json || echo '{"version":1,"bankrollStart":100,"bets":[],"runs":[]}' > public/data/ledger.json
       - name: Refresh New York Quick Draw frequency data hourly
         run: node scripts/quickdraw.mjs
+        continue-on-error: true
+      - name: Keep dashboard deployable if lottery source is temporarily unavailable
+        if: always()
+        run: |
+          mkdir -p public/data
+          if [ ! -f public/data/quickdraw.json ]; then
+            echo '{"windowDays":365,"totalDraws":0,"leaders":[],"note":"Waiting for the first successful New York Open Data refresh."}' > public/data/quickdraw.json
+          fi
       - name: Persist immutable ledger and Quick Draw snapshots
         run: |
           git config user.name "github-actions[bot]"
