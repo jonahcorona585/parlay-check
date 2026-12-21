@@ -16,7 +16,7 @@ try {
       readFile(join("dist/assets", js), "utf8"),
       readFile(join("dist/assets", css), "utf8")
     ]);
-    for (const label of ["DraftKings Showdown", "NEW YORK QUICK DRAW", "Automatic player-cost estimates", "Using automatic estimates; no official slate CSV imported.", "Every upcoming game", "Compared ", "bookCount", "Moneyline consensus", "L5", "FRESH SPORTSBOOK MARKET CONSENSUS", "ESPN RECENT-GAME MODEL", "Average no-vig market probability"]) {
+    for (const label of ["DraftKings Showdown", "NEW YORK QUICK DRAW", "Automatic player-cost estimates", "Using automatic estimates; no official slate CSV imported.", "Every upcoming game", "Compared ", "bookCount", "Moneyline consensus", "L5", "estimated prop lines", "ESPN RECENT-GAME MODEL", "Model fair odds"]) {
       if (!bundle.includes(label)) fail("Built app is missing expected interface section: " + label);
     }
     if (/Choose a service|Select a provider|Upload a DraftKings CSV/i.test(bundle)) {
