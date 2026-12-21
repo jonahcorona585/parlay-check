@@ -32,7 +32,7 @@ jobs:
     env:
       PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
       SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
-      PARLAY_API_KEY: ${{ secrets.PARLAY_API_KEY }}
+      PARLAY_API_KEY: ${{ secrets.apiwin }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
