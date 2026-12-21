@@ -118,44 +118,62 @@ async function fetchDfsResearch(key,cache){
  try{
   const previous=JSON.parse(await fs.readFile(path,"utf8"));
   const age=Date.now()-Date.parse(previous?.research?.fetchedAt??"");
-  if(Number.isFinite(age)&&age>=0&&age<18*60*1000&&["basketball_nba","football_nfl"].every(k=>Array.isArray(previous.research?.sports?.[k]?.events)&&Array.isArray(previous.research?.sports?.[k]?.lineups)&&Array.isArray(previous.research?.sports?.[k]?.marketEvents)))return previous.research;
+  if(Number.isFinite(age)&&age>=0&&age<18*60*1000&&["basketball_nba","football_nfl"].every(k=>Array.isArray(previous.research?.sports?.[k]?.events)&&Array.isArray(previous.research?.sports?.[k]?.lineups)&&Array.isArray(previous.research?.sports?.[k]?.marketEvents)&&Array.isArray(previous.research?.sports?.[k]?.rosters)))return previous.research;
  }catch{}
  const sports={};
  for(const sportKey of Object.keys(SPORT_CONFIG)){
-  const [injuryResult,lineupResult,eventResult,marketResult]=await Promise.allSettled([
+  const [injuryResult,lineupResult,eventResult,marketResult,rosterResult]=await Promise.allSettled([
    api("/sports/"+sportKey+"/injuries",key),
    api("/sports/"+sportKey+"/lineups",key),
    api("/sports/"+sportKey+"/events",key),
-   api("/sports/"+sportKey+"/odds?markets=h2h,spreads,totals&bookmakers=draftkings,fanduel,betmgm,betrivers,bovada,pinnacle",key)
+   api("/sports/"+sportKey+"/odds?markets=h2h,spreads,totals&bookmakers=draftkings,fanduel,betmgm,betrivers,bovada,pinnacle",key),
+   api("/sports/"+sportKey+"/players/ids",key)
   ]);
   const injuries=injuryResult.status==="fulfilled"?(injuryResult.value.data.players??[]):[];
   const games=lineupResult.status==="fulfilled"?(lineupResult.value.data.games??[]):[];
   const events=eventResult.status==="fulfilled"?safeArray(eventResult.value.data):[];
   const marketEvents=marketResult.status==="fulfilled"?normalizeOddsRows(marketResult.value.data):[];
+  const rosterPayload=rosterResult.status==="fulfilled"?rosterResult.value.data:[];
+  const rosters=Array.isArray(rosterPayload)?rosterPayload:(Array.isArray(rosterPayload?.players)?rosterPayload.players:[]);
   const seen=new Set(),eligible=[];
+  const addPlayer=name=>{const playerName=String(name??"").trim(),keyName=normalize(playerName);if(playerName&&keyName&&!seen.has(keyName)){seen.add(keyName);eligible.push(playerName);}};
   for(const game of games)for(const team of game.teams??[])for(const player of team.players??[]){
    const role=String(player.role??"").toLowerCase(),position=String(player.position??"").toUpperCase();
-   const relevant=sportKey==="basketball_nba"?role==="starter":["QB","RB","WR","TE","K"].includes(position);
-   const playerName=String(player.player_name??"").trim(),keyName=normalize(playerName);
-   if(relevant&&playerName&&keyName&&!seen.has(keyName)){seen.add(keyName);eligible.push(playerName);}
+   const relevant=sportKey==="basketball_nba"?role==="starter":["QB","RB","WR","TE","K"].includes(position)&&role!=="inactive";
+   if(relevant)addPlayer(player.player_name);
   }
-  const requestLimit=sportKey==="basketball_nba"?100:120;
+  const upcoming=events.filter(e=>Date.parse(e.commence_time)>Date.now()&&Date.parse(e.commence_time)<=Date.now()+48*60*60*1000);
+  const perPosition=sportKey==="football_nfl"?{QB:1,RB:2,WR:3,TE:2,K:1}:{};
+  for(const event of upcoming)for(const teamName of [event.home_team,event.away_team]){
+   let teamPlayers=rosters.filter(p=>normalize(p.team)===normalize(teamName));
+   teamPlayers.sort((a,b)=>Number(Boolean(cache[sportKey+":"+normalize(b.name)]))-Number(Boolean(cache[sportKey+":"+normalize(a.name)])));
+   if(sportKey==="basketball_nba"){
+    for(const player of teamPlayers.slice(0,5))addPlayer(player.name);
+   }else{
+    for(const [position,limit] of Object.entries(perPosition)){
+     for(const player of teamPlayers.filter(p=>String(p.position??"").toUpperCase()===position).slice(0,limit))addPlayer(player.name);
+    }
+   }
+  }
+  const requestLimit=sportKey==="basketball_nba"?160:120;
   for(let i=0;i<Math.min(eligible.length,requestLimit);i+=5){
    await Promise.all(eligible.slice(i,i+5).map(name=>playerGames(sportKey,name,cache,key)));
   }
   sports[sportKey]={
    injurySource:"ESPN injury feed; NBA rows also include official NBA designations",
-   injuries,lineups:games,events,marketEvents,
+   injuries,lineups:games,events,marketEvents,rosters,
    injuryFetchedAt:injuryResult.status==="fulfilled"?now():null,
    lineupFetchedAt:lineupResult.status==="fulfilled"?now():null,
    eventsFetchedAt:eventResult.status==="fulfilled"?now():null,
    marketContextFetchedAt:marketResult.status==="fulfilled"?now():null,
+   rosterFetchedAt:rosterResult.status==="fulfilled"?now():null,
    playerLogsWarmed:Math.min(eligible.length,requestLimit),
    errors:[
     ...(injuryResult.status==="rejected"?["Injury feed: "+injuryResult.reason.message]:[]),
     ...(lineupResult.status==="rejected"?["Lineup feed: "+lineupResult.reason.message]:[]),
     ...(eventResult.status==="rejected"?["Schedule feed: "+eventResult.reason.message]:[]),
-    ...(marketResult.status==="rejected"?["Game market context: "+marketResult.reason.message]:[])
+    ...(marketResult.status==="rejected"?["Game market context: "+marketResult.reason.message]:[]),
+    ...(rosterResult.status==="rejected"?["Active roster feed: "+rosterResult.reason.message]:[])
    ]
   };
  }
