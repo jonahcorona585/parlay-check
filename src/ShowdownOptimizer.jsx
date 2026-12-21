@@ -4,7 +4,7 @@ const norm=s=>String(s??"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g
 const TEAM_ALIASES={
  "laclippers":"losangelesclippers","lakers":"losangeleslakers","lalakers":"losangeleslakers",
  "nyknicks":"newyorkknicks","gswarriors":"goldenstatewarriors","okcthunder":"oklahomacitythunder",
- "phx":"phoenixsuns","phxsuns":"phoenixsuns","sas":"sanantoniospurs","saspurs":"sanantoniospurs",
+ "phxsuns":"phoenixsuns","saspurs":"sanantoniospurs",
  "nopelicans":"neworleanspelicans","bknets":"brooklynnets","portrailblazers":"portlandtrailblazers",
  "atl":"atlantahawks","bos":"bostonceltics","bkn":"brooklynnets","cha":"charlottehornets",
  "chi":"chicagobulls","cle":"clevelandcavaliers","dal":"dallasmavericks","den":"denvernuggets",
