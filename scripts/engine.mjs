@@ -221,7 +221,10 @@ function buildDfsProjectionSnapshot(cache,research=null,previous=null){
 async function api(path,key){
   if(providerBudget){
     if(providerBudget.blocked)throw new Error("PropLine requests paused after provider quota response; retry after UTC reset.");
-    if(providerBudget.used>=providerBudget.dailyLimit||providerBudget.runUsed>=providerBudget.runLimit||providerBudget.used>=providerBudget.allowedTotal)throw new Error("PropLine local request budget exhausted; cached data retained until the next research window or UTC reset.");
+    if(providerBudget.used>=providerBudget.dailyLimit||providerBudget.runUsed>=providerBudget.runLimit||providerBudget.used>=providerBudget.allowedTotal){
+      providerBudget.exhausted=true;
+      throw new Error("PropLine local request budget exhausted; cached data retained until the next research window or UTC reset.");
+    }
     providerBudget.used++;providerBudget.runUsed++;
   }
   const r=await fetch(API+path,{headers:{"X-API-Key":key,"Accept":"application/json","Accept-Encoding":"gzip"},signal:AbortSignal.timeout(12000)});
@@ -396,6 +399,7 @@ async function run(){
     runLimit:MAX_PROPLINE_REQUESTS_PER_RUN,
     allowedTotal:MAX_PROPLINE_REQUESTS_PER_DAY,
     blocked:false,
+    exhausted:false,
     remainingReported:null
   };
   const previousRun=(ledger.runs??[]).at(-1);
@@ -516,7 +520,7 @@ async function run(){
       runRecord.sports[cfg.label]={events:current.length,newBets:created,noBet:skipped,liveEvents:liveEvents.length,liveBets:liveCreated,liveNoBet,liveCandidates:liveEvents.map(x=>({id:x.id,team:x.away_team+" @ "+x.home_team,status:scoreMap.get(String(x.id))?.status??(x.live?"live_flag":"unknown"),liveMarkets:buildCandidates(x,sportKey,ledger.model.adjustments,"live").length})),quotaRemaining:headers.get("x-daily-remaining")??null};
     }catch(e){runRecord.errors.push(cfg.label+": "+e.message);runRecord.sports[cfg.label]={error:e.message};}
   }
-  if(providerBudget.blocked){
+  if(providerBudget.blocked||providerBudget.exhausted){
     ledger.staleBets??=[];
     for(const collection of [ledger.bets,ledger.liveBets])for(const bet of collection.filter(b=>b.status==="open")){
       bet.status="stale";bet.staleAt=now();bet.stake=0;
@@ -567,6 +571,7 @@ async function run(){
     perRunLimit:providerBudget.runLimit,
     remainingReported:providerBudget.remainingReported,
     quotaBlocked:providerBudget.blocked,
+    localBudgetExhausted:providerBudget.exhausted,
     updatedAt:now()
   };
   runRecord.providerUsage={
@@ -575,7 +580,8 @@ async function run(){
     requestsThisRun:providerBudget.runUsed,
     perRunLimit:providerBudget.runLimit,
     remainingReported:providerBudget.remainingReported,
-    quotaBlocked:providerBudget.blocked
+    quotaBlocked:providerBudget.blocked,
+    localBudgetExhausted:providerBudget.exhausted
   };
   ledger.runs.push(runRecord);ledger.runs=ledger.runs.slice(-180);
   ledger.updatedAt=now();
