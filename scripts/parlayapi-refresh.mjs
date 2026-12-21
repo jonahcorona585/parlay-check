@@ -42,13 +42,13 @@ for(const sport of sports){
  }
  const grouped=new Map();
  for(const row of rows){
-  const book=String(row.bookmaker??"").toLowerCase(),age=Number(row.age_seconds);
+  const book=String(row.bookmaker??"").toLowerCase(),age=Number(row.age_seconds),period=String(row.period??"").toUpperCase();
   const line=Number(row.line),over=Number(row.over_price),under=Number(row.under_price);
-  if(!books.has(book)||!row.player||!row.market_key||!Number.isFinite(line)||!Number.isFinite(age)||age<0||age>900||!Number.isFinite(over)||!Number.isFinite(under)||over===0||under===0||Math.abs(over)>500||Math.abs(under)>500)continue;
+  if(!books.has(book)||!row.player||!row.market_key||period!=="FULL"||!Number.isFinite(line)||!Number.isFinite(age)||age<0||age>900||!Number.isFinite(over)||!Number.isFinite(under)||over===0||under===0||Math.abs(over)>500||Math.abs(under)>500)continue;
   const event=String(row.canonical_event_id??"");
   if(!event)continue;
-  const k=[event,String(row.player).toLowerCase(),row.market_key,line].join("|");
-  if(!grouped.has(k))grouped.set(k,{eventId:event,player:String(row.player),market:String(row.market_key),line,commenceTime:row.commence_time??null,homeTeam:row.home_team??null,awayTeam:row.away_team??null,quotes:[],lastUpdate:row.last_update??null});
+  const k=[event,String(row.player).toLowerCase(),row.market_key,period,line].join("|");
+  if(!grouped.has(k))grouped.set(k,{eventId:event,player:String(row.player),market:String(row.market_key),period,line,commenceTime:row.commence_time??null,homeTeam:row.home_team??null,awayTeam:row.away_team??null,quotes:[],lastUpdate:row.last_update??null});
   const g=grouped.get(k);
   const op=over>0?100/(over+100):Math.abs(over)/(Math.abs(over)+100);
   const up=under>0?100/(under+100):Math.abs(under)/(Math.abs(under)+100);
@@ -67,7 +67,7 @@ for(const sport of sports){
   const bestOver=[...g.quotes].sort((a,b)=>decimal(b.overPrice)-decimal(a.overPrice))[0];
   const bestUnder=[...g.quotes].sort((a,b)=>decimal(b.underPrice)-decimal(a.underPrice))[0];
   const best=side==="Over"?bestOver:bestUnder;
-  props.push({id:[g.eventId,g.player,g.market,g.line].join(":"),sportKey:sport.key,sportLabel:sport.label,eventId:g.eventId,player:g.player,market:g.market,point:g.line,side,price:best[side==="Over"?"overPrice":"underPrice"],bookmaker:best.book,probability:Number(probability.toFixed(4)),bestOverPrice:bestOver.overPrice,bestOverBook:bestOver.book,bestUnderPrice:bestUnder.underPrice,bestUnderBook:bestUnder.book,bookCount:g.quotes.length,books:g.quotes.map(q=>q.book),maxAgeSeconds:Math.max(...g.quotes.map(q=>q.ageSeconds)),commenceTime:g.commenceTime,homeTeam:g.homeTeam,awayTeam:g.awayTeam,lastUpdate:g.lastUpdate,probabilitySource:"average no-vig sportsbook consensus; not an independent player projection"});
+  props.push({id:[g.eventId,g.player,g.market,g.line].join(":"),sportKey:sport.key,sportLabel:sport.label,eventId:g.eventId,player:g.player,market:g.market,period:g.period,point:g.line,side,price:best[side==="Over"?"overPrice":"underPrice"],bookmaker:best.book,probability:Number(probability.toFixed(4)),bestOverPrice:bestOver.overPrice,bestOverBook:bestOver.book,bestUnderPrice:bestUnder.underPrice,bestUnderBook:bestUnder.book,bookCount:g.quotes.length,books:g.quotes.map(q=>q.book),maxAgeSeconds:Math.max(...g.quotes.map(q=>q.ageSeconds)),commenceTime:g.commenceTime,homeTeam:g.homeTeam,awayTeam:g.awayTeam,lastUpdate:g.lastUpdate,probabilitySource:"average no-vig sportsbook consensus; not an independent player projection"});
  }
  sportsOut[sport.key]={status:truncated?"incomplete":"fresh",rowsReceived:rows.length,qualifiedProps:props.length,truncated,hasMore,queryDiagnostics:diagnostics,rawMarketCounts,props:props.sort((a,b)=>b.probability-a.probability)};
 }
