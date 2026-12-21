@@ -28,7 +28,7 @@ async function run(){
       const rows=await response.json();
       if(!Array.isArray(rows))throw new Error("Unexpected Quick Draw dataset response");
       for(const row of rows){
-        if(latestDraws.length<8&&row.draw_number&&row.winning_numbers){
+        if(latestDraws.length<10&&row.draw_number&&row.winning_numbers){
           latestDraws.push({drawNumber:String(row.draw_number),drawDate:row.draw_date??null,drawTime:row.draw_time??null,winningNumbers:String(row.winning_numbers).match(/\d{1,2}/g)?.map(Number).filter(n=>n>=1&&n<=80)??[],extraMultiplier:row.extra_multiplier??null,moneyDotsNumber:row.money_dots_winning_number??null,moneyDotsPrize:row.money_dots_prize_amount??null});
         }
         const drawTime=Date.parse(row.draw_date??"");
