@@ -438,17 +438,17 @@ async function run(){
         const marketCandidates=buildCandidates(event,sportKey,ledger.model.adjustments);
         const candidates=await applyPlayerModel(marketCandidates,sportKey,event.home_team,event.away_team,ledger.playerGameCache,key);
         const availableLegs=chooseLegs(candidates,20);
-        if(!availableLegs){
+        if(!availableLegs||availableLegs.length<10){
           skipped++;
-          const noBet={id:sportKey+":"+eventId,status:"no_bet",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"Fewer than five players had enough recent official box-score history to produce a numeric forecast and a usable current price.",createdAt:existing?.createdAt??now(),lastCheckedAt:now()};
+          const noBet={id:sportKey+":"+eventId,status:"no_bet",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"Fewer than ten unique players had enough recent official box-score history and a usable current sportsbook price. The default 10-leg format is never padded with duplicates or stale lines.",createdAt:existing?.createdAt??now(),lastCheckedAt:now()};
           if(existingIndex>=0)ledger.bets[existingIndex]=noBet;else ledger.bets.push(noBet);
           continue;
         }
-        const legs=availableLegs.slice(0,5);
+        const legs=availableLegs.slice(0,10);
         const odds=calcParlay(legs);
         const newBet={
           id:sportKey+":"+eventId,status:"open",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,
-          commenceTime:event.commence_time,stake:STAKE,legs,availableLegs,defaultLegCount:5,odds,createdAt:now(),
+          commenceTime:event.commence_time,stake:STAKE,legs,availableLegs,defaultLegCount:10,odds,createdAt:now(),
           modelVersion:ledger.model.version,probabilityMethod:"Historical player box-score model blended from recency-weighted last-5/10/20 game stats and empirical distribution versus current price; combined probability is an independence approximation, not a calibrated SGP probability.",
           priceMethod:"Best individual price among DraftKings, FanDuel, BetMGM, BetRivers, Bovada and Pinnacle; combined price is theoretical and is not a guaranteed same-book SGP quote."
         };
