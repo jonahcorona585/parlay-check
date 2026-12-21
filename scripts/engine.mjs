@@ -1,0 +1,187 @@
+import fs from "node:fs/promises";
+
+const API="https://api.prop-line.com/v1";
+const STAKE=5;
+const MAX_AGE_SECONDS=15*60;
+const SPORT_CONFIG={
+  basketball_nba:{label:"NBA",markets:["player_points","player_rebounds","player_assists","player_threes","player_steals","player_blocks","player_turnovers","player_points_rebounds_assists"]},
+  football_nfl:{label:"NFL",markets:["player_pass_yds","player_pass_tds","player_pass_completions","player_rush_yds","player_rush_tds","player_reception_yds","player_receptions","player_reception_tds","player_pass_interceptions","player_sacks","player_kicking_points"]}
+};
+const STAT_ALIASES={
+  player_points:["points"], player_rebounds:["rebounds"], player_assists:["assists"],
+  player_threes:["three_pointers_made","three_pointers","threes"], player_steals:["steals"],
+  player_blocks:["blocks"], player_turnovers:["turnovers"],
+  player_points_rebounds_assists:["points_rebounds_assists","pra"],
+  player_pass_yds:["passing_yards","pass_yds"], player_pass_tds:["passing_touchdowns","pass_tds"],
+  player_pass_completions:["completions","pass_completions"], player_rush_yds:["rushing_yards","rush_yds"],
+  player_rush_tds:["rushing_touchdowns","rush_tds"], player_reception_yds:["receiving_yards","reception_yds"],
+  player_receptions:["receptions"], player_reception_tds:["receiving_touchdowns","reception_tds"],
+  player_pass_interceptions:["interceptions","interceptions_thrown"], player_sacks:["sacks"],
+  player_kicking_points:["kicking_points"]
+};
+const now=()=>new Date().toISOString();
+const normalize=s=>String(s??"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const americanToDecimal=p=>p>0?1+p/100:1+100/Math.abs(p);
+const implied=p=>p>0?100/(p+100):Math.abs(p)/(Math.abs(p)+100);
+const median=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.floor((s.length-1)/2)]:null;};
+const safeArray=x=>Array.isArray(x)?x:Array.isArray(x?.events)?x.events:Array.isArray(x?.data)?x.data:[];
+async function api(path,key){
+  const r=await fetch(API+path,{headers:{"X-API-Key":key,"Accept":"application/json","Accept-Encoding":"gzip"}});
+  if(!r.ok){const body=await r.text();throw new Error("PropLine "+r.status+": "+body.slice(0,300));}
+  return {data:await r.json(),headers:r.headers};
+}
+function normalizeOddsRows(payload){
+  const rows=safeArray(payload);
+  if(rows.length)return rows;
+  return payload&&typeof payload==="object"&&payload.id?[payload]:[];
+}
+function buildCandidates(event,sportKey){
+  const cfg=SPORT_CONFIG[sportKey], groups=new Map();
+  for(const book of event.bookmakers??[]){
+    for(const market of book.markets??[]){
+      if(!cfg.markets.includes(market.key))continue;
+      if(market.period!=null)continue;
+      const outcomes=market.outcomes??[];
+      const pairs=new Map();
+      for(const o of outcomes){
+        if(!["Over","Under"].includes(o.name)||!Number.isFinite(Number(o.point))||!Number.isFinite(Number(o.price)))continue;
+        const player=String(o.description??"").replace(/\s*\([^)]*\)\s*$/,"").trim();
+        if(!player)continue;
+        const k=[market.key,normalize(player),Number(o.point)].join("|");
+        if(!pairs.has(k))pairs.set(k,{market:market.key,player,point:Number(o.point),outcomes:{}});
+        pairs.get(k).outcomes[o.name]={price:Number(o.price),last_update:market.last_update??o.last_update??null,book:book.key,bookTitle:book.title??book.key};
+      }
+      for(const [k,pair] of pairs){
+        if(!pair.outcomes.Over||!pair.outcomes.Under)continue;
+        const t=Date.parse(pair.outcomes.Over.last_update??market.last_update??"");
+        const age=t?((Date.now()-t)/1000):Infinity;
+        if(age<0||age>MAX_AGE_SECONDS)continue;
+        if(market.line_type&&market.line_type!=="main")continue;
+        const over=implied(pair.outcomes.Over.price),under=implied(pair.outcomes.Under.price),sum=over+under;
+        if(!sum)continue;
+        const key=[pair.market,normalize(pair.player),pair.point].join("|");
+        if(!groups.has(key))groups.set(key,{...pair,quotes:[]});
+        groups.get(key).quotes.push({book:book.key,bookTitle:book.title??book.key,overPrice:pair.outcomes.Over.price,underPrice:pair.outcomes.Under.price,overFair:over/sum,underFair:under/sum,age});
+      }
+    }
+  }
+  const out=[];
+  for(const g of groups.values()){
+    const books=new Set(g.quotes.map(q=>q.book));
+    if(books.size<2)continue;
+    const pOver=median(g.quotes.map(q=>q.overFair)),pUnder=1-pOver;
+    const side=pOver>=pUnder?"Over":"Under",prob=Math.max(pOver,pUnder);
+    if(prob<0.515)continue;
+    const priceKey=side==="Over"?"overPrice":"underPrice";
+    const best=[...g.quotes].sort((a,b)=>americanToDecimal(b[priceKey])-americanToDecimal(a[priceKey]))[0];
+    out.push({
+      id:[g.market,normalize(g.player),g.point,side].join(":"),
+      market:g.market,player:g.player,side,point:g.point,price:best[priceKey],
+      bookmaker:best.book,bookTitle:best.bookTitle,probability:prob,
+      books:books.size,marketAgeSeconds:Math.round(Math.min(...g.quotes.map(q=>q.age))),
+      consensus:"Median no-vig probability from two or more books"
+    });
+  }
+  return out.sort((a,b)=>b.probability-a.probability);
+}
+function chooseFive(candidates){
+  const chosen=[],players=new Set(),markets=new Set();
+  for(const c of candidates){
+    const p=normalize(c.player);
+    if(players.has(p))continue;
+    // Prefer diversity across market types, but permit a repeat only after exhausting unique types.
+    if(markets.has(c.market)&&chosen.length<4)continue;
+    chosen.push(c);players.add(p);markets.add(c.market);
+    if(chosen.length===5)break;
+  }
+  if(chosen.length<5){
+    for(const c of candidates){
+      const p=normalize(c.player);
+      if(players.has(p))continue;
+      chosen.push(c);players.add(p);
+      if(chosen.length===5)break;
+    }
+  }
+  return chosen.length===5?chosen:null;
+}
+function calcParlay(legs){
+  const dec=legs.reduce((v,l)=>v*americanToDecimal(l.price),1);
+  const prob=legs.reduce((v,l)=>v*l.probability,1);
+  return {decimalOdds:dec,americanOdds:dec>=2?Math.round((dec-1)*100):-Math.round(100/(dec-1)),estimatedHitProbability:prob,potentialPayout:Number((STAKE*dec).toFixed(2)),potentialProfit:Number((STAKE*(dec-1)).toFixed(2))};
+}
+function settleLeg(leg,stats){
+  const aliases=STAT_ALIASES[leg.market]??[];
+  const row=stats.find(s=>normalize(s.player_name)===normalize(leg.player)&&aliases.includes(normalize(s.stat_type)));
+  if(!row||!Number.isFinite(Number(row.stat_value)))return null;
+  const value=Number(row.stat_value),line=Number(leg.point);
+  return {actual:value,result:value===line?"push":(leg.side==="Over"?value>line:value<line)?"won":"lost"};
+}
+async function run(){
+  const key=process.env.PROPLINE_API_KEY;
+  if(!key)throw new Error("Missing PROPLINE_API_KEY");
+  await fs.mkdir("public/data",{recursive:true});
+  let ledger;
+  try{ledger=JSON.parse(await fs.readFile("public/data/ledger.json","utf8"));}catch{ledger={version:1,createdAt:now(),bankrollStart:100,bets:[],model:{version:"market-consensus-v1",adjustments:{},notes:[]},runs:[]};}
+  const runRecord={at:now(),sports:{},errors:[]};
+  for(const [sportKey,cfg] of Object.entries(SPORT_CONFIG)){
+    try{
+      const path="/sports/"+sportKey+"/odds?markets="+encodeURIComponent(cfg.markets.join(","));
+      const {data,headers}=await api(path,key);
+      const events=normalizeOddsRows(data);
+      const current=events.filter(e=>e.id&&e.commence_time&&Date.parse(e.commence_time)>Date.now()&&!e.live);
+      let created=0,skipped=0;
+      for(const event of current){
+        const eventId=String(event.id);
+        if(ledger.bets.some(b=>b.eventId===eventId&&b.sportKey===sportKey))continue;
+        const candidates=buildCandidates(event,sportKey);
+        const legs=chooseFive(candidates);
+        if(!legs){skipped++;ledger.bets.push({id:sportKey+":"+eventId,status:"no_bet",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,reason:"Fewer than five verified, fresh two-way player props across at least two books.",createdAt:now()});continue;}
+        const odds=calcParlay(legs);
+        ledger.bets.push({
+          id:sportKey+":"+eventId,status:"open",sportKey,eventId,homeTeam:event.home_team,awayTeam:event.away_team,
+          commenceTime:event.commence_time,stake:STAKE,legs,odds,createdAt:now(),
+          modelVersion:ledger.model.version,probabilityMethod:"Product of median no-vig per-leg market probabilities; independence approximation, not a calibrated SGP probability.",
+          priceMethod:"Best available individual price across books; combined price is theoretical and not a guaranteed same-book SGP quote."
+        });
+        created++;
+      }
+      runRecord.sports[cfg.label]={events:current.length,newBets:created,noBet:skipped,quotaRemaining:headers.get("x-daily-remaining")??null};
+    }catch(e){runRecord.errors.push(cfg.label+": "+e.message);runRecord.sports[cfg.label]={error:e.message};}
+  }
+  // Grade open bets using free official box-score stats. Keep each prediction snapshot immutable.
+  for(const bet of ledger.bets.filter(b=>b.status==="open"&&Date.parse(b.commenceTime)<Date.now())){
+    try{
+      const {data}=await api("/sports/"+bet.sportKey+"/events/"+bet.eventId+"/stats",key);
+      if(data.status!=="final")continue;
+      const stats=Array.isArray(data.stats)?data.stats:[];
+      const graded=bet.legs.map(leg=>({legId:leg.id,...settleLeg(leg,stats)}));
+      if(graded.some(x=>!x.result))continue;
+      const lost=graded.some(x=>x.result==="lost");
+      const active=bet.legs.filter((_,i)=>graded[i].result==="won"||graded[i].result==="lost");
+      const pushOrVoid=graded.filter(x=>x.result==="push").length;
+      if(lost){bet.status="settled";bet.result="lost";bet.payout=0;}
+      else if(active.length===0){bet.status="settled";bet.result="push";bet.payout=STAKE;}
+      else{
+        const dec=bet.legs.filter((_,i)=>graded[i].result!=="push").reduce((v,l)=>v*americanToDecimal(l.price),1);
+        bet.status="settled";bet.result="won";bet.payout=Number((STAKE*dec).toFixed(2));
+      }
+      bet.gradedAt=now();bet.legResults=graded;bet.voidOrPushCount=pushOrVoid;
+      bet.net=Number((bet.payout-STAKE).toFixed(2));
+      // Learn a transparent probability calibration multiplier from completed individual legs.
+      for(const x of graded){
+        const leg=bet.legs.find(l=>l.id===x.legId);if(!leg)continue;
+        const bucket=Math.round(leg.probability*20)/20;
+        const k=String(bucket);
+        const a=ledger.model.adjustments[k]??{n:0,wins:0};
+        a.n++;if(x.result==="won")a.wins++;
+        ledger.model.adjustments[k]=a;
+      }
+    }catch(e){runRecord.errors.push("Grade "+bet.id+": "+e.message);}
+  }
+  ledger.model.updatedAt=now();
+  ledger.runs.push(runRecord);ledger.runs=ledger.runs.slice(-180);
+  ledger.updatedAt=now();
+  await fs.writeFile("public/data/ledger.json",JSON.stringify(ledger,null,2)+"\n");
+  console.log(JSON.stringify({sports:runRecord.sports,errors:runRecord.errors,bets:ledger.bets.length},null,2));
+}
+run().catch(e=>{console.error(e);process.exit(1);});
