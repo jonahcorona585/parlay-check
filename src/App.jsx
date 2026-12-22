@@ -66,7 +66,7 @@ function MarketConsensusParlay({propsData,sportKey,legCount,stakeAmount}){
  const source=propsData?.sports?.[sportKey];
  const currentTime=Date.now();
  
- const inWindow=p=>{const t=Date.parse(p.commenceTime??"");return t>currentTime&&t<=currentTime+72*60*60*1000;};
+ const inWindow=p=>{const t=Date.parse(p.commenceTime??"");return t>currentTime&&t<=currentTime+7*24*60*60*1000;};
  const allProps=(source?.props??[]).filter(inWindow);
  const modelPool=allProps.filter(p=>p.model&&Number(p.model.probability)>=.52&&Number.isFinite(Number(p.model.price))&&Math.abs(Number(p.model.price))<=1000&&p.model.bookmaker).map(p=>({...p,displaySide:p.model.side,displayProbability:Number(p.model.probability),displayPrice:Number(p.model.price),displayBookmaker:p.model.bookmaker,displayProjection:Number(p.model.projectedStat)}));
 
