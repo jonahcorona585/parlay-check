@@ -143,7 +143,7 @@ function QuickDrawPage({ data, active = false }) {
           <div className="quickdraw-board-footer"><span>Published result time</span><b>{dateTime(latestDraw.timestamp)}</b></div>
         </div>
       </> : <div className="empty compact">Waiting for the official results archive to publish a draw. Open the Lottery's official board for the provider's current display.</div>}
-      <p className="muted">The app checks the official NY Lottery live-results page during each background refresh and keeps the historical archive as a fallback. Selection order is preserved where the source provides it; this is a results monitor, not a live video stream.</p>
+      <p className="muted">The app imports results from an independent third-party page during each background refresh. The official NY Lottery live board remains linked above for direct viewing. The third-party list is sorted, not selection order, so it is never used to train selection-order learning.</p>
     </div>
     <div className="quickdraw-prediction-panel">
       <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers combine recent trends, same-time-of-day patterns, and each number’s historical position in the 20-number draw sequence. A newly detected draw or each four-minute timer rollover triggers a fresh forecast.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
