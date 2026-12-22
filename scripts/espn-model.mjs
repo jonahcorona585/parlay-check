@@ -240,7 +240,7 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
     const fairPrice=fairAmericanOdds(probability);
     const sideValues=values;
     candidates.push({
-     id:[sportKey,roster.espn_athlete_id,market,side,line].join(":"),
+     id:[sportKey,event.id??event.uid??"",roster.espn_athlete_id,market,side,line].join(":"),
      sportKey,sportLabel:sportKey==="football_nfl"?"NFL":"NBA",
      eventId:String(event.id??event.uid??""),player:roster.name,team:roster.team,
      market,period:"FULL",point:line,side,price:fairPrice,bookmaker:"Model fair odds",
