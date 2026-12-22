@@ -87,23 +87,24 @@ try {
     }
 
     const games = buildGameParlays({ events, props: rows, sportKey, now: Date.now() });
-    const gamesWithProps = games.filter(game => game.availableCount > 0);
-    const complete = gamesWithProps.filter(game => game.complete);
-    if (!complete.length) fail("No complete ten-leg game parlay generated for " + sportKey + ".");
-    for (const game of gamesWithProps) {
-      if (game.legs.length > 10 || new Set(game.legs.map(leg => leg.id)).size !== game.legs.length) {
-        fail("A " + sportKey + " game contains duplicate or excess prop IDs.");
-      }
-      if (game.complete && game.legs.length !== 10) {
-        fail("A complete " + sportKey + " parlay does not contain exactly ten legs.");
+    if (!games.length) fail("No upcoming " + sportKey + " games were found.");
+    const incomplete = games.filter(game => !game.complete);
+    if (incomplete.length) {
+      const detail = incomplete.map(game => game.awayTeam + " @ " + game.homeTeam +
+        " (" + game.legs.length + "/10 legs; " + game.availableCount + " candidates)").join("; ");
+      fail(sportKey + " does not have a complete ten-leg parlay for every upcoming game: " + detail);
+    }
+    for (const game of games) {
+      if (game.legs.length !== 10 || new Set(game.legs.map(leg => leg.id)).size !== 10) {
+        fail("A " + sportKey + " game does not contain exactly ten unique prop IDs.");
       }
     }
     summary[sportKey] = {
       candidateProps: rows.length,
       upcomingGames: games.length,
-      gamesWithCandidates: gamesWithProps.length,
-      completeTenLegParlays: complete.length,
-      incompleteGames: gamesWithProps.length - complete.length
+      gamesWithCandidates: games.filter(game => game.availableCount > 0).length,
+      completeTenLegParlays: games.filter(game => game.complete).length,
+      incompleteGames: incomplete.length
     };
   }
 
