@@ -13,7 +13,6 @@ async function run() {
     const windowStart = new Date(Date.now() - WINDOW_DAYS * 86400000);
     const params = new URLSearchParams({
       "$select": "draw_date,draw_number,winning_numbers",
-      "$where": "draw_date >= '" + windowStart.toISOString() + "'",
       "$order": "draw_date DESC,draw_number DESC",
       "$limit": "50000"
     });
@@ -21,7 +20,7 @@ async function run() {
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(45000)
     });
-    if (!response.ok) throw new Error("NY Open Data returned HTTP " + response.status);
+    if (!response.ok) throw new Error("NY Open Data returned HTTP " + response.status + ": " + (await response.text()).slice(0, 600));
     const rows = await response.json();
     if (!Array.isArray(rows)) throw new Error("Unexpected Quick Draw dataset response.");
     const counts = new Map(Array.from({ length: 80 }, (_, index) => [index + 1, 0]));
