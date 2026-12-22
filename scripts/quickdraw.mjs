@@ -61,7 +61,7 @@ async function run() {
     const params = new URLSearchParams({
       "$select": "draw_date,draw_number,draw_time,winning_numbers",
       "$order": "draw_date DESC,draw_number DESC",
-      "$limit": "500"
+      "$limit": "10000"
     });
     const response = await fetch(SOURCE + "?" + params.toString(), {
       headers: { Accept: "application/json" },
@@ -116,7 +116,7 @@ async function run() {
       leaders,
       modelDraws: allDraws
         .sort((a, b) => b.timestamp - a.timestamp)
-        .slice(0, 500)
+        .slice(0, 10000)
         .map(draw => ({
           id: new Date(draw.timestamp).toISOString() + "-" + String(draw.drawNumber ?? ""),
           drawNumber: draw.drawNumber ?? null,
