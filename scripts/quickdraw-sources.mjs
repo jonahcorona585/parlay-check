@@ -34,10 +34,10 @@ function parseStatnorth(html, observedAt) {
 }
 function parseOfficialGamePage(html, observedAt, sourceUrl) {
   const text = decode(html);
-  const drawMatch = text.match(/DRAW:\\s*(\\d{5,})/i);
+  const drawMatch = text.match(/DRAW:\s*(\d{5,})/i);
   if (!drawMatch) throw new Error("Official game page did not expose a draw number.");
   const afterDraw = text.slice(drawMatch.index + drawMatch[0].length);
-  const tokens = (afterDraw.match(/\\b\\d{1,2}\\b/g) ?? []).map(Number);
+  const tokens = (afterDraw.match(/\b\d{1,2}\b/g) ?? []).map(Number);
   const numbers = tokens.slice(0, 20);
   if (!validNumbers(numbers)) throw new Error("Official game page did not expose 20 valid winning numbers.");
   return { id: "official-game-" + drawMatch[1], drawNumber: drawMatch[1], timestamp: null, observedAt, numbers, sequenceVerified: false, source: sourceUrl };
