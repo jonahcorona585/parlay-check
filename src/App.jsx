@@ -147,11 +147,11 @@ function QuickDrawPage({ data, active = false }) {
       <div className="quickdraw-source-status">
         <div className="eyebrow">MULTI-SOURCE MONITOR · LAST CHECK {dateTime(data?.liveSourceCheckedAt ?? data?.checkedAt)}</div>
         {(data?.sourceChecks ?? []).map(source => <div className="quickdraw-source-row" key={source.id}>
-          <span className={source.status === "ok" ? "state settled" : source.status === "stale" ? "state pending" : "state unavailable"}>{source.status === "ok" ? "ONLINE" : source.status === "stale" ? "STALE" : "UNAVAILABLE"}</span>
+          <span className={source.status === "ok" ? "state settled" : source.status === "stale" ? "state pending" : "state unavailable"}>{source.status === "ok" ? "ONLINE" : source.status === "stale" ? "STALE" : source.status === "archive" ? "ARCHIVE" : "UNAVAILABLE"}</span>
           <span>{source.name}</span>
           <span>{source.drawNumber ? "#" + source.drawNumber : source.error ?? "Waiting for check"}</span>
         </div>)}
-        <p className="muted">{data?.successfulSourceCount ?? 0} of {(data?.sourceChecks ?? []).length} endpoints are current. {(data?.sourceChecks ?? []).filter(source => source.status === "stale").length} stale. {data?.latestAgreement?.sourceCount > 1 ? "Matching draw ID found across " + data.latestAgreement.sourceCount + " sources." : "No multi-source draw agreement yet."}</p>
+        <p className="muted">{data?.successfulSourceCount ?? 0} of {(data?.sourceChecks ?? []).length} endpoints are current. {(data?.sourceChecks ?? []).filter(source => source.status === "stale").length} stale; {(data?.sourceChecks ?? []).filter(source => source.status === "archive").length} archive-only. {data?.latestAgreement?.sourceCount > 1 ? "Matching draw ID found across " + data.latestAgreement.sourceCount + " sources." : "No multi-source draw agreement yet."}</p>
       </div>
     </div>
     <div className="quickdraw-prediction-panel">
