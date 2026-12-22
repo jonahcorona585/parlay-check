@@ -323,6 +323,79 @@ function PrizePicksPage({ propsData, events = {} }) {
   </section>;
 }
 
+
+function DailyProjectionsPage({ sportKey, propsData, events = [], loading, lastRefresh, onRefresh }) {
+  const sportLabel = sportKey === "basketball_nba" ? "NBA" : "NFL";
+  const rows = propsData?.sports?.[sportKey]?.props ?? [];
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(new Date());
+  const games = useMemo(() => (Array.isArray(events) ? events : [])
+    .filter(game => {
+      const start = Date.parse(game.commence_time ?? game.commenceTime ?? "");
+      return Number.isFinite(start) && new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date(start)) === today;
+    })
+    .sort((a, b) => Date.parse(a.commence_time ?? a.commenceTime) - Date.parse(b.commence_time ?? b.commenceTime))
+    .map(game => {
+      const eventId = String(game.id ?? game.espnId ?? "");
+      const start = game.commence_time ?? game.commenceTime;
+      const away = game.away_team ?? game.awayTeam ?? "Away";
+      const home = game.home_team ?? game.homeTeam ?? "Home";
+      const gameRows = rows.filter(row => {
+        if (row.eventId != null && eventId) return String(row.eventId) === eventId;
+        return String(row.awayTeam ?? "").toLowerCase() === away.toLowerCase() &&
+          String(row.homeTeam ?? "").toLowerCase() === home.toLowerCase();
+      });
+      const byPlayer = new Map();
+      for (const row of gameRows) {
+        const key = String(row.playerId ?? row.model?.playerId ?? row.player ?? row.id);
+        if (!byPlayer.has(key)) byPlayer.set(key, { id: key, name: row.player, team: row.team, props: [] });
+        byPlayer.get(key).props.push(row);
+      }
+      const players = [...byPlayer.values()].sort((a, b) => a.name.localeCompare(b.name));
+      for (const player of players) player.props.sort((a, b) => String(a.market).localeCompare(String(b.market)));
+      return { id: eventId || String(start), away, home, start, status: game.statusDetail ?? game.status, players, projectionCount: gameRows.length };
+    }), [events, rows, today]);
+  const playerCount = games.reduce((sum, game) => sum + game.players.length, 0);
+  const projectionCount = games.reduce((sum, game) => sum + game.projectionCount, 0);
+  return <section className="daily-projections-page">
+    <div className="projection-heading">
+      <div><div className="eyebrow">DAILY PLAYER PROJECTIONS · EASTERN TIME</div><h1>{sportLabel} <em>Projections</em></h1>
+        <p>Every scheduled game today and every player with available research projections. All supported player markets are shown.</p></div>
+      <button className="refresh" onClick={onRefresh} disabled={loading}>{loading ? "Refreshing…" : "Refresh"}</button>
+    </div>
+    <div className="projection-summary">
+      <div><span>GAMES TODAY</span><b>{games.length}</b></div>
+      <div><span>PLAYERS COVERED</span><b>{playerCount}</b></div>
+      <div><span>PLAYER PROJECTIONS</span><b>{projectionCount}</b></div>
+      <div><span>DATA UPDATED</span><b>{propsData?.generatedAt ? new Date(propsData.generatedAt).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}) : "—"}</b></div>
+    </div>
+    <p className="projection-refresh-note">Last checked {dateTime(lastRefresh)} · Schedules and projections refresh automatically every five minutes.</p>
+    {loading && !propsData ? <div className="empty">Loading today's {sportLabel} schedule and player projections…</div> :
+      games.length ? <div className="projection-games">{games.map(game => <article className="projection-game" key={game.id}>
+        <div className="projection-game-heading"><div><div className="kicker">GAME · {dateTime(game.start)}</div><h2>{game.away} <i>@</i> {game.home}</h2></div>
+          <span className="state settled">{game.players.length} PLAYERS</span></div>
+        {game.players.length ? <div className="projection-players">{game.players.map(player => <section className="projection-player" key={player.id}>
+          <div className="projection-player-heading"><b>{player.name}</b><span>{player.team}</span></div>
+          <div className="projection-markets">{player.props.map(row => {
+            const model = row.model ?? {};
+            const projection = Number(model.projectedStat);
+            return <div className="projection-market" key={row.id}>
+              <div><b>{marketName(row.market)}</b><small>{row.side} {row.point} · {model.sampleSize ?? "—"} historical games</small></div>
+              <div className="projection-value"><strong>{Number.isFinite(projection) ? projection.toFixed(1) : "—"}</strong><small>Projected</small></div>
+              <div className="projection-value"><strong>{percent(model.probability ?? row.probability)}</strong><small>Model estimate</small></div>
+              <div className="projection-trends"><span>L5 <b>{model.last5 ?? "—"}</b></span><span>L10 <b>{model.last10 ?? "—"}</b></span><span>L20 <b>{model.last20 ?? "—"}</b></span></div>
+            </div>;
+          })}</div>
+        </section>)}</div> : <div className="empty compact">The schedule is available, but player-history projections for this matchup have not arrived yet.</div>}
+        <p className="featured-disclaimer">Projections are model estimates built from historical player performance, not guaranteed outcomes or verified sportsbook/PrizePicks lines.</p>
+      </article>)}</div> : <div className="empty"><b>No {sportLabel} games scheduled for today.</b><p>This page follows the Eastern calendar date and will populate when today's schedule is available.</p></div>}
+    <footer>Research: ESPN public player game logs · Schedule: ESPN public scoreboard · Estimates update as new source data is published.</footer>
+  </section>;
+}
+
 function VirtualWalletPage({ wallet, onReset }) {
   const goalStart = new Date(wallet.goalStartedAt || new Date().toISOString());
   const goalDeadline = new Date(goalStart);
@@ -376,7 +449,7 @@ function VirtualWalletPage({ wallet, onReset }) {
 
 export default function App() {
   const [sport, setSport] = useState("NFL");
-  const [page, setPage] = useState("builder");
+  const [page, setPage] = useState("home");
   const [wallet, setWallet] = useState(readWallet);
   const [propsData, setPropsData] = useState(null);
   const [scheduleData, setScheduleData] = useState(null);
@@ -545,49 +618,29 @@ export default function App() {
   const walletLosses = walletSettled.filter(slip => slip.status === "lost").length;
   const walletAccuracy = walletSettled.length ? (walletWins / walletSettled.length) * 100 : 0;
 
+  const pageSportKey = page === "nba" ? "basketball_nba" : "football_nfl";
+  const pageEvents = scheduleData?.research?.sports?.[pageSportKey]?.events ?? [];
   return <main className="app-shell">
     <header className="header">
-      <a className="wordmark" href="./"><span className="logo-mark">P</span><span>PARLAY<span>IQ</span><small>PLAYER HISTORY RESEARCH</small></span></a>
-      <div className="header-right"><span className="live-indicator"></span><b>RESEARCH MODE</b><span className="header-divider">·</span><span>NO LIVE POLYMARKET QUOTES</span></div>
+      <a className="wordmark" href="./" onClick={event => { event.preventDefault(); setPage("home"); }}><span className="logo-mark">P</span><span>PARLAY<span>IQ</span><small>PLAYER HISTORY RESEARCH</small></span></a>
+      <div className="header-right"><span className="live-indicator"></span><b>RESEARCH MODE</b><span className="header-divider">·</span><span>DAILY PLAYER PROJECTIONS</span></div>
     </header>
-    <nav className="main-nav" aria-label="Main pages">
-      <button className={"wallet-nav-tab" + (page === "wallet" ? " active" : "")} onClick={() => setPage("wallet")}>Virtual Wallet <span className="wallet-nav-balance">{money(wallet.balance)} cr</span><span className="wallet-nav-record">{walletWins}-{walletLosses} W/L · {walletAccuracy.toFixed(0)}% hit rate</span></button>
-      <button className={page === "builder" ? "active" : ""} onClick={() => setPage("builder")}>Parlay Builder</button>
-      <button className={page === "prizepicks" ? "active" : ""} onClick={() => setPage("prizepicks")}>PrizePicks</button>
-      <button className={page === "quickdraw" ? "active" : ""} onClick={() => setPage("quickdraw")}>QuickDraw</button>
-      <button className={page === "showdown" ? "active" : ""} onClick={() => setPage("showdown")}>DraftKings Showdown</button>
-    </nav>
+
+    {page === "home" ? <section className="home-menu">
+      <div className="home-menu-intro"><div className="eyebrow">TODAY'S PLAYER RESEARCH</div><h1>PARLAY<em>IQ</em></h1><p>Choose a league to view every game and available player projection for today, or open Quick Draw.</p></div>
+      <div className="home-menu-buttons">
+        <button className="home-menu-button" onClick={() => setPage("nba")}><span className="home-menu-icon">NBA</span><span><b>NBA</b><small>Today's games · All available player projections</small></span><span className="home-menu-arrow">↗</span></button>
+        <button className="home-menu-button" onClick={() => setPage("nfl")}><span className="home-menu-icon">NFL</span><span><b>NFL</b><small>Today's games · All available player projections</small></span><span className="home-menu-arrow">↗</span></button>
+        <button className="home-menu-button quickdraw-home-button" onClick={() => setPage("quickdraw")}><span className="home-menu-icon">QD</span><span><b>Quick Draw</b><small>Official results, AI forecasts and prediction history</small></span><span className="home-menu-arrow">↗</span></button>
+      </div>
+    </section> : <>
+      <div className="subpage-topbar"><button className="refresh" onClick={() => setPage("home")}>← MAIN MENU</button>
+        {page !== "quickdraw" ? <span className="muted">Daily player projections · NBA and NFL are separate</span> : null}
+      </div>
+      {page === "quickdraw" ? null : <DailyProjectionsPage sportKey={pageSportKey} propsData={propsData} events={pageEvents} loading={loading} lastRefresh={lastRefresh} onRefresh={load} />}
+    </>}
 
     <div style={{ display: page === "quickdraw" ? "block" : "none" }}><QuickDrawPage data={quickDraw} active={page === "quickdraw"} /></div>
-
-    {page === "wallet" ? <VirtualWalletPage wallet={wallet} onReset={resetWallet} /> : page === "prizepicks" ? <PrizePicksPage propsData={propsData} events={scheduleData?.research?.sports ?? {}} /> : page === "builder" ? <>
-      <section className="builder-hero">
-        <div className="hero-topline"><span className="hero-dot"></span> SIMPLE · RESEARCH-BASED · SPORT-SPECIFIC</div>
-        <div className="hero-title"><span>FIVE DAILY COMBOS · TEN LEGS EACH</span><h1>Parlay <em>Builder</em></h1><p>Up to five separate NFL or NBA research combos per day, each with ten player-stat selections ranked from historical performance.</p></div>
-      </section>
-      <section className="featured-controls">
-        <div><div className="eyebrow">TODAY'S EASTERN-TIME SLATE</div><h2>{sport} daily combos</h2><p>Up to five complete ten-leg parlays, one per game. NFL and NBA remain separate.</p></div>
-        <div className="stake-control"><span>Automatic paper stake</span><b>{money(AUTO_STAKE)} per parlay</b></div>
-      </section>
-      <LiveScores data={statpad} league={config.key === "football_nfl" ? "nfl" : "nba"} fallbackEvents={events} />
-      <TonightSchedule events={events} />
-      <nav className="sport-tabs" aria-label="Choose sport">
-        <button className={sport === "NFL" ? "selected" : ""} onClick={() => setSport("NFL")}>NFL <span>PARLAYS</span></button>
-        <button className={sport === "NBA" ? "selected" : ""} onClick={() => setSport("NBA")}>NBA <span>PARLAYS</span></button>
-      </nav>
-      <section className="metrics">
-        <div className="metric"><span>GAMES TODAY</span><strong>{dailyGames.length}</strong><small>{sport} · Eastern time</small></div>
-        <div className="metric"><span>DAILY COMBOS</span><strong>{completeCount}/5</strong><small>10 verified research legs each</small></div>
-        <div className="metric"><span>AVAILABLE PICKS</span><strong>{totalLegs}</strong><small>Selected model projections</small></div>
-        <div className="metric"><span>MODEL TRACK RECORD</span><strong>{calibration.accuracy == null ? "Learning" : percent(calibration.accuracy)}</strong><small>{calibration.settled ?? 0} settled · {calibration.pending ?? 0} pending · {sportData.historyCoverage ? sportData.historyCoverage.playersWithAnyHistoricalSeason + "/" + sportData.historyCoverage.selectedPlayers + " players started; " + sportData.historyCoverage.completePercent + "% five-season queries complete" : "Historical backfill pending"}</small></div>
-      </section>
-      <div className="refresh-actions"><button className="refresh" onClick={load} disabled={loading}>{loading ? "Refreshing…" : "Refresh data"}</button><span className="muted">Last checked: {dateTime(lastRefresh)}</span></div>
-      {feedErrors.map(error => <div className="feed-alert" key={error}><b>Data feed warning</b><span>{error}</span></div>)}
-      {loading && !propsData ? <div className="empty">Loading NFL and NBA schedules and player-history projections…</div> :
-        games.length ? <div className="cards">{games.map((game, index) => <GameBuilder key={game.id} game={game} index={index} walletSlips={wallet.slips} sport={sport} isInWallet={wallet.slips.some(slip => slip.gameId === game.id && slip.sport === sport)} />)}</div> :
-        <div className="empty"><b>{dailyGames.length ? "No complete ten-leg " + sport + " combos are supported by today's available data." : "No " + sport + " games are scheduled today."}</b><p>The builder publishes up to five combos only when today's slate contains enough distinct, research-supported player props. It will not fabricate lines, reuse players to pad a parlay, or substitute future games.</p></div>}
-      <p className="featured-disclaimer">Research-based paper-betting simulator. Every complete generated ten-leg parlay in either league automatically receives one $5 virtual-credit stake from the algorithm wallet; opening a sport tab is not required. No real wagers or money movement occur.</p>
-      <footer>Research source: ESPN public player game logs · Schedule source: ESPN public scoreboard · Player model refresh: 7 AM and noon Eastern · Schedule refresh: hourly · Page refreshed {dateTime(lastRefresh)}</footer>
-    </> : page === "showdown" ? <ShowdownOptimizer /> : null}
+    {feedErrors.length && page !== "quickdraw" ? <div className="feed-alert"><b>Data feed warning</b><span>{feedErrors.join(" · ")}</span></div> : null}
   </main>;
 }
