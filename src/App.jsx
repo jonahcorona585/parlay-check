@@ -163,6 +163,7 @@ export default function App() {
   const [scheduleData, setScheduleData] = useState(null);
   const [quickDraw, setQuickDraw] = useState(null);
   const [statpad, setStatpad] = useState(null);
+  const [predictionHistory, setPredictionHistory] = useState(null);
   const [loading, setLoading] = useState(true);
   const [feedErrors, setFeedErrors] = useState([]);
   const [lastRefresh, setLastRefresh] = useState(null);
@@ -175,8 +176,8 @@ export default function App() {
       if (!response.ok) throw new Error(file + " returned HTTP " + response.status);
       return response.json();
     };
-    const [props, schedule, draw, liveFeed] = await Promise.allSettled([
-      read("player-props.json"), read("dfs-projections.json"), read("quickdraw.json"), read("statpad-live.json")
+    const [props, schedule, draw, liveFeed, history] = await Promise.allSettled([
+      read("player-props.json"), read("dfs-projections.json"), read("quickdraw.json"), read("statpad-live.json"), read("prediction-history.json")
     ]);
     const errors = [];
     if (props.status === "fulfilled") setPropsData(props.value);
@@ -186,6 +187,8 @@ export default function App() {
     if (draw.status === "fulfilled") setQuickDraw(draw.value);
     else errors.push("Quick Draw: " + draw.reason.message);
     if (liveFeed.status === "fulfilled") setStatpad(liveFeed.value);
+    if (history.status === "fulfilled") setPredictionHistory(history.value);
+    else errors.push("Prediction history: " + history.reason.message);
     setFeedErrors(errors);
     setLastRefresh(new Date().toISOString());
     setLoading(false);
@@ -199,6 +202,7 @@ export default function App() {
 
   const config = SPORT_CONFIG[sport];
   const sportData = propsData?.sports?.[config.key] ?? {};
+  const calibration = predictionHistory?.summary?.sports?.[config.key] ?? {};
   const events = scheduleData?.research?.sports?.[config.key]?.events ?? [];
   const allGames = useMemo(() => buildGameParlays({
     events, props: sportData.props ?? [], sportKey: config.key
@@ -249,7 +253,7 @@ export default function App() {
         <div className="metric"><span>GAMES TODAY</span><strong>{dailyGames.length}</strong><small>{sport} · Eastern time</small></div>
         <div className="metric"><span>DAILY COMBOS</span><strong>{completeCount}/5</strong><small>10 verified research legs each</small></div>
         <div className="metric"><span>AVAILABLE PICKS</span><strong>{totalLegs}</strong><small>Selected model projections</small></div>
-        <div className="metric"><span>DATA UPDATED</span><strong>{propsData?.generatedAt ? new Date(propsData.generatedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "—"}</strong><small>{sportData.historyCoverage ? sportData.historyCoverage.playersWithAnyHistoricalSeason + "/" + sportData.historyCoverage.selectedPlayers + " players started · " + sportData.historyCoverage.completePercent + "% of five-season pulls complete" : "Five-season historical backfill status pending"}</small></div>
+        <div className="metric"><span>MODEL TRACK RECORD</span><strong>{calibration.accuracy == null ? "Learning" : percent(calibration.accuracy)}</strong><small>{calibration.settled ?? 0} settled props · {calibration.pending ?? 0} pending</small></div>
       </section>
       <div className="refresh-actions"><button className="refresh" onClick={load} disabled={loading}>{loading ? "Refreshing…" : "Refresh data"}</button><span className="muted">Last checked: {dateTime(lastRefresh)}</span></div>
       {feedErrors.map(error => <div className="feed-alert" key={error}><b>Data feed warning</b><span>{error}</span></div>)}
