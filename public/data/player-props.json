@@ -1,6 +1,6 @@
 {
   "provider": "ESPN public athlete gamelog",
-  "generatedAt": "2026-12-22T02:29:45.803Z",
+  "generatedAt": "2026-12-22T02:30:32.311Z",
   "maxAgeSeconds": 900,
   "books": [
     "draftkings",
@@ -2765,6 +2765,61 @@
           }
         },
         {
+          "id": "basketball_nba:5061568:player_assists:Over:0.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910176",
+          "player": "Carter Bryant",
+          "team": "San Antonio Spurs",
+          "market": "player_assists",
+          "period": "FULL",
+          "point": 0.5,
+          "side": "Over",
+          "price": -191,
+          "bookmaker": "Model fair odds",
+          "probability": 0.656,
+          "commenceTime": "2026-12-24T00:30Z",
+          "homeTeam": "Brooklyn Nets",
+          "awayTeam": "San Antonio Spurs",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.656,
+            "projectedStat": 1.57,
+            "sampleSize": 20,
+            "last5": 1.78,
+            "last10": 1.39,
+            "last20": 1.31,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 20,
+              "rate": 0.6
+            },
+            "standardDeviation": 1.17,
+            "price": -191,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:5061568",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.113Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "basketball_nba:5082206:player_pra:Over:18",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -3585,6 +3640,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4278104",
             "gameLogFetchedAt": "2026-12-21T17:21:50.857Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:4277951:player_points:Over:3",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910175",
+          "player": "Luka Garza",
+          "team": "Boston Celtics",
+          "market": "player_points",
+          "period": "FULL",
+          "point": 3,
+          "side": "Over",
+          "price": -186,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6507,
+          "commenceTime": "2026-12-24T00:30Z",
+          "homeTeam": "Boston Celtics",
+          "awayTeam": "Portland Trail Blazers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6507,
+            "projectedStat": 7.31,
+            "sampleSize": 20,
+            "last5": 8.3,
+            "last10": 6.5,
+            "last20": 6.04,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 19,
+              "rate": 0.6316
+            },
+            "standardDeviation": 5.09,
+            "price": -186,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4277951",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.152Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -4465,6 +4575,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4066328",
             "gameLogFetchedAt": "2026-12-21T17:21:50.841Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:4896372:player_points:Over:5.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910185",
+          "player": "Walter Clayton Jr.",
+          "team": "Dallas Mavericks",
+          "market": "player_points",
+          "period": "FULL",
+          "point": 5.5,
+          "side": "Over",
+          "price": -183,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6471,
+          "commenceTime": "2026-12-24T03:00Z",
+          "homeTeam": "Sacramento Kings",
+          "awayTeam": "Dallas Mavericks",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6471,
+            "projectedStat": 9.56,
+            "sampleSize": 20,
+            "last5": 10.96,
+            "last10": 8.09,
+            "last20": 8.28,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 5,
+              "total": 10,
+              "rate": 0.5
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 20,
+              "rate": 0.6
+            },
+            "standardDeviation": 5.07,
+            "price": -183,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4896372",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.154Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -5565,6 +5730,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4395651",
             "gameLogFetchedAt": "2026-12-21T17:21:50.980Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:5061568:player_pra:Over:6",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910176",
+          "player": "Carter Bryant",
+          "team": "San Antonio Spurs",
+          "market": "player_pra",
+          "period": "FULL",
+          "point": 6,
+          "side": "Over",
+          "price": -180,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6433,
+          "commenceTime": "2026-12-24T00:30Z",
+          "homeTeam": "Brooklyn Nets",
+          "awayTeam": "San Antonio Spurs",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6433,
+            "projectedStat": 10.51,
+            "sampleSize": 20,
+            "last5": 11.09,
+            "last10": 10.06,
+            "last20": 9.72,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 19,
+              "rate": 0.6316
+            },
+            "standardDeviation": 5.97,
+            "price": -180,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:5061568",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.113Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -7000,6 +7220,61 @@
           }
         },
         {
+          "id": "basketball_nba:4845374:player_threes:Over:0.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910174",
+          "player": "Bub Carrington",
+          "team": "Washington Wizards",
+          "market": "player_threes",
+          "period": "FULL",
+          "point": 0.5,
+          "side": "Over",
+          "price": -176,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6376,
+          "commenceTime": "2026-12-24T00:00Z",
+          "homeTeam": "Washington Wizards",
+          "awayTeam": "Cleveland Cavaliers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6376,
+            "projectedStat": 1.32,
+            "sampleSize": 20,
+            "last5": 1.48,
+            "last10": 1.18,
+            "last20": 1.13,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 20,
+              "rate": 0.6
+            },
+            "standardDeviation": 1.19,
+            "price": -176,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4845374",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.147Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "basketball_nba:4396907:player_pra:Under:33.5",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -7270,6 +7545,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:5106262",
             "gameLogFetchedAt": "2026-12-21T17:26:21.301Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:4280245:player_pra:Over:3.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910183",
+          "player": "Jamaree Bouyea",
+          "team": "Phoenix Suns",
+          "market": "player_pra",
+          "period": "FULL",
+          "point": 3.5,
+          "side": "Over",
+          "price": -175,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6364,
+          "commenceTime": "2026-12-24T02:00Z",
+          "homeTeam": "Phoenix Suns",
+          "awayTeam": "Indiana Pacers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6364,
+            "projectedStat": 8.28,
+            "sampleSize": 20,
+            "last5": 9.52,
+            "last10": 6.94,
+            "last20": 7.21,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 5,
+              "total": 10,
+              "rate": 0.5
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 20,
+              "rate": 0.6
+            },
+            "standardDeviation": 7.04,
+            "price": -175,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4280245",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.093Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -12610,6 +12940,61 @@
           }
         },
         {
+          "id": "basketball_nba:4431893:player_rebounds:Over:2.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910180",
+          "player": "Jamison Battle",
+          "team": "Toronto Raptors",
+          "market": "player_rebounds",
+          "period": "FULL",
+          "point": 2.5,
+          "side": "Over",
+          "price": -166,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6244,
+          "commenceTime": "2026-12-24T01:00Z",
+          "homeTeam": "Memphis Grizzlies",
+          "awayTeam": "Toronto Raptors",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6244,
+            "projectedStat": 5.39,
+            "sampleSize": 20,
+            "last5": 5.83,
+            "last10": 5.24,
+            "last20": 4.53,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 8,
+              "total": 10,
+              "rate": 0.8
+            },
+            "hit20": {
+              "hits": 11,
+              "total": 20,
+              "rate": 0.55
+            },
+            "standardDeviation": 3.28,
+            "price": -166,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4431893",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.109Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "basketball_nba:4683021:player_points:Under:26",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -13375,6 +13760,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4395724",
             "gameLogFetchedAt": "2026-12-21T17:15:25.625Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:3037789:player_points:Under:5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910179",
+          "player": "Bogdan Bogdanovic",
+          "team": "Houston Rockets",
+          "market": "player_points",
+          "period": "FULL",
+          "point": 5,
+          "side": "Under",
+          "price": -165,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6229,
+          "commenceTime": "2026-12-24T00:30Z",
+          "homeTeam": "Philadelphia 76ers",
+          "awayTeam": "Houston Rockets",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6229,
+            "projectedStat": 2.84,
+            "sampleSize": 20,
+            "last5": 2.82,
+            "last10": 2.57,
+            "last20": 3.3,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 9,
+              "rate": 0.7778
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 19,
+              "rate": 0.6316
+            },
+            "standardDeviation": 3.98,
+            "price": -165,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3037789",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.111Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -14480,6 +14920,116 @@
           }
         },
         {
+          "id": "basketball_nba:4397449:player_turnovers:Over:0.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910172",
+          "player": "Elijah Harkless",
+          "team": "Detroit Pistons",
+          "market": "player_turnovers",
+          "period": "FULL",
+          "point": 0.5,
+          "side": "Over",
+          "price": -163,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6199,
+          "commenceTime": "2026-12-24T00:00Z",
+          "homeTeam": "Atlanta Hawks",
+          "awayTeam": "Detroit Pistons",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6199,
+            "projectedStat": 1.38,
+            "sampleSize": 14,
+            "last5": 1.59,
+            "last10": 1.21,
+            "last20": 1.09,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 14,
+              "rate": 0.5714
+            },
+            "standardDeviation": 1.23,
+            "price": -163,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4397449",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.136Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:4397449:player_points:Under:4",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910172",
+          "player": "Elijah Harkless",
+          "team": "Detroit Pistons",
+          "market": "player_points",
+          "period": "FULL",
+          "point": 4,
+          "side": "Under",
+          "price": -163,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6198,
+          "commenceTime": "2026-12-24T00:00Z",
+          "homeTeam": "Atlanta Hawks",
+          "awayTeam": "Detroit Pistons",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6198,
+            "projectedStat": 2.56,
+            "sampleSize": 14,
+            "last5": 1.72,
+            "last10": 3.48,
+            "last20": 3.26,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 9,
+              "total": 14,
+              "rate": 0.6429
+            },
+            "standardDeviation": 4.26,
+            "price": -163,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4397449",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.136Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "basketball_nba:3195:player_assists:Over:1.5",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -14915,6 +15465,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4066757",
             "gameLogFetchedAt": "2026-12-21T17:01:05.170Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:4845374:player_pra:Over:4.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910174",
+          "player": "Bub Carrington",
+          "team": "Washington Wizards",
+          "market": "player_pra",
+          "period": "FULL",
+          "point": 4.5,
+          "side": "Over",
+          "price": -162,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6179,
+          "commenceTime": "2026-12-24T00:00Z",
+          "homeTeam": "Washington Wizards",
+          "awayTeam": "Cleveland Cavaliers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6179,
+            "projectedStat": 7.09,
+            "sampleSize": 20,
+            "last5": 7.84,
+            "last10": 6.22,
+            "last20": 6.5,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 5,
+              "total": 10,
+              "rate": 0.5
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 20,
+              "rate": 0.6
+            },
+            "standardDeviation": 5.23,
+            "price": -162,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4845374",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.147Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -16460,6 +17065,61 @@
           }
         },
         {
+          "id": "basketball_nba:3037789:player_points:Over:1",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910179",
+          "player": "Bogdan Bogdanovic",
+          "team": "Houston Rockets",
+          "market": "player_points",
+          "period": "FULL",
+          "point": 1,
+          "side": "Over",
+          "price": -159,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6145,
+          "commenceTime": "2026-12-24T00:30Z",
+          "homeTeam": "Philadelphia 76ers",
+          "awayTeam": "Houston Rockets",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6145,
+            "projectedStat": 2.84,
+            "sampleSize": 20,
+            "last5": 2.82,
+            "last10": 2.57,
+            "last20": 3.3,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 19,
+              "rate": 0.6316
+            },
+            "standardDeviation": 3.98,
+            "price": -159,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3037789",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.111Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "basketball_nba:2595516:player_turnovers:Over:1.5",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -16730,6 +17390,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:5142620",
             "gameLogFetchedAt": "2026-12-21T17:14:41.927Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:5105800:player_points:Over:1.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910182",
+          "player": "Josh Dix",
+          "team": "Oklahoma City Thunder",
+          "market": "player_points",
+          "period": "FULL",
+          "point": 1.5,
+          "side": "Over",
+          "price": -159,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6139,
+          "commenceTime": "2026-12-24T01:00Z",
+          "homeTeam": "New Orleans Pelicans",
+          "awayTeam": "Oklahoma City Thunder",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6139,
+            "projectedStat": 2.75,
+            "sampleSize": 17,
+            "last5": 2.68,
+            "last10": 2.63,
+            "last20": 3.09,
+            "hit5": {
+              "hits": 2,
+              "total": 5,
+              "rate": 0.4
+            },
+            "hit10": {
+              "hits": 5,
+              "total": 10,
+              "rate": 0.5
+            },
+            "hit20": {
+              "hits": 11,
+              "total": 17,
+              "rate": 0.6471
+            },
+            "standardDeviation": 5.13,
+            "price": -159,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:5105800",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.091Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -17170,6 +17885,171 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:3936299",
             "gameLogFetchedAt": "2026-12-21T17:01:04.970Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:3037789:player_pra:Over:3",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910179",
+          "player": "Bogdan Bogdanovic",
+          "team": "Houston Rockets",
+          "market": "player_pra",
+          "period": "FULL",
+          "point": 3,
+          "side": "Over",
+          "price": -158,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6129,
+          "commenceTime": "2026-12-24T00:30Z",
+          "homeTeam": "Philadelphia 76ers",
+          "awayTeam": "Houston Rockets",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6129,
+            "projectedStat": 4.1,
+            "sampleSize": 20,
+            "last5": 3.7,
+            "last10": 4.12,
+            "last20": 5.08,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 13,
+              "total": 20,
+              "rate": 0.65
+            },
+            "standardDeviation": 5.47,
+            "price": -158,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3037789",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.111Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:4431893:player_points:Over:9.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910180",
+          "player": "Jamison Battle",
+          "team": "Toronto Raptors",
+          "market": "player_points",
+          "period": "FULL",
+          "point": 9.5,
+          "side": "Over",
+          "price": -158,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6129,
+          "commenceTime": "2026-12-24T01:00Z",
+          "homeTeam": "Memphis Grizzlies",
+          "awayTeam": "Toronto Raptors",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6129,
+            "projectedStat": 12.33,
+            "sampleSize": 20,
+            "last5": 13.46,
+            "last10": 11.37,
+            "last20": 10.96,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 20,
+              "rate": 0.6
+            },
+            "standardDeviation": 6.32,
+            "price": -158,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4431893",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.109Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:4431893:player_pra:Over:12.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910180",
+          "player": "Jamison Battle",
+          "team": "Toronto Raptors",
+          "market": "player_pra",
+          "period": "FULL",
+          "point": 12.5,
+          "side": "Over",
+          "price": -158,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6129,
+          "commenceTime": "2026-12-24T01:00Z",
+          "homeTeam": "Memphis Grizzlies",
+          "awayTeam": "Toronto Raptors",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6129,
+            "projectedStat": 18.71,
+            "sampleSize": 20,
+            "last5": 20.49,
+            "last10": 17.44,
+            "last20": 16.17,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 11,
+              "total": 20,
+              "rate": 0.55
+            },
+            "standardDeviation": 8.38,
+            "price": -158,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4431893",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.109Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -18715,6 +19595,116 @@
           }
         },
         {
+          "id": "basketball_nba:4896372:player_pra:Over:10",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910185",
+          "player": "Walter Clayton Jr.",
+          "team": "Dallas Mavericks",
+          "market": "player_pra",
+          "period": "FULL",
+          "point": 10,
+          "side": "Over",
+          "price": -155,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6081,
+          "commenceTime": "2026-12-24T03:00Z",
+          "homeTeam": "Sacramento Kings",
+          "awayTeam": "Dallas Mavericks",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6081,
+            "projectedStat": 12.38,
+            "sampleSize": 20,
+            "last5": 13.47,
+            "last10": 10.81,
+            "last20": 12.02,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 4,
+              "total": 10,
+              "rate": 0.4
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 19,
+              "rate": 0.6316
+            },
+            "standardDeviation": 5.88,
+            "price": -155,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4896372",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.154Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:4277951:player_pra:Over:6.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910175",
+          "player": "Luka Garza",
+          "team": "Boston Celtics",
+          "market": "player_pra",
+          "period": "FULL",
+          "point": 6.5,
+          "side": "Over",
+          "price": -155,
+          "bookmaker": "Model fair odds",
+          "probability": 0.608,
+          "commenceTime": "2026-12-24T00:30Z",
+          "homeTeam": "Boston Celtics",
+          "awayTeam": "Portland Trail Blazers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.608,
+            "projectedStat": 11.23,
+            "sampleSize": 20,
+            "last5": 12.73,
+            "last10": 9.74,
+            "last20": 9.72,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 4,
+              "total": 10,
+              "rate": 0.4
+            },
+            "hit20": {
+              "hits": 11,
+              "total": 20,
+              "rate": 0.55
+            },
+            "standardDeviation": 6.89,
+            "price": -155,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4277951",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.152Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "basketball_nba:5175643:player_assists:Over:2.5",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -18875,6 +19865,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4433249",
             "gameLogFetchedAt": "2026-12-21T17:01:05.076Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:5061568:player_rebounds:Over:2.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910176",
+          "player": "Carter Bryant",
+          "team": "San Antonio Spurs",
+          "market": "player_rebounds",
+          "period": "FULL",
+          "point": 2.5,
+          "side": "Over",
+          "price": -155,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6075,
+          "commenceTime": "2026-12-24T00:30Z",
+          "homeTeam": "Brooklyn Nets",
+          "awayTeam": "San Antonio Spurs",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6075,
+            "projectedStat": 3.5,
+            "sampleSize": 20,
+            "last5": 3.6,
+            "last10": 3.4,
+            "last20": 3.41,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 20,
+              "rate": 0.6
+            },
+            "standardDeviation": 2.5,
+            "price": -155,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:5061568",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.113Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -20695,6 +21740,61 @@
           }
         },
         {
+          "id": "basketball_nba:4397449:player_pra:Over:3",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910172",
+          "player": "Elijah Harkless",
+          "team": "Detroit Pistons",
+          "market": "player_pra",
+          "period": "FULL",
+          "point": 3,
+          "side": "Over",
+          "price": -151,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6014,
+          "commenceTime": "2026-12-24T00:00Z",
+          "homeTeam": "Atlanta Hawks",
+          "awayTeam": "Detroit Pistons",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6014,
+            "projectedStat": 6.66,
+            "sampleSize": 14,
+            "last5": 5.7,
+            "last10": 7.89,
+            "last20": 7.25,
+            "hit5": {
+              "hits": 3,
+              "total": 4,
+              "rate": 0.75
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 13,
+              "rate": 0.6154
+            },
+            "standardDeviation": 7.02,
+            "price": -151,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4397449",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.136Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "basketball_nba:4277905:player_pra:Over:25",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -20800,6 +21900,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4066328",
             "gameLogFetchedAt": "2026-12-21T17:21:50.841Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:4280245:player_pra:Under:9",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910183",
+          "player": "Jamaree Bouyea",
+          "team": "Phoenix Suns",
+          "market": "player_pra",
+          "period": "FULL",
+          "point": 9,
+          "side": "Under",
+          "price": -150,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6005,
+          "commenceTime": "2026-12-24T02:00Z",
+          "homeTeam": "Phoenix Suns",
+          "awayTeam": "Indiana Pacers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6005,
+            "projectedStat": 8.28,
+            "sampleSize": 20,
+            "last5": 9.52,
+            "last10": 6.94,
+            "last20": 7.21,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 13,
+              "total": 20,
+              "rate": 0.65
+            },
+            "standardDeviation": 7.04,
+            "price": -150,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4280245",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.093Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -21020,6 +22175,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4845367",
             "gameLogFetchedAt": "2026-12-21T17:15:25.578Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:4845374:player_rebounds:Over:0.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910174",
+          "player": "Bub Carrington",
+          "team": "Washington Wizards",
+          "market": "player_rebounds",
+          "period": "FULL",
+          "point": 0.5,
+          "side": "Over",
+          "price": -150,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5999,
+          "commenceTime": "2026-12-24T00:00Z",
+          "homeTeam": "Washington Wizards",
+          "awayTeam": "Cleveland Cavaliers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.5999,
+            "projectedStat": 1.58,
+            "sampleSize": 20,
+            "last5": 1.82,
+            "last10": 1.33,
+            "last20": 1.38,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 5,
+              "total": 10,
+              "rate": 0.5
+            },
+            "hit20": {
+              "hits": 11,
+              "total": 20,
+              "rate": 0.55
+            },
+            "standardDeviation": 1.8,
+            "price": -150,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4845374",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.147Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -21680,6 +22890,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4433247",
             "gameLogFetchedAt": "2026-12-21T16:47:12.877Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:4592435:player_pra:Under:4.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910175",
+          "player": "Branden Carlson",
+          "team": "Portland Trail Blazers",
+          "market": "player_pra",
+          "period": "FULL",
+          "point": 4.5,
+          "side": "Under",
+          "price": -149,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5982,
+          "commenceTime": "2026-12-24T00:30Z",
+          "homeTeam": "Boston Celtics",
+          "awayTeam": "Portland Trail Blazers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.5982,
+            "projectedStat": 3.55,
+            "sampleSize": 20,
+            "last5": 3.63,
+            "last10": 3.23,
+            "last20": 3.86,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 20,
+              "rate": 0.6
+            },
+            "standardDeviation": 2.95,
+            "price": -149,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4592435",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.097Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -23060,6 +24325,61 @@
           }
         },
         {
+          "id": "basketball_nba:4896372:player_pra:Under:15.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910185",
+          "player": "Walter Clayton Jr.",
+          "team": "Dallas Mavericks",
+          "market": "player_pra",
+          "period": "FULL",
+          "point": 15.5,
+          "side": "Under",
+          "price": -145,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5925,
+          "commenceTime": "2026-12-24T03:00Z",
+          "homeTeam": "Sacramento Kings",
+          "awayTeam": "Dallas Mavericks",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.5925,
+            "projectedStat": 12.38,
+            "sampleSize": 20,
+            "last5": 13.47,
+            "last10": 10.81,
+            "last20": 12.02,
+            "hit5": {
+              "hits": 2,
+              "total": 5,
+              "rate": 0.4
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 11,
+              "total": 20,
+              "rate": 0.55
+            },
+            "standardDeviation": 5.88,
+            "price": -145,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4896372",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.154Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "basketball_nba:4437244:player_rebounds:Under:4.5",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -23940,6 +25260,61 @@
           }
         },
         {
+          "id": "basketball_nba:4280245:player_points:Under:6",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910183",
+          "player": "Jamaree Bouyea",
+          "team": "Phoenix Suns",
+          "market": "player_points",
+          "period": "FULL",
+          "point": 6,
+          "side": "Under",
+          "price": -143,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5881,
+          "commenceTime": "2026-12-24T02:00Z",
+          "homeTeam": "Phoenix Suns",
+          "awayTeam": "Indiana Pacers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.5881,
+            "projectedStat": 4.94,
+            "sampleSize": 20,
+            "last5": 5.73,
+            "last10": 4.02,
+            "last20": 4.34,
+            "hit5": {
+              "hits": 2,
+              "total": 4,
+              "rate": 0.5
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 19,
+              "rate": 0.6316
+            },
+            "standardDeviation": 4.49,
+            "price": -143,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4280245",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.093Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "basketball_nba:4684742:player_points:Over:11",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -24100,6 +25475,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4278053",
             "gameLogFetchedAt": "2026-12-21T17:26:21.134Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "basketball_nba:4592435:player_points:Over:0.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910175",
+          "player": "Branden Carlson",
+          "team": "Portland Trail Blazers",
+          "market": "player_points",
+          "period": "FULL",
+          "point": 0.5,
+          "side": "Over",
+          "price": -142,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5869,
+          "commenceTime": "2026-12-24T00:30Z",
+          "homeTeam": "Boston Celtics",
+          "awayTeam": "Portland Trail Blazers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.5869,
+            "projectedStat": 1.49,
+            "sampleSize": 20,
+            "last5": 1.44,
+            "last10": 1.41,
+            "last20": 1.7,
+            "hit5": {
+              "hits": 2,
+              "total": 5,
+              "rate": 0.4
+            },
+            "hit10": {
+              "hits": 4,
+              "total": 10,
+              "rate": 0.4
+            },
+            "hit20": {
+              "hits": 11,
+              "total": 20,
+              "rate": 0.55
+            },
+            "standardDeviation": 2.07,
+            "price": -142,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4592435",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.097Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -25370,7 +26800,7 @@
           }
         }
       ],
-      "qualifiedProps": 461,
+      "qualifiedProps": 487,
       "estimatedLines": true
     },
     "football_nfl": {
@@ -25428,6 +26858,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4379399",
             "gameLogFetchedAt": "2026-12-22T02:29:45.753Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:3117251:player_anytime_td:Over:0.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873153",
+          "player": "Christian McCaffrey",
+          "team": "San Francisco 49ers",
+          "market": "player_anytime_td",
+          "period": "FULL",
+          "point": 0.5,
+          "side": "Over",
+          "price": -321,
+          "bookmaker": "Model fair odds",
+          "probability": 0.7623,
+          "commenceTime": "2026-12-27T21:25Z",
+          "homeTeam": "Kansas City Chiefs",
+          "awayTeam": "San Francisco 49ers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.7623,
+            "projectedStat": 0.98,
+            "sampleSize": 14,
+            "last5": 0.78,
+            "last10": 1.19,
+            "last20": 1.16,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 9,
+              "total": 10,
+              "rate": 0.9
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 14,
+              "rate": 0.8571
+            },
+            "standardDeviation": 0.84,
+            "price": -321,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3117251",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.241Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -26093,6 +27578,61 @@
           }
         },
         {
+          "id": "football_nfl:3042519:player_rec_yds:Over:7",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873147",
+          "player": "Aaron Jones Sr.",
+          "team": "Minnesota Vikings",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 7,
+          "side": "Over",
+          "price": -207,
+          "bookmaker": "Model fair odds",
+          "probability": 0.674,
+          "commenceTime": "2026-12-27T01:00Z",
+          "homeTeam": "Minnesota Vikings",
+          "awayTeam": "Washington Commanders",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.674,
+            "projectedStat": 19.79,
+            "sampleSize": 14,
+            "last5": 22.57,
+            "last10": 16.89,
+            "last20": 17.18,
+            "hit5": {
+              "hits": 5,
+              "total": 5,
+              "rate": 1
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 9,
+              "total": 14,
+              "rate": 0.6429
+            },
+            "standardDeviation": 14.29,
+            "price": -207,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3042519",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.224Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:4373678:player_rec_yds:Over:45",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -26363,6 +27903,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4685382",
             "gameLogFetchedAt": "2026-12-22T02:29:45.725Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:3916148:player_rush_yds:Over:63.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873152",
+          "player": "Tony Pollard",
+          "team": "Tennessee Titans",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 63.5,
+          "side": "Over",
+          "price": -202,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6692,
+          "commenceTime": "2026-12-27T21:05Z",
+          "homeTeam": "Las Vegas Raiders",
+          "awayTeam": "Tennessee Titans",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6692,
+            "projectedStat": 95.57,
+            "sampleSize": 14,
+            "last5": 100.29,
+            "last10": 93.18,
+            "last20": 87.37,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 9,
+              "total": 14,
+              "rate": 0.6429
+            },
+            "standardDeviation": 38.5,
+            "price": -202,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3916148",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.237Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -26698,6 +28293,61 @@
           }
         },
         {
+          "id": "football_nfl:4686658:player_rush_yds:Over:21.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873152",
+          "player": "Mike Washington Jr.",
+          "team": "Las Vegas Raiders",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 21.5,
+          "side": "Over",
+          "price": -196,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6621,
+          "commenceTime": "2026-12-27T21:05Z",
+          "homeTeam": "Las Vegas Raiders",
+          "awayTeam": "Tennessee Titans",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6621,
+            "projectedStat": 40.79,
+            "sampleSize": 14,
+            "last5": 43.3,
+            "last10": 38.84,
+            "last20": 37.42,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 9,
+              "total": 14,
+              "rate": 0.6429
+            },
+            "standardDeviation": 25.78,
+            "price": -196,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4686658",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.221Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:3917792:player_pass_completions:Under:20.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -26918,6 +28568,61 @@
           }
         },
         {
+          "id": "football_nfl:3117251:player_rec_yds:Over:23.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873153",
+          "player": "Christian McCaffrey",
+          "team": "San Francisco 49ers",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 23.5,
+          "side": "Over",
+          "price": -192,
+          "bookmaker": "Model fair odds",
+          "probability": 0.658,
+          "commenceTime": "2026-12-27T21:25Z",
+          "homeTeam": "Kansas City Chiefs",
+          "awayTeam": "San Francisco 49ers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.658,
+            "projectedStat": 53.17,
+            "sampleSize": 14,
+            "last5": 50.94,
+            "last10": 57.05,
+            "last20": 52.9,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 9,
+              "total": 14,
+              "rate": 0.6429
+            },
+            "standardDeviation": 42.24,
+            "price": -192,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3117251",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.241Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:2577417:player_pass_yds:Under:302",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -27028,6 +28733,61 @@
           }
         },
         {
+          "id": "football_nfl:4601080:player_rush_yds:Over:8",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873149",
+          "player": "Raheim Sanders",
+          "team": "Cleveland Browns",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 8,
+          "side": "Over",
+          "price": -190,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6558,
+          "commenceTime": "2026-12-27T18:00Z",
+          "homeTeam": "Baltimore Ravens",
+          "awayTeam": "Cleveland Browns",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6558,
+            "projectedStat": 30.43,
+            "sampleSize": 9,
+            "last5": 34.85,
+            "last10": 26.02,
+            "last20": 26.02,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "hit20": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "standardDeviation": 34.72,
+            "price": -190,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4601080",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.252Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:4427095:player_rec_yds:Over:21",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -27078,6 +28838,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4427095",
             "gameLogFetchedAt": "2026-12-21T16:47:13.024Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:4596334:player_receptions:Under:2.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873150",
+          "player": "Keaton Mitchell",
+          "team": "Los Angeles Chargers",
+          "market": "player_receptions",
+          "period": "FULL",
+          "point": 2.5,
+          "side": "Under",
+          "price": -190,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6554,
+          "commenceTime": "2026-12-27T18:00Z",
+          "homeTeam": "Miami Dolphins",
+          "awayTeam": "Los Angeles Chargers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6554,
+            "projectedStat": 1.01,
+            "sampleSize": 13,
+            "last5": 0.62,
+            "last10": 1.4,
+            "last20": 1.41,
+            "hit5": {
+              "hits": 5,
+              "total": 5,
+              "rate": 1
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 13,
+              "rate": 0.6154
+            },
+            "standardDeviation": 1.73,
+            "price": -190,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4596334",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.223Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -27463,6 +29278,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:15864",
             "gameLogFetchedAt": "2026-12-22T02:29:45.676Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:4241985:player_rush_yds:Under:41.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873154",
+          "player": "J.K. Dobbins",
+          "team": "Jacksonville Jaguars",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 41.5,
+          "side": "Under",
+          "price": -186,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6504,
+          "commenceTime": "2026-12-28T01:20Z",
+          "homeTeam": "Dallas Cowboys",
+          "awayTeam": "Jacksonville Jaguars",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6504,
+            "projectedStat": 31.29,
+            "sampleSize": 12,
+            "last5": 28.56,
+            "last10": 33.94,
+            "last20": 34.13,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 12,
+              "rate": 0.6667
+            },
+            "standardDeviation": 19.43,
+            "price": -186,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4241985",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.225Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -29338,6 +31208,61 @@
           }
         },
         {
+          "id": "football_nfl:4819231:player_rush_yds:Under:28.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873141",
+          "player": "Kaleb Johnson",
+          "team": "Green Bay Packers",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 28.5,
+          "side": "Under",
+          "price": -175,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6365,
+          "commenceTime": "2026-12-25T18:00Z",
+          "homeTeam": "Chicago Bears",
+          "awayTeam": "Green Bay Packers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6365,
+            "projectedStat": 15.55,
+            "sampleSize": 11,
+            "last5": 12.15,
+            "last10": 18.68,
+            "last20": 19.36,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 7,
+              "total": 11,
+              "rate": 0.6364
+            },
+            "standardDeviation": 23.12,
+            "price": -175,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4819231",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.255Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:3929630:player_rec_yds:Over:0.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -29888,6 +31813,116 @@
           }
         },
         {
+          "id": "football_nfl:4596334:player_rec_yds:Under:13",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873150",
+          "player": "Keaton Mitchell",
+          "team": "Los Angeles Chargers",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 13,
+          "side": "Under",
+          "price": -172,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6328,
+          "commenceTime": "2026-12-27T18:00Z",
+          "homeTeam": "Miami Dolphins",
+          "awayTeam": "Los Angeles Chargers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6328,
+            "projectedStat": 5.67,
+            "sampleSize": 13,
+            "last5": 2.79,
+            "last10": 8.84,
+            "last20": 8.12,
+            "hit5": {
+              "hits": 5,
+              "total": 5,
+              "rate": 1
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 13,
+              "rate": 0.6154
+            },
+            "standardDeviation": 12.1,
+            "price": -172,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4596334",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.223Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:4242335:player_rec_yds:Over:19.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873145",
+          "player": "Jonathan Taylor",
+          "team": "Indianapolis Colts",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 19.5,
+          "side": "Over",
+          "price": -172,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6327,
+          "commenceTime": "2026-12-26T21:30Z",
+          "homeTeam": "Indianapolis Colts",
+          "awayTeam": "Cincinnati Bengals",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6327,
+            "projectedStat": 26.83,
+            "sampleSize": 14,
+            "last5": 26.85,
+            "last10": 27.54,
+            "last20": 25.74,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 9,
+              "total": 14,
+              "rate": 0.6429
+            },
+            "standardDeviation": 16.23,
+            "price": -172,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4242335",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.222Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:4239996:player_rush_yds:Over:42",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -30053,6 +32088,61 @@
           }
         },
         {
+          "id": "football_nfl:3149687:player_rush_yds:Over:6.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873141",
+          "player": "Chris Brooks",
+          "team": "Green Bay Packers",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 6.5,
+          "side": "Over",
+          "price": -172,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6319,
+          "commenceTime": "2026-12-25T18:00Z",
+          "homeTeam": "Chicago Bears",
+          "awayTeam": "Green Bay Packers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6319,
+            "projectedStat": 11.52,
+            "sampleSize": 9,
+            "last5": 10.34,
+            "last10": 12.7,
+            "last20": 12.7,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "hit20": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "standardDeviation": 12.02,
+            "price": -172,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3149687",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.220Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:4686422:player_rec_yds:Over:27",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -30213,6 +32303,116 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4600981",
             "gameLogFetchedAt": "2026-12-21T16:47:13.117Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:3054850:player_rush_yds:Under:14",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873148",
+          "player": "Alvin Kamara",
+          "team": "New Orleans Saints",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 14,
+          "side": "Under",
+          "price": -170,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6303,
+          "commenceTime": "2026-12-27T18:00Z",
+          "homeTeam": "New Orleans Saints",
+          "awayTeam": "Arizona Cardinals",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6303,
+            "projectedStat": 4.45,
+            "sampleSize": 13,
+            "last5": 1.03,
+            "last10": 6.95,
+            "last20": 9.23,
+            "hit5": {
+              "hits": 5,
+              "total": 5,
+              "rate": 1
+            },
+            "hit10": {
+              "hits": 8,
+              "total": 10,
+              "rate": 0.8
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 13,
+              "rate": 0.6154
+            },
+            "standardDeviation": 16.46,
+            "price": -170,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3054850",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.223Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:4362628:player_rec_yds:Over:69.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873145",
+          "player": "Ja'Marr Chase",
+          "team": "Cincinnati Bengals",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 69.5,
+          "side": "Over",
+          "price": -170,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6293,
+          "commenceTime": "2026-12-26T21:30Z",
+          "homeTeam": "Indianapolis Colts",
+          "awayTeam": "Cincinnati Bengals",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6293,
+            "projectedStat": 96.91,
+            "sampleSize": 14,
+            "last5": 88.79,
+            "last10": 108.45,
+            "last20": 99.94,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 9,
+              "total": 14,
+              "rate": 0.6429
+            },
+            "standardDeviation": 65.07,
+            "price": -170,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4362628",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.257Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -30433,6 +32633,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:3915511",
             "gameLogFetchedAt": "2026-12-22T02:29:45.618Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:3149687:player_rec_yds:Over:5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873141",
+          "player": "Chris Brooks",
+          "team": "Green Bay Packers",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 5,
+          "side": "Over",
+          "price": -169,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6286,
+          "commenceTime": "2026-12-25T18:00Z",
+          "homeTeam": "Chicago Bears",
+          "awayTeam": "Green Bay Packers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6286,
+            "projectedStat": 16.88,
+            "sampleSize": 9,
+            "last5": 19.03,
+            "last10": 14.72,
+            "last20": 14.72,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 5,
+              "total": 8,
+              "rate": 0.625
+            },
+            "hit20": {
+              "hits": 5,
+              "total": 8,
+              "rate": 0.625
+            },
+            "standardDeviation": 12.24,
+            "price": -169,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3149687",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.220Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -30708,6 +32963,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4366031",
             "gameLogFetchedAt": "2026-12-21T17:20:14.704Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:4360939:player_rec_yds:Under:40.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873149",
+          "player": "Rashod Bateman",
+          "team": "Baltimore Ravens",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 40.5,
+          "side": "Under",
+          "price": -168,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6268,
+          "commenceTime": "2026-12-27T18:00Z",
+          "homeTeam": "Baltimore Ravens",
+          "awayTeam": "Cleveland Browns",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6268,
+            "projectedStat": 23.87,
+            "sampleSize": 13,
+            "last5": 21.69,
+            "last10": 25.16,
+            "last20": 27.4,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 13,
+              "rate": 0.6154
+            },
+            "standardDeviation": 30.42,
+            "price": -168,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4360939",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.237Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -31038,6 +33348,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4431487",
             "gameLogFetchedAt": "2026-12-21T16:47:13.120Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:3117251:player_rush_yds:Over:54",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873153",
+          "player": "Christian McCaffrey",
+          "team": "San Francisco 49ers",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 54,
+          "side": "Over",
+          "price": -166,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6238,
+          "commenceTime": "2026-12-27T21:25Z",
+          "homeTeam": "Kansas City Chiefs",
+          "awayTeam": "San Francisco 49ers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6238,
+            "projectedStat": 60.74,
+            "sampleSize": 14,
+            "last5": 61.12,
+            "last10": 60.74,
+            "last20": 59.78,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 9,
+              "total": 14,
+              "rate": 0.6429
+            },
+            "standardDeviation": 18.04,
+            "price": -166,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3117251",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.241Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -31703,6 +34068,61 @@
           }
         },
         {
+          "id": "football_nfl:4360939:player_rec_yds:Over:9.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873149",
+          "player": "Rashod Bateman",
+          "team": "Baltimore Ravens",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 9.5,
+          "side": "Over",
+          "price": -162,
+          "bookmaker": "Model fair odds",
+          "probability": 0.619,
+          "commenceTime": "2026-12-27T18:00Z",
+          "homeTeam": "Baltimore Ravens",
+          "awayTeam": "Cleveland Browns",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.619,
+            "projectedStat": 23.87,
+            "sampleSize": 13,
+            "last5": 21.69,
+            "last10": 25.16,
+            "last20": 27.4,
+            "hit5": {
+              "hits": 2,
+              "total": 5,
+              "rate": 0.4
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 13,
+              "rate": 0.6154
+            },
+            "standardDeviation": 30.42,
+            "price": -162,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4360939",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.237Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:4032473:player_rec_yds:Over:7.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -31808,6 +34228,116 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4038441",
             "gameLogFetchedAt": "2026-12-22T02:29:45.722Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:3042519:player_rush_yds:Under:51",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873147",
+          "player": "Aaron Jones Sr.",
+          "team": "Minnesota Vikings",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 51,
+          "side": "Under",
+          "price": -162,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6185,
+          "commenceTime": "2026-12-27T01:00Z",
+          "homeTeam": "Minnesota Vikings",
+          "awayTeam": "Washington Commanders",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6185,
+            "projectedStat": 40.11,
+            "sampleSize": 14,
+            "last5": 38.29,
+            "last10": 39.7,
+            "last20": 45.3,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 8,
+              "total": 10,
+              "rate": 0.8
+            },
+            "hit20": {
+              "hits": 9,
+              "total": 14,
+              "rate": 0.6429
+            },
+            "standardDeviation": 33.24,
+            "price": -162,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3042519",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.224Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:4427366:player_rush_yds:Over:38.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873151",
+          "player": "Breece Hall",
+          "team": "New York Jets",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 38.5,
+          "side": "Over",
+          "price": -162,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6184,
+          "commenceTime": "2026-12-27T18:00Z",
+          "homeTeam": "New York Jets",
+          "awayTeam": "New England Patriots",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6184,
+            "projectedStat": 46.76,
+            "sampleSize": 9,
+            "last5": 45.21,
+            "last10": 48.31,
+            "last20": 48.31,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "hit20": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "standardDeviation": 27.4,
+            "price": -162,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4427366",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.235Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -32088,6 +34618,61 @@
           }
         },
         {
+          "id": "football_nfl:4242335:player_rush_yds:Under:94",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873145",
+          "player": "Jonathan Taylor",
+          "team": "Indianapolis Colts",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 94,
+          "side": "Under",
+          "price": -161,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6167,
+          "commenceTime": "2026-12-26T21:30Z",
+          "homeTeam": "Indianapolis Colts",
+          "awayTeam": "Cincinnati Bengals",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6167,
+            "projectedStat": 69.25,
+            "sampleSize": 14,
+            "last5": 70.77,
+            "last10": 66.41,
+            "last20": 69.74,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 13,
+              "rate": 0.6154
+            },
+            "standardDeviation": 36.58,
+            "price": -161,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4242335",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.222Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:4240631:player_rec_yds:Under:9",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -32303,6 +34888,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:15847",
             "gameLogFetchedAt": "2026-12-21T16:47:13.075Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:3054850:player_receptions:Under:2.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873148",
+          "player": "Alvin Kamara",
+          "team": "New Orleans Saints",
+          "market": "player_receptions",
+          "period": "FULL",
+          "point": 2.5,
+          "side": "Under",
+          "price": -160,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6157,
+          "commenceTime": "2026-12-27T18:00Z",
+          "homeTeam": "New Orleans Saints",
+          "awayTeam": "Arizona Cardinals",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6157,
+            "projectedStat": 1.5,
+            "sampleSize": 13,
+            "last5": 1,
+            "last10": 1.91,
+            "last20": 2.13,
+            "hit5": {
+              "hits": 5,
+              "total": 5,
+              "rate": 1
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 13,
+              "rate": 0.6154
+            },
+            "standardDeviation": 2.26,
+            "price": -160,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3054850",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.223Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -32528,6 +35168,61 @@
           }
         },
         {
+          "id": "football_nfl:4242335:player_rush_yds:Over:58.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873145",
+          "player": "Jonathan Taylor",
+          "team": "Indianapolis Colts",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 58.5,
+          "side": "Over",
+          "price": -159,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6145,
+          "commenceTime": "2026-12-26T21:30Z",
+          "homeTeam": "Indianapolis Colts",
+          "awayTeam": "Cincinnati Bengals",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6145,
+            "projectedStat": 69.25,
+            "sampleSize": 14,
+            "last5": 70.77,
+            "last10": 66.41,
+            "last20": 69.74,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 5,
+              "total": 10,
+              "rate": 0.5
+            },
+            "hit20": {
+              "hits": 9,
+              "total": 14,
+              "rate": 0.6429
+            },
+            "standardDeviation": 36.58,
+            "price": -159,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4242335",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.222Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:3068267:player_rec_yds:Under:12.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -32578,6 +35273,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:3068267",
             "gameLogFetchedAt": "2026-12-22T02:29:45.751Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:4362478:player_rush_yds:Under:9.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873140",
+          "player": "Emari Demercado",
+          "team": "Houston Texans",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 9.5,
+          "side": "Under",
+          "price": -159,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6142,
+          "commenceTime": "2026-12-25T01:15Z",
+          "homeTeam": "Philadelphia Eagles",
+          "awayTeam": "Houston Texans",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6142,
+            "projectedStat": 6.43,
+            "sampleSize": 9,
+            "last5": 5.29,
+            "last10": 7.58,
+            "last20": 7.58,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "hit20": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "standardDeviation": 11.5,
+            "price": -159,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4362478",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.220Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -33133,6 +35883,61 @@
           }
         },
         {
+          "id": "football_nfl:3042519:player_receptions:Over:1.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873147",
+          "player": "Aaron Jones Sr.",
+          "team": "Minnesota Vikings",
+          "market": "player_receptions",
+          "period": "FULL",
+          "point": 1.5,
+          "side": "Over",
+          "price": -158,
+          "bookmaker": "Model fair odds",
+          "probability": 0.612,
+          "commenceTime": "2026-12-27T01:00Z",
+          "homeTeam": "Minnesota Vikings",
+          "awayTeam": "Washington Commanders",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.612,
+            "projectedStat": 2.51,
+            "sampleSize": 14,
+            "last5": 2.73,
+            "last10": 2.28,
+            "last20": 2.31,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 14,
+              "rate": 0.5714
+            },
+            "standardDeviation": 1.61,
+            "price": -158,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3042519",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.224Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:15864:player_rush_yds:Over:0.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -33403,6 +36208,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4432708",
             "gameLogFetchedAt": "2026-12-21T17:20:14.529Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:4596334:player_rec_yds:Over:1",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873150",
+          "player": "Keaton Mitchell",
+          "team": "Los Angeles Chargers",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 1,
+          "side": "Over",
+          "price": -156,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6093,
+          "commenceTime": "2026-12-27T18:00Z",
+          "homeTeam": "Miami Dolphins",
+          "awayTeam": "Los Angeles Chargers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6093,
+            "projectedStat": 5.67,
+            "sampleSize": 13,
+            "last5": 2.79,
+            "last10": 8.84,
+            "last20": 8.12,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 13,
+              "rate": 0.6154
+            },
+            "standardDeviation": 12.1,
+            "price": -156,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4596334",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.223Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -34563,6 +37423,61 @@
           }
         },
         {
+          "id": "football_nfl:5083754:player_rec_yds:Over:28",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873154",
+          "player": "Ryan Flournoy",
+          "team": "Dallas Cowboys",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 28,
+          "side": "Over",
+          "price": -152,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6039,
+          "commenceTime": "2026-12-28T01:20Z",
+          "homeTeam": "Dallas Cowboys",
+          "awayTeam": "Jacksonville Jaguars",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6039,
+            "projectedStat": 33.27,
+            "sampleSize": 14,
+            "last5": 28.4,
+            "last10": 38.9,
+            "last20": 36.99,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 8,
+              "total": 10,
+              "rate": 0.8
+            },
+            "hit20": {
+              "hits": 9,
+              "total": 14,
+              "rate": 0.6429
+            },
+            "standardDeviation": 25.46,
+            "price": -152,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:5083754",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.256Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:4362748:player_rush_yds:Over:2",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -34668,6 +37583,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4258173",
             "gameLogFetchedAt": "2026-12-21T17:01:05.401Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:5083754:player_rec_yds:Under:38.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873154",
+          "player": "Ryan Flournoy",
+          "team": "Dallas Cowboys",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 38.5,
+          "side": "Under",
+          "price": -152,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6037,
+          "commenceTime": "2026-12-28T01:20Z",
+          "homeTeam": "Dallas Cowboys",
+          "awayTeam": "Jacksonville Jaguars",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6037,
+            "projectedStat": 33.27,
+            "sampleSize": 14,
+            "last5": 28.4,
+            "last10": 38.9,
+            "last20": 36.99,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 5,
+              "total": 10,
+              "rate": 0.5
+            },
+            "hit20": {
+              "hits": 9,
+              "total": 14,
+              "rate": 0.6429
+            },
+            "standardDeviation": 25.46,
+            "price": -152,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:5083754",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.256Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -34893,6 +37863,61 @@
           }
         },
         {
+          "id": "football_nfl:4819231:player_rush_yds:Over:9.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873141",
+          "player": "Kaleb Johnson",
+          "team": "Green Bay Packers",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 9.5,
+          "side": "Over",
+          "price": -152,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6028,
+          "commenceTime": "2026-12-25T18:00Z",
+          "homeTeam": "Chicago Bears",
+          "awayTeam": "Green Bay Packers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6028,
+            "projectedStat": 15.55,
+            "sampleSize": 11,
+            "last5": 12.15,
+            "last10": 18.68,
+            "last20": 19.36,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 7,
+              "total": 11,
+              "rate": 0.6364
+            },
+            "standardDeviation": 23.12,
+            "price": -152,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4819231",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.255Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:3915416:player_rec_yds:Under:90",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -34948,6 +37973,61 @@
           }
         },
         {
+          "id": "football_nfl:3916148:player_receptions:Over:1.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873152",
+          "player": "Tony Pollard",
+          "team": "Tennessee Titans",
+          "market": "player_receptions",
+          "period": "FULL",
+          "point": 1.5,
+          "side": "Over",
+          "price": -151,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6022,
+          "commenceTime": "2026-12-27T21:05Z",
+          "homeTeam": "Las Vegas Raiders",
+          "awayTeam": "Tennessee Titans",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6022,
+            "projectedStat": 2.75,
+            "sampleSize": 14,
+            "last5": 2.68,
+            "last10": 2.87,
+            "last20": 2.75,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 14,
+              "rate": 0.5714
+            },
+            "standardDeviation": 2.36,
+            "price": -151,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3916148",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.237Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:3068267:player_rush_yds:Under:27",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -34998,6 +38078,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:3068267",
             "gameLogFetchedAt": "2026-12-22T02:29:45.751Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:3149687:player_rush_yds:Under:13.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873141",
+          "player": "Chris Brooks",
+          "team": "Green Bay Packers",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 13.5,
+          "side": "Under",
+          "price": -151,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6016,
+          "commenceTime": "2026-12-25T18:00Z",
+          "homeTeam": "Chicago Bears",
+          "awayTeam": "Green Bay Packers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6016,
+            "projectedStat": 11.52,
+            "sampleSize": 9,
+            "last5": 10.34,
+            "last10": 12.7,
+            "last20": 12.7,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "hit20": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "standardDeviation": 12.02,
+            "price": -151,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3149687",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.220Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -35163,6 +38298,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4240472",
             "gameLogFetchedAt": "2026-12-21T17:01:05.358Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:4601080:player_rec_yds:Under:8",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873149",
+          "player": "Raheim Sanders",
+          "team": "Cleveland Browns",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 8,
+          "side": "Under",
+          "price": -150,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6008,
+          "commenceTime": "2026-12-27T18:00Z",
+          "homeTeam": "Baltimore Ravens",
+          "awayTeam": "Cleveland Browns",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6008,
+            "projectedStat": 5.95,
+            "sampleSize": 9,
+            "last5": 3.58,
+            "last10": 8.32,
+            "last20": 8.32,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "hit20": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "standardDeviation": 12.98,
+            "price": -150,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4601080",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.252Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -35493,6 +38683,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:2977187",
             "gameLogFetchedAt": "2026-12-21T17:20:14.782Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:4362628:player_rec_yds:Under:108",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873145",
+          "player": "Ja'Marr Chase",
+          "team": "Cincinnati Bengals",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 108,
+          "side": "Under",
+          "price": -150,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5993,
+          "commenceTime": "2026-12-26T21:30Z",
+          "homeTeam": "Indianapolis Colts",
+          "awayTeam": "Cincinnati Bengals",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.5993,
+            "projectedStat": 96.91,
+            "sampleSize": 14,
+            "last5": 88.79,
+            "last10": 108.45,
+            "last20": 99.94,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 5,
+              "total": 10,
+              "rate": 0.5
+            },
+            "hit20": {
+              "hits": 9,
+              "total": 14,
+              "rate": 0.6429
+            },
+            "standardDeviation": 65.07,
+            "price": -150,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4362628",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.257Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -36378,6 +39623,61 @@
           }
         },
         {
+          "id": "football_nfl:4427366:player_rec_yds:Under:23.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873151",
+          "player": "Breece Hall",
+          "team": "New York Jets",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 23.5,
+          "side": "Under",
+          "price": -147,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5946,
+          "commenceTime": "2026-12-27T18:00Z",
+          "homeTeam": "New York Jets",
+          "awayTeam": "New England Patriots",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.5946,
+            "projectedStat": 20.89,
+            "sampleSize": 9,
+            "last5": 18.72,
+            "last10": 23.06,
+            "last20": 23.06,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "hit20": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "standardDeviation": 24.01,
+            "price": -147,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4427366",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.235Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:4259545:player_anytime_td:Over:0.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -36983,6 +40283,61 @@
           }
         },
         {
+          "id": "football_nfl:4241985:player_rec_yds:Under:3.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873154",
+          "player": "J.K. Dobbins",
+          "team": "Jacksonville Jaguars",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 3.5,
+          "side": "Under",
+          "price": -144,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5906,
+          "commenceTime": "2026-12-28T01:20Z",
+          "homeTeam": "Dallas Cowboys",
+          "awayTeam": "Jacksonville Jaguars",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.5906,
+            "projectedStat": 2.06,
+            "sampleSize": 12,
+            "last5": 1.44,
+            "last10": 2.79,
+            "last20": 2.53,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 5,
+              "total": 10,
+              "rate": 0.5
+            },
+            "hit20": {
+              "hits": 7,
+              "total": 12,
+              "rate": 0.5833
+            },
+            "standardDeviation": 3.77,
+            "price": -144,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4241985",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.225Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:3128429:player_rec_yds:Over:13.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -37253,6 +40608,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:12483",
             "gameLogFetchedAt": "2026-12-21T17:01:05.230Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:4362478:player_rush_yds:Over:0.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873140",
+          "player": "Emari Demercado",
+          "team": "Houston Texans",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 0.5,
+          "side": "Over",
+          "price": -143,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5888,
+          "commenceTime": "2026-12-25T01:15Z",
+          "homeTeam": "Philadelphia Eagles",
+          "awayTeam": "Houston Texans",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.5888,
+            "projectedStat": 6.43,
+            "sampleSize": 9,
+            "last5": 5.29,
+            "last10": 7.58,
+            "last20": 7.58,
+            "hit5": {
+              "hits": 1,
+              "total": 5,
+              "rate": 0.2
+            },
+            "hit10": {
+              "hits": 5,
+              "total": 9,
+              "rate": 0.5556
+            },
+            "hit20": {
+              "hits": 5,
+              "total": 9,
+              "rate": 0.5556
+            },
+            "standardDeviation": 11.5,
+            "price": -143,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4362478",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.220Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -37588,6 +40998,61 @@
           }
         },
         {
+          "id": "football_nfl:3054850:player_rec_yds:Over:5.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873148",
+          "player": "Alvin Kamara",
+          "team": "New Orleans Saints",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 5.5,
+          "side": "Over",
+          "price": -142,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5866,
+          "commenceTime": "2026-12-27T18:00Z",
+          "homeTeam": "New Orleans Saints",
+          "awayTeam": "Arizona Cardinals",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.5866,
+            "projectedStat": 9.13,
+            "sampleSize": 13,
+            "last5": 5.89,
+            "last10": 12.14,
+            "last20": 12.71,
+            "hit5": {
+              "hits": 2,
+              "total": 5,
+              "rate": 0.4
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 13,
+              "rate": 0.6154
+            },
+            "standardDeviation": 18.44,
+            "price": -142,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:3054850",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.223Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
           "id": "football_nfl:4361741:player_interceptions:Under:0.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -37638,6 +41103,61 @@
             "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
             "playerId": "espn:4361741",
             "gameLogFetchedAt": "2026-12-22T02:29:45.654Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true
+          }
+        },
+        {
+          "id": "football_nfl:4362628:player_receptions:Over:6",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873145",
+          "player": "Ja'Marr Chase",
+          "team": "Cincinnati Bengals",
+          "market": "player_receptions",
+          "period": "FULL",
+          "point": 6,
+          "side": "Over",
+          "price": -142,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5861,
+          "commenceTime": "2026-12-26T21:30Z",
+          "homeTeam": "Indianapolis Colts",
+          "awayTeam": "Cincinnati Bengals",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.5861,
+            "projectedStat": 7.35,
+            "sampleSize": 14,
+            "last5": 7.09,
+            "last10": 7.77,
+            "last20": 7.38,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 9,
+              "rate": 0.6667
+            },
+            "hit20": {
+              "hits": 8,
+              "total": 13,
+              "rate": 0.6154
+            },
+            "standardDeviation": 3.53,
+            "price": -142,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+            "playerId": "espn:4362628",
+            "gameLogFetchedAt": "2026-12-22T02:30:32.257Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true
           }
@@ -37973,11 +41493,11 @@
           }
         }
       ],
-      "qualifiedProps": 229,
+      "qualifiedProps": 267,
       "estimatedLines": true
     }
   },
   "modelProvider": "ESPN public athlete gamelog",
-  "modelGeneratedAt": "2026-12-22T02:29:45.803Z",
+  "modelGeneratedAt": "2026-12-22T02:30:32.311Z",
   "estimatedLines": true
 }
