@@ -191,7 +191,7 @@ const PROP_MARKETS={
  football_nfl:["player_pass_yds","player_pass_tds","player_pass_completions","player_rush_yds","player_rec_yds","player_receptions","player_anytime_td","player_interceptions"]
 };
 function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
- const nowMs=Date.now(),upcoming=events.filter(e=>{const t=Date.parse(e.commence_time);return t>nowMs&&t<=nowMs+72*60*60*1000;});
+ const nowMs=Date.now(),upcoming=events.filter(e=>{const t=Date.parse(e.commence_time);return t>nowMs&&t<=nowMs+7*24*60*60*1000;});
  const teamEvents=new Map();
  for(const event of upcoming){for(const team of [event.home_team,event.away_team])teamEvents.set(norm(team),event);}
  const output=[];
@@ -284,7 +284,7 @@ async function main(){
   }
   // If odds feeds are absent or empty, select athletes from upcoming ESPN rosters and cached fantasy-point history instead.
   const upcomingTeams=new Set((dfs.research?.sports?.[sportKey]?.events??[]).filter(event=>{
-   const start=Date.parse(event.commence_time);return Number.isFinite(start)&&start>Date.now()&&start<=Date.now()+72*60*60*1000;
+   const start=Date.parse(event.commence_time);return Number.isFinite(start)&&start>Date.now()&&start<=Date.now()+7*24*60*60*1000;
   }).flatMap(event=>[norm(event.home_team),norm(event.away_team)]));
   const historyProjection=new Map((dfs.sports?.[sportKey]??[]).map(row=>[norm(row.name),Number(row.projection)||0]));
   for(const roster of rosters.filter(p=>p.espn_athlete_id&&(!upcomingTeams.size||upcomingTeams.has(norm(p.team))))){
