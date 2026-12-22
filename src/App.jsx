@@ -128,8 +128,9 @@ function LegRow({ leg, index }) {
   </div>;
 }
 
-function GameBuilder({ game, stake, index, onAddToWallet, isInWallet }) {
-  const summary = game.complete ? summarizeParlay(game.legs, stake) : null;
+function GameBuilder({ game, stake, index, onAddToWallet, isInWallet, walletSlips, sport }) {
+  const rawSummary = game.complete ? summarizeParlay(game.legs, stake) : null;
+  const summary = rawSummary ? { ...rawSummary, probability: calibratedComboProbability(rawSummary.probability, sport, walletSlips) } : null;
   return <article className="game-card history-game-card">
     <div className="game-head">
       <div><div className="kicker">POLYMARKET RESEARCH COMBO #{index + 1} · {dateTime(game.commenceTime)}</div><h3>{game.awayTeam} <i>@</i> {game.homeTeam}</h3></div>
@@ -143,7 +144,7 @@ function GameBuilder({ game, stake, index, onAddToWallet, isInWallet }) {
         <div><span>Selections</span><b>10 / 10</b></div>
       </div>
       <div className="forecast-list">{game.legs.map((leg, index) => <LegRow key={leg.id} leg={leg} index={index} />)}</div>
-      <button className="wallet-add" onClick={() => onAddToWallet(game)}>Add parlay to virtual wallet · {money(stake)} credits</button>
+      <button className="wallet-add" disabled={isInWallet} onClick={() => onAddToWallet(game)}>{isInWallet ? "Already added to virtual wallet" : "Add parlay to virtual wallet · " + money(stake) + " credits"}</button>
       {isInWallet ? <p className="wallet-inline-note">This game already has a wallet entry.</p> : null}
       <p className="featured-disclaimer">Player-stat lines and fair prices are research estimates, not verified live sportsbook quotes. Virtual credits only. Combined probability assumes independence; player results can be correlated.</p>
     </> : <div className="empty compact"><b>{game.legs.length} of 10 selections available</b><p>{game.availableCount} qualifying projections found for this matchup. The builder will not invent or duplicate selections. More distinct player history is needed to complete this parlay.</p></div>}
@@ -401,7 +402,7 @@ export default function App() {
       <div className="refresh-actions"><button className="refresh" onClick={load} disabled={loading}>{loading ? "Refreshing…" : "Refresh data"}</button><span className="muted">Last checked: {dateTime(lastRefresh)}</span></div>
       {feedErrors.map(error => <div className="feed-alert" key={error}><b>Data feed warning</b><span>{error}</span></div>)}
       {loading && !propsData ? <div className="empty">Loading NFL and NBA schedules and player-history projections…</div> :
-        games.length ? <div className="cards">{games.map((game, index) => <GameBuilder key={game.id} game={game} stake={stake} index={index} onAddToWallet={addToWallet} isInWallet={wallet.slips.some(slip => slip.gameId === game.id && slip.sport === sport && slip.status === "pending")} />)}</div> :
+        games.length ? <div className="cards">{games.map((game, index) => <GameBuilder key={game.id} game={game} stake={stake} index={index} onAddToWallet={addToWallet} walletSlips={wallet.slips} sport={sport} isInWallet={wallet.slips.some(slip => slip.gameId === game.id && slip.sport === sport && slip.status === "pending")} />)}</div> :
         <div className="empty"><b>{dailyGames.length ? "No complete ten-leg " + sport + " combos are supported by today's available data." : "No " + sport + " games are scheduled today."}</b><p>The builder publishes up to five combos only when today's slate contains enough distinct, research-supported player props. It will not fabricate lines, reuse players to pad a parlay, or substitute future games.</p></div>}
       <p className="featured-disclaimer">Research-only Polymarket combo planner. Estimated player props are not guaranteed to exist as eligible Polymarket contracts; verify exact market availability and the live combo quote in Polymarket. A ten-leg parlay has a low probability of every leg winning. No trades are placed by this app.</p>
       <footer>Research source: ESPN public player game logs · Schedule source: ESPN public scoreboard · Player model refresh: 7 AM and noon Eastern · Schedule refresh: hourly · Page refreshed {dateTime(lastRefresh)}</footer>
