@@ -10,8 +10,15 @@ function visibleText(html) {
     .replace(/\s+/g, " ").trim();
 }
 function extractSection(html, headingId) {
-  const match = String(html ?? "").match(new RegExp("<section\\b(?=[^>]*aria-labelledby=[\\"']" + headingId + "[\\"'])[^>]*>[\\s\\S]*?<\\/section>", "i"));
-  return match?.[0] ?? "";
+  const source = String(html ?? "");
+  const openingTags = source.match(/<section\\b[^>]*>/gi) ?? [];
+  for (const opening of openingTags) {
+    if (!new RegExp('aria-labelledby=["\\\\\\']' + headingId + '["\\\\\\']', "i").test(opening)) continue;
+    const start = source.indexOf(opening);
+    const end = source.indexOf("</section>", start);
+    if (end >= 0) return source.slice(start, end + "</section>".length);
+  }
+  return "";
 }
 function extractNumbers(text) {
   const match = text.match(/Winning\s+numbers\s*:?\s*((?:\d{1,2}\s*,?\s*){20})(?=\s*(?:Multiplier|Money\s+Dots|Next\s+Drawing|$|[.;]))/i);
