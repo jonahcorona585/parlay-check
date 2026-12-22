@@ -319,6 +319,7 @@ function VirtualWalletPage({ wallet, onReset }) {
   const staked = wallet.slips.reduce((sum, slip) => sum + Number(slip.stake || 0), 0);
   const net = wallet.balance - STARTING_CREDITS;
   return <section className="wallet-page">
+    <a className="wallet-watch-live" href="https://aurasports.xyz/" target="_blank" rel="noopener noreferrer" aria-label="Watch Live on Aura Sports"> <span className="wallet-watch-live-dot" aria-hidden="true"></span><span>WATCH LIVE</span><span className="wallet-watch-live-arrow" aria-hidden="true">↗</span></a>
     <div className="builder-hero">
       <div className="hero-topline"><span className="hero-dot"></span> SIMULATED CREDITS · NO REAL MONEY</div>
       <div className="hero-title"><span>VIRTUAL TRACK RECORD</span><h1>Virtual <em>Wallet</em></h1><p>The algorithm automatically stakes $5 virtual credits on every complete daily NFL and NBA parlay it generates—even when you are viewing the other league—and uses settled results to calibrate future estimates.</p></div>
