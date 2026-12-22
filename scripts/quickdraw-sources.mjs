@@ -10,7 +10,8 @@ const SOURCES = [
   { id: "independent-results", name: "NYLottery.org results", url: "https://www.nylottery.org/quick-draw/results", lineage: "third-party-republisher" },
   { id: "bitsandodds-results", name: "BitsAndOdds results archive", url: "https://bitsandodds.com/new-york/lottery/quick-draw/", lineage: "third-party-republisher-historical" },
   { id: "statnorth-live", name: "Statnorth results page", url: "https://statnorth.us/lottery/ny/quick-draw", lineage: "third-party-republisher" },
-  { id: "kenosimulator-live", name: "KenoSimulator New York results", url: "https://kenosimulator.com/results/", lineage: "third-party-results-aggregator" }
+  { id: "kenosimulator-live", name: "KenoSimulator New York results", url: "https://kenosimulator.com/results/", lineage: "third-party-results-aggregator" },
+  { id: "comparethelotto-live", name: "CompareTheLotto New York results", url: "https://www.comparethelotto.com/us/results-new-york-quick-draw?refresh=true", lineage: "third-party-results-aggregator" }
 ];
 
 function decode(html) {
@@ -46,6 +47,14 @@ export function parseOfficialGamePage(html, observedAt, sourceUrl) {
   if (!validNumbers(numbers)) throw new Error("Official game page did not expose 20 valid winning numbers.");
   return { id: "official-game-" + drawMatch[1], drawNumber: drawMatch[1], timestamp: observedAt, observedAt, numbers, sequenceVerified: false, source: sourceUrl };
 }
+export function parseCompareTheLotto(html, observedAt) {
+  const text = decode(html);
+  const match = text.match(/(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\s+\\d{1,2}(?:st|nd|rd|th)?\\s+[A-Z][a-z]+\\s+\\d{4}\\s+·\\s+Draw\\s+#(\\d{5,})[\\s\\S]{0,100}?((?:\\d{1,2}\\s+){19}\\d{1,2})/i);
+  if (!match) throw new Error("CompareTheLotto did not expose a parseable latest draw.");
+  const numbers = match[2].trim().split(/\\s+/).map(Number);
+  if (!validNumbers(numbers)) throw new Error("CompareTheLotto returned an invalid 20-number result.");
+  return { id: "comparethelotto-" + match[1], drawNumber: match[1], timestamp: observedAt, observedAt, numbers, sequenceVerified: false, source: "https://www.comparethelotto.com/us/results-new-york-quick-draw?refresh=true" };
+}
 export function parseKenoSimulator(html, observedAt) {
   const text = decode(html);
   const match = text.match(/New York Quick Draw\s+Draw\s+(\d{5,})\s+·\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4}),\s+(\d{1,2}:\d{2}\s*[AP]M)\s+([A-Z]{2,4})([\s\S]*?)Full New York Results/i);
@@ -79,6 +88,7 @@ async function pollSource(source, fetchImpl, observedAt) {
     else if (source.id === "independent-results") result = await fetchQuickDrawAggregatorResult(fetchImpl, observedAt);
     else if (source.id === "bitsandodds-results") result = parseBitsAndOdds(await fetchHtml(source.url, fetchImpl), observedAt);
     else if (source.id === "kenosimulator-live") result = parseKenoSimulator(await fetchHtml(source.url, fetchImpl), observedAt);
+    else if (source.id === "comparethelotto-live") result = parseCompareTheLotto(await fetchHtml(source.url, fetchImpl), observedAt);
     else result = parseStatnorth(await fetchHtml(source.url, fetchImpl), observedAt);
     if (!validNumbers(result.numbers) || !result.drawNumber) throw new Error("Source result failed validation.");
     return { ...source, status: "ok", checkedAt: observedAt, drawNumber: String(result.drawNumber), timestamp: result.timestamp, numbers: result.numbers, sequenceVerified: Boolean(result.sequenceVerified), result };
@@ -91,9 +101,14 @@ function sameSet(a, b) {
 }
 export async function fetchQuickDrawSources(fetchImpl = fetch, observedAt = new Date().toISOString()) {
   const checks = await Promise.all(SOURCES.map(source => pollSource(source, fetchImpl, observedAt)));
+  const validChecks = checks.filter(source => source.status === "ok");
+  const newestDrawNumber = validChecks.length ? Math.max(...validChecks.map(source => Number(source.drawNumber)).filter(Number.isFinite)) : null;
+  for (const source of validChecks) {
+    if (newestDrawNumber !== null && Number(source.drawNumber) < newestDrawNumber - 2) source.status = "stale";
+  }
   const successful = checks.filter(source => source.status === "ok");
   const groups = new Map();
-  for (const source of successful) {
+  for (const source of validChecks) {
     const key = source.drawNumber;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(source);
@@ -104,7 +119,7 @@ export async function fetchQuickDrawSources(fetchImpl = fetch, observedAt = new 
     sourceCount: sources.length
   }));
   const official = successful.find(source => source.id === "official-live-board");
-  const timestamped = successful.filter(source => source.id.startsWith("official-live-board") || source.id.startsWith("official-game-page") || source.id === "official-legacy-game-page" || source.id === "independent-results" || source.id === "statnorth-live" || source.id === "kenosimulator-live");
+  const timestamped = successful.filter(source => source.id.startsWith("official-live-board") || source.id.startsWith("official-game-page") || source.id === "official-legacy-game-page" || source.id === "independent-results" || source.id === "statnorth-live" || source.id === "kenosimulator-live" || source.id === "comparethelotto-live");
   const newestDrawNumber = timestamped.length ? String(Math.max(...timestamped.map(source => Number(source.drawNumber)).filter(Number.isFinite))) : null;
   const latest = (official && (!newestDrawNumber || official.drawNumber === newestDrawNumber) ? official : null) ??
     timestamped.find(source => source.drawNumber === newestDrawNumber) ??
