@@ -57,7 +57,7 @@ async function main() {
           live: liveStates.has(String(game.id)) || /live|progress|halftime|in.?progress/i.test(String(game.status ?? ""))
         })),
         liveBoxScore: boxscore,
-        requestCount: liveGames.length ? 2 : 1
+        requestCount: 1 + (boxscoreRequested ? 1 : 0)
       };
     } catch (error) {
       output.sports[league] = { status: "error", error: String(error.message).slice(0, 240), games: [] };
