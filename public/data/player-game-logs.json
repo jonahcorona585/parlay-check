@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T13:27:10.307Z",
+  "generatedAt": "2026-12-22T13:37:18.182Z",
   "provider": "ESPN public athlete gamelog API",
   "players": {
     "basketball_nba": {
@@ -927289,7 +927289,11 @@
             }
           }
         ],
-        "error": null
+        "error": null,
+        "seasonFetchedAt": {
+          "2022": "2026-12-22T13:37:18.039Z"
+        },
+        "historyFailures": []
       },
       "15718": {
         "playerName": "Greg Van Roten",
