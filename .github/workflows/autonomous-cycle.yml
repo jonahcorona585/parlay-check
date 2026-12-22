@@ -1,8 +1,8 @@
 name: Autonomous betting cycle and deploy
 on:
   schedule:
-    # Refresh Quick Draw frequency leaders every 30 minutes; player props refresh on the same cycle.
-    - cron: "0,30 * * * *"
+    # Quick Draw refreshes hourly; player-history projections refresh at 7 AM and noon Eastern.
+    - cron: "0 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -60,11 +60,22 @@ jobs:
           if [ ! -f public/data/player-props.json ]; then
             echo '{"provider":"ESPN public athlete gamelog","modelProvider":"ESPN public athlete gamelog","sports":{"basketball_nba":{"status":"waiting","props":[]},"football_nfl":{"status":"waiting","props":[]}}}' > public/data/player-props.json
           fi
+      - name: Determine Eastern player-prop refresh window
+        id: prop-window
+        run: |
+          eastern_hour=$(TZ=America/New_York date +%H)
+          if [ "$eastern_hour" = "07" ] || [ "$eastern_hour" = "12" ]; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "due=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Current Eastern hour: $eastern_hour"
       - name: Refresh free ESPN game schedules and team rosters
         timeout-minutes: 4
         run: node scripts/espn-refresh.mjs
         continue-on-error: true
       - name: Build independent ESPN recent-game player projections
+        if: github.event_name != 'schedule' || steps.prop-window.outputs.due == 'true'
         timeout-minutes: 8
         env:
           ESPN_FORCE_REFRESH: '0'
