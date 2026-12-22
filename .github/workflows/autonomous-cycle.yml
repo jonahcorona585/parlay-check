@@ -121,7 +121,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/ledger.json public/data/quickdraw.json public/data/dfs-projections.json public/data/player-props.json public/data/player-game-logs.json
+          git add public/data/ledger.json public/data/quickdraw.json public/data/dfs-projections.json public/data/player-props.json public/data/player-game-logs.json public/data/statpad-live.json
           if ! git diff --cached --quiet; then
             git commit -m "Update autonomous paper picks and Quick Draw frequency data"
             pushed=false
