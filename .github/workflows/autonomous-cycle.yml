@@ -65,12 +65,13 @@ jobs:
         id: prop-window
         run: |
           eastern_hour=$(TZ=America/New_York date +%H)
-          if [ "$eastern_hour" = "07" ] || [ "$eastern_hour" = "12" ]; then
+          eastern_minute=$(TZ=America/New_York date +%M)
+          if { [ "$eastern_hour" = "07" ] || [ "$eastern_hour" = "12" ]; } && [ "$eastern_minute" = "00" ]; then
             echo "due=true" >> "$GITHUB_OUTPUT"
           else
             echo "due=false" >> "$GITHUB_OUTPUT"
           fi
-          echo "Current Eastern hour: $eastern_hour"
+          echo "Current Eastern time: ${eastern_hour}:${eastern_minute}"
       - name: Refresh free ESPN game schedules and team rosters
         timeout-minutes: 4
         run: node scripts/espn-refresh.mjs
