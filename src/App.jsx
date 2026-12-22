@@ -8,7 +8,7 @@ const american = value => Number(value) > 0 ? "+" + value : String(value ?? "—
 const dateTime = value => value ? new Date(value).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "Time TBD";
 const marketName = value => String(value ?? "Player stat").replace(/^player_/, "").replaceAll("_", " ");
 
-function LiveScoreboard({ data, sport }) {\n  const league = sport === "NFL" ? "nfl" : "nba";\n  const feed = data?.sports?.[league];\n  const live = (feed?.games ?? []).filter(game => game.live);\n  return <section className="live-scoreboard">\n    <div className="section-heading"><div><div className="eyebrow">STATPAD · LIVE DATA BACKUP</div><h2>Games in progress</h2></div><span className="count">{live.length} live</span></div>\n    {live.length ? <div className="live-score-list">{live.map(game => <article key={game.id}><div><b>{game.away}</b><span> @ </span><b>{game.home}</b></div><strong>{game.awayScore ?? "—"} – {game.homeScore ?? "—"}</strong><small>{game.status ?? "In progress"}</small></article>)}</div> : <p className="muted">{data?.status === "connected" && feed?.status === "connected" ? "No " + sport + " games are currently in progress." : "Optional Statpad live feed is not connected. ESPN player-history research continues without it."}</p>}\n  </section>;\n}\n\nfunction QuickDrawPage({ data }) {
+function QuickDrawPage({ data }) {
   const draws = (data?.latestDraws ?? []).slice(0, 10);
   return <section className="research-schedule">
     <div className="section-heading"><div><div className="eyebrow">NEW YORK LOTTERY · QUICK DRAW</div><h2>Last 10 results</h2></div><span className="count">{draws.length} results</span></div>
@@ -84,7 +84,7 @@ export default function App() {
   const [stake, setStake] = useState(5);
   const [propsData, setPropsData] = useState(null);
   const [scheduleData, setScheduleData] = useState(null);
-  const [quickDraw, setQuickDraw] = useState(null);\n  const [statpadData, setStatpadData] = useState(null);
+  const [quickDraw, setQuickDraw] = useState(null);
   const [statpad, setStatpad] = useState(null);
   const [loading, setLoading] = useState(true);
   const [feedErrors, setFeedErrors] = useState([]);
@@ -154,7 +154,7 @@ export default function App() {
         <button className={sport === "NFL" ? "selected" : ""} onClick={() => setSport("NFL")}>NFL <span>PARLAYS</span></button>
         <button className={sport === "NBA" ? "selected" : ""} onClick={() => setSport("NBA")}>NBA <span>PARLAYS</span></button>
       </nav>
-      <LiveScoreboard data={statpadData} sport={sport} />\n      <section className="metrics">
+      <section className="metrics">
         <div className="metric"><span>UPCOMING GAMES</span><strong>{games.length}</strong><small>{sport} schedule</small></div>
         <div className="metric"><span>COMPLETE PARLAYS</span><strong>{completeCount}</strong><small>Exactly 10 legs</small></div>
         <div className="metric"><span>AVAILABLE PICKS</span><strong>{totalLegs}</strong><small>Selected model projections</small></div>
