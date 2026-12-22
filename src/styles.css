@@ -369,3 +369,6 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 @media(max-width:650px){.quickdraw-native-board{padding:12px}.quickdraw-board-balls{gap:6px;margin:13px 0}.quickdraw-board-topline{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.quickdraw-board-balls span{animation:none}}
 
+
+
+.quickdraw-new-numbers{display:inline-flex;align-items:center;justify-content:center;margin:4px 0 16px;padding:13px 24px;border:1px solid rgba(99,214,255,.55);border-radius:12px;background:linear-gradient(135deg,#173c59,#12617a);color:#fff;font:800 .82rem/1 inherit;letter-spacing:.12em;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .18s ease,filter .18s ease,opacity .18s ease}.quickdraw-new-numbers:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.15)}.quickdraw-new-numbers:disabled{opacity:.45;cursor:not-allowed}
