@@ -1,0 +1,23 @@
+name: QuickDraw browser investigation
+on:
+  push:
+    branches: [experiment/quickdraw-browser-probe]
+    paths:
+      - "scripts/quickdraw-browser-probe.mjs"
+      - ".github/workflows/quickdraw-browser-probe.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect-official-page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Inspect rendered QuickDraw page and its data requests
+        run: node scripts/quickdraw-browser-probe.mjs
