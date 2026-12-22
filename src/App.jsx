@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ShowdownOptimizer from "./ShowdownOptimizer.jsx";
-import { buildGameParlays, buildPrizePicksEntry, summarizeParlay, simulateGameParlay, SPORT_CONFIG } from "./parlay-engine.js";
+import { buildGameParlays, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG } from "./parlay-engine.js";
 
 const money = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value) || 0);
 const percent = value => Number.isFinite(Number(value)) ? (Number(value) * 100).toFixed(1) + "%" : "—";
@@ -242,7 +242,7 @@ function GameBuilder({ game, index, isInWallet, walletSlips, sport }) {
 function PrizePicksPage({ propsData, events = {} }) {
   const [sport, setSport] = useState("basketball_nba");
   const sportLabel = sport === "basketball_nba" ? "NBA" : "NFL";
-  const leagueEvents = Array.isArray(events) ? events : (events?.[sport] ?? []);
+  const leagueEvents = resolvePrizePicksEvents(events, sport);
   const rows = propsData?.sports?.[sport]?.props ?? [];
   const easternToday = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
