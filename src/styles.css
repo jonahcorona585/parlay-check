@@ -369,10 +369,3 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 @media(max-width:650px){.quickdraw-native-board{padding:12px}.quickdraw-board-balls{gap:6px;margin:13px 0}.quickdraw-board-topline{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.quickdraw-board-balls span{animation:none}}
 
-
-/* Full-width external Watch Live link above the virtual wallet */
-.wallet-watch-live{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:58px;margin:0 0 18px;padding:15px 20px;border:1px solid #ff6b75;border-radius:12px;background:linear-gradient(105deg,#b51222 0%,#d51f32 55%,#a90e20 100%);color:#fff;text-decoration:none;font:800 13px 'DM Mono',monospace;letter-spacing:.16em;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:filter .2s ease,transform .2s ease,border-color .2s ease}
-.wallet-watch-live:hover{filter:brightness(1.16);transform:translateY(-1px);border-color:#83d8c4}
-.wallet-watch-live-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#ff5c68;box-shadow:0 0 0 4px rgba(255,92,104,.14),0 0 14px rgba(255,92,104,.65)}
-.wallet-watch-live-arrow{font-size:16px;letter-spacing:0;color:#9cebd7}
-@media(max-width:650px){.wallet-watch-live{min-height:54px;font-size:12px;margin-bottom:14px}}
