@@ -7,6 +7,26 @@ const percent = value => Number.isFinite(Number(value)) ? (Number(value) * 100).
 const american = value => Number(value) > 0 ? "+" + value : String(value ?? "—");
 const dateTime = value => value ? new Date(value).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "Time TBD";
 const marketName = value => String(value ?? "Player stat").replace(/^player_/, "").replaceAll("_", " ");
+const WALLET_KEY = "parlayiq.virtual-wallet.v1";
+const STARTING_CREDITS = 1000;
+const readWallet = () => {
+  try {
+    const value = JSON.parse(localStorage.getItem(WALLET_KEY) || "null");
+    return value && Number.isFinite(value.balance) && Array.isArray(value.slips)
+      ? value : { balance: STARTING_CREDITS, slips: [] };
+  } catch { return { balance: STARTING_CREDITS, slips: [] }; }
+};
+const decimalOdds = price => Number(price) > 0 ? 1 + Number(price) / 100 : 1 + 100 / Math.abs(Number(price));
+const calibratedComboProbability = (probability, sport, slips) => {
+  const p = Number(probability);
+  const sample = slips.filter(slip => slip.sport === sport && slip.status !== "pending" &&
+    Math.floor(Number(slip.predictedProbability) * 10) === Math.floor(p * 10));
+  if (sample.length < 5) return p;
+  const wins = sample.filter(slip => slip.status === "won").length;
+  const observed = (wins + 2) / (sample.length + 4);
+  const weight = Math.min(.25, sample.length / 80);
+  return Math.max(.001, Math.min(.999, p * (1 - weight) + observed * weight));
+};
 
 function QuickDrawPage({ data }) {
   const leaders = (data?.leaders ?? []).slice(0, 4);
@@ -108,7 +128,7 @@ function LegRow({ leg, index }) {
   </div>;
 }
 
-function GameBuilder({ game, stake, index }) {
+function GameBuilder({ game, stake, index, onAddToWallet, isInWallet }) {
   const summary = game.complete ? summarizeParlay(game.legs, stake) : null;
   return <article className="game-card history-game-card">
     <div className="game-head">
@@ -123,7 +143,9 @@ function GameBuilder({ game, stake, index }) {
         <div><span>Selections</span><b>10 / 10</b></div>
       </div>
       <div className="forecast-list">{game.legs.map((leg, index) => <LegRow key={leg.id} leg={leg} index={index} />)}</div>
-      <p className="featured-disclaimer">Player-stat lines and fair prices are research estimates, not verified Polymarket contracts or executable quotes. Confirm that every exact market is listed and eligible for a Polymarket Combo before trading. Combined probability assumes independence; player results can be correlated.</p>
+      <button className="wallet-add" onClick={() => onAddToWallet(game)}>Add parlay to virtual wallet · {money(stake)} credits</button>
+      {isInWallet ? <p className="wallet-inline-note">This game already has a wallet entry.</p> : null}
+      <p className="featured-disclaimer">Player-stat lines and fair prices are research estimates, not verified live sportsbook quotes. Virtual credits only. Combined probability assumes independence; player results can be correlated.</p>
     </> : <div className="empty compact"><b>{game.legs.length} of 10 selections available</b><p>{game.availableCount} qualifying projections found for this matchup. The builder will not invent or duplicate selections. More distinct player history is needed to complete this parlay.</p></div>}
   </article>;
 }
@@ -175,10 +197,50 @@ function PrizePicksPage({ propsData }) {
   </section>;
 }
 
+function VirtualWalletPage({ wallet, onReset }) {
+  const settled = wallet.slips.filter(slip => slip.status !== "pending");
+  const won = settled.filter(slip => slip.status === "won");
+  const lost = settled.filter(slip => slip.status === "lost");
+  const pending = wallet.slips.filter(slip => slip.status === "pending");
+  const staked = wallet.slips.reduce((sum, slip) => sum + Number(slip.stake || 0), 0);
+  const net = wallet.balance - STARTING_CREDITS;
+  return <section className="wallet-page">
+    <div className="builder-hero">
+      <div className="hero-topline"><span className="hero-dot"></span> SIMULATED CREDITS · NO REAL MONEY</div>
+      <div className="hero-title"><span>VIRTUAL TRACK RECORD</span><h1>Virtual <em>Wallet</em></h1><p>Track generated parlays, settle results from ESPN player-game outcomes, and use completed entries to calibrate future combo estimates.</p></div>
+    </div>
+    <div className="wallet-metrics">
+      <div className="wallet-balance"><span>AVAILABLE CREDITS</span><strong>{money(wallet.balance)}</strong><small>Starting balance: {money(STARTING_CREDITS)} virtual credits</small></div>
+      <div className="metric"><span>OPEN PARLAYS</span><strong>{pending.length}</strong><small>Awaiting verified results</small></div>
+      <div className="metric"><span>WON / LOST</span><strong>{won.length} / {lost.length}</strong><small>{settled.length} settled entries</small></div>
+      <div className="metric"><span>NET SIMULATED P/L</span><strong className={net >= 0 ? "wallet-positive" : "wallet-negative"}>{net >= 0 ? "+" : ""}{money(net)}</strong><small>{money(staked)} total stakes placed</small></div>
+    </div>
+    <div className="wallet-learning">
+      <b>How the learning loop works</b>
+      <p>Individual player props are graded against ESPN game logs and feed the model’s historical probability calibration. Completed wallet parlays add a second, separate check: the app compares predicted combo probabilities with actual all-legs outcomes and gradually adjusts future combo confidence after at least five comparable settled entries. Results are stored in this browser only; they are not uploaded.</p>
+    </div>
+    <div className="section-heading"><div><div className="eyebrow">PAPER BET HISTORY</div><h2>Your parlays</h2></div><span className="count">{wallet.slips.length} total</span></div>
+    {wallet.slips.length ? <div className="cards">{[...wallet.slips].reverse().map(slip => <article className="game-card history-game-card wallet-slip" key={slip.id}>
+      <div className="game-head"><div><div className="kicker">{slip.sport} · {dateTime(slip.commenceTime)}</div><h3>{slip.awayTeam} <i>@</i> {slip.homeTeam}</h3></div><span className={"state " + (slip.status === "won" ? "open" : slip.status === "lost" ? "closed" : "pending")}>{slip.status === "won" ? "WON" : slip.status === "lost" ? "LOST" : "PENDING"}</span></div>
+      <div className="game-stats">
+        <div><span>Stake</span><b>{money(slip.stake)} cr</b></div>
+        <div><span>Potential return</span><b>{money(slip.payout)} cr</b></div>
+        <div><span>Predicted chance</span><b>{percent(slip.predictedProbability)}</b></div>
+        <div><span>Settled return</span><b>{slip.status === "pending" ? "—" : money(slip.returned ?? 0) + " cr"}</b></div>
+      </div>
+      <div className="wallet-leg-summary">{slip.legs.map((leg, i) => <span key={leg.id} className="wallet-leg">{String(i + 1).padStart(2,"0")} · {leg.player}: {leg.side} {leg.point} {leg.result ? "· " + leg.result.toUpperCase() : ""}</span>)}</div>
+      <small className="wallet-timestamp">Added {dateTime(slip.createdAt)}{slip.settledAt ? " · Settled " + dateTime(slip.settledAt) : ""}</small>
+    </article>)}</div> : <div className="empty"><b>Your wallet is ready.</b><p>Go to Parlay Builder and add a generated ten-leg parlay. It will be tracked here with simulated credits.</p></div>}
+    <p className="featured-disclaimer">This is a local educational simulation. No real money, deposits, withdrawals, sportsbook accounts, or actual wagers are involved. Resetting clears this browser’s virtual wallet history.</p>
+    <button className="wallet-reset" onClick={onReset} disabled={!wallet.slips.length}>Reset virtual wallet</button>
+  </section>;
+}
+
 export default function App() {
   const [sport, setSport] = useState("NFL");
   const [page, setPage] = useState("builder");
   const [stake, setStake] = useState(5);
+  const [wallet, setWallet] = useState(readWallet);
   const [propsData, setPropsData] = useState(null);
   const [scheduleData, setScheduleData] = useState(null);
   const [quickDraw, setQuickDraw] = useState(null);
@@ -215,6 +277,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    try { localStorage.setItem(WALLET_KEY, JSON.stringify(wallet)); } catch { /* Browser storage may be disabled. */ }
+  }, [wallet]);
+
+  useEffect(() => {
     load();
     const refresh = setInterval(load, 5 * 60 * 1000);
     return () => clearInterval(refresh);
@@ -238,6 +304,44 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
 
+  const addToWallet = game => {
+    if (wallet.slips.some(slip => slip.gameId === game.id && slip.sport === sport && slip.status === "pending")) return;
+    const summary = summarizeParlay(game.legs, stake);
+    if (wallet.balance < stake) return;
+    const slip = {
+      id: `${game.id}-${Date.now()}`, gameId: game.id, sport, awayTeam: game.awayTeam, homeTeam: game.homeTeam,
+      commenceTime: game.commenceTime, createdAt: new Date().toISOString(), stake, payout: Number(summary.payout.toFixed(2)),
+      predictedProbability: summary.probability, status: "pending", returned: 0,
+      legs: game.legs.map(leg => ({ id: String(leg.id), player: leg.player, market: leg.market, side: leg.side, point: Number(leg.point), probability: Number(leg.model?.probability ?? leg.probability), price: Number(leg.model?.price ?? leg.price), result: null }))
+    };
+    setWallet(current => ({ ...current, balance: Number((current.balance - stake).toFixed(2)), slips: [...current.slips, slip] }));
+  };
+  const resetWallet = () => setWallet({ balance: STARTING_CREDITS, slips: [] });
+
+  useEffect(() => {
+    const outcomes = new Map((predictionHistory?.predictions ?? []).filter(item => item.result).map(item => [String(item.id), item]));
+    if (!outcomes.size) return;
+    setWallet(current => {
+      let changed = false;
+      const slips = current.slips.map(slip => {
+        if (slip.status !== "pending") return slip;
+        const legs = slip.legs.map(leg => {
+          const outcome = outcomes.get(String(leg.id));
+          return outcome ? { ...leg, result: outcome.result, actual: outcome.actual } : leg;
+        });
+        if (!legs.every(leg => ["win", "loss", "push"].includes(leg.result))) return legs.some((leg, i) => leg !== slip.legs[i]) ? (changed = true, { ...slip, legs }) : slip;
+        const hasLoss = legs.some(leg => leg.result === "loss");
+        const activeLegs = legs.filter(leg => leg.result !== "push");
+        const returned = hasLoss ? 0 : Number((slip.stake * activeLegs.reduce((value, leg) => value * decimalOdds(leg.price), 1)).toFixed(2));
+        changed = true;
+        return { ...slip, legs, status: hasLoss ? "lost" : "won", returned, settledAt: new Date().toISOString() };
+      });
+      if (!changed) return current;
+      const balance = Number((current.balance + slips.reduce((sum, slip) => sum + (slip.status === "pending" ? 0 : slip.returned ?? 0), 0) - current.slips.reduce((sum, slip) => sum + (slip.status === "pending" ? 0 : slip.returned ?? 0), 0)).toFixed(2));
+      return { balance, slips };
+    });
+  }, [predictionHistory]);
+
   const config = SPORT_CONFIG[sport];
   const sportData = propsData?.sports?.[config.key] ?? {};
   const calibration = predictionHistory?.summary?.sports?.[config.key] ?? {};
@@ -255,7 +359,7 @@ export default function App() {
     }).format(start) === easternToday;
   });
   const games = dailyGames.filter(game => game.complete)
-    .sort((a, b) => summarizeParlay(b.legs, 5).probability - summarizeParlay(a.legs, 5).probability)
+    .sort((a, b) => calibratedComboProbability(summarizeParlay(b.legs, 5).probability, sport, wallet.slips) - calibratedComboProbability(summarizeParlay(a.legs, 5).probability, sport, wallet.slips))
     .slice(0, 5);
   const completeCount = games.length;
   const totalLegs = games.reduce((sum, game) => sum + game.legs.length, 0);
@@ -270,9 +374,10 @@ export default function App() {
       <button className={page === "prizepicks" ? "active" : ""} onClick={() => setPage("prizepicks")}>PrizePicks</button>
       <button className={page === "quickdraw" ? "active" : ""} onClick={() => setPage("quickdraw")}>QuickDraw</button>
       <button className={page === "showdown" ? "active" : ""} onClick={() => setPage("showdown")}>DraftKings Showdown</button>
+      <button className={page === "wallet" ? "active" : ""} onClick={() => setPage("wallet")}>Virtual Wallet <span className="wallet-nav-balance">{Math.round(wallet.balance).toLocaleString()} cr</span></button>
     </nav>
 
-    {page === "prizepicks" ? <PrizePicksPage propsData={propsData} /> : page === "builder" ? <>
+    {page === "wallet" ? <VirtualWalletPage wallet={wallet} onReset={resetWallet} /> : page === "prizepicks" ? <PrizePicksPage propsData={propsData} /> : page === "builder" ? <>
       <section className="builder-hero">
         <div className="hero-topline"><span className="hero-dot"></span> SIMPLE · RESEARCH-BASED · SPORT-SPECIFIC</div>
         <div className="hero-title"><span>FIVE DAILY COMBOS · TEN LEGS EACH</span><h1>Parlay <em>Builder</em></h1><p>Up to five separate NFL or NBA research combos per day, each with ten player-stat selections ranked from historical performance.</p></div>
@@ -296,7 +401,7 @@ export default function App() {
       <div className="refresh-actions"><button className="refresh" onClick={load} disabled={loading}>{loading ? "Refreshing…" : "Refresh data"}</button><span className="muted">Last checked: {dateTime(lastRefresh)}</span></div>
       {feedErrors.map(error => <div className="feed-alert" key={error}><b>Data feed warning</b><span>{error}</span></div>)}
       {loading && !propsData ? <div className="empty">Loading NFL and NBA schedules and player-history projections…</div> :
-        games.length ? <div className="cards">{games.map((game, index) => <GameBuilder key={game.id} game={game} stake={stake} index={index} />)}</div> :
+        games.length ? <div className="cards">{games.map((game, index) => <GameBuilder key={game.id} game={game} stake={stake} index={index} onAddToWallet={addToWallet} isInWallet={wallet.slips.some(slip => slip.gameId === game.id && slip.sport === sport && slip.status === "pending")} />)}</div> :
         <div className="empty"><b>{dailyGames.length ? "No complete ten-leg " + sport + " combos are supported by today's available data." : "No " + sport + " games are scheduled today."}</b><p>The builder publishes up to five combos only when today's slate contains enough distinct, research-supported player props. It will not fabricate lines, reuse players to pad a parlay, or substitute future games.</p></div>}
       <p className="featured-disclaimer">Research-only Polymarket combo planner. Estimated player props are not guaranteed to exist as eligible Polymarket contracts; verify exact market availability and the live combo quote in Polymarket. A ten-leg parlay has a low probability of every leg winning. No trades are placed by this app.</p>
       <footer>Research source: ESPN public player game logs · Schedule source: ESPN public scoreboard · Player model refresh: 7 AM and noon Eastern · Schedule refresh: hourly · Page refreshed {dateTime(lastRefresh)}</footer>
