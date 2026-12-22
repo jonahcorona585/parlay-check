@@ -1,10 +1,20 @@
 import assert from "node:assert/strict";
-import { parseQuickDrawLiveHtml, fetchQuickDrawRenderedLiveResult } from "./quickdraw-live.mjs";
+import { parseQuickDrawLiveHtml, fetchQuickDrawRenderedLiveResult, parseQuickDrawLiveReaderText } from "./quickdraw-live.mjs";
 const ordered = [58,50,33,1,76,39,63,73,71,70,7,59,48,10,21,20,38,32,43,67];
 const numbers = ordered.join(", ");
 const html = '<section aria-labelledby="qdls-winning-numbers-heading"><h2 id="qdls-winning-numbers-heading">Winning numbers and Money Dots</h2><div class="sr-only"><p>Winning numbers: ' + numbers + '.</p><p>Multiplier: 1.</p><p>Money Dots: number 05 equals $5.</p></div></section>' +
 '<section aria-labelledby="qdls-next-drawing-heading"><h2 id="qdls-next-drawing-heading">Next drawing</h2><div><span>Next Drawing</span><strong>#3044173</strong><div>00:26</div></div></section>';
 const parsed = parseQuickDrawLiveHtml(html, "2026-12-22T14:34:00.000Z");
+const readerText = "Quick Draw live show Latest Draw Draw #3044172 Mon 12/22/26 Winning numbers: " + numbers +
+  " Multiplier: 1. Next Drawing#3044173 00:26";
+const readerParsed = parseQuickDrawLiveReaderText(readerText, "2026-12-22T14:34:00.000Z");
+assert.deepEqual(readerParsed.numbers, ordered, "reader proxy preserves the official ordered sequence");
+assert.equal(readerParsed.drawNumber, "3044172");
+assert.equal(readerParsed.nextDrawNumber, "3044173");
+assert.equal(readerParsed.nextDrawCountdownSeconds, 26);
+assert.equal(readerParsed.sequenceVerified, true);
+assert.equal(readerParsed.acquisition, "official-live-board-via-jina-reader");
+assert.throws(() => parseQuickDrawLiveReaderText("Attention Required! | Cloudflare Please enable cookies."), /official 20-number winning summary/);
 let chromeArgs = null;
 const rendered = await fetchQuickDrawRenderedLiveResult("2026-12-22T14:34:00.000Z", "https://nylottery.ny.gov/live-drawings/quickdraw/",
   (binary, args, options, callback) => { chromeArgs = { binary, args, options }; callback(null, html, ""); });
