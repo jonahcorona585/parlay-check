@@ -18,7 +18,7 @@ function scoresFromHistory(history,targetTimestamp=null,useTime=true){
  return{scores,drawsUsed:draws.length,timeWindowDraws,timeWindow:targetTimestamp===null?null:timeLabel(targetTimestamp),draws};
 }
 function choose(history,seed,targetTimestamp=null,useTime=true){
- const result=scoresFromHistory(history,targetTimestamp,useTime),numbers=Array.from({length:N},(_,i)=>i+1).map(number=>({number,score:result.scores[number]+hash32(String(seed)+":"+number)/0xffffffff*1e-10})).sort((a,b)=>b.score-a.score||a.number-b.number).slice(0,PICKS).map(x=>x.number);
+ const result=scoresFromHistory(history,targetTimestamp,useTime),pool=Array.from({length:N},(_,i)=>({number:i+1,weight:Math.max(1e-9,result.scores[i+1])})),numbers=[];for(let pick=0;pick<PICKS;pick++){let total=pool.reduce((sum,item)=>sum+item.weight,0),random=(hash32(String(seed)+":weighted-pick:"+pick)+1)/4294967297,target=random*total,chosen=pool.length-1;for(let i=0;i<pool.length;i++){target-=pool[i].weight;if(target<=0){chosen=i;break;}}numbers.push(pool.splice(chosen,1)[0].number);}
  // Estimate draw order from recency-weighted mean position; preserve a separate sorted set for simple matching.
  const positionTotals=new Array(N+1).fill(0),positionWeights=new Array(N+1).fill(0);
  result.draws.forEach((draw,index)=>{const recency=Math.exp(-index/Math.max(12,result.draws.length/3));draw.numbers.forEach((number,position)=>{positionTotals[number]+=(position+1)*recency;positionWeights[number]+=recency;});});
