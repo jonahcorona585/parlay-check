@@ -108,7 +108,9 @@ function QuickDrawPage({ data, active = false }) {
       const bucket = Math.floor(Date.now() / 240000);
       const existing = readQuickDrawPredictionHistory();
       if (existing.some(item => item.bucket === bucket)) return;
-      const next = makeQuickDrawPrediction(dataRef.current?.latestDraws ?? [], bucket);
+      const sourceDraws = dataRef.current?.latestDraws ?? [];
+      if (sourceDraws.length < 10) return;
+      const next = makeQuickDrawPrediction(sourceDraws, bucket);
       const updated = [...existing, next].slice(-100);
       try { localStorage.setItem(QUICKDRAW_PREDICTIONS_KEY, JSON.stringify(updated)); } catch {}
       setPredictions(updated);
