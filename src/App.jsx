@@ -21,6 +21,19 @@ function QuickDrawPage({ data }) {
   </section>;
 }
 
+function LiveScores({ data, league }) {
+  const games = (data?.sports?.[league]?.games ?? []).filter(game => game.live);
+  if (!games.length) return null;
+  return <section className="research-schedule">
+    <div className="section-heading"><div><div className="eyebrow">STATPAD LIVE SCORE FEED</div><h2>Games in progress</h2></div><span className="count">{games.length} live</span></div>
+    <div className="cards">{games.map(game => <article className="game-card" key={game.id}>
+      <div className="game-head"><div><div className="kicker">{String(game.status ?? "LIVE").replaceAll("_", " ")}</div><h3>{game.away} @ {game.home}</h3></div>
+        <span className="state open">LIVE</span></div>
+      <div className="game-stats"><div><span>{game.away}</span><b>{game.awayScore ?? "—"}</b></div><div><span>{game.home}</span><b>{game.homeScore ?? "—"}</b></div><div><span>Scheduled</span><b>{dateTime(game.start)}</b></div></div>
+    </article>)}</div>
+  </section>;
+}
+
 function LegRow({ leg, index }) {
   const model = leg.model ?? {};
   return <div className="forecast-row" key={leg.id}>
@@ -60,7 +73,7 @@ export default function App() {
   const [stake, setStake] = useState(5);
   const [propsData, setPropsData] = useState(null);
   const [scheduleData, setScheduleData] = useState(null);
-  const [quickDraw, setQuickDraw] = useState(null);
+  const [quickDraw, setQuickDraw] = useState(null);\n  const [statpad, setStatpad] = useState(null);
   const [loading, setLoading] = useState(true);
   const [feedErrors, setFeedErrors] = useState([]);
   const [lastRefresh, setLastRefresh] = useState(null);
@@ -73,7 +86,7 @@ export default function App() {
       if (!response.ok) throw new Error(file + " returned HTTP " + response.status);
       return response.json();
     };
-    const [props, schedule, draw] = await Promise.allSettled([
+    const [props, schedule, draw, liveFeed] = await Promise.allSettled([
       read("player-props.json"), read("dfs-projections.json"), read("quickdraw.json")
     ]);
     const errors = [];
@@ -123,7 +136,7 @@ export default function App() {
         <div><div className="eyebrow">UPCOMING GAME PARLAYS</div><h2>{sport} game builders</h2><p>Each game is built independently. NFL and NBA selections never mix.</p></div>
         <div className="stake-control"><label htmlFor="stake">Paper stake</label><select id="stake" value={stake} onChange={event => setStake(Number(event.target.value))}><option value="1">$1</option><option value="5">$5</option><option value="10">$10</option><option value="20">$20</option></select></div>
       </section>
-      <nav className="sport-tabs" aria-label="Choose sport">
+      <LiveScores data={statpad} league={config.key === "football_nfl" ? "nfl" : "nba"} />\n      <nav className="sport-tabs" aria-label="Choose sport">
         <button className={sport === "NFL" ? "selected" : ""} onClick={() => setSport("NFL")}>NFL <span>PARLAYS</span></button>
         <button className={sport === "NBA" ? "selected" : ""} onClick={() => setSport("NBA")}>NBA <span>PARLAYS</span></button>
       </nav>
