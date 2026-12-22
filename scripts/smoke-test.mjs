@@ -16,25 +16,40 @@ try {
     readFile(join("dist/assets", js), "utf8"),
     readFile(join("dist/assets", css), "utf8")
   ]);
-  for (const required of ["ONE BUILDER. ONE DATA PATH.", "10-LEG PARLAY", "Games in progress", "DraftKings Showdown", "Last 10 results"]) {
+
+  for (const required of [
+    "ONE BUILDER. ONE DATA PATH.", "10-LEG PARLAY",
+    "DraftKings Showdown", "Last 10 results", "Games in progress"
+  ]) {
     if (!bundle.includes(required)) fail("Production bundle is missing: " + required);
   }
-  if (!bundle.includes("LIVE SCOREBOARD")) {
-    fail("Combined ESPN/Statpad live scoreboard is missing from the production bundle.");
+  if (!bundle.includes("LIVE DATA BACKUP")) fail("Statpad live-score integration is missing from the bundle.");
+  if (!styles.includes(".history-game-card") || !styles.includes(".live-scoreboard")) {
+    fail("Rebuilt game-card or live-scoreboard styles are missing.");
   }
-  if (!styles.includes(".history-game-card") && !styles.includes("game-card")) {
-    fail("Game-card styles are missing from the production CSS.");
+  if (bundle.includes("ledger.json") || bundle.includes("ledger?.bets")) {
+    fail("Legacy sportsbook-ledger dependency remains in the rebuilt UI.");
   }
 
-  const [dfs, quick, props, playerLogs] = await Promise.all([
+  const [dfs, quick, props, playerLogs, statpad] = await Promise.all([
     readJson("dist/data/dfs-projections.json"),
     readJson("dist/data/quickdraw.json"),
     readJson("dist/data/player-props.json"),
-    readJson("dist/data/player-game-logs.json")
+    readJson("dist/data/player-game-logs.json"),
+    readJson("dist/data/statpad-live.json")
   ]);
-  if (!Array.isArray(quick.latestDraws) || quick.latestDraws.length < 10) fail("Quick Draw does not contain ten recent results.");
-  if (!playerLogs.players?.basketball_nba || !playerLogs.players?.football_nfl) fail("ESPN game-log cache is missing an NFL or NBA bucket.");
-  if (!String(props.modelProvider ?? "").includes("ESPN")) fail("ESPN is not identified as the primary no-key projection source.");
+  if (!Array.isArray(quick.latestDraws) || quick.latestDraws.length < 10) {
+    fail("Quick Draw does not contain ten recent results.");
+  }
+  if (!playerLogs.players?.basketball_nba || !playerLogs.players?.football_nfl) {
+    fail("ESPN game-log cache is missing an NFL or NBA bucket.");
+  }
+  if (!String(props.modelProvider ?? "").includes("ESPN")) {
+    fail("ESPN is not identified as the primary no-key projection source.");
+  }
+  if (statpad.provider !== "Statpad" || !statpad.status) {
+    fail("Statpad feed status is missing; optional feed failures must be visible and non-fatal.");
+  }
 
   const summary = {};
   for (const sportKey of ["football_nfl", "basketball_nba"]) {
@@ -46,7 +61,9 @@ try {
           !Number.isFinite(Number(prop.model?.probability)) ||
           !Number.isFinite(Number(prop.model?.price)) ||
           Number(prop.model.probability) < 0.5 || Number(prop.model.probability) > 0.95 ||
-          prop.model.sampleSize < 8) fail("Invalid modeled prop in " + sportKey + ": " + (prop.id ?? "unknown"));
+          Number(prop.model.sampleSize) < 8) {
+        fail("Invalid modeled prop in " + sportKey + ": " + (prop.id ?? "unknown"));
+      }
     }
 
     const games = buildGameParlays({ events, props: rows, sportKey, now: Date.now() });
@@ -54,14 +71,16 @@ try {
     const complete = gamesWithProps.filter(game => game.complete);
     if (!complete.length) fail("No complete ten-leg game parlay generated for " + sportKey + ".");
     for (const game of gamesWithProps) {
-      if (!game.complete) fail(sportKey + " " + game.awayTeam + " @ " + game.homeTeam +
-        " has " + game.legs.length + " legs from " + game.availableCount + " candidates.");
+      if (!game.complete) {
+        fail(sportKey + " " + game.awayTeam + " @ " + game.homeTeam +
+          " has " + game.legs.length + " legs from " + game.availableCount + " candidates.");
+      }
       if (game.legs.length !== 10 || new Set(game.legs.map(leg => leg.id)).size !== 10) {
         fail("A " + sportKey + " game does not contain ten unique prop IDs.");
       }
     }
     summary[sportKey] = {
-      candidates: rows.length,
+      candidateProps: rows.length,
       upcomingGames: games.length,
       gamesWithCandidates: gamesWithProps.length,
       completeTenLegParlays: complete.length
@@ -69,7 +88,8 @@ try {
   }
 
   console.log("Production app smoke test passed:", {
-    jsBundle: js, cssBundle: css, quickDrawResults: quick.latestDraws.length, summary
+    jsBundle: js, cssBundle: css, quickDrawResults: quick.latestDraws.length,
+    statpadStatus: statpad.status, summary
   });
 } catch (error) {
   console.error("PRODUCTION SMOKE TEST FAILED:", error.message);
