@@ -67,8 +67,9 @@ function MarketConsensusParlay({propsData,sportKey,legCount,stakeAmount}){
  const currentTime=Date.now();
  
  const inWindow=p=>{const t=Date.parse(p.commenceTime??"");return t>currentTime&&t<=currentTime+7*24*60*60*1000;};
- const allProps=(source?.props??[]).filter(inWindow);
- const modelPool=allProps.filter(p=>p.model&&Number(p.model.probability)>=.52&&Number.isFinite(Number(p.model.price))&&Math.abs(Number(p.model.price))<=1000&&p.model.bookmaker).map(p=>({...p,displaySide:p.model.side,displayProbability:Number(p.model.probability),displayPrice:Number(p.model.price),displayBookmaker:p.model.bookmaker,displayProjection:Number(p.model.projectedStat)}));
+ const historyModelReady=propsData?.modelProvider==="ESPN public athlete gamelog"&&source?.status==="history-estimated"&&source?.estimatedLines===true;
+ const allProps=(historyModelReady?source?.props??[]:[]).filter(inWindow);
+ const modelPool=allProps.filter(p=>p.model&&Number(p.model.probability)>=.52&&Number.isFinite(Number(p.model.price))&&Math.abs(Number(p.model.price))<=1000).map(p=>({...p,displaySide:p.model.side,displayProbability:Number(p.model.probability),displayPrice:Number(p.model.price),displayBookmaker:p.model.bookmaker,displayProjection:Number(p.model.projectedStat)}));
 
  const uniqueCount=items=>new Set(items.map(p=>String(p.player).toLowerCase().replace(/\s*\([a-z]{2,3}\)\s*$/i,"").replace(/[^a-z0-9]/g,""))).size;
  const usingModel=true;
