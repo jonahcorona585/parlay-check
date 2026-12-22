@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { buildGameParlays, chooseTenLegs, normalizePlayerName } from "../src/parlay-engine.js";
+import { buildGameParlays, chooseTenLegs, normalizePlayerName, simulateGameParlay } from "../src/parlay-engine.js";
 
 const now = Date.parse("2026-12-21T12:00:00Z");
 const props = Array.from({ length: 14 }, (_, index) => ({
@@ -51,3 +51,12 @@ const tooFew = buildGameParlays({
 assert.equal(tooFew[0].complete, false, "incomplete games must be reported, never padded");
 assert.equal(tooFew[0].legs.length, 2, "duplicate players must not be used to pad an incomplete parlay");
 console.log("Parlay engine tests passed: exact 10-leg build, one leg per player, suffix-variant deduplication, incomplete-game handling.");
+
+const simulated = simulateGameParlay(games[0], 5);
+assert.equal(simulated.runs, 5, "each game simulation must run five trials");
+assert.ok(simulated.wins >= 0 && simulated.wins <= 5, "simulated wins must be within five trials");
+assert.ok(simulated.simulatedProbability > 0 && simulated.simulatedProbability < 1, "smoothed simulation probability must be finite");
+assert.ok(simulated.researchProbability > 0 && simulated.researchProbability < 1, "research probability must be finite");
+assert.equal(simulateGameParlay(games[0], 5).wins, simulated.wins, "simulation must be reproducible for the same game inputs");
+assert.equal(simulateGameParlay({ ...games[0], complete: false }, 5).simulatedOdds, null, "incomplete games must not receive simulated odds");
+console.log("Five-run game simulation tests passed.");
