@@ -7,14 +7,18 @@ const percent = value => Number.isFinite(Number(value)) ? (Number(value) * 100).
 const american = value => Number(value) > 0 ? "+" + value : String(value ?? "—");
 const dateTime = value => value ? new Date(value).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "Time TBD";
 const marketName = value => String(value ?? "Player stat").replace(/^player_/, "").replaceAll("_", " ");
-const WALLET_KEY = "parlayiq.virtual-wallet.v1";
-const STARTING_CREDITS = 1000;
+const WALLET_KEY = "parlayiq.virtual-wallet.v2";
+const LEGACY_WALLET_KEY = "parlayiq.virtual-wallet.v1";
+const STARTING_CREDITS = 100;
+const GOAL_CREDITS = 10000;
+const newWallet = () => ({ balance: STARTING_CREDITS, slips: [], goalStartedAt: new Date().toISOString() });
 const readWallet = () => {
   try {
     const value = JSON.parse(localStorage.getItem(WALLET_KEY) || "null");
-    return value && Number.isFinite(value.balance) && Array.isArray(value.slips)
-      ? value : { balance: STARTING_CREDITS, slips: [] };
-  } catch { return { balance: STARTING_CREDITS, slips: [] }; }
+    if (value && Number.isFinite(value.balance) && Array.isArray(value.slips)) return { ...value, goalStartedAt: value.goalStartedAt || new Date().toISOString() };
+    const legacy = JSON.parse(localStorage.getItem(LEGACY_WALLET_KEY) || "null");
+    return legacy ? newWallet() : newWallet();
+  } catch { return newWallet(); }
 };
 const decimalOdds = price => Number(price) > 0 ? 1 + Number(price) / 100 : 1 + 100 / Math.abs(Number(price));
 const calibratedComboProbability = (probability, sport, slips) => {
@@ -199,6 +203,12 @@ function PrizePicksPage({ propsData }) {
 }
 
 function VirtualWalletPage({ wallet, onReset }) {
+  const goalStart = new Date(wallet.goalStartedAt || new Date().toISOString());
+  const goalDeadline = new Date(goalStart);
+  goalDeadline.setMonth(goalDeadline.getMonth() + 6);
+  const goalProgress = Math.max(0, Math.min(100, (Number(wallet.balance) / GOAL_CREDITS) * 100));
+  const goalRemaining = Math.max(0, GOAL_CREDITS - Number(wallet.balance));
+  const daysRemaining = Math.max(0, Math.ceil((goalDeadline.getTime() - Date.now()) / 86400000));
   const settled = wallet.slips.filter(slip => slip.status !== "pending");
   const won = settled.filter(slip => slip.status === "won");
   const lost = settled.filter(slip => slip.status === "lost");
@@ -215,6 +225,12 @@ function VirtualWalletPage({ wallet, onReset }) {
       <div className="metric"><span>OPEN PARLAYS</span><strong>{pending.length}</strong><small>Awaiting verified results</small></div>
       <div className="metric"><span>WON / LOST</span><strong>{won.length} / {lost.length}</strong><small>{settled.length} settled entries</small></div>
       <div className="metric"><span>NET SIMULATED P/L</span><strong className={net >= 0 ? "wallet-positive" : "wallet-negative"}>{net >= 0 ? "+" : ""}{money(net)}</strong><small>{money(staked)} total stakes placed</small></div>
+    </div>
+    <div className="wallet-goal">
+      <div className="wallet-goal-head"><div><div className="eyebrow">SIX-MONTH PAPER CHALLENGE</div><h2>$100 → $10,000 goal</h2><p>Target date: {goalDeadline.toLocaleDateString()} · {daysRemaining} days remaining</p></div><strong>{goalProgress.toFixed(2)}%</strong></div>
+      <div className="wallet-goal-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={goalProgress}><span style={{width: goalProgress + "%"}} /></div>
+      <div className="wallet-goal-stats"><span>Current paper balance <b>{money(wallet.balance)}</b></span><span>Target <b>{money(GOAL_CREDITS)}</b></span><span>Remaining <b>{money(goalRemaining)}</b></span></div>
+      <p className="wallet-goal-warning">This is an aspirational tracking target, not a forecast or promise. Reaching $10,000 from $100 in six months would require about 115% compounded growth every month. The app must not chase the target by increasing stakes or presenting risky picks as safe; protect the paper bankroll and report actual results honestly.</p>
     </div>
     <div className="wallet-learning">
       <b>How the learning loop works</b>
@@ -317,7 +333,7 @@ export default function App() {
     };
     setWallet(current => ({ ...current, balance: Number((current.balance - stake).toFixed(2)), slips: [...current.slips, slip] }));
   };
-  const resetWallet = () => setWallet({ balance: STARTING_CREDITS, slips: [] });
+  const resetWallet = () => setWallet(newWallet());
 
   useEffect(() => {
     const outcomes = new Map((predictionHistory?.predictions ?? []).filter(item => item.result).map(item => [String(item.id), item]));
