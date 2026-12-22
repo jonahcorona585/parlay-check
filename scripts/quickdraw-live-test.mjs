@@ -49,3 +49,14 @@ assert.equal(officialGame.drawNumber, "3044133");
 assert.deepEqual(officialGame.numbers, kenoNumbers);
 assert.equal(officialGame.timestamp, "2026-12-22T12:00:00.000Z");
 console.log("QuickDraw official game-page and KenoSimulator source parser tests passed.");
+
+
+import { parseCompareTheLotto } from "./quickdraw-sources.mjs";
+const compareNumbers = [2,14,16,17,20,22,23,25,30,38,39,41,44,47,50,57,59,62,63,69];
+const compareHtml = '<h1>New York Quick Draw 20/80 Results</h1><p>Tue 22nd December 2026 &middot; Draw #3044089 NEW</p><p>' +
+  compareNumbers.join(' ') + '</p>';
+const compare = parseCompareTheLotto(compareHtml, "2026-12-22T12:00:00.000Z");
+assert.equal(compare.drawNumber, "3044089");
+assert.deepEqual(compare.numbers, compareNumbers);
+assert.equal(compare.sequenceVerified, false);
+console.log("QuickDraw CompareTheLotto parser test passed.");
