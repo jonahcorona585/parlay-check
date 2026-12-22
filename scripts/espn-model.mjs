@@ -237,7 +237,9 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
     const historicalHits=values.filter(v=>side==="Over"?v>line:v<line).length;
     const recentRate=(recentHits+2)/(recentValues.length+4);
     const historicalRate=(historicalHits+2)/(values.length+4);
-    const empirical=.70*recentRate+.30*historicalRate;
+    const opponentHits=opponentValues.filter(value=>side==="Over"?value>line:value<line).length;
+    const opponentHitRate=opponentValues.length>=4?(opponentHits+2)/(opponentValues.length+4):null;
+    const empirical=opponentHitRate===null?.70*recentRate+.30*historicalRate:.60*recentRate+.25*historicalRate+.15*opponentHitRate;
     const z=side==="Over"?(projection-line)/sd:(line-projection)/sd;
     const distribution=1/(1+Math.exp(-1.7*z));
     const probability=Math.min(.90,Math.max(.50,.70*empirical+.30*distribution));
