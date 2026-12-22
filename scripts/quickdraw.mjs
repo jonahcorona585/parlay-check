@@ -114,6 +114,16 @@ async function run() {
       latestDrawDate,
       totalDraws: selectedDraws.length,
       leaders,
+      modelDraws: allDraws
+        .sort((a, b) => b.timestamp - a.timestamp)
+        .slice(0, 500)
+        .map(draw => ({
+          id: new Date(draw.timestamp).toISOString() + "-" + String(draw.drawNumber ?? ""),
+          drawNumber: draw.drawNumber ?? null,
+          timestamp: new Date(draw.timestamp).toISOString(),
+          drawTime: draw.drawTime ?? null,
+          numbers: draw.numbers
+        })),
       latestDraws: allDraws
         .sort((a, b) => b.timestamp - a.timestamp)
         .slice(0, 10)
