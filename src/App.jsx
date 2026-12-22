@@ -143,7 +143,16 @@ function QuickDrawPage({ data, active = false }) {
           <div className="quickdraw-board-footer"><span>Published result time</span><b>{dateTime(latestDraw.timestamp)}</b></div>
         </div>
       </> : <div className="empty compact">Waiting for the official results archive to publish a draw. Open the Lottery's official board for the provider's current display.</div>}
-      <p className="muted">The app imports results from an independent third-party page during each background refresh. The official NY Lottery live board remains linked above for direct viewing. The third-party list is sorted, not selection order, so it is never used to train selection-order learning.</p>
+      <p className="muted">QuickDraw results are checked against the official live board and two third-party results pages. Third-party pages may republish official data, so matching feeds are cross-checks rather than independent draw authorities. Only verified ordered results train selection-order learning.</p>
+      <div className="quickdraw-source-status">
+        <div className="eyebrow">MULTI-SOURCE MONITOR · LAST CHECK {dateTime(data?.liveSourceCheckedAt ?? data?.checkedAt)}</div>
+        {(data?.sourceChecks ?? []).map(source => <div className="quickdraw-source-row" key={source.id}>
+          <span className={source.status === "ok" ? "state settled" : "state unavailable"}>{source.status === "ok" ? "ONLINE" : "UNAVAILABLE"}</span>
+          <span>{source.name}</span>
+          <span>{source.drawNumber ? "#" + source.drawNumber : source.error ?? "Waiting for check"}</span>
+        </div>)}
+        <p className="muted">{data?.successfulSourceCount ?? 0} of 3 sources returned valid results. {data?.latestAgreement?.sourceCount > 1 ? "Matching draw ID found across " + data.latestAgreement.sourceCount + " sources." : "No multi-source draw agreement yet."}</p>
+      </div>
     </div>
     <div className="quickdraw-prediction-panel">
       <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers combine recent trends, same-time-of-day patterns, and each number’s historical position in the 20-number draw sequence. A newly detected draw or each four-minute timer rollover triggers a fresh forecast.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
