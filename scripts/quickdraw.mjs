@@ -18,9 +18,10 @@ async function run() {
   await fs.mkdir("public/data", { recursive: true });
   let previous = null;
   try { previous = JSON.parse(await fs.readFile(OUT, "utf8")); } catch {}
+  let monitor = null;
   try {
     // Poll official and third-party HTML pages in parallel; no NY Lottery/Open Data JSON endpoint.
-    const monitor = await fetchQuickDrawSources();
+    monitor = await fetchQuickDrawSources();
     const incoming = monitor.latest;
     if (!incoming) throw new Error("All QuickDraw HTML sources failed validation.");
     if (!incoming.drawNumber || !Array.isArray(incoming.numbers) || incoming.numbers.length !== 20) {
@@ -87,7 +88,17 @@ async function run() {
     if (previous?.modelDraws?.length && previous?.latestDraws?.length) {
       previous.checkedAt = now();
       previous.lastError = String(error.message ?? error).slice(0, 240);
-      previous.provider = "NYLottery.org independent HTML results page (last successful snapshot retained)";
+      previous.provider = "Multi-source QuickDraw HTML monitor (last successful snapshot retained)";
+      if (monitor) {
+        previous.sourceChecks = monitor.sourceChecks;
+        previous.sourceAgreement = monitor.agreement;
+        previous.successfulSourceCount = monitor.successfulSourceCount;
+        previous.latestAgreement = monitor.latestAgreement;
+        previous.latestSourceId = monitor.latestSourceId;
+        previous.liveSourceCheckedAt = monitor.checkedAt;
+        previous.liveSourceStatus = monitor.successfulSourceCount ? "sources-polled-no-timestamped-latest" : "unavailable";
+        previous.liveSourceError = previous.lastError;
+      }
       await fs.writeFile(OUT, JSON.stringify(previous, null, 2) + "\n");
       console.warn("Independent Quick Draw source unavailable; retaining last successful snapshot:", error.message);
       return;
