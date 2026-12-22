@@ -7,8 +7,7 @@ const percent = value => Number.isFinite(Number(value)) ? (Number(value) * 100).
 const american = value => Number(value) > 0 ? "+" + value : String(value ?? "—");
 const dateTime = value => value ? new Date(value).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "Time TBD";
 const marketName = value => String(value ?? "Player stat").replace(/^player_/, "").replaceAll("_", " ");
-const WALLET_KEY = "parlayiq.virtual-wallet.v2";
-const LEGACY_WALLET_KEY = "parlayiq.virtual-wallet.v1";
+const WALLET_KEY = "parlayiq.virtual-wallet.v3";
 const STARTING_CREDITS = 500;
 const GOAL_CREDITS = 10000;
 const newWallet = () => ({ balance: STARTING_CREDITS, slips: [], goalStartedAt: new Date().toISOString() });
@@ -16,8 +15,7 @@ const readWallet = () => {
   try {
     const value = JSON.parse(localStorage.getItem(WALLET_KEY) || "null");
     if (value && Number.isFinite(value.balance) && Array.isArray(value.slips)) return { ...value, goalStartedAt: value.goalStartedAt || new Date().toISOString() };
-    const legacy = JSON.parse(localStorage.getItem(LEGACY_WALLET_KEY) || "null");
-    return legacy ? newWallet() : newWallet();
+    return newWallet();
   } catch { return newWallet(); }
 };
 const decimalOdds = price => Number(price) > 0 ? 1 + Number(price) / 100 : 1 + 100 / Math.abs(Number(price));
