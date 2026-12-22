@@ -90,6 +90,38 @@ function MarketConsensusParlay({propsData,sportKey,legCount,stakeAmount}){
  const modelAsOf=propsData?.modelGeneratedAt??chosen.map(p=>p.model?.updatedAt).filter(Boolean).sort().at(-1)??propsData?.generatedAt;
  return <section className="featured-parlay"><div className="featured-top"><div><div className="eyebrow">{usingModel?"ESPN RECENT-GAME MODEL":"FRESH SPORTSBOOK MARKET CONSENSUS"} · {sportKey==="football_nfl"?"NFL":"NBA"}</div><h2>Top {legCount}-leg history-estimated parlay</h2><p>Weighted last-5/10/20 game-log model · estimated prop lines · {chosen.length} unique players · {money(stakeAmount)} paper stake</p></div><div className="featured-stake"><small>MODEL AS OF</small><strong>{time(modelAsOf)}</strong></div></div><div className="featured-metrics"><div><span>Illustrative fair payout</span><b>{money(summary.potentialPayout)}</b></div><div><span>Illustrative fair profit</span><b>{money(summary.potentialPayout-stakeAmount)}</b></div><div><span>Model hit estimate</span><b>{pct(summary.estimatedHitProbability)}</b></div><div><span>Odds basis</span><b>Model fair odds</b></div></div><div className="featured-legs">{chosen.map((p,i)=><div className="featured-leg" key={p.id}><span className="featured-number">{String(i+1).padStart(2,"0")}</span><div><b>{p.player}</b><small>{p.team??""} · {p.awayTeam??""} @ {p.homeTeam??""} · {label(p.market)} {p.displaySide} {p.point} · {p.displayBookmaker??"model fair price"}{p.displayProjection!==null?" · projected "+p.displayProjection+" · L5 "+(p.model.hit5?.total?p.model.hit5.hits+"/"+p.model.hit5.total:"n/a")+" · L10 "+(p.model.hit10?.total?p.model.hit10.hits+"/"+p.model.hit10.total:"n/a")+" · L20 "+(p.model.hit20?.total?p.model.hit20.hits+"/"+p.model.hit20.total:"n/a")+" · n="+p.model.sampleSize:""}</small></div><div className="featured-leg-odds"><b>{pct(p.displayProbability)}</b><small>{odds(p.displayPrice)} · {p.model.priceSource??"model fair odds"}</small></div></div>)}</div><p className="featured-disclaimer">{usingModel?"Player probabilities and prop lines are estimates from recent ESPN game history (weighted L5/L10/L20 with smoothed historical hit rates). The displayed fair odds are model-derived—not live DraftKings prices—and the estimated line is not a posted sportsbook line. Confirm the actual DraftKings line and price before wagering. ":"Market-implied consensus is not an independent player projection or a positive-EV claim. " }Combined parlay probability assumes independence; correlated outcomes can materially change the true probability.</p></section>;
 }
+function HistoryGameParlays({propsData,sportKey,legCount=10,stakeAmount=5}){
+ const source=propsData?.sports?.[sportKey];
+ const ready=propsData?.modelProvider==="ESPN public athlete gamelog"&&source?.status==="history-estimated"&&source?.estimatedLines===true;
+ const now=Date.now();
+ const eligible=(ready?source?.props??[]:[]).filter(p=>{const start=Date.parse(p.commenceTime??"");return Number.isFinite(start)&&start>now&&start<=now+7*24*60*60*1000&&p.model&&Number(p.model.probability)>=.52&&Number.isFinite(Number(p.model.price))&&Math.abs(Number(p.model.price))<=1000;});
+ const grouped=new Map();
+ for(const p of eligible){const id=String(p.eventId??[p.awayTeam,p.homeTeam,p.commenceTime].join("|"));if(!grouped.has(id))grouped.set(id,{id,awayTeam:p.awayTeam??"Away",homeTeam:p.homeTeam??"Home",commenceTime:p.commenceTime,props:[]});grouped.get(id).props.push(p);}
+ const build=items=>{
+  const sorted=[...items].sort((a,b)=>Number(b.model.probability)-Number(a.model.probability)||Number(b.model.sampleSize)-Number(a.model.sampleSize));
+  const chosen=[],playerCounts=new Map(),usedMarkets=new Set();
+  for(let pass=0;pass<2&&chosen.length<legCount;pass++)for(const p of sorted){
+   if(chosen.length>=legCount)break;
+   const player=String(p.player??"").toLowerCase().replace(/[^a-z0-9]/g,""),market=String(p.market??""),marketKey=player+"|"+market,count=playerCounts.get(player)??0;
+   if(!player||count>pass||count>=2||usedMarkets.has(marketKey))continue;
+   chosen.push(p);playerCounts.set(player,count+1);usedMarkets.add(marketKey);
+  }
+  return chosen;
+ };
+ const games=[...grouped.values()].sort((a,b)=>Date.parse(a.commenceTime)-Date.parse(b.commenceTime));
+ if(!ready)return <section className="research-schedule"><div className="empty"><b>{sportKey==="football_nfl"?"NFL":"NBA"} history model is unavailable.</b><p>Game parlays will appear after the ESPN player-history snapshot loads.</p></div></section>;
+ if(!games.length)return <section className="research-schedule"><div className="empty"><b>No upcoming {sportKey==="football_nfl"?"NFL":"NBA"} research games were found.</b><p>The model will populate game parlays when the next schedule and player-history snapshot is available.</p></div></section>;
+ return <section className="research-schedule history-game-parlays">
+  <div className="section-heading subhead"><div><div className="eyebrow">HISTORY-BASED GAME BUILDERS</div><h2>{sportKey==="football_nfl"?"NFL":"NBA"} · 10-leg parlays by game</h2></div><span className="count">{games.length} upcoming games</span></div>
+  <div className="cards">{games.map(game=>{
+   const chosen=build(game.props),legs=chosen.map(p=>({id:p.id,player:p.player,team:p.team,awayTeam:p.awayTeam,homeTeam:p.homeTeam,market:p.market,marketLabel:label(p.market),point:p.point,projectedStat:p.model.projectedStat,probability:Number(p.model.probability),price:Number(p.model.price),bookTitle:"Model fair odds",aiProjection:{...p.model,confidence:Number(p.model.sampleSize)>=15?"medium":"low"}})),summary=parlaySummary(legs,stakeAmount);
+   return <article className="game-card history-game-card" key={game.id}>
+    <div className="game-head"><div><div className="kicker">ESPN PLAYER-HISTORY MODEL · {time(game.commenceTime)}</div><h3>{game.awayTeam} <i>@</i> {game.homeTeam}</h3></div><span className="state open">{chosen.length===legCount?"10-LEG PARLAY":"BUILDING"}</span></div>
+    {chosen.length===legCount?<><div className="game-stats"><div><span>Paper stake</span><b>{money(stakeAmount)}</b></div><div><span>Illustrative return</span><b>{money(summary.potentialPayout)}</b></div><div><span>Combined hit estimate</span><b>{pct(summary.estimatedHitProbability)}</b></div><div><span>Odds basis</span><b>Model fair odds</b></div></div><div className="forecast-list">{legs.map((leg,index)=><Forecast key={leg.id} leg={leg} index={index}/>)}</div><p className="featured-disclaimer">All ten legs are estimated from ESPN recent-game history. Fair odds are model-derived, not live sportsbook quotes. Combined probability assumes independent outcomes.</p></>:<p className="muted">Only {chosen.length} qualifying prop legs are available for this game; the builder will not fabricate or duplicate picks to reach ten.</p>}
+   </article>;
+  })}</div>
+ </section>;
+}
 function FeaturedParlay({legs,title,subtitle,tag,legCount=10,stakeAmount=10}) {
  if(legs.length!==legCount)return <section className="featured-parlay featured-unavailable">
   <div className="eyebrow">{tag}</div><h2>{title}</h2>
@@ -201,12 +233,12 @@ export default function App(){
   {sportsFeedWarnings.length>0&&<div className="feed-alert"><b>Sportsbook feed is paused</b><span>{sportsFeedWarnings.join(" · ")} This affects live sportsbook quotes only. The featured NFL and NBA parlays are generated independently from ESPN recent-game history and model-derived fair odds; no live sportsbook prices are required or displayed.</span></div>}{propsFeedError&&<div className="feed-alert"><b>Player-history model feed unavailable</b><span>{propsFeedError} The app will retry on its next snapshot refresh.</span></div>}
   <nav className="sport-tabs" aria-label="Sports"><button className={sport==="NFL"?"selected":""} onClick={()=>setSport("NFL")}>NFL <span>PARLAYS</span></button><button className={sport==="NBA"?"selected":""} onClick={()=>setSport("NBA")}>NBA <span>PARLAYS</span></button></nav>
   <GamesAndPlayers events={scheduleEvents} rosters={scheduleRosters} players={playerProjections} sportLabel={sport}/>
+  <HistoryGameParlays propsData={propsFeed} sportKey={sportKey} legCount={legCount} stakeAmount={stakeAmount}/>
   {loading&&<div className="empty">Loading the latest player research…</div>}
   {!loading&&error&&<div className="empty error"><b>Research feed unavailable</b><p>{error}. The site will display picks after the autonomous GitHub research workflow publishes its ledger.</p></div>}
   {!loading&&!error&&<><div className="section-heading subhead"><div><div className="eyebrow">LIVE RESEARCH · FIRST</div><h2>In-game forecasts</h2></div><span className="count">{liveOpen} open live cards</span></div>
    {shownLive.length?<div className="cards">{shownLive.map(b=><GameCard key={b.id} bet={b} live legCount={legCount} stakeAmount={stakeAmount} selectedLegs={selectQualifiedLegs(b)}/>)}</div>:<div className="empty"><b>No complete {legCount}-pick live {sport} parlays.</b><p>Live forecasts require a live score, current player stats, fresh in-play prices and enough recent player history. The system does not recycle pregame prices.</p></div>}
-   <div className="section-heading subhead"><div><div className="eyebrow">UPCOMING GAMES</div><h2>{sport} pregame predictions</h2></div><span className="count">{shownPregame.length} shown / {pregame.length} total</span></div>
-   {shownPregame.length?<div className="cards">{shownPregame.map(b=><GameCard key={b.id} bet={b} legCount={legCount} stakeAmount={stakeAmount} selectedLegs={selectQualifiedLegs(b)}/>)}</div>:<div className="empty"><b>No complete {legCount}-pick upcoming {sport} parlays right now.</b><p>The model waits until a game has ten verified picks with valid prices. It will not pad a parlay with duplicates or unverified selections.</p></div>}
+   
   </>}
   <section className="section-heading subhead"><div><div className="eyebrow">MODEL PERFORMANCE</div><h2>Accuracy & research health</h2></div></section>
   <section className="metrics performance">
