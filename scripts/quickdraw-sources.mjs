@@ -23,6 +23,16 @@ function validNumbers(numbers) {
   return Array.isArray(numbers) && numbers.length === 20 && new Set(numbers).size === 20 &&
     numbers.every(n => Number.isInteger(n) && n >= 1 && n <= 80);
 }
+function parseEasternTimestamp(dateText, timeText) {
+  const utcGuess = new Date(dateText + " " + timeText + " UTC");
+  if (!Number.isFinite(utcGuess.getTime())) return null;
+  const zone = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", timeZoneName: "shortOffset" })
+    .formatToParts(utcGuess).find(part => part.type === "timeZoneName")?.value ?? "GMT-5";
+  const offset = zone.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
+  if (!offset) return null;
+  const minutes = (Number(offset[2]) * 60 + Number(offset[3] ?? 0)) * (offset[1] === "-" ? -1 : 1);
+  return new Date(utcGuess.getTime() - minutes * 60000).toISOString();
+}
 function parseStatnorth(html, observedAt) {
   const text = decode(html);
   const match = text.match(/#(\d{5,})\s+(\d{1,2}:\d{2}\s*(?:AM|PM))\s*ET\s+((?:\d{1,2}\s+){19}\d{1,2})/i);
@@ -33,7 +43,8 @@ function parseStatnorth(html, observedAt) {
     text.match(/([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})/);
   if (!dateMatch) throw new Error("Statnorth page did not expose a draw date.");
   const time = match[2].replace(/\s+/g, " ").toUpperCase();
-  const timestamp = new Date(dateMatch[1] + " " + time).toISOString();
+  const timestamp = parseEasternTimestamp(dateMatch[1], time);
+  if (!timestamp) throw new Error("Statnorth page did not expose a valid Eastern draw timestamp.");
   return { id: "statnorth-" + match[1], drawNumber: match[1], timestamp, numbers, sequenceVerified: false, source: SOURCES.find(source => source.id === "statnorth-live").url };
 }
 export function parseOfficialGamePage(html, observedAt, sourceUrl) {
