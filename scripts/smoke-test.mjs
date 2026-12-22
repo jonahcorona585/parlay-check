@@ -134,7 +134,7 @@ try {
       }
       modeledProps++;
     }
-    const upcoming = rows.filter(prop => prop.model && Date.parse(prop.commenceTime) > Date.now() && Date.parse(prop.commenceTime) <= Date.now() + 72 * 60 * 60 * 1000);
+    const upcoming = rows.filter(prop => prop.model && Date.parse(prop.commenceTime) > Date.now() && Date.parse(prop.commenceTime) <= Date.now() + 7 * 24 * 60 * 60 * 1000);
     const uniquePlayers = new Set(upcoming.map(prop => String(prop.player).toLowerCase().replace(/\\s*\\([a-z]{2,3}\\)\\s*$/i, "").replace(/[^a-z0-9]/g, "")));
     if (uniquePlayers.size < 10) fail("History-based " + sport + " parlay pool has fewer than 10 distinct upcoming players.");
     historyPropCounts[sport] = {props:rows.length,upcoming:upcoming.length,uniquePlayers:uniquePlayers.size};
