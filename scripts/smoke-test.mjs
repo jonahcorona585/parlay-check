@@ -19,8 +19,8 @@ try {
   for (const required of ["ONE BUILDER. ONE DATA PATH.", "10-LEG PARLAY", "Games in progress", "DraftKings Showdown", "Last 10 results"]) {
     if (!bundle.includes(required)) fail("Production bundle is missing: " + required);
   }
-  if (!bundle.includes("Statpad live score feed") && !bundle.includes("STATPAD LIVE SCORE FEED")) {
-    fail("Statpad live-feed component is missing from the production bundle.");
+  if (!bundle.includes("LIVE SCOREBOARD")) {
+    fail("Combined ESPN/Statpad live scoreboard is missing from the production bundle.");
   }
   if (!styles.includes(".history-game-card") && !styles.includes("game-card")) {
     fail("Game-card styles are missing from the production CSS.");
