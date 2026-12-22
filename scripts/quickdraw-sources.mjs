@@ -102,9 +102,9 @@ function sameSet(a, b) {
 export async function fetchQuickDrawSources(fetchImpl = fetch, observedAt = new Date().toISOString()) {
   const checks = await Promise.all(SOURCES.map(source => pollSource(source, fetchImpl, observedAt)));
   const validChecks = checks.filter(source => source.status === "ok");
-  const newestDrawNumber = validChecks.length ? Math.max(...validChecks.map(source => Number(source.drawNumber)).filter(Number.isFinite)) : null;
+  const maxObservedDrawNumber = validChecks.length ? Math.max(...validChecks.map(source => Number(source.drawNumber)).filter(Number.isFinite)) : null;
   for (const source of validChecks) {
-    if (newestDrawNumber !== null && Number(source.drawNumber) < newestDrawNumber - 2) source.status = "stale";
+    if (maxObservedDrawNumber !== null && Number(source.drawNumber) < maxObservedDrawNumber - 2) source.status = "stale";
   }
   const successful = checks.filter(source => source.status === "ok");
   const groups = new Map();
