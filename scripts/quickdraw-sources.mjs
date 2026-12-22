@@ -91,7 +91,17 @@ async function pollSource(source, fetchImpl, observedAt) {
     else if (source.id === "comparethelotto-live") result = parseCompareTheLotto(await fetchHtml(source.url, fetchImpl), observedAt);
     else result = parseStatnorth(await fetchHtml(source.url, fetchImpl), observedAt);
     if (!validNumbers(result.numbers) || !result.drawNumber) throw new Error("Source result failed validation.");
-    return { ...source, status: "ok", checkedAt: observedAt, drawNumber: String(result.drawNumber), timestamp: result.timestamp, numbers: result.numbers, sequenceVerified: Boolean(result.sequenceVerified), result };
+    const drawNumber = String(result.drawNumber);
+    if (source.id === "comparethelotto-live") {
+      return { ...source, status: "archive", checkedAt: observedAt, drawNumber, timestamp: result.timestamp, error: "Historical cross-check only; not used as a live fallback.", result };
+    }
+    const maxAgeMinutes = source.id === "independent-results" || source.id === "statnorth-live" || source.id === "kenosimulator-live" ? 15 : null;
+    const ageMinutes = result.timestamp ? (Date.parse(observedAt) - Date.parse(result.timestamp)) / 60000 : null;
+    if (maxAgeMinutes !== null && Number.isFinite(ageMinutes) && ageMinutes > maxAgeMinutes) {
+      return { ...source, status: "stale", checkedAt: observedAt, drawNumber, timestamp: result.timestamp,
+        error: "Published draw is " + Math.floor(ageMinutes) + " minutes old.", numbers: result.numbers, sequenceVerified: Boolean(result.sequenceVerified), result };
+    }
+    return { ...source, status: "ok", checkedAt: observedAt, drawNumber, timestamp: result.timestamp, numbers: result.numbers, sequenceVerified: Boolean(result.sequenceVerified), result };
   } catch (error) {
     return { ...source, status: "error", checkedAt: observedAt, error: String(error?.message ?? error).slice(0, 200) };
   }
@@ -101,10 +111,13 @@ function sameSet(a, b) {
 }
 export async function fetchQuickDrawSources(fetchImpl = fetch, observedAt = new Date().toISOString()) {
   const checks = await Promise.all(SOURCES.map(source => pollSource(source, fetchImpl, observedAt)));
-  const validChecks = checks.filter(source => source.status === "ok");
+  const validChecks = checks.filter(source => source.status === "ok" || source.status === "stale");
   const maxObservedDrawNumber = validChecks.length ? Math.max(...validChecks.map(source => Number(source.drawNumber)).filter(Number.isFinite)) : null;
   for (const source of validChecks) {
-    if (maxObservedDrawNumber !== null && Number(source.drawNumber) < maxObservedDrawNumber - 2) source.status = "stale";
+    if (source.status === "ok" && maxObservedDrawNumber !== null && Number(source.drawNumber) < maxObservedDrawNumber - 2) {
+      source.status = "stale";
+      source.error = "Behind the newest observed draw by " + (maxObservedDrawNumber - Number(source.drawNumber)) + " draws.";
+    }
   }
   const successful = checks.filter(source => source.status === "ok");
   const groups = new Map();
@@ -119,7 +132,7 @@ export async function fetchQuickDrawSources(fetchImpl = fetch, observedAt = new 
     sourceCount: sources.length
   }));
   const official = successful.find(source => source.id === "official-live-board");
-  const timestamped = successful.filter(source => source.id.startsWith("official-live-board") || source.id.startsWith("official-game-page") || source.id === "official-legacy-game-page" || source.id === "independent-results" || source.id === "statnorth-live" || source.id === "kenosimulator-live" || source.id === "comparethelotto-live");
+  const timestamped = successful.filter(source => source.id.startsWith("official-live-board") || source.id.startsWith("official-game-page") || source.id === "official-legacy-game-page" || source.id === "independent-results" || source.id === "statnorth-live" || source.id === "kenosimulator-live");
   const newestDrawNumber = timestamped.length ? String(Math.max(...timestamped.map(source => Number(source.drawNumber)).filter(Number.isFinite))) : null;
   const latest = (official && (!newestDrawNumber || official.drawNumber === newestDrawNumber) ? official : null) ??
     timestamped.find(source => source.drawNumber === newestDrawNumber) ??
