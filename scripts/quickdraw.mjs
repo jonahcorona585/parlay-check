@@ -86,6 +86,7 @@ async function run() {
     let liveError = null;
     try {
       liveResult = await fetchQuickDrawLiveResult();
+      if (!liveResult.drawNumberVerified) throw new Error("Official ordered result was found, but its draw number is not explicitly verified; it will not be added to the learning archive.");
       const existing = allDraws.find(draw => String(draw.drawNumber) === String(liveResult.drawNumber));
       if (!existing) {
         allDraws.push({
