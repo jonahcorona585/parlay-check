@@ -11,7 +11,7 @@ const WALLET_KEY = "parlayiq.virtual-wallet.v3";
 const STARTING_CREDITS = 500;
 const AUTO_STAKE = 5;
 const GOAL_CREDITS = 10000;
-const QUICKDRAW_PREDICTIONS_KEY = "parlayiq.quickdraw-predictions.v1";
+const QUICKDRAW_PREDICTIONS_KEY = "parlayiq.quickdraw-predictions.v2";
 import { makeQuickDrawPrediction, backtestQuickDrawModel } from "./quickdraw-model.js";
 const readQuickDrawPredictionHistory = () => {
   try {
@@ -158,7 +158,7 @@ function QuickDrawPage({ data, active = false }) {
       <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers combine recent trends, same-time-of-day patterns, and each number’s historical position in the 20-number draw sequence. A newly detected draw or each four-minute timer rollover triggers a fresh forecast.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
       {currentPrediction?.numbers?.length === 5 ? <>
         <div className="quickdraw-prediction-balls">{(currentPrediction.predictedOrder ?? currentPrediction.numbers).map(number => <span key={number}>{String(number).padStart(2, "0")}</span>)}</div>
-        <p className="muted">Estimated selection order (earliest → latest), based on each pick’s recency-weighted historical draw position.</p>
+        {currentPrediction.predictedOrder ? <p className="muted">Estimated selection order (earliest → latest), trained only on {currentPrediction.sequenceDrawsUsed} verified ordered draws.</p> : <p className="featured-disclaimer">These are five candidate numbers, not an ordered forecast. The feed currently has {currentPrediction.sequenceDrawsUsed ?? 0} verified ordered draws; sorted historical results are excluded from sequence learning. Order predictions will activate after at least 20 verified ordered draws are collected.</p>}
       </> : <div className="empty compact">Waiting for historical draw data before generating the first forecast.</div>}
       <div className="quickdraw-stats">
         <div><span>NEXT RESULT CHECK IN</span><b>{countdown}</b></div>
