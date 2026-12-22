@@ -540,8 +540,6 @@ export default function App() {
       <button className={page === "showdown" ? "active" : ""} onClick={() => setPage("showdown")}>DraftKings Showdown</button>
     </nav>
 
-    <a className="wallet-watch-live" href="https://aurasports.xyz/" target="_blank" rel="noopener noreferrer" aria-label="Watch Live on Aura Sports"><span className="wallet-watch-live-dot" aria-hidden="true"></span><span>WATCH LIVE</span><span className="wallet-watch-live-arrow" aria-hidden="true">↗</span></a>
-
     <div style={{ display: page === "quickdraw" ? "block" : "none" }}><QuickDrawPage data={quickDraw} active={page === "quickdraw"} /></div>
 
     {page === "wallet" ? <VirtualWalletPage wallet={wallet} onReset={resetWallet} /> : page === "prizepicks" ? <PrizePicksPage propsData={propsData} /> : page === "builder" ? <>
