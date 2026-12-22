@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 const OUT = "public/data/quickdraw.json";
 const SOURCE = "https://data.ny.gov/resource/7sqk-ycpk.json";
 const WINDOW_HOURS = 1;
-const MINIMUM_DRAWS = 5;
+const MINIMUM_DRAWS = 1;
 const now = () => new Date().toISOString();
 
 async function run() {
