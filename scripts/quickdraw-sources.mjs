@@ -57,7 +57,7 @@ export function parseCompareTheLotto(html, observedAt) {
 }
 export function parseKenoSimulator(html, observedAt) {
   const text = decode(html);
-  const match = text.match(/New York Quick Draw\s+Draw\s+(\d{5,})\s+·\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4}),\s+(\d{1,2}:\d{2}\s*[AP]M)\s+([A-Z]{2,4})([\s\S]*?)Full New York Results/i);
+  const match = text.match(/New York Quick Draw\s+Draw\s+(\d{5,})\s+·\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4}),\s+(\d{1,2}:\d{2}\s*[AP]M)\s+([A-Z]{2,4})\s+Quick Draw by the New York Lottery, drawn every 4 minutes from 4:04 AM to 3:24 AM Eastern\.([\s\S]*?)Full New York Results/i);
   if (!match) throw new Error("KenoSimulator did not expose a parseable New York draw block.");
   const numbers = (match[5].match(/\b\d{1,2}\b/g) ?? []).map(Number);
   if (!validNumbers(numbers)) throw new Error("KenoSimulator returned an invalid 20-number result.");
