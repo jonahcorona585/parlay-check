@@ -28,7 +28,7 @@ function extractNumbers(text) {
   if (numbers.length !== 20 || new Set(numbers).size !== 20 || numbers.some(n => n < 1 || n > 80)) return null;
   return numbers;
 }
-export function parseQuickDrawLiveHtml(html, observedAt = new Date().toISOString()) {
+export function parseQuickDrawLiveHtml(html, observedAt = new Date().toISOString(), sourceUrl = LIVE_URL) {
   const source = String(html ?? "");
   const resultSection = extractSection(source, "qdls-winning-numbers-heading");
   const resultText = visibleText(resultSection || source);
@@ -56,7 +56,7 @@ export function parseQuickDrawLiveHtml(html, observedAt = new Date().toISOString
     timestamp: stamp, observedAt: stamp, numbers, sequenceVerified: true,
     multiplier: multiplierMatch ? Number(multiplierMatch[1]) : null,
     moneyDot: moneyDotMatch ? { number: Number(moneyDotMatch[1]), prize: Number(moneyDotMatch[2]) } : null,
-    source: LIVE_URL
+    source: sourceUrl
   };
 }
 
@@ -103,8 +103,8 @@ export async function fetchQuickDrawAggregatorResult(fetchImpl = fetch, observed
   return parseQuickDrawAggregatorHtml(await response.text(), observedAt);
 }
 
-export async function fetchQuickDrawLiveResult(fetchImpl = fetch, observedAt = new Date().toISOString()) {
-  const response = await fetchImpl(LIVE_URL, { headers: { Accept: "text/html", "User-Agent": "ParlayIQ QuickDraw result monitor" }, signal: AbortSignal.timeout(20000) });
+export async function fetchQuickDrawLiveResult(fetchImpl = fetch, observedAt = new Date().toISOString(), url = LIVE_URL) {
+  const response = await fetchImpl(url, { headers: { Accept: "text/html", "User-Agent": "ParlayIQ QuickDraw result monitor" }, signal: AbortSignal.timeout(20000) });
   if (!response.ok) throw new Error("Official QuickDraw live page returned HTTP " + response.status);
-  return parseQuickDrawLiveHtml(await response.text(), observedAt);
+  return parseQuickDrawLiveHtml(await response.text(), observedAt, url);
 }
