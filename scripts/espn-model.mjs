@@ -372,11 +372,20 @@ async function main(){
   }
   const historyProjections=buildDkHistoryProjections(bucket,sportKey,rosters,dfs.research?.sports?.[sportKey]?.events??[]);
   const historyProps=buildHistoryProps(bucket,sportKey,rosters,dfs.research?.sports?.[sportKey]?.events??[],dfs.research?.sports?.[sportKey]?.injuries??[]);
+  const historySeasons=Array.from({length:5},(_,index)=>new Date().getFullYear()-index);
+  const playersWithAllFiveSeasons=selected.filter(({roster})=>{
+   const years=bucket[String(roster.espn_athlete_id)]?.seasonFetchedAt??{};
+   return historySeasons.every(year=>Boolean(years[year]));
+  }).length;
+  const playersWithAnyHistoricalSeason=selected.filter(({roster})=>
+   Object.keys(bucket[String(roster.espn_athlete_id)]?.seasonFetchedAt??{}).length>0
+  ).length;
+  const historyCoverage={seasons:historySeasons,playersWithAllFiveSeasons,playersWithAnyHistoricalSeason,selectedPlayers:selected.length,completePercent:selected.length?Number((playersWithAllFiveSeasons/selected.length*100).toFixed(1)):0,backfillStatus:playersWithAllFiveSeasons===selected.length?"complete":"in-progress"};
   propsData.sports??={};
-  propsData.sports[sportKey]={status:"history-estimated",source:"ESPN player game logs",props:historyProps,qualifiedProps:historyProps.length,estimatedLines:true};
+  propsData.sports[sportKey]={status:"history-estimated",source:"ESPN five-season player game logs",props:historyProps,qualifiedProps:historyProps.length,estimatedLines:true,historyCoverage};
 
   dfs.sports??={};dfs.sports[sportKey]=historyProjections;
-  modelSummary[sportKey]={rosterMatchedPlayers:rosters.length,selectedPlayers:selected.length,selectedTeams:teamGroups.length,fetched,failed,historyProjectionPlayers:historyProjections.length,historyEstimatedProps:historyProps.length,cacheEntries:Object.keys(bucket).length};
+  modelSummary[sportKey]={rosterMatchedPlayers:rosters.length,selectedPlayers:selected.length,selectedTeams:teamGroups.length,fetched,failed,historyProjectionPlayers:historyProjections.length,historyEstimatedProps:historyProps.length,playersWithAllFiveSeasons,playersWithAnyHistoricalSeason,historySeasons,cacheEntries:Object.keys(bucket).length};
  }
  cache.generatedAt=now();
  await fs.writeFile(CACHE_FILE,JSON.stringify(cache,null,2)+"\n");
