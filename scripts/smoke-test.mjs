@@ -19,7 +19,7 @@ try {
 
   for (const required of [
     "ONE BUILDER. ONE DATA PATH.", "10-LEG PARLAY",
-    "DraftKings Showdown", "Last 10 results", "Games in progress", "Tonight’s games", "EASTERN TIME"
+    "DraftKings Showdown", "4 most frequent numbers", "Games in progress", "Tonight’s games", "EASTERN TIME"
   ]) {
     if (!bundle.includes(required)) fail("Production bundle is missing: " + required);
   }
