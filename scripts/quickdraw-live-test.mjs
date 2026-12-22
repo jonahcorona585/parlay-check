@@ -36,6 +36,7 @@ assert.throws(() => parseQuickDrawAggregatorHtml("<p>Draw: #3044086 1 2 3 Money 
 import { parseKenoSimulator, parseOfficialGamePage } from "./quickdraw-sources.mjs";
 const kenoNumbers = [9,10,16,21,23,29,35,40,42,44,45,47,50,53,55,63,68,73,74,78];
 const kenoHtml = '<h2>New York Quick Draw</h2><p>Draw 3044133 &middot; Dec 22, 2026, 6:56 AM EST</p>' +
+  '<p>Quick Draw by the New York Lottery, drawn every 4 minutes from 4:04 AM to 3:24 AM Eastern.</p>' +
   kenoNumbers.map(number => '<li>' + number + '</li>').join('') + '<a>Full New York Results</a>';
 const keno = parseKenoSimulator(kenoHtml, "2026-12-22T12:00:00.000Z");
 assert.equal(keno.drawNumber, "3044133");
