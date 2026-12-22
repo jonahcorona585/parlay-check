@@ -43,11 +43,13 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Validate core data and parlay scripts
-        run: node --check scripts/eastern-dates.mjs && node --check scripts/eastern-dates-test.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/espn-model.mjs && node --check scripts/quickdraw.mjs && node --check scripts/statpad-refresh.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlay-engine-test.mjs && node --check src/parlay-engine.js
+        run: node --check scripts/eastern-dates.mjs && node --check scripts/eastern-dates-test.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/espn-model.mjs && node --check scripts/quickdraw.mjs && node --check scripts/quickdraw-model-test.mjs && node --check src/quickdraw-model.js && node --check scripts/statpad-refresh.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlay-engine-test.mjs && node --check src/parlay-engine.js
       - name: Test Eastern-time ESPN schedule dates
         run: node scripts/eastern-dates-test.mjs
       - name: Test simplified game-by-game parlay engine
         run: node scripts/parlay-engine-test.mjs
+      - name: Test QuickDraw multi-window model and walk-forward backtest
+        run: node scripts/quickdraw-model-test.mjs
       - name: Ensure ESPN data files exist
         run: |
           mkdir -p public/data
