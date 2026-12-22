@@ -45,7 +45,8 @@ try {
   if (!appBundle.includes("history-estimated parlay")) fail("Player-prop parlay builder is missing the historical projection mode.");
   if (!appBundle.includes("history-estimated parlay") || appBundle.includes("15 legs") || appBundle.includes("20 legs")) fail("Parlay Builder must generate a fixed ten-leg parlay without an adjustable leg-count selector.");
   if (!appBundle.includes("This affects live sportsbook quotes only") || !appBundle.includes("Player-history model feed unavailable")) fail("Historical parlay generation is still presented as dependent on sportsbook feed status.");
-  if (!appBundle.includes('modelProvider==="ESPN public athlete gamelog"') || !appBundle.includes('source?.status==="history-estimated"')) fail("Featured parlays must use the ESPN player-history model exclusively.");
+  const appSource = await readFile("src/App.jsx", "utf8");
+  if (!appSource.includes('propsData?.modelProvider==="ESPN public athlete gamelog"') || !appSource.includes('source?.status==="history-estimated"')) fail("Featured parlays must use the ESPN player-history model exclusively.");
   if (!Array.isArray(ledger.bets) || !Array.isArray(ledger.liveBets)) fail("Ledger JSON is missing pregame/live bet arrays.");
   if (!Array.isArray(dfs.sports?.basketball_nba) || !Array.isArray(dfs.sports?.football_nfl)) fail("DFS snapshot is missing NBA or NFL projection arrays.");
   if (!String(dfs.historyProjectionProvider??"").includes("ESPN recent game logs")) fail("DraftKings fantasy-point projections are not being built from ESPN player history.");
