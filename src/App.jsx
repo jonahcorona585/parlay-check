@@ -82,7 +82,7 @@ function LegRow({ leg, index }) {
     <div className="forecast-main">
       <b>{leg.player}</b>
       <div className="forecast-number">{model.projectedStat == null ? "—" : Number(model.projectedStat).toFixed(1)} <span>{marketName(leg.market)}</span></div>
-      <small>{leg.side} {leg.point} · L5 {model.last5 ?? "—"} · L10 {model.last10 ?? "—"} · L20 {model.last20 ?? "—"} · {model.sampleSize ?? "—"} total games{model.opponentSampleSize >= 4 ? " · " + model.opponentSampleSize + " vs-opponent games" : ""}</small>
+      <small>{leg.side} {leg.point} · L5 {model.last5 ?? "—"} · L10 {model.last10 ?? "—"} · L20 {model.last20 ?? "—"} · {model.sampleSize ?? "—"} total games{model.opponentSampleSize >= 4 ? " · vs " + (leg.opponentTeam ?? "opponent") + ": " + model.opponentSampleSize + " historical games" : ""}</small>
     </div>
     <div className="forecast-side"><strong>{percent(model.probability ?? leg.probability)}</strong><small>Model estimate</small><span>{american(model.price ?? leg.price)} fair odds</span></div>
   </div>;
