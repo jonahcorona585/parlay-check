@@ -73,7 +73,7 @@ jobs:
             echo '{"generatedAt":null,"sports":{"basketball_nba":[],"football_nfl":[]}}' > public/data/dfs-projections.json
           fi
           if [ ! -f public/data/player-game-logs.json ]; then
-            echo '{"generatedAt":null,"provider":"ESPN public athlete gamelog API","players":{"basketball_nba":{},"football_nfl":{}}}' > public/data/player-game-logs.json public/data/statpad-live.json
+            echo '{"generatedAt":null,"provider":"ESPN public athlete gamelog API","players":{"basketball_nba":{},"football_nfl":{}}}' > public/data/player-game-logs.json
           fi
       - name: Refresh free ESPN game schedules and team rosters
         timeout-minutes: 4
