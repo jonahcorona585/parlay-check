@@ -5,7 +5,7 @@ const PROP_FILE="public/data/player-props.json";
 const DFS_FILE="public/data/dfs-projections.json";
 const CACHE_FILE="public/data/player-game-logs.json";
 const HISTORY_FILE="public/data/prediction-history.json";
-const MAX_PLAYERS_PER_SPORT={football_nfl:240,basketball_nba:300};
+const MAX_PLAYERS_PER_SPORT={football_nfl:500,basketball_nba:300};
 const CACHE_TTL_MS=24*60*60*1000;
 const CONCURRENCY=10;
 const FORCE_REFRESH=process.env.ESPN_FORCE_REFRESH==="1";
