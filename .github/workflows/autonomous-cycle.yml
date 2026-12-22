@@ -11,6 +11,7 @@ on:
       - "scripts/**"
       - "package.json"
       - "vite.config.js"
+      - "index.html"
       - ".github/workflows/autonomous-cycle.yml"
 
 permissions:
