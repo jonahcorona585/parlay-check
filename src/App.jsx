@@ -39,6 +39,17 @@ const calibratedComboProbability = (probability, sport, slips) => {
   return Math.max(.001, Math.min(.999, p * (1 - weight) + observed * weight));
 };
 
+function displayCandidateNumbers(numbers = [], seed = "") {
+  const values = [...numbers];
+  // Older browser-stored forecasts were saved in ascending order. Rotate them
+  // deterministically for display only; this does not imply selection order.
+  if (values.length > 1 && values.every((value, index) => index === 0 || values[index - 1] < value)) {
+    const offset = Math.max(1, String(seed).split("").reduce((sum, char) => sum + char.charCodeAt(0), 0) % (values.length - 1));
+    return [...values.slice(offset), ...values.slice(0, offset)];
+  }
+  return values;
+}
+
 function QuickDrawPage({ data, active = false }) {
   const [clock, setClock] = useState(() => Date.now());
   const [predictions, setPredictions] = useState(readQuickDrawPredictionHistory);
@@ -157,8 +168,8 @@ function QuickDrawPage({ data, active = false }) {
     <div className="quickdraw-prediction-panel">
       <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers combine recent trends, same-time-of-day patterns, and each number’s historical position in the 20-number draw sequence. A newly detected draw or each four-minute timer rollover triggers a fresh forecast.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
       {currentPrediction?.numbers?.length === 5 ? <>
-        <div className="quickdraw-prediction-balls">{(currentPrediction.predictedOrder ?? currentPrediction.numbers).map(number => <span key={number}>{String(number).padStart(2, "0")}</span>)}</div>
-        {currentPrediction.predictedOrder ? <p className="muted">Estimated selection order (earliest → latest), trained only on {currentPrediction.sequenceDrawsUsed} verified ordered draws.</p> : <p className="featured-disclaimer">These are five candidate numbers, not an ordered forecast. The feed currently has {currentPrediction.sequenceDrawsUsed ?? 0} verified ordered draws; sorted historical results are excluded from sequence learning. Order predictions will activate after at least 20 verified ordered draws are collected.</p>}
+        <div className="quickdraw-prediction-balls">{(currentPrediction.predictedOrder ?? displayCandidateNumbers(currentPrediction.numbers, currentPrediction.id)).map(number => <span key={number}>{String(number).padStart(2, "0")}</span>)}</div>
+        {currentPrediction.predictedOrder ? <p className="muted">Estimated selection order (earliest → latest), trained only on {currentPrediction.sequenceDrawsUsed} verified ordered draws.</p> : <p className="featured-disclaimer">These five candidates are displayed in a varied order for readability; their display order is not a forecast of draw order. The feed currently has {currentPrediction.sequenceDrawsUsed ?? 0} verified ordered draws; sorted historical results are excluded from sequence learning. Order predictions will activate after at least 20 verified ordered draws are collected.</p>}
       </> : <div className="empty compact">Waiting for historical draw data before generating the first forecast.</div>}
       <div className="quickdraw-stats">
         <div><span>NEXT RESULT CHECK IN</span><b>{countdown}</b></div>
@@ -167,10 +178,10 @@ function QuickDrawPage({ data, active = false }) {
         <div><span>TIME-AWARE AVG</span><b>{modelBacktest.evaluatedDraws ? modelBacktest.averageHits.toFixed(2) + "/5" : "Collecting"}</b></div>
       </div>
       <p className="featured-disclaimer">Walk-forward test: {modelBacktest.evaluatedDraws} past draws · time-aware average {modelBacktest.averageHits.toFixed(2)}/5 · recent-frequency baseline {modelBacktest.overallAverageHits.toFixed(2)}/5 · random expectation 1.25/5. Latest forecast uses {currentPrediction?.timeWindowDraws ?? 0} draws near {currentPrediction?.timeWindow ?? "the target time"}. Historical differences are descriptive, not proof of an edge; QuickDraw is random.</p>
-      <div className="quickdraw-history-list">
-        {predictions.slice(-5).reverse().map(item => <article key={item.id}>
-          <div><b>{item.numbers.map(number => String(number).padStart(2, "0")).join(" · ")}</b><small>{dateTime(item.createdAt)}</small></div>
-          <span className={item.resultDrawId ? "state settled" : "state pending"}>{item.resultDrawId ? item.matchedNumbers.length + "/5 hits" : "AWAITING DRAW"}</span>
+      <div className="quickdraw-history-list"><div className="eyebrow">PREVIOUS 20 FIVE-NUMBER PREDICTIONS · MATCHES AGAINST THE NEXT AVAILABLE DRAW</div>
+        {predictions.slice(-20).reverse().map(item => <article key={item.id}>
+          <div><b>{(item.predictedOrder ?? displayCandidateNumbers(item.numbers, item.id)).map(number => String(number).padStart(2, "0")).join(" · ")}</b><small>{dateTime(item.createdAt)} · {item.predictedOrder ? "ordered forecast" : "candidate set · order not predicted"}</small></div>
+          <span className={item.resultDrawId ? "state settled" : "state pending"}>{item.resultDrawId ? item.matchedNumbers.length + "/5 hits · " + (item.matchedNumbers.length * 20) + "% accuracy" : "AWAITING DRAW"}</span>
         </article>)}
       </div>
     </div>
