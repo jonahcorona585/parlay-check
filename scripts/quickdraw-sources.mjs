@@ -1,0 +1,79 @@
+import { fetchQuickDrawAggregatorResult, fetchQuickDrawLiveResult } from "./quickdraw-live.mjs";
+
+const SOURCES = [
+  { id: "official-live-board", name: "NY Lottery live board", url: "https://nylottery.ny.gov/live-drawings/quickdraw/", lineage: "official" },
+  { id: "independent-results", name: "NYLottery.org results", url: "https://www.nylottery.org/quick-draw/results", lineage: "third-party-republisher" },
+  { id: "statnorth-live", name: "Statnorth results page", url: "https://statnorth.us/lottery/ny/quick-draw", lineage: "third-party-republisher" }
+];
+
+function decode(html) {
+  return String(html ?? "").replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim();
+}
+function validNumbers(numbers) {
+  return Array.isArray(numbers) && numbers.length === 20 && new Set(numbers).size === 20 &&
+    numbers.every(n => Number.isInteger(n) && n >= 1 && n <= 80);
+}
+function parseStatnorth(html, observedAt) {
+  const text = decode(html);
+  const match = text.match(/#(\d{5,})\s+(\d{1,2}:\d{2}\s*(?:AM|PM))\s*ET\s+((?:\d{1,2}\s+){19}\d{1,2})/i);
+  if (!match) throw new Error("Statnorth page did not expose a parseable latest draw row.");
+  const numbers = match[3].trim().split(/\s+/).map(Number);
+  if (!validNumbers(numbers)) throw new Error("Statnorth returned an invalid 20-number result.");
+  const dateMatch = text.match(/(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})/i) ||
+    text.match(/([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})/);
+  if (!dateMatch) throw new Error("Statnorth page did not expose a draw date.");
+  const time = match[2].replace(/\s+/g, " ").toUpperCase();
+  const timestamp = new Date(dateMatch[1] + " " + time).toISOString();
+  return { id: "statnorth-" + match[1], drawNumber: match[1], timestamp, numbers, sequenceVerified: false, source: SOURCES[2].url };
+}
+async function fetchHtml(url, fetchImpl) {
+  const response = await fetchImpl(url, {
+    headers: { Accept: "text/html", "User-Agent": "Mozilla/5.0 ParlayIQ multi-source QuickDraw monitor" },
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error("HTTP " + response.status);
+  return response.text();
+}
+async function pollSource(source, fetchImpl, observedAt) {
+  try {
+    let result;
+    if (source.id === "official-live-board") result = await fetchQuickDrawLiveResult(fetchImpl, observedAt);
+    else if (source.id === "independent-results") result = await fetchQuickDrawAggregatorResult(fetchImpl, observedAt);
+    else result = parseStatnorth(await fetchHtml(source.url, fetchImpl), observedAt);
+    if (!validNumbers(result.numbers) || !result.drawNumber) throw new Error("Source result failed validation.");
+    return { ...source, status: "ok", checkedAt: observedAt, drawNumber: String(result.drawNumber), timestamp: result.timestamp, numbers: result.numbers, sequenceVerified: Boolean(result.sequenceVerified), result };
+  } catch (error) {
+    return { ...source, status: "error", checkedAt: observedAt, error: String(error?.message ?? error).slice(0, 200) };
+  }
+}
+function sameSet(a, b) {
+  return [...a].sort((x, y) => x - y).join(",") === [...b].sort((x, y) => x - y).join(",");
+}
+export async function fetchQuickDrawSources(fetchImpl = fetch, observedAt = new Date().toISOString()) {
+  const checks = await Promise.all(SOURCES.map(source => pollSource(source, fetchImpl, observedAt)));
+  const successful = checks.filter(source => source.status === "ok");
+  const groups = new Map();
+  for (const source of successful) {
+    const key = source.drawNumber;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(source);
+  }
+  const agreement = [...groups.entries()].map(([drawNumber, sources]) => ({
+    drawNumber, sourceIds: sources.map(source => source.id),
+    numbersAgree: sources.every(source => sameSet(source.numbers, sources[0].numbers)),
+    sourceCount: sources.length
+  }));
+  const official = successful.find(source => source.id === "official-live-board");
+  const latest = official ?? successful.sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))[0] ?? null;
+  return {
+    checkedAt: observedAt,
+    sourceChecks: checks.map(({ id, name, url, lineage, status, checkedAt, drawNumber, timestamp, sequenceVerified, error }) =>
+      ({ id, name, url, lineage, status, checkedAt, ...(drawNumber ? { drawNumber } : {}), ...(timestamp ? { timestamp } : {}), ...(sequenceVerified ? { sequenceVerified } : {}), ...(error ? { error } : {}) })),
+    agreement,
+    successfulSourceCount: successful.length,
+    latest: latest?.result ?? null,
+    latestSourceId: latest?.id ?? null,
+    latestAgreement: latest ? agreement.find(item => item.drawNumber === latest.drawNumber) ?? null : null
+  };
+}
