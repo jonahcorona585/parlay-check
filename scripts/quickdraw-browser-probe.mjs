@@ -3,7 +3,8 @@ import { chromium } from "playwright";
 const urls = [
   "https://nodeprod2.nylottery.ny.gov/draw-game/?game=quickdraw",
   "https://nylottery.ny.gov/draw-game/?game=quickdraw",
-  "https://nylottery.ny.gov/live-drawings/quickdraw/"
+  "https://nylottery.ny.gov/live-drawings/quickdraw/",
+  "https://www.nylottery.org/quick-draw/results"
 ];
 const browser = await chromium.launch({ headless: true });
 try {
