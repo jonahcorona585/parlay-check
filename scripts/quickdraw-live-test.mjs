@@ -50,7 +50,7 @@ const officialGame = parseOfficialGamePage(officialGameHtml, "2026-12-22T12:00:0
 assert.equal(officialGame.drawNumber, "3044133");
 assert.deepEqual(officialGame.numbers, kenoNumbers);
 assert.equal(officialGame.timestamp, "2026-12-22T12:00:00.000Z");
-const englishOfficialHtml = '<p>DRAW: 3044050</p><p>Winning Numbers: Tue 12/22/26</p>' +
+const englishOfficialHtml = '<p>Winning Numbers: Tue 12/22/26</p><p>DRAW: 3044050</p>' +
   [1,4,13,14,15,21,22,34,36,39,41,45,46,49,50,52,53,54,70,80].map(number => '<span>' + String(number).padStart(2, "0") + '</span>').join('') +
   '<p>X1</p><p>Money Dots</p>';
 const englishOfficial = parseOfficialGamePage(englishOfficialHtml, "2026-12-22T12:00:00.000Z", "https://nylottery.ny.gov/draw-game/?game=quickdraw");
