@@ -19,7 +19,7 @@ A simplified NFL/NBA player-history research app. The main page has one shared g
 
 ### Primary: ESPN public endpoints
 
-ESPN public scoreboard, team-roster and athlete game-log endpoints provide schedules, player identities and recent performance without an API key. GitHub Actions refreshes schedules and builds the cached player-history projection snapshot. The app reads the published JSON snapshot rather than calling ESPN separately from every user's browser.
+ESPN public scoreboard, team-roster and athlete game-log endpoints provide schedules, player identities and recent performance without an API key. GitHub Actions refreshes schedules hourly and rebuilds cached player-history projections at 7 AM and noon Eastern. Player logs are cached to avoid unnecessary calls. The app reads the published JSON snapshot rather than calling ESPN separately from every user's browser.
 
 ### Optional backup: Statpad
 
@@ -29,7 +29,7 @@ To enable it, create a free Statpad key and add it to GitHub repository Actions 
 
 ## Other pages
 
-- **QuickDraw:** displays the ten latest New York Quick Draw results. The history snapshot refreshes hourly; historical results do not predict future draws.
+- **QuickDraw:** displays the ten latest New York Quick Draw results and refreshes hourly; historical results do not predict future draws.
 - **DraftKings Showdown:** separate Captain + FLEX optimizer. The Captain salary multiplier and $50,000 cap are validated by the optimizer.
 
 ## Reliability checks
