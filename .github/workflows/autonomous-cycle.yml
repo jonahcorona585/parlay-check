@@ -32,7 +32,6 @@ jobs:
     env:
       PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
       SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
-      PARLAY_API_KEY: ${{ secrets.apiwin }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -47,15 +46,8 @@ jobs:
         run: npm install
       - name: Validate engine and smoke-test syntax
         run: node --check scripts/engine.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlayapi-probe.mjs && node --check scripts/parlayapi-refresh.mjs && node --check scripts/espn-model.mjs
-      - name: Check SportsGameOdds player props on manual runs
-        if: false
-        run: node scripts/sportsgameodds-probe.mjs
-      - name: Report missing ParlayAPI secret
-        if: false
-        run: |
-          echo "::warning::PARLAY_API_KEY is empty in GitHub Actions. ParlayAPI is not connected; player-props probe and builder feed are unavailable."
-          echo "### ParlayAPI is not configured" >> "$GITHUB_STEP_SUMMARY"
-          echo "GitHub Actions did not receive the `PARLAY_API_KEY` secret. Add it under repository Settings → Secrets and variables → Actions using that exact name." >> "$GITHUB_STEP_SUMMARY"
+      - name: Use history-only player research
+        run: echo "Featured NFL and NBA parlays are generated only from ESPN recent-game history. Sportsbook prop feeds are not used."
       - name: Check scheduled Eastern provider window
         id: research-window
         shell: bash
