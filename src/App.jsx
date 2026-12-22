@@ -121,6 +121,7 @@ function QuickDrawPage({ data, active = false }) {
   }, []);
 
   const latestDraws = (data?.latestDraws ?? []).slice(0, 10);
+  const latestDraw = latestDraws[0] ?? null;
   const currentPrediction = predictions[predictions.length - 1] ?? null;
   const nextPredictionAt = (Math.floor(clock / 240000) + 1) * 240000;
   const remainingMs = Math.max(0, nextPredictionAt - clock);
@@ -131,11 +132,19 @@ function QuickDrawPage({ data, active = false }) {
   const totalPicks = graded.length * 5;
 
   return <section className="research-schedule quickdraw-page">
-    <div className="section-heading"><div><div className="eyebrow">QUICKDRAW · LIVE BOARD + NUMBER RESEARCH</div><h2>QuickDraw</h2><p>Live drawing display, verified recent results, and five-number statistical forecasts.</p></div><span className="count">{latestDraws.length}/10 recent draws</span></div>
+    <div className="section-heading"><div><div className="eyebrow">QUICKDRAW · OFFICIAL RESULTS + NUMBER RESEARCH</div><h2>QuickDraw</h2><p>In-app results board, published draw history, and five-number statistical forecasts.</p></div><span className="count">{latestDraws.length}/10 recent draws</span></div>
     <div className="quickdraw-live-panel">
-      <div className="quickdraw-live-heading"><div><span className="live-indicator"></span><b>LIVE DRAWING BOARD</b></div><a href="https://nylottery.ny.gov/live-drawings/quickdraw/" target="_blank" rel="noreferrer">Open live board ↗</a></div>
-      {active ? <iframe title="QuickDraw live drawing board" src="https://nylottery.ny.gov/live-drawings/quickdraw/" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /> : <div className="empty compact">Open the QuickDraw tab to view the live drawing board.</div>}
-      <p className="muted">If the live board is blocked from embedding by the provider, use “Open live board” above. This is the provider's animated drawing board, not a camera livestream.</p>
+      <div className="quickdraw-live-heading"><div><span className="live-indicator"></span><b>LATEST OFFICIAL DRAW</b></div><a href="https://nylottery.ny.gov/live-drawings/quickdraw/" target="_blank" rel="noreferrer">Open official live board ↗</a></div>
+      {latestDraw ? <>
+        <div className="quickdraw-native-board">
+          <div className="quickdraw-board-topline"><span>DRAW {latestDraw.drawNumber ? "#" + latestDraw.drawNumber : "RESULT"}</span><span>20 WINNING NUMBERS</span></div>
+          <div className="quickdraw-board-balls" aria-label="Latest published official QuickDraw numbers">
+            {(latestDraw.numbers ?? []).map((number, index) => <span key={String(number) + "-" + index} style={{ animationDelay: (index * 35) + "ms" }}>{String(number).padStart(2, "0")}</span>)}
+          </div>
+          <div className="quickdraw-board-footer"><span>Published result time</span><b>{dateTime(latestDraw.timestamp)}</b></div>
+        </div>
+      </> : <div className="empty compact">Waiting for the official results archive to publish a draw. Open the Lottery's official board for the provider's current display.</div>}
+      <p className="muted">This in-app board displays the latest result available in the historical archive. It replaces the blocked embed; it is not a live video stream, and archive updates may be delayed. The official live board opens separately.</p>
     </div>
     <div className="quickdraw-prediction-panel">
       <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers, recalculated every four minutes while this app is open.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
@@ -156,12 +165,11 @@ function QuickDrawPage({ data, active = false }) {
     <div className="section-heading"><div><div className="eyebrow">VERIFIED HISTORICAL RESULTS</div><h2>Last 10 QuickDraw results</h2><p>Newest first · 20 winning numbers per draw</p></div></div>
     {latestDraws.length ? <div className="quickdraw-results-grid">{latestDraws.map((draw, index) => <article className="quickdraw-result-card" key={draw.id ?? draw.timestamp}>
       <div className="game-head"><div><div className="kicker">{index === 0 ? "MOST RECENT DRAW" : "DRAW " + (index + 1)}</div><h3>{draw.drawNumber ? "Draw #" + draw.drawNumber : "QuickDraw result"}</h3></div><span className="state settled">{dateTime(draw.timestamp)}</span></div>
-      <div className="quickdraw-result-balls">{(draw.numbers ?? []).map(number => <span key={number}>{String(number).padStart(2, "0")}</span>)}</div>
-    </article>)}</div> : <div className="empty">The historical archive has not published its recent-result snapshot yet. The live board remains available above.</div>}
+      <div className="quickdraw-result-balls">{(draw.numbers ?? []).map((number, numberIndex) => <span key={String(number) + "-" + numberIndex}>{String(number).padStart(2, "0")}</span>)}</div>
+    </article>)}</div> : <div className="empty">The historical archive has not published its recent-result snapshot yet. The official board remains available through the link above.</div>}
     <footer>Historical archive checked {dateTime(data?.checkedAt ?? data?.updatedAt)} · Results are archived records, not a live data feed. Predictions are saved in this browser and generated while the app is open.</footer>
   </section>;
 }
-
 function TonightSchedule({ events = [] }) {
   const easternDay = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
