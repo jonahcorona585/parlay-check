@@ -332,3 +332,27 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 .main-nav .wallet-nav-tab{order:-1;border-color:#4b9b8e;background:linear-gradient(110deg,#17483f,#17323a);color:#c7ffed;box-shadow:0 0 0 1px rgba(75,155,142,.12)}
 .main-nav .wallet-nav-tab .wallet-nav-balance{font-size:9px;padding:4px 7px}
 @media(max-width:650px){.main-nav{flex-wrap:wrap}.main-nav .wallet-nav-tab{flex:1 0 100%;justify-content:center}}
+
+/* QuickDraw live board, historical results, and five-number forecasts */
+.quickdraw-live-panel,.quickdraw-prediction-panel{margin:14px 0;padding:15px;border:1px solid #31545a;border-radius:13px;background:linear-gradient(135deg,#10252e,#0d1b25)}
+.quickdraw-live-heading,.quickdraw-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+.quickdraw-live-heading>div{display:flex;align-items:center;gap:8px;color:#a8e9d7;font:9px 'DM Mono',monospace;letter-spacing:.1em}
+.quickdraw-live-heading a{font-size:9px;text-decoration:none}
+.quickdraw-live-panel iframe{display:block;width:100%;height:420px;border:1px solid #29434b;border-radius:9px;background:#081119}
+.quickdraw-live-panel>p{margin:9px 0 0}
+.quickdraw-panel-heading h3{margin:5px 0 3px;font-size:17px}
+.quickdraw-panel-heading p{margin:0;color:#91aab2;font-size:9px;line-height:1.5}
+.quickdraw-prediction-balls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:14px 0}
+.quickdraw-prediction-balls span{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;border:1px solid #68ad9c;background:radial-gradient(circle at 35% 25%,#2b6a62,#123238 72%);color:#e1fff4;font:700 18px 'DM Mono',monospace;box-shadow:0 5px 15px #0003}
+.quickdraw-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0;padding:11px 0;border-top:1px solid #29434b;border-bottom:1px solid #29434b}
+.quickdraw-stats div{display:grid;gap:5px}.quickdraw-stats span{font:8px 'DM Mono',monospace;color:#8ba7af}.quickdraw-stats b{font:600 14px 'DM Mono',monospace;color:#b5eedc}
+.quickdraw-history-list{display:grid;gap:6px;margin-top:10px}
+.quickdraw-history-list article{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid #263e48;border-radius:8px;background:#0b1820}
+.quickdraw-history-list article>div{display:grid;gap:4px}.quickdraw-history-list article b{font:10px 'DM Mono',monospace;color:#d8eee7}.quickdraw-history-list article small{font-size:8px;color:#819ca5}
+.quickdraw-results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quickdraw-result-card{min-width:0;padding:13px;border:1px solid #2b414c;border-radius:12px;background:linear-gradient(145deg,#142631,#101b25)}
+.quickdraw-result-card .game-head h3{font-size:12px}
+.quickdraw-result-card .state{font-size:7px;letter-spacing:0}
+.quickdraw-result-balls{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.quickdraw-result-balls span{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;border:1px solid #315b5c;background:#122e34;color:#c7f4e7;font:9px 'DM Mono',monospace}
+@media(max-width:650px){.quickdraw-live-panel iframe{height:330px}.quickdraw-results-grid{grid-template-columns:1fr}.quickdraw-prediction-balls{gap:6px}.quickdraw-prediction-balls span{width:46px;height:46px;font-size:15px}.quickdraw-stats{gap:4px}.quickdraw-stats span{font-size:7px}.quickdraw-panel-heading{align-items:flex-start;flex-direction:column}}
