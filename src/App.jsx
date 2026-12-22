@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import ShowdownOptimizer from "./ShowdownOptimizer.jsx";
-import { buildGameParlays, buildPrizePicksEntry, summarizeParlay, SPORT_CONFIG } from "./parlay-engine.js";
+import { buildGameParlays, buildPrizePicksEntry, summarizeParlay, simulateGameParlay, SPORT_CONFIG } from "./parlay-engine.js";
 
 const money = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value) || 0);
 const percent = value => Number.isFinite(Number(value)) ? (Number(value) * 100).toFixed(1) + "%" : "—";
@@ -145,10 +145,10 @@ function GameBuilder({ game, stake, index, onAddToWallet, isInWallet, walletSlip
         <div><span>Combined estimate</span><b>{percent(summary.probability)}</b></div>
         <div><span>Selections</span><b>10 / 10</b></div>
       </div>
-      <div className="forecast-list">{game.legs.map((leg, index) => <LegRow key={leg.id} leg={leg} index={index} />)}</div>
+      <div className="game-odds-comparison" aria-label="Simulation and research odds"><div><span>5-RUN SIMULATED ODDS</span><strong>{american(simulation.simulatedOdds)}</strong><small>{simulation.wins}/{simulation.runs} simulated parlays hit · {percent(simulation.simulatedProbability)}</small></div><div><span>RESEARCH-PREDICTED ODDS</span><strong>{american(simulation.researchOdds)}</strong><small>{percent(simulation.researchProbability)} estimated chance · player-history model</small></div></div>\n      <div className="forecast-list">{game.legs.map((leg, index) => <LegRow key={leg.id} leg={leg} index={index} />)}</div>
       <button className="wallet-add" disabled={isInWallet} onClick={() => onAddToWallet(game)}>{isInWallet ? "Already added to virtual wallet" : "Add parlay to virtual wallet · " + money(stake) + " credits"}</button>
       {isInWallet ? <p className="wallet-inline-note">This game already has a wallet entry.</p> : null}
-      <p className="featured-disclaimer">Player-stat lines and fair prices are research estimates, not verified live sportsbook quotes. Virtual credits only. Combined probability assumes independence; player results can be correlated.</p>
+      <p className="featured-disclaimer">Player-stat lines and research odds are model estimates, not live sportsbook quotes. Five-run simulated odds are experimental and highly volatile due to the tiny sample. Virtual credits only; combined research probability assumes independence.</p>
     </> : <div className="empty compact"><b>{game.legs.length} of 10 selections available</b><p>{game.availableCount} qualifying projections found for this matchup. The builder will not invent or duplicate selections. More distinct player history is needed to complete this parlay.</p></div>}
   </article>;
 }
