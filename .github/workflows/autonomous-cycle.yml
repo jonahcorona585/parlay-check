@@ -1,8 +1,8 @@
 name: Autonomous betting cycle and deploy
 on:
   schedule:
-    # Refresh the archived Quick Draw snapshot hourly; client forecasts recalculate every four minutes while the app is open.
-    - cron: "0 * * * *"
+    # Refresh player projections and parlay inputs every 30 minutes; Quick Draw archive is also checked each cycle.
+    - cron: "*/30 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -60,23 +60,11 @@ jobs:
           if [ ! -f public/data/player-props.json ]; then
             echo '{"provider":"ESPN public athlete gamelog","modelProvider":"ESPN public athlete gamelog","sports":{"basketball_nba":{"status":"waiting","props":[]},"football_nfl":{"status":"waiting","props":[]}}}' > public/data/player-props.json
           fi
-      - name: Determine Eastern player-prop refresh window
-        id: prop-window
-        run: |
-          eastern_hour=$(TZ=America/New_York date +%H)
-          eastern_minute=$(TZ=America/New_York date +%M)
-          if { [ "$eastern_hour" = "07" ] || [ "$eastern_hour" = "12" ]; } && [ "$eastern_minute" = "00" ]; then
-            echo "due=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "due=false" >> "$GITHUB_OUTPUT"
-          fi
-          echo "Current Eastern time: ${eastern_hour}:${eastern_minute}"
       - name: Refresh free ESPN game schedules and team rosters
         timeout-minutes: 4
         run: node scripts/espn-refresh.mjs
         continue-on-error: true
       - name: Build independent ESPN recent-game player projections
-        if: github.event_name != 'schedule' || steps.prop-window.outputs.due == 'true'
         timeout-minutes: 8
         env:
           ESPN_FORCE_REFRESH: '0'
@@ -142,7 +130,7 @@ jobs:
         run: npm run build
       - name: Verify production app and published data
         env:
-          REQUIRE_FULL_SLATE: ${{ github.event_name != 'schedule' || steps.prop-window.outputs.due == 'true' }}
+          REQUIRE_FULL_SLATE: ${{ github.event_name != 'schedule' }}
         run: node scripts/smoke-test.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
