@@ -104,18 +104,18 @@ export async function fetchQuickDrawAggregatorResult(fetchImpl = fetch, observed
 
 
 export function parseQuickDrawLiveReaderText(content, observedAt = new Date().toISOString(), sourceUrl = LIVE_URL) {
-  const text = String(content ?? "").replace(/\\s+/g, " ").trim();
-  const numbersMatch = text.match(/Winning\\s+numbers\\s*:?\\s*((?:\\d{1,2}\\s*,?\\s*){20})(?=\\s*(?:Multiplier|Money\\s+Dots|Next\\s+Drawing|$|[.;]))/i);
+  const text = String(content ?? "").replace(/\s+/g, " ").trim();
+  const numbersMatch = text.match(/Winning\s+numbers\s*:?\s*((?:\d{1,2}\s*,?\s*){20})(?=\s*(?:Multiplier|Money\s+Dots|Next\s+Drawing|$|[.;]))/i);
   if (!numbersMatch) throw new Error("Reader proxy did not expose the official 20-number winning summary.");
-  const numbers = numbersMatch[1].match(/\\d{1,2}/g).map(Number);
+  const numbers = numbersMatch[1].match(/\d{1,2}/g).map(Number);
   if (numbers.length !== 20 || new Set(numbers).size !== 20 || numbers.some(n => n < 1 || n > 80)) {
     throw new Error("Reader proxy returned an invalid ordered 20-number result.");
   }
-  const nextDrawMatch = text.match(/Next\\s+Drawing\\s*#?\\s*(\\d{5,})/i);
-  const explicitDrawMatch = text.match(/(?:Latest\\s+)?Draw\\s*#\\s*(\\d{5,})/i);
+  const nextDrawMatch = text.match(/Next\s+Drawing\s*#?\s*(\d{5,})/i);
+  const explicitDrawMatch = text.match(/(?:Latest\s+)?Draw\s*#\s*(\d{5,})/i);
   const drawNumber = explicitDrawMatch?.[1] ?? (nextDrawMatch ? String(Number(nextDrawMatch[1]) - 1) : null);
   if (!drawNumber) throw new Error("Reader proxy returned winning numbers without a draw number.");
-  const countdownMatch = text.match(/\\b(\\d{2}):(\\d{2})\\b/);
+  const countdownMatch = text.match(/\b(\d{2}):(\d{2})\b/);
   const countdownSeconds = countdownMatch ? Number(countdownMatch[1]) * 60 + Number(countdownMatch[2]) : null;
   const elapsedSeconds = countdownSeconds !== null && countdownSeconds <= 240 ? 240 - countdownSeconds : null;
   const observed = new Date(observedAt);
