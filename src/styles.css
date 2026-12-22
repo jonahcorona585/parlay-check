@@ -305,3 +305,17 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 .wallet-reset{margin-top:12px;padding:9px 12px;border:1px solid #694047;border-radius:8px;background:#281b22;color:#e9aeb4;font-size:9px}
 .wallet-reset:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:650px){.wallet-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.wallet-leg-summary{grid-template-columns:1fr}.main-nav{flex-wrap:wrap}}
+
+/* Six-month virtual bankroll goal */
+.wallet-goal{margin:14px 0;padding:16px 17px;border:1px solid #35576a;border-radius:12px;background:linear-gradient(135deg,#122a37,#101d2a)}
+.wallet-goal-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.wallet-goal-head h2{margin:6px 0 3px;font-size:20px;letter-spacing:-.04em;color:#eff8f7}
+.wallet-goal-head p{margin:0;color:#8faab5;font-size:9px}
+.wallet-goal-head>strong{font:700 22px 'DM Mono',monospace;color:#a8e9d7}
+.wallet-goal-track{height:12px;margin:15px 0 10px;overflow:hidden;border:1px solid #31515b;border-radius:99px;background:#08151e}
+.wallet-goal-track>span{display:block;height:100%;min-width:0;border-radius:99px;background:linear-gradient(90deg,#397e83,#8be5c7);transition:width .35s ease}
+.wallet-goal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.wallet-goal-stats span{display:grid;gap:4px;color:#8faab5;font-size:8px}
+.wallet-goal-stats b{color:#e7f5f1;font:600 12px 'DM Mono',monospace}
+.wallet-goal-warning{margin:12px 0 0;padding-top:10px;border-top:1px solid #29434d;color:#d5b98b;font-size:9px;line-height:1.6}
+@media(max-width:650px){.wallet-goal{padding:13px}.wallet-goal-head h2{font-size:17px}.wallet-goal-stats{grid-template-columns:1fr}.wallet-goal-stats span{grid-template-columns:1fr auto;align-items:center}}
