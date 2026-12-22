@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-22T02:31:10.772Z",
-  "checkedAt": "2026-12-22T02:31:10.772Z",
+  "updatedAt": "2026-12-22T02:31:52.730Z",
+  "checkedAt": "2026-12-22T02:31:52.730Z",
   "source": "New York State Open Data — Lottery Quick Draw Winning Numbers: Beginning 2013",
   "sourceUrl": "https://data.ny.gov/Government-Finance/Lottery-Quick-Draw-Winning-Numbers-Beginning-2013/7sqk-ycpk",
   "windowDays": 30,
-  "windowStart": "2026-11-22T02:31:07.970Z",
+  "windowStart": "2026-11-22T02:31:48.336Z",
   "latestDrawDate": "2026-12-20T00:00:00.000Z",
   "latestDraws": [
     {
@@ -329,12 +329,7 @@
       "number": 49,
       "draws": 2540,
       "frequencyPercent": 25.84
-    },
-    {
-      "number": 28,
-      "draws": 2536,
-      "frequencyPercent": 25.8
     }
   ],
-  "note": "Top five numbers by count of draws containing each number in the trailing 30-day window. The recent results list is from the latest rows currently published by the state dataset. Historical frequency is descriptive only and does not improve the odds of a future random draw. The source is queried on every scheduled workflow run; the latest processed draw date is shown separately from the calculation timestamp."
+  "note": "Top four numbers by count of draws containing each number in the trailing 30-day window. Historical frequency is descriptive only and does not improve the odds of a future random draw. The source is queried on every scheduled workflow run; the latest processed draw date is shown separately from the calculation timestamp."
 }
