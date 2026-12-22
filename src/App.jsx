@@ -239,49 +239,86 @@ function GameBuilder({ game, index, isInWallet, walletSlips, sport }) {
 }
 
 
-function PrizePicksPage({ propsData }) {
+function PrizePicksPage({ propsData, events = [] }) {
   const [sport, setSport] = useState("basketball_nba");
   const sportLabel = sport === "basketball_nba" ? "NBA" : "NFL";
   const rows = propsData?.sports?.[sport]?.props ?? [];
-  const entry = useMemo(() => buildPrizePicksEntry(rows, sport, Date.now(), 6), [rows, sport]);
-  const combinedEstimate = entry.legs.reduce((value, leg) =>
-    value * Number(leg.model?.probability ?? leg.probability), 1);
+  const easternToday = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(new Date());
+  const todaysGames = useMemo(() => (Array.isArray(events) ? events : [])
+    .filter(game => {
+      const start = Date.parse(game.commence_time ?? game.commenceTime ?? "");
+      if (!Number.isFinite(start)) return false;
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date(start)) === easternToday;
+    })
+    .sort((a, b) => Date.parse(a.commence_time ?? a.commenceTime) - Date.parse(b.commence_time ?? b.commenceTime))
+    .map(game => {
+      const gameId = String(game.id ?? game.espnId ?? "");
+      const gameStart = Date.parse(game.commence_time ?? game.commenceTime);
+      const gameAway = game.away_team ?? game.awayTeam ?? "Away";
+      const gameHome = game.home_team ?? game.homeTeam ?? "Home";
+      const matchingRows = rows.filter(prop => {
+        if (prop.eventId != null && gameId) return String(prop.eventId) === gameId;
+        const sameTeams = String(prop.awayTeam ?? "").toLowerCase() === String(gameAway).toLowerCase() &&
+          String(prop.homeTeam ?? "").toLowerCase() === String(gameHome).toLowerCase();
+        const propStart = Date.parse(prop.commenceTime ?? "");
+        return sameTeams && Number.isFinite(propStart) &&
+          new Intl.DateTimeFormat("en-CA", {timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(propStart)) === easternToday;
+      });
+      const entry = buildPrizePicksEntry(matchingRows, sport, gameStart - 1, 6);
+      return { id: gameId || String(gameStart), awayTeam: gameAway, homeTeam: gameHome,
+        commenceTime: game.commence_time ?? game.commenceTime, entry };
+    }), [events, rows, sport, easternToday]);
+  const completeEntries = todaysGames.filter(game => game.entry.complete).length;
+  const totalPicks = todaysGames.reduce((sum, game) => sum + game.entry.legs.length, 0);
   return <section className="prizepicks-page">
     <div className="builder-hero prizepicks-hero">
       <div className="hero-topline"><span className="hero-dot"></span> PLAYER PROPS · RESEARCH GENERATED</div>
-      <div className="hero-title"><span>SEPARATE ENTRIES BY SPORT</span><h1>PrizePicks <em>Builder</em></h1>
-        <p>Six-pick entries built from recent player performance and upcoming game schedules.</p></div>
+      <div className="hero-title"><span>ONE ENTRY FOR EVERY GAME TODAY</span><h1>PrizePicks <em>Builder</em></h1>
+        <p>Separate six-pick entries for every scheduled game today, built from player performance history.</p></div>
     </div>
     <div className="featured-controls">
-      <div><div className="eyebrow">GENERATED ENTRY</div><h2>{sportLabel} 6-pick entry</h2>
-        <p>One selection per player. NFL and NBA are kept separate.</p></div>
+      <div><div className="eyebrow">TODAY'S GAME-BY-GAME ENTRIES</div><h2>{sportLabel} parlays by game</h2>
+        <p>Each matchup gets its own six-pick entry. Players are not mixed across games.</p></div>
     </div>
     <nav className="sport-tabs" aria-label="Choose PrizePicks sport">
       <button className={sport === "basketball_nba" ? "selected" : ""} onClick={() => setSport("basketball_nba")}>NBA <span>PRIZEPICKS</span></button>
       <button className={sport === "football_nfl" ? "selected" : ""} onClick={() => setSport("football_nfl")}>NFL <span>PRIZEPICKS</span></button>
     </nav>
     <div className="metrics">
-      <div className="metric"><span>QUALIFYING PROPS</span><strong>{entry.candidateCount}</strong><small>{sportLabel} · next 7 days</small></div>
-      <div className="metric"><span>ENTRY PICKS</span><strong>{entry.legs.length}/6</strong><small>Unique players</small></div>
-      <div className="metric"><span>MODEL COMBINED ESTIMATE</span><strong>{entry.complete ? percent(combinedEstimate) : "—"}</strong><small>Illustrative only</small></div>
+      <div className="metric"><span>GAMES TODAY</span><strong>{todaysGames.length}</strong><small>{sportLabel} · Eastern time</small></div>
+      <div className="metric"><span>COMPLETE ENTRIES</span><strong>{completeEntries}/{todaysGames.length}</strong><small>Six picks each</small></div>
+      <div className="metric"><span>AVAILABLE PICKS</span><strong>{totalPicks}</strong><small>Across today's games</small></div>
       <div className="metric"><span>PROJECTION UPDATED</span><strong>{propsData?.generatedAt ? new Date(propsData.generatedAt).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}) : "—"}</strong><small>ESPN player history</small></div>
     </div>
-    {entry.complete ? <article className="game-card history-game-card prizepicks-entry">
-      <div className="game-head"><div><div className="kicker">RESEARCH-BASED · {sportLabel}</div><h3>{sportLabel} PrizePicks-style entry</h3></div><span className="state open">6 PICKS</span></div>
-      <div className="forecast-list">{entry.legs.map((leg,index) => <div className="forecast-row" key={leg.id}>
-        <div className="forecast-index">{String(index+1).padStart(2,"0")}</div>
-        <div className="forecast-main"><b>{leg.player}</b>
-          <div className="forecast-number">{leg.side === "Over" ? "MORE" : "LESS"} {leg.prizePicksEstimatedLine} <span>{marketName(leg.market)}</span></div>
-          <small>{leg.team} · vs {leg.side === "Over" ? "line over" : "line under"} · L5 {leg.model?.last5 ?? "—"} · L10 {leg.model?.last10 ?? "—"} · L20 {leg.model?.last20 ?? "—"}</small>
-        </div>
-        <div className="forecast-side"><strong>{percent(leg.model?.probability ?? leg.probability)}</strong><small>Model estimate</small><span>{leg.model?.sampleSize ?? "—"} game sample</span></div>
-      </div>)}</div>
-      <p className="featured-disclaimer">All six lines are estimated from ESPN game-log projections and are not verified live PrizePicks board lines. Confirm the exact player, market, line, and game availability in PrizePicks before using an entry. Combined estimate assumes independent outcomes; player props may be correlated.</p>
-    </article> : <div className="empty">
-      <b>{entry.legs.length} of 6 qualifying picks currently available.</b>
-      <p>The generator will not invent picks or repeat players to fill an entry. More upcoming-game player projections are needed for a complete six-pick entry.</p>
-    </div>}
-    <footer>Source: ESPN public player game logs and schedules · Lines are research estimates, not live PrizePicks quotes. PrizePicks payouts and entry rules are not modeled.</footer>
+    {todaysGames.length ? <div className="cards prizepicks-game-list">{todaysGames.map((game, gameIndex) => {
+      const entry = game.entry;
+      const combinedEstimate = entry.legs.reduce((value, leg) =>
+        value * Number(leg.model?.probability ?? leg.probability), 1);
+      return <article className="game-card history-game-card prizepicks-entry" key={game.id}>
+        <div className="game-head"><div><div className="kicker">GAME {gameIndex + 1} · {dateTime(game.commenceTime)}</div><h3>{game.awayTeam} <i>@</i> {game.homeTeam}</h3></div>
+          <span className={"state " + (entry.complete ? "open" : "pending")}>{entry.legs.length}/6 PICKS</span></div>
+        {entry.legs.length ? <>
+          <div className="game-stats">
+            <div><span>Selections</span><b>{entry.legs.length}/6</b></div>
+            <div><span>Model combined estimate</span><b>{entry.complete ? percent(combinedEstimate) : "Incomplete"}</b></div>
+          </div>
+          <div className="forecast-list">{entry.legs.map((leg,index) => <div className="forecast-row" key={leg.id}>
+            <div className="forecast-index">{String(index+1).padStart(2,"0")}</div>
+            <div className="forecast-main"><b>{leg.player}</b>
+              <div className="forecast-number">{leg.side === "Over" ? "MORE" : "LESS"} {leg.prizePicksEstimatedLine} <span>{marketName(leg.market)}</span></div>
+              <small>{leg.team} · L5 {leg.model?.last5 ?? "—"} · L10 {leg.model?.last10 ?? "—"} · L20 {leg.model?.last20 ?? "—"}</small>
+            </div>
+            <div className="forecast-side"><strong>{percent(leg.model?.probability ?? leg.probability)}</strong><small>Model estimate</small><span>{leg.model?.sampleSize ?? "—"} game sample</span></div>
+          </div>)}</div>
+        </> : <div className="empty compact"><b>No qualifying player projections for this matchup yet.</b><p>The app will not borrow players from another game or invent picks. This game's entry will fill as enough reliable player-history projections become available.</p></div>}
+        {entry.legs.length ? <p className="featured-disclaimer">Lines are model estimates, not verified live PrizePicks board lines. Confirm each player, market, and line in PrizePicks. Combined estimate assumes independent outcomes; props may be correlated.</p> : null}
+      </article>;
+    })}</div> : <div className="empty"><b>No {sportLabel} games found for today.</b><p>When today's schedule is published, a separate six-pick entry will appear for every game with qualifying player projections.</p></div>}
+    <footer>Source: ESPN public player game logs and schedules · Lines are research estimates, not live PrizePicks quotes. Entries are grouped by individual game and Eastern calendar date.</footer>
   </section>;
 }
 
@@ -522,7 +559,7 @@ export default function App() {
 
     <div style={{ display: page === "quickdraw" ? "block" : "none" }}><QuickDrawPage data={quickDraw} active={page === "quickdraw"} /></div>
 
-    {page === "wallet" ? <VirtualWalletPage wallet={wallet} onReset={resetWallet} /> : page === "prizepicks" ? <PrizePicksPage propsData={propsData} /> : page === "builder" ? <>
+    {page === "wallet" ? <VirtualWalletPage wallet={wallet} onReset={resetWallet} /> : page === "prizepicks" ? <PrizePicksPage propsData={propsData} events={scheduleData?.research?.sports?.[sport]?.events ?? []} /> : page === "builder" ? <>
       <section className="builder-hero">
         <div className="hero-topline"><span className="hero-dot"></span> SIMPLE · RESEARCH-BASED · SPORT-SPECIFIC</div>
         <div className="hero-title"><span>FIVE DAILY COMBOS · TEN LEGS EACH</span><h1>Parlay <em>Builder</em></h1><p>Up to five separate NFL or NBA research combos per day, each with ten player-stat selections ranked from historical performance.</p></div>
