@@ -319,3 +319,10 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 .wallet-goal-stats b{color:#e7f5f1;font:600 12px 'DM Mono',monospace}
 .wallet-goal-warning{margin:12px 0 0;padding-top:10px;border-top:1px solid #29434d;color:#d5b98b;font-size:9px;line-height:1.6}
 @media(max-width:650px){.wallet-goal{padding:13px}.wallet-goal-head h2{font-size:17px}.wallet-goal-stats{grid-template-columns:1fr}.wallet-goal-stats span{grid-template-columns:1fr auto;align-items:center}}
+
+.game-odds-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0;padding:10px 0;border-top:1px solid #2a404b;border-bottom:1px solid #2a404b}
+.game-odds-comparison>div{display:grid;gap:5px;min-width:0;padding:10px;background:#0a171e;border:1px solid #203740;border-radius:8px}
+.game-odds-comparison span{font:8px 'DM Mono',monospace;letter-spacing:.06em;color:#91aab2}
+.game-odds-comparison strong{font:700 20px 'DM Mono',monospace;color:#9be5d1}
+.game-odds-comparison small{font-size:8px;line-height:1.5;color:#89a3ac}
+@media(max-width:520px){.game-odds-comparison{grid-template-columns:1fr}}
