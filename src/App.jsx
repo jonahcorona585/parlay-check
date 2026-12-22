@@ -42,12 +42,27 @@ const calibratedComboProbability = (probability, sport, slips) => {
 function QuickDrawPage({ data, active = false }) {
   const [clock, setClock] = useState(() => Date.now());
   const [predictions, setPredictions] = useState(readQuickDrawPredictionHistory);
+  const [nextPredictionAt, setNextPredictionAt] = useState(() => Date.now() + 240000);
+  const deadlineRef = useRef(Date.now() + 240000);
   const dataRef = useRef(data);
   useEffect(() => { dataRef.current = data; }, [data]);
   useEffect(() => {
     const timer = setInterval(() => setClock(Date.now()), 1000);
     return () => clearInterval(timer);
   }, []);
+
+  const generatePrediction = () => {
+    const sourceDraws = dataRef.current?.modelDraws ?? dataRef.current?.latestDraws ?? [];
+    if (sourceDraws.length < 10) return;
+    const existing = readQuickDrawPredictionHistory();
+    const next = makeQuickDrawPrediction(sourceDraws, Date.now(), existing);
+    const updated = [...existing, next].slice(-500);
+    try { localStorage.setItem(QUICKDRAW_PREDICTIONS_KEY, JSON.stringify(updated)); } catch {}
+    setPredictions(updated);
+    const deadline = Date.now() + 240000;
+    deadlineRef.current = deadline;
+    setNextPredictionAt(deadline);
+  };
 
   useEffect(() => {
     const draws = data?.modelDraws ?? data?.latestDraws ?? [];
@@ -73,20 +88,12 @@ function QuickDrawPage({ data, active = false }) {
     });
   }, [data?.latestDraws]);
 
-  // Generate one five-number forecast per four-minute interval while this app is open.
+  // Automatically recalculate every four minutes; manual regeneration restarts this deadline.
   useEffect(() => {
+    if (!readQuickDrawPredictionHistory().length) generatePrediction();
     const tick = () => {
-      const bucket = Math.floor(Date.now() / 240000);
-      const existing = readQuickDrawPredictionHistory();
-      if (existing.some(item => item.bucket === bucket)) return;
-      const sourceDraws = dataRef.current?.modelDraws ?? dataRef.current?.latestDraws ?? [];
-      if (sourceDraws.length < 10) return;
-      const next = makeQuickDrawPrediction(sourceDraws, bucket);
-      const updated = [...existing, next].slice(-500);
-      try { localStorage.setItem(QUICKDRAW_PREDICTIONS_KEY, JSON.stringify(updated)); } catch {}
-      setPredictions(updated);
+      if (Date.now() >= deadlineRef.current) generatePrediction();
     };
-    tick();
     const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
   }, []);
@@ -95,7 +102,6 @@ function QuickDrawPage({ data, active = false }) {
   const modelBacktest = useMemo(() => backtestQuickDrawModel(data?.modelDraws ?? latestDraws), [data?.modelDraws, latestDraws.length]);
   const latestDraw = latestDraws[0] ?? null;
   const currentPrediction = predictions[predictions.length - 1] ?? null;
-  const nextPredictionAt = (Math.floor(clock / 240000) + 1) * 240000;
   const remainingMs = Math.max(0, nextPredictionAt - clock);
   const countdown = "00:" + String(Math.floor(remainingMs / 60000)).padStart(2, "0") + ":" +
     String(Math.floor((remainingMs % 60000) / 1000)).padStart(2, "0");
@@ -121,6 +127,7 @@ function QuickDrawPage({ data, active = false }) {
     <div className="quickdraw-prediction-panel">
       <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers selected using multiple historical windows and checked against unseen past draws.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
       {currentPrediction?.numbers?.length === 5 ? <div className="quickdraw-prediction-balls">{currentPrediction.numbers.map(number => <span key={number}>{String(number).padStart(2, "0")}</span>)}</div> : <div className="empty compact">Waiting for historical draw data before generating the first forecast.</div>}
+      <button className="quickdraw-new-numbers" onClick={generatePrediction} disabled={(data?.modelDraws ?? data?.latestDraws ?? []).length < 10}>NEW NUMBERS</button>
       <div className="quickdraw-stats">
         <div><span>NEXT FORECAST IN</span><b>{countdown}</b></div>
         <div><span>GRADED FORECASTS</span><b>{graded.length}</b></div>
