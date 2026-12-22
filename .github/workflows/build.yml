@@ -42,11 +42,6 @@ jobs:
       - run: node --check scripts/smoke-test.mjs
       - run: node --check scripts/statpad-refresh.mjs
       - run: node --check src/parlay-engine.js
-      - name: Rebuild history-estimated player prop pools from cached ESPN game logs
-        run: node scripts/espn-model.mjs
-      - name: Refresh Quick Draw snapshot for production verification
-        run: node scripts/quickdraw.mjs
-        continue-on-error: true
       - run: npm run build
       - name: Verify the actual production app and per-game data
         run: node scripts/smoke-test.mjs
