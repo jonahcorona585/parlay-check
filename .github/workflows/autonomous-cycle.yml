@@ -30,8 +30,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     env:
-      PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
-      SPORTSGAMEODDS_API_KEY: ${{ secrets.SPORTSGAMEODDS_API_KEY }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -47,7 +45,7 @@ jobs:
       - name: Validate engine and smoke-test syntax
         run: node --check scripts/engine.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlayapi-probe.mjs && node --check scripts/parlayapi-refresh.mjs && node --check scripts/espn-model.mjs
       - name: Use history-only player research
-        run: echo "Featured NFL and NBA parlays are generated only from ESPN recent-game history. Sportsbook prop feeds are not used."
+        run: echo "Featured NFL and NBA parlays are generated only from ESPN recent-game history. Sportsbook prop feeds are disabled."
       - name: Check scheduled Eastern provider window
         id: research-window
         shell: bash
@@ -63,14 +61,6 @@ jobs:
             echo "run=false" >> "$GITHUB_OUTPUT"
             echo "Provider-based parlay pricing disabled; player props are generated from player history."
           fi
-      - name: Refresh fresh NBA and NFL sportsbook props
-        if: ${{ env.PARLAY_API_KEY != '' && steps.research-window.outputs.run == 'true' }}
-        run: node scripts/parlayapi-refresh.mjs
-        continue-on-error: true
-      - name: Run autonomous research and grading
-        if: ${{ env.PROPLINE_API_KEY != '' && steps.research-window.outputs.run == 'true' }}
-        run: node scripts/engine.mjs
-        continue-on-error: true
       - name: Create empty data files when provider key is missing
         if: ${{ env.PROPLINE_API_KEY == '' }}
         run: |
