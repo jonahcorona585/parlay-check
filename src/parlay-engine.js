@@ -140,3 +140,57 @@ export function buildPrizePicksEntry(props, sportKey, now = Date.now(), pickCoun
     generatedAt: new Date(now).toISOString()
   };
 }
+
+
+function seededRandom(seedText) {
+  let seed = 2166136261;
+  for (const char of String(seedText)) {
+    seed ^= char.charCodeAt(0);
+    seed = Math.imul(seed, 16777619);
+  }
+  return () => {
+    seed += 0x6D2B79F5;
+    let value = seed;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function americanOddsFromProbability(probability) {
+  const p = Math.min(0.999, Math.max(0.001, Number(probability)));
+  return Math.round(p >= 0.5 ? -100 * p / (1 - p) : 100 * (1 - p) / p);
+}
+
+// Five reproducible Monte Carlo trials for the game's selected ten-leg combo.
+// This is an experimental five-run sample, not a calibrated forecast.
+export function simulateGameParlay(game, runs = 5) {
+  const trials = Math.max(1, Math.floor(Number(runs) || 5));
+  const legs = Array.isArray(game?.legs) ? game.legs : [];
+  if (!game?.complete || legs.length !== 10) {
+    return { runs: trials, wins: 0, simulatedProbability: null, simulatedOdds: null, researchProbability: null, researchOdds: null };
+  }
+  const probabilities = legs.map(leg => Number(leg.model?.probability ?? leg.probability));
+  if (probabilities.some(p => !Number.isFinite(p) || p < 0 || p > 1)) {
+    return { runs: trials, wins: 0, simulatedProbability: null, simulatedOdds: null, researchProbability: null, researchOdds: null };
+  }
+  const random = seededRandom([game.id, ...probabilities.map(p => p.toFixed(6))].join("|"));
+  let wins = 0;
+  for (let run = 0; run < trials; run++) {
+    let allLegsHit = true;
+    for (const probability of probabilities) {
+      if (random() >= probability) allLegsHit = false;
+    }
+    if (allLegsHit) wins++;
+  }
+  const researchProbability = probabilities.reduce((total, p) => total * p, 1);
+  // Jeffreys-style smoothing avoids impossible 0% or 100% estimates from five trials.
+  const simulatedProbability = (wins + 0.5) / (trials + 1);
+  return {
+    runs: trials, wins,
+    simulatedProbability: Number(simulatedProbability.toFixed(6)),
+    simulatedOdds: americanOddsFromProbability(simulatedProbability),
+    researchProbability: Number(researchProbability.toFixed(6)),
+    researchOdds: americanOddsFromProbability(researchProbability)
+  };
+}
