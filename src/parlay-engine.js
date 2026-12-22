@@ -102,6 +102,15 @@ export function summarizeParlay(legs, stake = 5) {
 
 // PrizePicks-style entries are generated from the same ESPN history model.
 // Lines remain estimates until a verified PrizePicks board is connected.
+
+export function resolvePrizePicksEvents(scheduleSports, sportKey) {
+  if (Array.isArray(scheduleSports)) return scheduleSports;
+  const league = scheduleSports?.[sportKey];
+  if (Array.isArray(league)) return league;
+  if (Array.isArray(league?.events)) return league.events;
+  return [];
+}
+
 export function buildPrizePicksEntry(props, sportKey, now = Date.now(), pickCount = 6) {
   const candidates = (Array.isArray(props) ? props : [])
     .filter(prop => {
