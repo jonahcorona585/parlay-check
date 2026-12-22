@@ -93,12 +93,14 @@ try {
     const games = buildGameParlays({ events, props: rows, sportKey, now: Date.now() });
     if (!games.length) fail("No upcoming " + sportKey + " games were found.");
     const incomplete = games.filter(game => !game.complete);
+    if (incomplete.length) {
+      const detail = incomplete.map(game => game.awayTeam + " @ " + game.homeTeam +
+        " (" + game.legs.length + "/10 legs; " + game.availableCount + " candidates)").join("; ");
+      fail(sportKey + " has no complete ten-leg parlay for every upcoming game: " + detail);
+    }
     for (const game of games) {
-      if (game.legs.length > 10 || new Set(game.legs.map(leg => leg.id)).size !== game.legs.length) {
-        fail("A " + sportKey + " game contains duplicate or excess prop IDs.");
-      }
-      if (game.complete && game.legs.length !== 10) {
-        fail("A complete " + sportKey + " parlay does not contain exactly ten legs.");
+      if (game.legs.length !== 10 || new Set(game.legs.map(leg => leg.id)).size !== 10) {
+        fail("A " + sportKey + " game does not contain exactly ten unique prop IDs.");
       }
     }
     summary[sportKey] = {
