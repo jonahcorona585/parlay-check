@@ -13,6 +13,12 @@ const AUTO_STAKE = 5;
 const GOAL_CREDITS = 10000;
 const QUICKDRAW_PREDICTIONS_KEY = "parlayiq.quickdraw-predictions.v1";
 import { makeQuickDrawPrediction, backtestQuickDrawModel } from "./quickdraw-model.js";
+const readQuickDrawPredictionHistory = () => {
+  try {
+    const value = JSON.parse(localStorage.getItem(QUICKDRAW_PREDICTIONS_KEY) || "[]");
+    return Array.isArray(value) ? value.slice(-500) : [];
+  } catch { return []; }
+};
 const newWallet = () => ({ balance: STARTING_CREDITS, slips: [], goalStartedAt: new Date().toISOString() });
 const readWallet = () => {
   try {
@@ -67,23 +73,21 @@ function QuickDrawPage({ data, active = false }) {
     });
   }, [data?.latestDraws]);
 
-  // Generate one five-number forecast per four-minute interval while this app is open.
+  // A newly published official draw is the learning event: grade the prior forecast,
+  // then train and save the next forecast using the updated history.
   useEffect(() => {
-    const tick = () => {
-      const bucket = Math.floor(Date.now() / 240000);
-      const existing = readQuickDrawPredictionHistory();
-      if (existing.some(item => item.bucket === bucket)) return;
-      const sourceDraws = dataRef.current?.modelDraws ?? dataRef.current?.latestDraws ?? [];
-      if (sourceDraws.length < 10) return;
-      const next = makeQuickDrawPrediction(sourceDraws, bucket);
-      const updated = [...existing, next].slice(-500);
-      try { localStorage.setItem(QUICKDRAW_PREDICTIONS_KEY, JSON.stringify(updated)); } catch {}
-      setPredictions(updated);
-    };
-    tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
-  }, []);
+    const draws = dataRef.current?.modelDraws ?? dataRef.current?.latestDraws ?? [];
+    if (!draws.length) return;
+    const latest = [...draws].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))[0];
+    if (!latest?.id) return;
+    const existing = readQuickDrawPredictionHistory();
+    if (existing.some(item => item.afterDrawId === latest.id)) return;
+    const next = makeQuickDrawPrediction(draws, "after-" + latest.id, Date.now() + 240000);
+    next.afterDrawId = latest.id;
+    const updated = [...existing, next].slice(-500);
+    try { localStorage.setItem(QUICKDRAW_PREDICTIONS_KEY, JSON.stringify(updated)); } catch {}
+    setPredictions(updated);
+  }, [data?.latestDraws?.[0]?.id, data?.modelDraws?.[0]?.id]);
 
   const latestDraws = (data?.latestDraws ?? []).slice(0, 10);
   const modelBacktest = useMemo(() => backtestQuickDrawModel(data?.modelDraws ?? latestDraws), [data?.modelDraws, latestDraws.length]);
@@ -113,15 +117,15 @@ function QuickDrawPage({ data, active = false }) {
       <p className="muted">This in-app board displays the latest result available in the historical archive. It replaces the blocked embed; it is not a live video stream, and archive updates may be delayed. The official live board opens separately.</p>
     </div>
     <div className="quickdraw-prediction-panel">
-      <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers selected using multiple historical windows and checked against unseen past draws.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
+      <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers combining recent trends with numbers that recur in the same 30-minute Eastern Time window across different days. A newly published draw triggers the next forecast.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
       {currentPrediction?.numbers?.length === 5 ? <div className="quickdraw-prediction-balls">{currentPrediction.numbers.map(number => <span key={number}>{String(number).padStart(2, "0")}</span>)}</div> : <div className="empty compact">Waiting for historical draw data before generating the first forecast.</div>}
       <div className="quickdraw-stats">
-        <div><span>NEXT FORECAST IN</span><b>{countdown}</b></div>
+        <div><span>NEXT RESULT CHECK IN</span><b>{countdown}</b></div>
         <div><span>GRADED FORECASTS</span><b>{graded.length}</b></div>
         <div><span>HISTORICAL MATCHES</span><b>{totalMatches}/{totalPicks || 0}</b></div>
-        <div><span>WALK-FORWARD AVG</span><b>{modelBacktest.evaluatedDraws ? modelBacktest.averageHits.toFixed(2) + "/5" : "Collecting"}</b></div>
+        <div><span>TIME-AWARE AVG</span><b>{modelBacktest.evaluatedDraws ? modelBacktest.averageHits.toFixed(2) + "/5" : "Collecting"}</b></div>
       </div>
-      <p className="featured-disclaimer">Walk-forward test: {modelBacktest.evaluatedDraws} past draws · random expectation {modelBacktest.randomExpectedHits.toFixed(2)} hits per five picks · model average {modelBacktest.averageHits.toFixed(2)} ({modelBacktest.delta >= 0 ? "+" : ""}{modelBacktest.delta.toFixed(2)} versus chance in this sample). This retrospective score is not evidence of a future edge. QuickDraw is random; no strategy can reliably predict its results.</p>
+      <p className="featured-disclaimer">Walk-forward test: {modelBacktest.evaluatedDraws} past draws · time-aware average {modelBacktest.averageHits.toFixed(2)}/5 · recent-frequency baseline {modelBacktest.overallAverageHits.toFixed(2)}/5 · random expectation 1.25/5. Latest forecast uses {currentPrediction?.timeWindowDraws ?? 0} draws near {currentPrediction?.timeWindow ?? "the target time"}. Historical differences are descriptive, not proof of an edge; QuickDraw is random.</p>
       <div className="quickdraw-history-list">
         {predictions.slice(-5).reverse().map(item => <article key={item.id}>
           <div><b>{item.numbers.map(number => String(number).padStart(2, "0")).join(" · ")}</b><small>{dateTime(item.createdAt)}</small></div>
@@ -372,8 +376,7 @@ export default function App() {
     return () => clearInterval(refresh);
   }, [load]);
 
-  // Poll the published QuickDraw snapshot once a minute so the countdown
-  // resets as soon as the hourly workflow actually publishes a new file.
+  // Poll the published QuickDraw archive every four minutes; a new published draw triggers model learning.
   useEffect(() => {
     const base = import.meta.env.BASE_URL || "./";
     const refreshQuickDraw = async () => {
@@ -386,7 +389,7 @@ export default function App() {
         // until a newer successful data file is published.
       }
     };
-    const timer = setInterval(refreshQuickDraw, 60 * 1000);
+    const timer = setInterval(refreshQuickDraw, 4 * 60 * 1000);
     return () => clearInterval(timer);
   }, []);
 
