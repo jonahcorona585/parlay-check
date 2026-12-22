@@ -1,7 +1,7 @@
 name: Autonomous betting cycle and deploy
 on:
   schedule:
-    # Refresh the four Quick Draw leaders hourly; player props remain on their existing refresh schedule.
+    # Refresh the archived Quick Draw snapshot hourly; client forecasts recalculate every four minutes while the app is open.
     - cron: "0 * * * *"
   workflow_dispatch:
   push:
@@ -81,7 +81,7 @@ jobs:
         env:
           ESPN_FORCE_REFRESH: '0'
         run: node scripts/espn-model.mjs
-      - name: Refresh New York Quick Draw frequency data
+      - name: Refresh Quick Draw historical archive and latest ten results
         timeout-minutes: 2
         run: node scripts/quickdraw.mjs
         continue-on-error: true
@@ -106,7 +106,7 @@ jobs:
           if [ ! -f public/data/prediction-history.json ]; then
             echo '{"provider":"ESPN settled player-prop outcome tracker","generatedAt":null,"predictions":[],"summary":{"generatedAt":null,"totalPredictions":0,"sports":{"basketball_nba":{"graded":0,"settled":0,"wins":0,"losses":0,"pushes":0,"pending":0,"accuracy":null},"football_nfl":{"graded":0,"settled":0,"wins":0,"losses":0,"pushes":0,"pending":0,"accuracy":null}}}}' > public/data/prediction-history.json
           fi
-      - name: Keep dashboard deployable if lottery source is temporarily unavailable
+      - name: Keep dashboard deployable if historical Quick Draw archive is temporarily unavailable
         if: always()
         run: |
           mkdir -p public/data
