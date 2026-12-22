@@ -151,7 +151,7 @@ function QuickDrawPage({ data, active = false }) {
           <span>{source.name}</span>
           <span>{source.drawNumber ? "#" + source.drawNumber : source.error ?? "Waiting for check"}</span>
         </div>)}
-        <p className="muted">{data?.successfulSourceCount ?? 0} of 3 sources returned valid results. {data?.latestAgreement?.sourceCount > 1 ? "Matching draw ID found across " + data.latestAgreement.sourceCount + " sources." : "No multi-source draw agreement yet."}</p>
+        <p className="muted">{data?.successfulSourceCount ?? 0} of {(data?.sourceChecks ?? []).length} sources returned valid results. {data?.latestAgreement?.sourceCount > 1 ? "Matching draw ID found across " + data.latestAgreement.sourceCount + " sources." : "No multi-source draw agreement yet."}</p>
       </div>
     </div>
     <div className="quickdraw-prediction-panel">
