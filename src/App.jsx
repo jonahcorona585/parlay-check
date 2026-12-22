@@ -100,10 +100,10 @@ function HistoryGameParlays({propsData,sportKey,legCount=10,stakeAmount=5}){
  const build=items=>{
   const sorted=[...items].sort((a,b)=>Number(b.model.probability)-Number(a.model.probability)||Number(b.model.sampleSize)-Number(a.model.sampleSize));
   const chosen=[],playerCounts=new Map(),usedMarkets=new Set();
-  for(let pass=0;pass<2&&chosen.length<legCount;pass++)for(const p of sorted){
+  for(let pass=0;pass<3&&chosen.length<legCount;pass++)for(const p of sorted){
    if(chosen.length>=legCount)break;
    const player=String(p.player??"").toLowerCase().replace(/[^a-z0-9]/g,""),market=String(p.market??""),marketKey=player+"|"+market,count=playerCounts.get(player)??0;
-   if(!player||count>pass||count>=2||usedMarkets.has(marketKey))continue;
+   if(!player||count>pass||count>=3||usedMarkets.has(marketKey))continue;
    chosen.push(p);playerCounts.set(player,count+1);usedMarkets.add(marketKey);
   }
   return chosen;
