@@ -79,7 +79,12 @@ try {
   for (const sportKey of ["football_nfl", "basketball_nba"]) {
     const rows = props.sports?.[sportKey]?.props;
     const events = dfs.research?.sports?.[sportKey]?.events;
+    const coverage = props.sports?.[sportKey]?.historyCoverage;
     if (!Array.isArray(rows) || !Array.isArray(events)) fail("Missing " + sportKey + " schedule or prop data.");
+    if (!Array.isArray(coverage?.seasons) || coverage.seasons.length !== 5 ||
+        !Number.isFinite(Number(coverage.completePercent))) {
+      fail("Missing five-season history coverage diagnostics for " + sportKey + ".");
+    }
     for (const prop of rows) {
       if (!prop.id || !prop.player || !Number.isFinite(Number(prop.point)) ||
           !Number.isFinite(Number(prop.model?.probability)) ||
