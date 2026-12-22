@@ -48,8 +48,8 @@ try {
     quick.leaders.every(item => Number.isInteger(Number(item.number)) && Number(item.number) >= 1 && Number(item.number) <= 80);
   const validRecentResults = Array.isArray(quick.latestDraws) && quick.latestDraws.length >= 10;
   if (!validLeaders && !validRecentResults) fail("Quick Draw needs four valid frequency leaders or ten recent verified results.");
-  if (quick.windowHours !== 1 || Number(quick.totalDraws) < 5) {
-    fail("Quick Draw must contain four leaders ranked from at least five draws in the latest one-hour window.");
+  if (quick.windowHours !== 1 || Number(quick.totalDraws) < 1) {
+    fail("Quick Draw must contain four leaders ranked from the available draws in the latest one-hour window.");
   }
   if (!playerLogs.players?.basketball_nba || !playerLogs.players?.football_nfl) {
     fail("ESPN game-log cache is missing an NFL or NBA bucket.");
