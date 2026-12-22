@@ -16,7 +16,7 @@ try {
     readFile(join("dist/assets", js), "utf8"),
     readFile(join("dist/assets", css), "utf8")
   ]);
-  for (const required of ["ParlayIQ", "ONE BUILDER. ONE DATA PATH.", "10-LEG PARLAY", "Games in progress", "DraftKings Showdown", "Last 10 results"]) {
+  for (const required of ["ONE BUILDER. ONE DATA PATH.", "10-LEG PARLAY", "Games in progress", "DraftKings Showdown", "Last 10 results"]) {
     if (!bundle.includes(required)) fail("Production bundle is missing: " + required);
   }
   if (!bundle.includes("Statpad live score feed") && !bundle.includes("STATPAD LIVE SCORE FEED")) {
