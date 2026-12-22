@@ -28,13 +28,13 @@ function parseStatnorth(html, observedAt) {
   if (!dateMatch) throw new Error("Statnorth page did not expose a draw date.");
   const time = match[2].replace(/\s+/g, " ").toUpperCase();
   const timestamp = new Date(dateMatch[1] + " " + time).toISOString();
-  return { id: "statnorth-" + match[1], drawNumber: match[1], timestamp, numbers, sequenceVerified: false, source: SOURCES[2].url };
+  return { id: "statnorth-" + match[1], drawNumber: match[1], timestamp, numbers, sequenceVerified: false, source: SOURCES.find(source => source.id === "statnorth-live").url };
 }
 function parseBitsAndOdds(html, observedAt) {
   const text = decode(html);
-  const match = text.match(/#(\\d{5,})\\s+(\\d{1,2}:\\d{2}\\s*[ap]\\.m\\.\\s*ET)\\s+((?:\\d{2}\\s+){19}\\d{2})/i);
+  const match = text.match(/#(\d{5,})\s+(\d{1,2}:\d{2}\s*[ap]\\.m\\.\s*ET)\s+((?:\d{2}\s+){19}\d{2})/i);
   if (!match) throw new Error("BitsAndOdds page did not expose a parseable draw row.");
-  const numbers = match[3].trim().split(/\\s+/).map(Number);
+  const numbers = match[3].trim().split(/\s+/).map(Number);
   if (!validNumbers(numbers)) throw new Error("BitsAndOdds returned an invalid 20-number result.");
   return { id: "bitsandodds-" + match[1], drawNumber: match[1], timestamp: observedAt, numbers, sequenceVerified: false, source: SOURCES.find(source => source.id === "bitsandodds-results").url };
 }
