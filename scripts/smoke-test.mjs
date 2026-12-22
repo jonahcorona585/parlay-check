@@ -31,13 +31,19 @@ try {
     fail("Legacy sportsbook-ledger dependency remains in the rebuilt UI.");
   }
 
-  const [dfs, quick, props, playerLogs, statpad] = await Promise.all([
+  const [dfs, quick, props, playerLogs, statpad, predictionHistory] = await Promise.all([
     readJson("dist/data/dfs-projections.json"),
     readJson("dist/data/quickdraw.json"),
     readJson("dist/data/player-props.json"),
     readJson("dist/data/player-game-logs.json"),
-    readJson("dist/data/statpad-live.json")
+    readJson("dist/data/statpad-live.json"),
+    readJson("dist/data/prediction-history.json")
   ]);
+  if (!Array.isArray(predictionHistory.predictions) ||
+      !predictionHistory.summary?.sports?.football_nfl ||
+      !predictionHistory.summary?.sports?.basketball_nba) {
+    fail("Persistent NFL/NBA prediction-history and calibration ledger is missing.");
+  }
   const validLeaders = Array.isArray(quick.leaders) && quick.leaders.length === 4 &&
     quick.leaders.every(item => Number.isInteger(Number(item.number)) && Number(item.number) >= 1 && Number(item.number) <= 80);
   const validRecentResults = Array.isArray(quick.latestDraws) && quick.latestDraws.length >= 10;
