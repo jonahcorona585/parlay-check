@@ -1,4 +1,4 @@
-import { fetchQuickDrawAggregatorResult, fetchQuickDrawLiveResult, fetchQuickDrawRenderedLiveResult } from "./quickdraw-live.mjs";
+import { fetchQuickDrawAggregatorResult, fetchQuickDrawLiveResult, fetchQuickDrawRenderedLiveResult, fetchQuickDrawJinaLiveResult } from "./quickdraw-live.mjs";
 
 const SOURCES = [
   { id: "official-live-board", name: "NY Lottery live board", url: "https://nylottery.ny.gov/live-drawings/quickdraw/", lineage: "official" },
@@ -97,13 +97,18 @@ async function pollSource(source, fetchImpl, observedAt, renderedLiveFetcher) {
     let result;
     if (source.id === "official-live-board") {
       try {
-        result = await renderedLiveFetcher(observedAt, source.url);
-      } catch (renderError) {
+        result = await fetchQuickDrawJinaLiveResult(fetchImpl, observedAt);
+      } catch (readerError) {
         try {
-          result = await fetchQuickDrawLiveResult(fetchImpl, observedAt, source.url);
-        } catch (fetchError) {
-          throw new Error("Rendered board: " + String(renderError?.message ?? renderError).slice(0, 175) +
-            "; direct HTML: " + String(fetchError?.message ?? fetchError).slice(0, 50));
+          result = await renderedLiveFetcher(observedAt, source.url);
+        } catch (renderError) {
+          try {
+            result = await fetchQuickDrawLiveResult(fetchImpl, observedAt, source.url);
+          } catch (fetchError) {
+            throw new Error("Reader: " + String(readerError?.message ?? readerError).slice(0, 65) +
+              "; browser: " + String(renderError?.message ?? renderError).slice(0, 75) +
+              "; direct: " + String(fetchError?.message ?? fetchError).slice(0, 35));
+          }
         }
       }
     } else if (source.id.startsWith("official-live-board")) result = await fetchQuickDrawLiveResult(fetchImpl, observedAt, source.url);
