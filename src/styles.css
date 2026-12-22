@@ -356,3 +356,15 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 .quickdraw-result-balls{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
 .quickdraw-result-balls span{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;border:1px solid #315b5c;background:#122e34;color:#c7f4e7;font:9px 'DM Mono',monospace}
 @media(max-width:650px){.quickdraw-live-panel iframe{height:330px}.quickdraw-results-grid{grid-template-columns:1fr}.quickdraw-prediction-balls{gap:6px}.quickdraw-prediction-balls span{width:46px;height:46px;font-size:15px}.quickdraw-stats{gap:4px}.quickdraw-stats span{font-size:7px}.quickdraw-panel-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* Native QuickDraw board: no third-party iframe dependency */
+.quickdraw-native-board{padding:16px;border:1px solid #31545a;border-radius:10px;background:radial-gradient(ellipse at 50% 0%,#183a43 0%,#0a171f 72%);box-shadow:inset 0 1px 0 #ffffff0c}
+.quickdraw-board-topline,.quickdraw-board-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#8fb4b8;font:9px 'DM Mono',monospace;letter-spacing:.1em}
+.quickdraw-board-balls{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:9px;margin:17px 0}
+.quickdraw-board-balls span{aspect-ratio:1;display:grid;place-items:center;min-width:0;border:1px solid #4b9a8d;border-radius:50%;background:radial-gradient(circle at 35% 25%,#2b7569,#12343b 72%);color:#e2fff5;font:700 clamp(10px,1.5vw,16px) 'DM Mono',monospace;box-shadow:0 4px 12px #0005;animation:quickDrawBallIn .35s both}
+.quickdraw-board-footer{padding-top:11px;border-top:1px solid #ffffff16;letter-spacing:0;text-transform:none}
+.quickdraw-board-footer b{color:#d8eee7;font-size:10px}
+@keyframes quickDrawBallIn{from{opacity:0;transform:translateY(7px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){.quickdraw-native-board{padding:12px}.quickdraw-board-balls{gap:6px;margin:13px 0}.quickdraw-board-topline{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.quickdraw-board-balls span{animation:none}}
