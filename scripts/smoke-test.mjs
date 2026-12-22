@@ -82,6 +82,7 @@ try {
     fail("The published ESPN schedule contains no remaining games for the current Eastern calendar day.");
   }
 
+  const summary = {};
   const prizePicksSchedule = dfs.research?.sports ?? {};
   for (const sportKey of ["football_nfl", "basketball_nba"]) {
     const resolved = resolvePrizePicksEvents(prizePicksSchedule, sportKey);
@@ -103,7 +104,6 @@ try {
     }).length;
     summary[sportKey + "PrizePicks"] = { todaysGames: todaysGames.length, completeSixPickEntries: completeToday };
   }
-  const summary = {};
   for (const sportKey of ["football_nfl", "basketball_nba"]) {
     const rows = props.sports?.[sportKey]?.props;
     const events = dfs.research?.sports?.[sportKey]?.events;
