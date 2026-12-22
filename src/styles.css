@@ -326,3 +326,9 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 .game-odds-comparison strong{font:700 20px 'DM Mono',monospace;color:#9be5d1}
 .game-odds-comparison small{font-size:8px;line-height:1.5;color:#89a3ac}
 @media(max-width:520px){.game-odds-comparison{grid-template-columns:1fr}}
+
+/* Keep the virtual wallet immediately visible in every viewport. */
+.main-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;overflow:visible}
+.main-nav .wallet-nav-tab{order:-1;border-color:#4b9b8e;background:linear-gradient(110deg,#17483f,#17323a);color:#c7ffed;box-shadow:0 0 0 1px rgba(75,155,142,.12)}
+.main-nav .wallet-nav-tab .wallet-nav-balance{font-size:9px;padding:4px 7px}
+@media(max-width:650px){.main-nav{flex-wrap:wrap}.main-nav .wallet-nav-tab{flex:1 0 100%;justify-content:center}}
