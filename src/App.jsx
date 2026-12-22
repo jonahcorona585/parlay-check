@@ -222,7 +222,7 @@ function VirtualWalletPage({ wallet, onReset }) {
     <div className="wallet-metrics">
       <div className="wallet-balance"><span>AVAILABLE CREDITS</span><strong>{money(wallet.balance)}</strong><small>Starting balance: {money(STARTING_CREDITS)} virtual credits</small></div>
       <div className="metric"><span>OPEN PARLAYS</span><strong>{pending.length}</strong><small>Awaiting verified results</small></div>
-      <div className="metric"><span>WON / LOST</span><strong>{won.length} / {lost.length}</strong><small>{settled.length} settled entries</small></div>
+      <div className="metric"><span>WIN / LOSS RECORD</span><strong>{won.length} – {lost.length}</strong><small>{settled.length ? percent(won.length / settled.length) + " hit rate" : "No settled parlays yet"} · wins ÷ settled entries</small></div>
       <div className="metric"><span>NET SIMULATED P/L</span><strong className={net >= 0 ? "wallet-positive" : "wallet-negative"}>{net >= 0 ? "+" : ""}{money(net)}</strong><small>{money(staked)} total stakes placed</small></div>
     </div>
     <div className="wallet-goal">
@@ -418,13 +418,18 @@ export default function App() {
   const completeCount = games.length;
   const totalLegs = games.reduce((sum, game) => sum + game.legs.length, 0);
 
+  const walletSettled = wallet.slips.filter(slip => slip.status === "won" || slip.status === "lost");
+  const walletWins = walletSettled.filter(slip => slip.status === "won").length;
+  const walletLosses = walletSettled.filter(slip => slip.status === "lost").length;
+  const walletAccuracy = walletSettled.length ? (walletWins / walletSettled.length) * 100 : 0;
+
   return <main className="app-shell">
     <header className="header">
       <a className="wordmark" href="./"><span className="logo-mark">P</span><span>PARLAY<span>IQ</span><small>PLAYER HISTORY RESEARCH</small></span></a>
       <div className="header-right"><span className="live-indicator"></span><b>RESEARCH MODE</b><span className="header-divider">·</span><span>NO LIVE POLYMARKET QUOTES</span></div>
     </header>
     <nav className="main-nav" aria-label="Main pages">
-      <button className={"wallet-nav-tab" + (page === "wallet" ? " active" : "")} onClick={() => setPage("wallet")}>Virtual Wallet <span className="wallet-nav-balance">{money(wallet.balance)} cr</span></button>
+      <button className={"wallet-nav-tab" + (page === "wallet" ? " active" : "")} onClick={() => setPage("wallet")}>Virtual Wallet <span className="wallet-nav-balance">{money(wallet.balance)} cr</span><span className="wallet-nav-record">{walletWins}-{walletLosses} W/L · {walletAccuracy.toFixed(0)}% hit rate</span></button>
       <button className={page === "builder" ? "active" : ""} onClick={() => setPage("builder")}>Parlay Builder</button>
       <button className={page === "prizepicks" ? "active" : ""} onClick={() => setPage("prizepicks")}>PrizePicks</button>
       <button className={page === "quickdraw" ? "active" : ""} onClick={() => setPage("quickdraw")}>QuickDraw</button>
