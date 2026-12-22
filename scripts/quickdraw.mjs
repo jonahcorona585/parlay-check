@@ -27,8 +27,14 @@ function drawTimestamp(row) {
     if (hour < 1 || hour > 12) return NaN;
     hour = hour % 12 + (meridiem === "PM" ? 12 : 0);
   }
-  if (hour > 23 || minute > 59 || second > 59) return NaN;
-  const localTime = date + "T" + String(hour).padStart(2, "0") + ":" +
+  if (hour > 27 || minute > 59 || second > 59) return NaN;
+  const dateObject = new Date(date + "T00:00:00Z");
+  if (hour >= 24) {
+    dateObject.setUTCDate(dateObject.getUTCDate() + 1);
+    hour -= 24;
+  }
+  const normalizedDate = dateObject.toISOString().slice(0, 10);
+  const localTime = normalizedDate + "T" + String(hour).padStart(2, "0") + ":" +
     String(minute).padStart(2, "0") + ":" + String(second).padStart(2, "0") +
     newYorkOffset(new Date());
   return Date.parse(localTime);
@@ -64,7 +70,6 @@ async function run() {
     if (!response.ok) throw new Error("NY Open Data returned HTTP " + response.status + ": " + (await response.text()).slice(0, 600));
     const rows = await response.json();
     if (!Array.isArray(rows)) throw new Error("Unexpected Quick Draw dataset response.");
-    console.log("Quick Draw source sample:", JSON.stringify(rows[0] ?? null));
     const allDraws = [];
     for (const row of rows) {
       const timestamp = drawTimestamp(row);
