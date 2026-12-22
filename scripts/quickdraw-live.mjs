@@ -44,9 +44,6 @@ export function parseQuickDrawLiveHtml(html, observedAt = new Date().toISOString
   const drawNumber = explicitDrawMatch?.[1] ?? inferredDrawNumber;
   if (!drawNumber) throw new Error("Winning numbers were found, but no draw number or next-draw number was available to identify the result.");
   const multiplierMatch = resultText.match(/Multiplier\s*:?\s*(\d+)/i);
-  const moneyDotMatch = resultText.match(/Money\s+Dots?\s*:\s*number\s*(\d{1,2})\s+equals\s+\$(\d+)/i) ||
-    resultText.match(/Money\s+Dots?\s*:\s*(?:number\s*)?(\d{1,2})\s*\(\$(\d+)\)/i) ||
-    resultSection.match(/aria-label=["'][^"']*Money\s+Dots?[^"']*winning number\s*(\d{1,2})/i);
   const countdownSeconds = countdownMatch ? Number(countdownMatch[1]) * 60 + Number(countdownMatch[2]) : null;
   const stamp = new Date(observedAt).toISOString();
   return {
@@ -55,7 +52,6 @@ export function parseQuickDrawLiveHtml(html, observedAt = new Date().toISOString
     nextDrawNumber, nextDrawCountdown: countdownMatch?.[0] ?? null, nextDrawCountdownSeconds: countdownSeconds,
     timestamp: stamp, observedAt: stamp, numbers, sequenceVerified: true,
     multiplier: multiplierMatch ? Number(multiplierMatch[1]) : null,
-    moneyDot: moneyDotMatch ? { number: Number(moneyDotMatch[1]), prize: Number(moneyDotMatch[2]) } : null,
     source: sourceUrl
   };
 }
