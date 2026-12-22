@@ -12,7 +12,7 @@ assert.equal(parsed.nextDrawNumber, "3044173");
 assert.equal(parsed.nextDrawCountdown, "00:26");
 assert.equal(parsed.nextDrawCountdownSeconds, 26);
 assert.equal(parsed.multiplier, 1);
-assert.deepEqual(parsed.moneyDot, { number: 5, prize: 5 });
+assert.equal(Object.hasOwn(parsed, "moneyDot"), false, "Money Dots must not enter the QuickDraw data model");
 assert.equal(parsed.sequenceVerified, true);
 const explicit = '<main><div>Draw #3043976</div><p>Winning numbers: ' + ordered.join(" ") + '</p><p>Multiplier: 2</p></main>';
 const explicitParsed = parseQuickDrawLiveHtml(explicit);
@@ -24,12 +24,13 @@ assert.throws(() => parseQuickDrawLiveHtml("<p>Winning numbers: 01 02</p><strong
 console.log("QuickDraw official accessible-results and next-draw parser tests passed.");
 
 import { parseQuickDrawAggregatorHtml } from "./quickdraw-live.mjs";
-const alternativeHtml = '<h1>Quick Draw Results</h1><p>December 22nd 2026: 3:12 am</p><p>Draw: #3044086</p><div>1 3 10 11 12 14 16 24 26 31 37 48 54 57 58 65 66 72 73 80</div><p>Money Dot: 50 ($5)</p>';
+const alternativeHtml = '<h1>Quick Draw Results</h1><p>December 22nd 2026: 3:12 am</p><p>Draw: #3044086</p><div>1 3 10 11 12 14 16 24 26 31 37 48 54 57 58 65 66 72 73 80</div><p>Money Dot: 80 ($5)</p>';
 const alternative = parseQuickDrawAggregatorHtml(alternativeHtml, "2026-12-22T08:00:00.000Z");
 assert.equal(alternative.drawNumber, "3044086");
 assert.equal(alternative.timestamp, "2026-12-22T08:12:00.000Z");
 assert.deepEqual(alternative.numbers, [1,3,10,11,12,14,16,24,26,31,37,48,54,57,58,65,66,72,73,80]);
 assert.equal(alternative.sequenceVerified, false, "sorted third-party results must never be treated as selection order");
+assert.equal(Object.hasOwn(alternative, "moneyDot"), false, "Money Dots must never be returned by alternate-source parsers");
 assert.throws(() => parseQuickDrawAggregatorHtml("<p>Draw: #3044086 1 2 3 Money Dot</p>"), /complete latest draw record/);
 
 
