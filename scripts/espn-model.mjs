@@ -269,18 +269,34 @@ async function main(){
   const rosters=dfs.research?.sports?.[sportKey]?.rosters??[];
   // Never seed player selection from sportsbook or imported prop feeds. Rank only ESPN roster players
   // using cached recent-game fantasy history, then derive every prop line and fair price from game logs.
-  const playerScores=new Map();
   const upcomingTeams=new Set((dfs.research?.sports?.[sportKey]?.events??[]).filter(event=>{
    const start=Date.parse(event.commence_time);return Number.isFinite(start)&&start>Date.now()&&start<=Date.now()+7*24*60*60*1000;
   }).flatMap(event=>[norm(event.home_team),norm(event.away_team)]));
   const historyProjection=new Map((dfs.sports?.[sportKey]??[]).map(row=>[norm(row.name),Number(row.projection)||0]));
-  for(const roster of rosters.filter(p=>p.espn_athlete_id&&(!upcomingTeams.size||upcomingTeams.has(norm(p.team))))){
-   const key=String(roster.espn_athlete_id);
+  // Balance the cached-history sample across every upcoming team. A single global
+  // projection ranking previously over-selected a few NFL teams and left other
+  // matchups with zero props, so no ten-leg game builder could appear for them.
+  const byTeam=new Map();
+  for(const roster of rosters.filter(p=>p.espn_athlete_id&&(!p.status||norm(p.status)==="active")&&(!upcomingTeams.size||upcomingTeams.has(norm(p.team))))){
+   const key=String(roster.espn_athlete_id),team=norm(roster.team);
    const saved=cache.players?.[sportKey]?.[key];
    const historyScore=historyProjection.get(norm(roster.name))??(saved?.games?.length??0)*0.01;
-   if(!playerScores.has(key))playerScores.set(key,{roster,score:historyScore});
+   const position=String(roster.position??"").toUpperCase();
+   const positionPriority=sportKey==="football_nfl"?({QB:100,RB:90,WR:80,TE:70,FB:50}[position]??0):0;
+   const item={roster,score:historyScore+positionPriority};
+   if(!byTeam.has(team))byTeam.set(team,new Map());
+   const existing=byTeam.get(team).get(key);
+   if(!existing||item.score>existing.score)byTeam.get(team).set(key,item);
   }
-  const selected=[...playerScores.values()].sort((a,b)=>b.score-a.score).slice(0,MAX_PLAYERS_PER_SPORT);
+  const teamGroups=[...byTeam.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([team,players])=>[team,[...players.values()].sort((a,b)=>b.score-a.score)]);
+  const selected=[];
+  for(let round=0;selected.length<MAX_PLAYERS_PER_SPORT;round++){
+   let added=false;
+   for(const [,players] of teamGroups){
+    if(players[round]&&selected.length<MAX_PLAYERS_PER_SPORT){selected.push(players[round]);added=true;}
+   }
+   if(!added)break;
+  }
   const bucket=cache.players[sportKey]??(cache.players[sportKey]={});
   const cfg=sportConfig[sportKey];
   let fetched=0,failed=0;
@@ -309,7 +325,7 @@ async function main(){
   propsData.sports[sportKey]={status:"history-estimated",source:"ESPN player game logs",props:historyProps,qualifiedProps:historyProps.length,estimatedLines:true};
 
   dfs.sports??={};dfs.sports[sportKey]=historyProjections;
-  modelSummary[sportKey]={rosterMatchedPlayers:playerScores.size,selectedPlayers:selected.length,fetched,failed,historyProjectionPlayers:historyProjections.length,historyEstimatedProps:historyProps.length,cacheEntries:Object.keys(bucket).length};
+  modelSummary[sportKey]={rosterMatchedPlayers:rosters.length,selectedPlayers:selected.length,selectedTeams:teamGroups.length,fetched,failed,historyProjectionPlayers:historyProjections.length,historyEstimatedProps:historyProps.length,cacheEntries:Object.keys(bucket).length};
  }
  cache.generatedAt=now();
  await fs.writeFile(CACHE_FILE,JSON.stringify(cache,null,2)+"\n");
