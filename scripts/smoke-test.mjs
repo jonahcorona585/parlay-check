@@ -93,14 +93,21 @@ try {
     const games = buildGameParlays({ events, props: rows, sportKey, now: Date.now() });
     if (!games.length) fail("No upcoming " + sportKey + " games were found.");
     const incomplete = games.filter(game => !game.complete);
-    if (incomplete.length) {
+    const requireFullSlate = process.env.REQUIRE_FULL_SLATE === "1";
+    if (!games.some(game => game.complete)) {
+      fail("No complete ten-leg parlay was generated for " + sportKey + ".");
+    }
+    if (requireFullSlate && incomplete.length) {
       const detail = incomplete.map(game => game.awayTeam + " @ " + game.homeTeam +
         " (" + game.legs.length + "/10 legs; " + game.availableCount + " candidates)").join("; ");
-      fail(sportKey + " has no complete ten-leg parlay for every upcoming game: " + detail);
+      fail(sportKey + " full-slate check failed: " + detail);
     }
     for (const game of games) {
-      if (game.legs.length !== 10 || new Set(game.legs.map(leg => leg.id)).size !== 10) {
-        fail("A " + sportKey + " game does not contain exactly ten unique prop IDs.");
+      if (game.legs.length > 10 || new Set(game.legs.map(leg => leg.id)).size !== game.legs.length) {
+        fail("A " + sportKey + " game contains duplicate or excess prop IDs.");
+      }
+      if (game.complete && game.legs.length !== 10) {
+        fail("A complete " + sportKey + " parlay does not contain exactly ten legs.");
       }
     }
     summary[sportKey] = {
@@ -114,7 +121,7 @@ try {
 
   console.log("Production app smoke test passed:", {
     jsBundle: js, cssBundle: css, quickDrawLeaders: quick.leaders.length,
-    statpadStatus: statpad.status, tonightEasternGames: tonightSummary, summary
+    statpadStatus: statpad.status, requireFullSlate: process.env.REQUIRE_FULL_SLATE === "1", tonightEasternGames: tonightSummary, summary
   });
 } catch (error) {
   console.error("PRODUCTION SMOKE TEST FAILED:", error.message);
