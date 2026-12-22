@@ -2,7 +2,10 @@ import { fetchQuickDrawAggregatorResult, fetchQuickDrawLiveResult } from "./quic
 
 const SOURCES = [
   { id: "official-live-board", name: "NY Lottery live board", url: "https://nylottery.ny.gov/live-drawings/quickdraw/", lineage: "official" },
+  { id: "official-live-board-bn", name: "NY Lottery Bengali live page", url: "https://nylottery.ny.gov/bn/live-drawings/quickdraw/", lineage: "official-same-publisher" },
+  { id: "official-live-board-it", name: "NY Lottery Italian live page", url: "https://nylottery.ny.gov/it/live-drawings/quickdraw/", lineage: "official-same-publisher" },
   { id: "independent-results", name: "NYLottery.org results", url: "https://www.nylottery.org/quick-draw/results", lineage: "third-party-republisher" },
+  { id: "bitsandodds-results", name: "BitsAndOdds results archive", url: "https://bitsandodds.com/new-york/lottery/quick-draw/", lineage: "third-party-republisher-historical" },
   { id: "statnorth-live", name: "Statnorth results page", url: "https://statnorth.us/lottery/ny/quick-draw", lineage: "third-party-republisher" }
 ];
 
@@ -27,6 +30,14 @@ function parseStatnorth(html, observedAt) {
   const timestamp = new Date(dateMatch[1] + " " + time).toISOString();
   return { id: "statnorth-" + match[1], drawNumber: match[1], timestamp, numbers, sequenceVerified: false, source: SOURCES[2].url };
 }
+function parseBitsAndOdds(html, observedAt) {
+  const text = decode(html);
+  const match = text.match(/#(\\d{5,})\\s+(\\d{1,2}:\\d{2}\\s*[ap]\\.m\\.\\s*ET)\\s+((?:\\d{2}\\s+){19}\\d{2})/i);
+  if (!match) throw new Error("BitsAndOdds page did not expose a parseable draw row.");
+  const numbers = match[3].trim().split(/\\s+/).map(Number);
+  if (!validNumbers(numbers)) throw new Error("BitsAndOdds returned an invalid 20-number result.");
+  return { id: "bitsandodds-" + match[1], drawNumber: match[1], timestamp: observedAt, numbers, sequenceVerified: false, source: SOURCES.find(source => source.id === "bitsandodds-results").url };
+}
 async function fetchHtml(url, fetchImpl) {
   const response = await fetchImpl(url, {
     headers: { Accept: "text/html", "User-Agent": "Mozilla/5.0 ParlayIQ multi-source QuickDraw monitor" },
@@ -38,8 +49,9 @@ async function fetchHtml(url, fetchImpl) {
 async function pollSource(source, fetchImpl, observedAt) {
   try {
     let result;
-    if (source.id === "official-live-board") result = await fetchQuickDrawLiveResult(fetchImpl, observedAt);
+    if (source.id.startsWith("official-live-board")) result = await fetchQuickDrawLiveResult(fetchImpl, observedAt, source.url);
     else if (source.id === "independent-results") result = await fetchQuickDrawAggregatorResult(fetchImpl, observedAt);
+    else if (source.id === "bitsandodds-results") result = parseBitsAndOdds(await fetchHtml(source.url, fetchImpl), observedAt);
     else result = parseStatnorth(await fetchHtml(source.url, fetchImpl), observedAt);
     if (!validNumbers(result.numbers) || !result.drawNumber) throw new Error("Source result failed validation.");
     return { ...source, status: "ok", checkedAt: observedAt, drawNumber: String(result.drawNumber), timestamp: result.timestamp, numbers: result.numbers, sequenceVerified: Boolean(result.sequenceVerified), result };
@@ -65,7 +77,11 @@ export async function fetchQuickDrawSources(fetchImpl = fetch, observedAt = new 
     sourceCount: sources.length
   }));
   const official = successful.find(source => source.id === "official-live-board");
-  const latest = official ?? successful.sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))[0] ?? null;
+  const timestamped = successful.filter(source => source.id === "official-live-board" || source.id === "independent-results" || source.id === "statnorth-live");
+  const newestDrawNumber = timestamped.length ? String(Math.max(...timestamped.map(source => Number(source.drawNumber)).filter(Number.isFinite))) : null;
+  const latest = (official && (!newestDrawNumber || official.drawNumber === newestDrawNumber) ? official : null) ??
+    timestamped.find(source => source.drawNumber === newestDrawNumber) ??
+    timestamped.sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))[0] ?? null;
   return {
     checkedAt: observedAt,
     sourceChecks: checks.map(({ id, name, url, lineage, status, checkedAt, drawNumber, timestamp, sequenceVerified, error }) =>
