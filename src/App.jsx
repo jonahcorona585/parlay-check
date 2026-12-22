@@ -9,7 +9,7 @@ const dateTime = value => value ? new Date(value).toLocaleString([], { dateStyle
 const marketName = value => String(value ?? "Player stat").replace(/^player_/, "").replaceAll("_", " ");
 const WALLET_KEY = "parlayiq.virtual-wallet.v2";
 const LEGACY_WALLET_KEY = "parlayiq.virtual-wallet.v1";
-const STARTING_CREDITS = 100;
+const STARTING_CREDITS = 500;
 const GOAL_CREDITS = 10000;
 const newWallet = () => ({ balance: STARTING_CREDITS, slips: [], goalStartedAt: new Date().toISOString() });
 const readWallet = () => {
