@@ -15,6 +15,7 @@ A research-driven NFL/NBA player-prop combo planner. The main builder generates 
 - ESPN player game logs are backfilled one season at a time across the current season and the prior four seasons. The five-season backfill is incremental; the app exposes per-sport coverage so incomplete historical coverage is never presented as complete.
 - Projections blend recent L5/L10/L20 performance with a longer-term five-season average and empirical hit rates. When at least four matching historical games exist, the model adds a small opponent-specific adjustment.
 - Individual defender assignments, stadium-specific splits and weather/climate adjustments are not yet included; the app does not imply those factors have been researched.
+- The model stores each generated player-prop forecast, grades it against completed ESPN game logs, and gradually recalibrates probability estimates from its own settled-pick results. Calibration is only applied after at least 20 comparable settled outcomes exist for a market/probability band.
 - Player projections, estimated prop lines and fair prices are research estimates, not live Polymarket contracts, market prices or execution quotes. Confirm that the exact player market is listed and eligible for a Polymarket Combo before trading.
 - The main builder does not depend on a sportsbook-odds or player-props API. Polymarket contract availability and live Combo pricing are not queried by this research-only build.
 
