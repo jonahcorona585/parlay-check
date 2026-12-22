@@ -59,6 +59,50 @@ export function parseQuickDrawLiveHtml(html, observedAt = new Date().toISOString
     source: LIVE_URL
   };
 }
+
+function parseAggregatorTimestamp(value) {
+  const match = String(value ?? "").match(/([A-Z][a-z]+)\\s+(\\d{1,2})(?:st|nd|rd|th)?\\s+(\\d{4}):\\s*(\\d{1,2}):(\\d{2})\\s*(AM|PM)/i);
+  if (!match) return null;
+  const month = new Date(match[1] + " 1, 2000").getMonth();
+  if (!Number.isInteger(month)) return null;
+  let hour = Number(match[4]);
+  if (hour < 1 || hour > 12) return null;
+  hour = hour % 12 + (match[6].toUpperCase() === "PM" ? 12 : 0);
+  const minute = Number(match[5]);
+  if (minute > 59) return null;
+  const utcGuess = Date.UTC(Number(match[3]), month, Number(match[2]), hour, minute);
+  const offsetName = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", timeZoneName: "shortOffset" })
+    .formatToParts(new Date(utcGuess)).find(part => part.type === "timeZoneName")?.value ?? "GMT-5";
+  const offset = offsetName.match(/GMT([+-])(\\d{1,2})(?::(\\d{2}))?/);
+  if (!offset) return null;
+  const minutes = (Number(offset[2]) * 60 + Number(offset[3] ?? 0)) * (offset[1] === "-" ? -1 : 1);
+  return new Date(utcGuess - minutes * 60000).toISOString();
+}
+export function parseQuickDrawAggregatorHtml(html, observedAt = new Date().toISOString()) {
+  const text = visibleText(String(html ?? "").replace(/<br\\s*\\/?\\s*>/gi, " "));
+  const pattern = /([A-Z][a-z]+\\s+\\d{1,2}(?:st|nd|rd|th)?\\s+\\d{4}:\\s*\\d{1,2}:\\d{2}\\s*(?:AM|PM))\\s*Draw:\\s*#?(\\d{5,})\\s+((?:\\d{1,2}\\s+){19}\\d{1,2})\\s+Money\\s+Dot/i;
+  const match = text.match(pattern);
+  if (!match) throw new Error("Alternative QuickDraw feed did not expose a complete latest draw record.");
+  const numbers = match[3].trim().split(/\\s+/).map(Number);
+  if (numbers.length !== 20 || new Set(numbers).size !== 20 || numbers.some(n => !Number.isInteger(n) || n < 1 || n > 80)) {
+    throw new Error("Alternative QuickDraw feed returned an invalid 20-number result.");
+  }
+  const timestamp = parseAggregatorTimestamp(match[1]);
+  if (!timestamp) throw new Error("Alternative QuickDraw feed returned an unreadable draw timestamp.");
+  return {
+    id: "aggregator-" + match[2], drawNumber: match[2], drawNumberVerified: true,
+    drawNumberMethod: "explicit-alternative-feed-label", timestamp, observedAt: new Date(observedAt).toISOString(),
+    numbers, sequenceVerified: false, source: "https://www.nylottery.org/quick-draw/results",
+    provider: "NYLottery.org independent results page"
+  };
+}
+export async function fetchQuickDrawAggregatorResult(fetchImpl = fetch, observedAt = new Date().toISOString()) {
+  const url = "https://www.nylottery.org/quick-draw/results";
+  const response = await fetchImpl(url, { headers: { Accept: "text/html", "User-Agent": "Mozilla/5.0 ParlayIQ QuickDraw monitor" }, signal: AbortSignal.timeout(20000) });
+  if (!response.ok) throw new Error("Alternative QuickDraw feed returned HTTP " + response.status);
+  return parseQuickDrawAggregatorHtml(await response.text(), observedAt);
+}
+
 export async function fetchQuickDrawLiveResult(fetchImpl = fetch, observedAt = new Date().toISOString()) {
   const response = await fetchImpl(LIVE_URL, { headers: { Accept: "text/html", "User-Agent": "ParlayIQ QuickDraw result monitor" }, signal: AbortSignal.timeout(20000) });
   if (!response.ok) throw new Error("Official QuickDraw live page returned HTTP " + response.status);
