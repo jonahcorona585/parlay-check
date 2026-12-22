@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { parseQuickDrawLiveHtml, fetchQuickDrawRenderedLiveResult, parseQuickDrawLiveReaderText } from "./quickdraw-live.mjs";
 const ordered = [58,50,33,1,76,39,63,73,71,70,7,59,48,10,21,20,38,32,43,67];
 const numbers = ordered.join(", ");
-const html = '<section aria-labelledby="qdls-winning-numbers-heading"><h2 id="qdls-winning-numbers-heading">Winning numbers and Money Dots</h2><div class="sr-only"><p>Winning numbers: ' + numbers + '.</p><p>Multiplier: 1.</p><p>Money Dots: number 05 equals $5.</p></div></section>' +
+const html = '<section aria-labelledby="qdls-winning-numbers-heading"><h2 id="qdls-winning-numbers-heading">Winning numbers and Money Dots</h2><div class="sr-only"><p>Latest Draw #3044172</p><p>Winning numbers: ' + numbers + '.</p><p>Multiplier: 1.</p><p>Money Dots: number 05 equals $5.</p></div></section>' +
 '<section aria-labelledby="qdls-next-drawing-heading"><h2 id="qdls-next-drawing-heading">Next drawing</h2><div><span>Next Drawing</span><strong>#3044173</strong><div>00:26</div></div></section>';
 const parsed = parseQuickDrawLiveHtml(html, "2026-12-22T14:34:00.000Z");
 const readerText = "Quick Draw live show Latest Draw Draw #3044172 Mon 12/22/26 Winning numbers: " + numbers +
@@ -15,6 +15,8 @@ assert.equal(readerParsed.nextDrawCountdownSeconds, 26);
 assert.equal(readerParsed.sequenceVerified, true);
 assert.equal(readerParsed.acquisition, "official-live-board-via-jina-reader");
 assert.throws(() => parseQuickDrawLiveReaderText("Winning numbers: " + numbers + " Next Drawing#3044173 00:26"), /explicit draw number/);
+assert.throws(() => parseQuickDrawLiveHtml('<p>Winning numbers: ' + numbers + '</p><strong>Next Drawing #3044173</strong>'), /explicit result draw number/,
+  "browser/direct fallback must not infer the result draw number from the next drawing");
 assert.throws(() => parseQuickDrawLiveReaderText("Attention Required! | Cloudflare Please enable cookies."), /official 20-number winning summary/);
 let chromeArgs = null;
 const rendered = await fetchQuickDrawRenderedLiveResult("2026-12-22T14:34:00.000Z", "https://nylottery.ny.gov/live-drawings/quickdraw/",
@@ -26,7 +28,7 @@ assert.ok(chromeArgs.args.includes("--dump-dom"), "rendered monitor uses browser
 assert.ok(chromeArgs.args.includes("--virtual-time-budget=12000"), "rendered monitor allows the live board JavaScript to hydrate");
 assert.deepEqual(parsed.numbers, ordered, "preserves official displayed selection order");
 assert.equal(parsed.drawNumber, "3044172");
-assert.equal(parsed.drawNumberVerified, false);
+assert.equal(parsed.drawNumberVerified, true);
 assert.equal(parsed.nextDrawNumber, "3044173");
 assert.equal(parsed.nextDrawCountdown, "00:26");
 assert.equal(parsed.nextDrawCountdownSeconds, 26);
