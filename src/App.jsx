@@ -11,7 +11,7 @@ const marketName = value => String(value ?? "Player stat").replace(/^player_/, "
 function QuickDrawPage({ data }) {
   const leaders = (data?.leaders ?? []).slice(0, 4);
   return <section className="research-schedule">
-    <div className="section-heading"><div><div className="eyebrow">NEW YORK LOTTERY · QUICK DRAW</div><h2>4 most frequent numbers</h2><p>Most frequently drawn in the last {data?.windowDays ?? 30} days</p></div><span className="count">{leaders.length} numbers</span></div>
+    <div className="section-heading"><div><div className="eyebrow">NEW YORK LOTTERY · QUICK DRAW</div><h2>4 most frequent numbers</h2><p>Most frequently drawn in the last {data?.windowHours ?? 1} hour</p></div><span className="count">{leaders.length} numbers</span></div>
     {leaders.length === 4 ? <>
       <div className="draw-balls">{leaders.map(item => <span key={item.number}>{String(item.number).padStart(2, "0")}</span>)}</div>
       <div className="cards">{leaders.map((item, index) => <article className="game-card" key={item.number}>
@@ -19,7 +19,7 @@ function QuickDrawPage({ data }) {
         <div className="muted">Appeared in {Number(item.draws).toLocaleString()} of {Number(data?.totalDraws ?? 0).toLocaleString()} draws</div>
       </article>)}</div>
     </> : <div className="empty">Four verified Quick Draw frequency leaders are not available yet.</div>}
-    <p className="featured-disclaimer">Ranked by actual draw frequency across the latest {data?.windowDays ?? 30}-day sample. Past frequency does not predict or improve the odds of a future random draw.</p>
+    <p className="featured-disclaimer">Ranked by actual draw frequency across the latest {data?.windowHours ?? 1}-hour sample. Past frequency does not predict or improve the odds of a future random draw.</p>
     <footer>Data checked {dateTime(data?.checkedAt ?? data?.updatedAt)} · Latest source draw {data?.latestDrawDate ? dateTime(data.latestDrawDate) : "not reported"} · <a href="https://nylottery.ny.gov/draw-game/?game=quickdraw" target="_blank" rel="noreferrer">Official New York Lottery results</a></footer>
   </section>;
 }
