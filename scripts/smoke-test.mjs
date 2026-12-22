@@ -19,7 +19,7 @@ try {
 
   for (const required of [
     "ONE BUILDER. ONE DATA PATH.", "10-LEG PARLAY",
-    "DraftKings Showdown", "Last 10 results", "Games in progress"
+    "DraftKings Showdown", "Last 10 results", "Games in progress", "Tonight’s games", "EASTERN TIME"
   ]) {
     if (!bundle.includes(required)) fail("Production bundle is missing: " + required);
   }
@@ -49,6 +49,26 @@ try {
   }
   if (statpad.provider !== "Statpad" || !statpad.status) {
     fail("Statpad feed status is missing; optional feed failures must be visible and non-fatal.");
+  }
+
+  const easternDay = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(new Date());
+  const tonightSummary = {};
+  for (const sportKey of ["football_nfl", "basketball_nba"]) {
+    const events = dfs.research?.sports?.[sportKey]?.events ?? [];
+    const tonight = events.filter(event => {
+      const start = new Date(event.commence_time ?? "");
+      if (!Number.isFinite(start.getTime())) return false;
+      const day = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(start);
+      return day === easternDay && !/FINAL|CANCEL|POSTPONED/i.test(String(event.status ?? ""));
+    });
+    tonightSummary[sportKey] = tonight.length;
+  }
+  if (!Object.values(tonightSummary).some(count => count > 0)) {
+    fail("The published ESPN schedule contains no remaining games for the current Eastern calendar day.");
   }
 
   const summary = {};
@@ -89,7 +109,7 @@ try {
 
   console.log("Production app smoke test passed:", {
     jsBundle: js, cssBundle: css, quickDrawResults: quick.latestDraws.length,
-    statpadStatus: statpad.status, summary
+    statpadStatus: statpad.status, tonightEasternGames: tonightSummary, summary
   });
 } catch (error) {
   console.error("PRODUCTION SMOKE TEST FAILED:", error.message);
