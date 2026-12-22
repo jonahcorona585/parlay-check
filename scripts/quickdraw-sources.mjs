@@ -2,6 +2,7 @@ import { fetchQuickDrawAggregatorResult, fetchQuickDrawLiveResult } from "./quic
 
 const SOURCES = [
   { id: "official-live-board", name: "NY Lottery live board", url: "https://nylottery.ny.gov/live-drawings/quickdraw/", lineage: "official" },
+  { id: "official-game-page-en", name: "NY Lottery English QuickDraw game page", url: "https://nylottery.ny.gov/draw-game/?game=quickdraw", lineage: "official-same-publisher" },
   { id: "official-live-board-bn", name: "NY Lottery Bengali live page", url: "https://nylottery.ny.gov/bn/live-drawings/quickdraw/", lineage: "official-same-publisher" },
   { id: "official-live-board-it", name: "NY Lottery Italian live page", url: "https://nylottery.ny.gov/it/live-drawings/quickdraw/", lineage: "official-same-publisher" },
   { id: "official-game-page-yi", name: "NY Lottery QuickDraw game page", url: "https://nylottery.ny.gov/yi/draw-game/?game=quickdraw", lineage: "official-same-publisher" },
