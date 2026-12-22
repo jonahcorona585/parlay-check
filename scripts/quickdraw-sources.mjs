@@ -33,7 +33,7 @@ function parseEasternTimestamp(dateText, timeText) {
   const minutes = (Number(offset[2]) * 60 + Number(offset[3] ?? 0)) * (offset[1] === "-" ? -1 : 1);
   return new Date(utcGuess.getTime() - minutes * 60000).toISOString();
 }
-function parseStatnorth(html, observedAt) {
+export function parseStatnorth(html, observedAt) {
   const text = decode(html);
   const match = text.match(/#(\d{5,})\s+(\d{1,2}:\d{2}\s*(?:AM|PM))\s*ET\s+((?:\d{1,2}\s+){19}\d{1,2})/i);
   if (!match) throw new Error("Statnorth page did not expose a parseable latest draw row.");
