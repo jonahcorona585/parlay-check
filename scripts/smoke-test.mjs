@@ -19,7 +19,7 @@ try {
 
   for (const required of [
     "FIVE DAILY COMBOS · TEN LEGS EACH", "10-LEG PARLAY",
-    "DraftKings Showdown", "PrizePicks", "6-pick entry", "AI QuickDraw predictions", "Last 10 QuickDraw results", "LATEST OFFICIAL DRAW", "Games in progress", "Tonight’s games", "EASTERN TIME"
+    "DraftKings Showdown", "PrizePicks", "ONE ENTRY FOR EVERY GAME TODAY", "six-pick entries for every scheduled game today", "AI QuickDraw predictions", "Last 10 QuickDraw results", "LATEST OFFICIAL DRAW", "Games in progress", "Tonight’s games", "EASTERN TIME"
   ]) {
     if (!bundle.includes(required)) fail("Production bundle is missing: " + required);
   }
