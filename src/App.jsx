@@ -68,7 +68,7 @@ function makeQuickDrawPrediction(draws, bucket) {
     resultDrawId: null, matchedNumbers: null };
 }
 
-function QuickDrawPage({ data }) {
+function QuickDrawPage({ data, active = false }) {
   const [clock, setClock] = useState(() => Date.now());
   const [predictions, setPredictions] = useState(readQuickDrawPredictionHistory);
   const dataRef = useRef(data);
@@ -132,7 +132,7 @@ function QuickDrawPage({ data }) {
     <div className="section-heading"><div><div className="eyebrow">QUICKDRAW · LIVE BOARD + NUMBER RESEARCH</div><h2>QuickDraw</h2><p>Live drawing display, verified recent results, and five-number statistical forecasts.</p></div><span className="count">{latestDraws.length}/10 recent draws</span></div>
     <div className="quickdraw-live-panel">
       <div className="quickdraw-live-heading"><div><span className="live-indicator"></span><b>LIVE DRAWING BOARD</b></div><a href="https://nylottery.ny.gov/live-drawings/quickdraw/" target="_blank" rel="noreferrer">Open live board ↗</a></div>
-      <iframe title="QuickDraw live drawing board" src="https://nylottery.ny.gov/live-drawings/quickdraw/" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
+      {active ? <iframe title="QuickDraw live drawing board" src="https://nylottery.ny.gov/live-drawings/quickdraw/" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /> : <div className="empty compact">Open the QuickDraw tab to view the live drawing board.</div>}
       <p className="muted">If the live board is blocked from embedding by the provider, use “Open live board” above. This is the provider's animated drawing board, not a camera livestream.</p>
     </div>
     <div className="quickdraw-prediction-panel">
@@ -530,6 +530,8 @@ export default function App() {
       <button className={page === "showdown" ? "active" : ""} onClick={() => setPage("showdown")}>DraftKings Showdown</button>
     </nav>
 
+    <div style={{ display: page === "quickdraw" ? "block" : "none" }}><QuickDrawPage data={quickDraw} active={page === "quickdraw"} /></div>
+
     {page === "wallet" ? <VirtualWalletPage wallet={wallet} onReset={resetWallet} /> : page === "prizepicks" ? <PrizePicksPage propsData={propsData} /> : page === "builder" ? <>
       <section className="builder-hero">
         <div className="hero-topline"><span className="hero-dot"></span> SIMPLE · RESEARCH-BASED · SPORT-SPECIFIC</div>
@@ -558,6 +560,6 @@ export default function App() {
         <div className="empty"><b>{dailyGames.length ? "No complete ten-leg " + sport + " combos are supported by today's available data." : "No " + sport + " games are scheduled today."}</b><p>The builder publishes up to five combos only when today's slate contains enough distinct, research-supported player props. It will not fabricate lines, reuse players to pad a parlay, or substitute future games.</p></div>}
       <p className="featured-disclaimer">Research-based paper-betting simulator. Every complete generated ten-leg parlay in either league automatically receives one $5 virtual-credit stake from the algorithm wallet; opening a sport tab is not required. No real wagers or money movement occur.</p>
       <footer>Research source: ESPN public player game logs · Schedule source: ESPN public scoreboard · Player model refresh: 7 AM and noon Eastern · Schedule refresh: hourly · Page refreshed {dateTime(lastRefresh)}</footer>
-    </> : page === "quickdraw" ? <QuickDrawPage data={quickDraw} /> : <ShowdownOptimizer />}
+    </> : page === "showdown" ? <ShowdownOptimizer /> : null}
   </main>;
 }
