@@ -123,7 +123,7 @@ export async function fetchQuickDrawRenderedLiveResult(observedAt = new Date().t
         const plain = visibleText(html);
         const marker = plain.toLowerCase().indexOf("winning numbers");
         const excerpt = marker >= 0 ? plain.slice(marker, marker + 180) : plain.slice(0, 180);
-        const title = html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]?.replace(/\\s+/g, " ").trim() ?? "missing";
+        const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/\s+/g, " ").trim() ?? "missing";
         throw new Error("DOM " + html.length + " chars; title=" + title.slice(0, 45) +
           "; summary=" + excerpt + "; parser=" + String(parseError?.message ?? parseError));
       }
