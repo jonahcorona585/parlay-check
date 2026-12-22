@@ -1,8 +1,8 @@
 name: Autonomous betting cycle and deploy
 on:
   schedule:
-    # Refresh Quick Draw hourly; history-based player props cover a rolling seven-day schedule window.
-    - cron: "0 * * * *"
+    # Refresh Quick Draw frequency leaders every 30 minutes; player props refresh on the same cycle.
+    - cron: "0,30 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
