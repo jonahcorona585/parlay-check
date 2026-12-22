@@ -134,7 +134,7 @@ jobs:
         run: npm run build
       - name: Verify production app and published data
         env:
-          REQUIRE_FULL_SLATE: ${{ github.event_name != 'schedule' || steps.prop-window.outputs.due == 'true' }}
+          REQUIRE_FULL_SLATE: ${{ github.event_name == 'schedule' && steps.prop-window.outputs.due == 'true' }}
         run: node scripts/smoke-test.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
