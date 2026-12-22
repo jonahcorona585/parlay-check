@@ -22,3 +22,12 @@ assert.equal(explicitParsed.drawNumberMethod, "explicit-result-label");
 assert.deepEqual(explicitParsed.numbers, ordered);
 assert.throws(() => parseQuickDrawLiveHtml("<p>Winning numbers: 01 02</p><strong>Next Drawing #3044173</strong>"), /20 valid winning numbers/);
 console.log("QuickDraw official accessible-results and next-draw parser tests passed.");
+
+import { parseQuickDrawAggregatorHtml } from "./quickdraw-live.mjs";
+const alternativeHtml = '<h1>Quick Draw Results</h1><p>December 22nd 2026: 3:12 am</p><p>Draw: #3044086</p><div>1 3 10 11 12 14 16 24 26 31 37 48 54 57 58 65 66 72 73 80</div><p>Money Dot: 50 ($5)</p>';
+const alternative = parseQuickDrawAggregatorHtml(alternativeHtml, "2026-12-22T08:00:00.000Z");
+assert.equal(alternative.drawNumber, "3044086");
+assert.equal(alternative.timestamp, "2026-12-22T08:12:00.000Z");
+assert.deepEqual(alternative.numbers, [1,3,10,11,12,14,16,24,26,31,37,48,54,57,58,65,66,72,73,80]);
+assert.equal(alternative.sequenceVerified, false, "sorted third-party results must never be treated as selection order");
+assert.throws(() => parseQuickDrawAggregatorHtml("<p>Draw: #3044086 1 2 3 Money Dot</p>"), /complete latest draw record/);
