@@ -386,11 +386,11 @@ export default function App() {
       <div className="header-right"><span className="live-indicator"></span><b>RESEARCH MODE</b><span className="header-divider">·</span><span>NO LIVE POLYMARKET QUOTES</span></div>
     </header>
     <nav className="main-nav" aria-label="Main pages">
+      <button className={"wallet-nav-tab" + (page === "wallet" ? " active" : "")} onClick={() => setPage("wallet")}>Virtual Wallet <span className="wallet-nav-balance">{money(wallet.balance)} cr</span></button>
       <button className={page === "builder" ? "active" : ""} onClick={() => setPage("builder")}>Parlay Builder</button>
       <button className={page === "prizepicks" ? "active" : ""} onClick={() => setPage("prizepicks")}>PrizePicks</button>
       <button className={page === "quickdraw" ? "active" : ""} onClick={() => setPage("quickdraw")}>QuickDraw</button>
       <button className={page === "showdown" ? "active" : ""} onClick={() => setPage("showdown")}>DraftKings Showdown</button>
-      <button className={page === "wallet" ? "active" : ""} onClick={() => setPage("wallet")}>Virtual Wallet <span className="wallet-nav-balance">{Math.round(wallet.balance).toLocaleString()} cr</span></button>
     </nav>
 
     {page === "wallet" ? <VirtualWalletPage wallet={wallet} onReset={resetWallet} /> : page === "prizepicks" ? <PrizePicksPage propsData={propsData} /> : page === "builder" ? <>
