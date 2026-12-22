@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import {makeQuickDrawPrediction,backtestQuickDrawModel} from "../src/quickdraw-model.js";
 const history=Array.from({length:120},(_,i)=>({timestamp:new Date(Date.UTC(2026,0,1,0,i*4)).toISOString(),numbers:Array.from({length:20},(_,n)=>((n*3+i*7)%80)+1),sequenceVerified:true}));
-const p=makeQuickDrawPrediction(history,12345,Date.UTC(2026,0,2,1,0));assert.equal(p.numbers.length,5);assert.equal(new Set(p.numbers).size,5);assert.ok(p.numbers.every(n=>n>=1&&n<=80));assert.equal(p.basedOnDraws,120);assert.ok(p.timeWindow.includes("ET"));assert.equal(p.predictedOrder.length,5);assert.equal(p.sequenceDrawsUsed,120);assert.equal(new Set(p.predictedOrder).size,5);assert.deepEqual([...p.predictedOrder].sort((a,b)=>a-b),p.numbers);assert.equal(p.positionEstimates.length,5);assert.equal(makeQuickDrawPrediction(history,12345,Date.UTC(2026,0,2,1,0)).numbers.join(","),p.numbers.join(","));
+const p=makeQuickDrawPrediction(history,12345,Date.UTC(2026,0,2,1,0));assert.equal(p.numbers.length,5);assert.equal(new Set(p.numbers).size,5);assert.ok(p.numbers.every(n=>n>=1&&n<=80));assert.equal(p.basedOnDraws,120);assert.ok(p.timeWindow.includes("ET"));assert.equal(p.predictedOrder.length,5);assert.equal(p.sequenceDrawsUsed,120);assert.equal(new Set(p.predictedOrder).size,5);assert.deepEqual([...p.predictedOrder].sort((a,b)=>a-b),[...p.numbers].sort((a,b)=>a-b));assert.equal(p.positionEstimates.length,5);assert.equal(makeQuickDrawPrediction(history,12345,Date.UTC(2026,0,2,1,0)).numbers.join(","),p.numbers.join(","));
 const sortedOnlyHistory=history.map(draw=>({...draw,sequenceVerified:false}));
 const noOrder=makeQuickDrawPrediction(sortedOnlyHistory,54321,Date.UTC(2026,0,2,1,0));
 assert.equal(noOrder.predictedOrder,null,"sorted/unverified results must never generate a selection-order forecast");
 assert.equal(noOrder.sequenceDrawsUsed,0);
 assert.equal(noOrder.sequenceStatus,"insufficient-verified-order-history");
+assert.equal(noOrder.numbers.length,5);
 const mixedHistory=[...sortedOnlyHistory.slice(0,100),...history.slice(100)];
 const mixed=makeQuickDrawPrediction(mixedHistory,54322,Date.UTC(2026,0,2,1,0));
 assert.equal(mixed.sequenceDrawsUsed,20,"only verified ordered draws may train position estimates");
