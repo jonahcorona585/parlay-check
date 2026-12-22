@@ -50,7 +50,7 @@ export function parseQuickDrawLiveHtml(html, observedAt = new Date().toISOString
   const stamp = new Date(observedAt).toISOString();
   return {
     id: "live-" + drawNumber, drawNumber, drawNumberVerified: Boolean(explicitDrawMatch),
-    drawNumberMethod: explicitDrawMatch ? "explicit-result-label" : "inferred-as-next-draw-minus-one",
+    drawNumberMethod: "explicit-result-label",
     nextDrawNumber, nextDrawCountdown: countdownMatch?.[0] ?? null, nextDrawCountdownSeconds: countdownSeconds,
     timestamp: stamp, observedAt: stamp, numbers, sequenceVerified: true,
     multiplier: multiplierMatch ? Number(multiplierMatch[1]) : null,
@@ -113,8 +113,8 @@ export function parseQuickDrawLiveReaderText(content, observedAt = new Date().to
   }
   const nextDrawMatch = text.match(/Next\s+Drawing\s*#?\s*(\d{5,})/i);
   const explicitDrawMatch = text.match(/(?:Latest\s+)?Draw\s*#\s*(\d{5,})/i);
-  const drawNumber = explicitDrawMatch?.[1] ?? (nextDrawMatch ? String(Number(nextDrawMatch[1]) - 1) : null);
-  if (!drawNumber) throw new Error("Reader proxy returned winning numbers without a draw number.");
+  const drawNumber = explicitDrawMatch?.[1] ?? null;
+  if (!drawNumber) throw new Error("Reader proxy returned winning numbers without an explicit draw number; refusing to verify sequence identity.");
   const countdownMatch = text.match(/\b(\d{2}):(\d{2})\b/);
   const countdownSeconds = countdownMatch ? Number(countdownMatch[1]) * 60 + Number(countdownMatch[2]) : null;
   const elapsedSeconds = countdownSeconds !== null && countdownSeconds <= 240 ? 240 - countdownSeconds : null;
