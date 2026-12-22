@@ -76,8 +76,8 @@ async function run() {
       if (!Number.isFinite(timestamp)) continue;
       const numbers = [...new Set((String(row.winning_numbers ?? "").match(/\d{1,2}/g) ?? [])
         .map(Number).filter(number => Number.isInteger(number) && number >= 1 && number <= 80))];
-      if (numbers.length < 10) continue;
-      allDraws.push({ timestamp, numbers });
+      if (numbers.length < 20) continue;
+      allDraws.push({ timestamp, numbers: numbers.slice(0, 20), drawNumber: row.draw_number, drawTime: row.draw_time });
     }
     if (!allDraws.length) throw new Error("No valid timestamped Quick Draw results were returned.");
 
@@ -114,6 +114,16 @@ async function run() {
       latestDrawDate,
       totalDraws: selectedDraws.length,
       leaders,
+      latestDraws: allDraws
+        .sort((a, b) => b.timestamp - a.timestamp)
+        .slice(0, 10)
+        .map(draw => ({
+          id: new Date(draw.timestamp).toISOString() + "-" + String(draw.drawNumber ?? ""),
+          drawNumber: draw.drawNumber ?? null,
+          timestamp: new Date(draw.timestamp).toISOString(),
+          drawTime: draw.drawTime ?? null,
+          numbers: draw.numbers
+        })),
       note: windowMode === "trailing-hour"
         ? "Four most frequent numbers across draws in the trailing one-hour window. Historical frequency is descriptive only and does not predict future random draws."
         : "The current hour had not yet appeared in the daily-published source, so these are the four most frequent numbers in the latest available draw hour. Historical frequency is descriptive only and does not predict future random draws."
