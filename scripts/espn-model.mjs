@@ -270,7 +270,6 @@ async function main(){
   // Never seed player selection from sportsbook or imported prop feeds. Rank only ESPN roster players
   // using cached recent-game fantasy history, then derive every prop line and fair price from game logs.
   const playerScores=new Map();
-, select athletes from upcoming ESPN rosters and cached fantasy-point history instead.
   const upcomingTeams=new Set((dfs.research?.sports?.[sportKey]?.events??[]).filter(event=>{
    const start=Date.parse(event.commence_time);return Number.isFinite(start)&&start>Date.now()&&start<=Date.now()+7*24*60*60*1000;
   }).flatMap(event=>[norm(event.home_team),norm(event.away_team)]));
