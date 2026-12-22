@@ -102,8 +102,8 @@ async function pollSource(source, fetchImpl, observedAt, renderedLiveFetcher) {
         try {
           result = await fetchQuickDrawLiveResult(fetchImpl, observedAt, source.url);
         } catch (fetchError) {
-          throw new Error("Rendered board: " + String(renderError?.message ?? renderError).slice(0, 100) +
-            "; direct HTML: " + String(fetchError?.message ?? fetchError).slice(0, 100));
+          throw new Error("Rendered board: " + String(renderError?.message ?? renderError).slice(0, 175) +
+            "; direct HTML: " + String(fetchError?.message ?? fetchError).slice(0, 50));
         }
       }
     } else if (source.id.startsWith("official-live-board")) result = await fetchQuickDrawLiveResult(fetchImpl, observedAt, source.url);
