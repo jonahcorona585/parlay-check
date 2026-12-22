@@ -131,7 +131,7 @@ function LegRow({ leg, index }) {
 }
 
 function GameBuilder({ game, stake, index, onAddToWallet, isInWallet, walletSlips, sport }) {
-  const simulation = useMemo(() => simulateGameParlay(game, 5), [game]);
+  const simulation = useMemo(() => simulateGameParlay(game, 100), [game]);
   const rawSummary = game.complete ? summarizeParlay(game.legs, stake) : null;
   const summary = rawSummary ? { ...rawSummary, probability: calibratedComboProbability(rawSummary.probability, sport, walletSlips) } : null;
   return <article className="game-card history-game-card">
@@ -146,10 +146,10 @@ function GameBuilder({ game, stake, index, onAddToWallet, isInWallet, walletSlip
         <div><span>Combined estimate</span><b>{percent(summary.probability)}</b></div>
         <div><span>Selections</span><b>10 / 10</b></div>
       </div>
-      <div className="game-odds-comparison" aria-label="Simulation and research odds"><div><span>5-RUN SIMULATED ODDS</span><strong>{american(simulation.simulatedOdds)}</strong><small>{simulation.wins}/{simulation.runs} simulated parlays hit · {percent(simulation.simulatedProbability)}</small></div><div><span>RESEARCH-PREDICTED ODDS</span><strong>{american(simulation.researchOdds)}</strong><small>{percent(simulation.researchProbability)} estimated chance · player-history model</small></div></div>\n      <div className="forecast-list">{game.legs.map((leg, index) => <LegRow key={leg.id} leg={leg} index={index} />)}</div>
+      <div className="game-odds-comparison" aria-label="Simulation and research odds"><div><span>100-RUN SIMULATED ODDS</span><strong>{american(simulation.simulatedOdds)}</strong><small>{simulation.wins}/{simulation.runs} simulated parlays hit · {percent(simulation.simulatedProbability)}</small></div><div><span>RESEARCH-PREDICTED ODDS</span><strong>{american(simulation.researchOdds)}</strong><small>{percent(simulation.researchProbability)} estimated chance · player-history model</small></div></div>\n      <div className="forecast-list">{game.legs.map((leg, index) => <LegRow key={leg.id} leg={leg} index={index} />)}</div>
       <button className="wallet-add" disabled={isInWallet} onClick={() => onAddToWallet(game)}>{isInWallet ? "Already added to virtual wallet" : "Add parlay to virtual wallet · " + money(stake) + " credits"}</button>
       {isInWallet ? <p className="wallet-inline-note">This game already has a wallet entry.</p> : null}
-      <p className="featured-disclaimer">Player-stat lines and research odds are model estimates, not live sportsbook quotes. Five-run simulated odds are experimental and highly volatile due to the tiny sample. Virtual credits only; combined research probability assumes independence.</p>
+      <p className="featured-disclaimer">Player-stat lines and research odds are model estimates, not live sportsbook quotes. 100-run simulated odds are still experimental and may vary from the research estimate. Virtual credits only; combined research probability assumes independence.</p>
     </> : <div className="empty compact"><b>{game.legs.length} of 10 selections available</b><p>{game.availableCount} qualifying projections found for this matchup. The builder will not invent or duplicate selections. More distinct player history is needed to complete this parlay.</p></div>}
   </article>;
 }
