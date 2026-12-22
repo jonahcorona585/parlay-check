@@ -33,6 +33,7 @@ jobs:
       - run: npm install
       - run: node --check scripts/eastern-dates.mjs
       - run: node --check scripts/eastern-dates-test.mjs
+      - run: node scripts/eastern-dates-test.mjs
       - run: node --check scripts/espn-model.mjs
       - run: node --check scripts/espn-refresh.mjs
       - run: node --check scripts/quickdraw.mjs
