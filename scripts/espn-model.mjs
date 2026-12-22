@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 const PROP_FILE="public/data/player-props.json";
 const DFS_FILE="public/data/dfs-projections.json";
 const CACHE_FILE="public/data/player-game-logs.json";
-const MAX_PLAYERS_PER_SPORT=192;
+const MAX_PLAYERS_PER_SPORT=240;
 const CACHE_TTL_MS=24*60*60*1000;
 const CONCURRENCY=10;
 const FORCE_REFRESH=process.env.ESPN_FORCE_REFRESH==="1";
@@ -203,13 +203,13 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
   if(!event||!roster.espn_athlete_id)continue;
   const saved=bucket[String(roster.espn_athlete_id)];
   const games=(saved?.games??[]).slice(0,20);
-  if(games.length<8)continue;
+  if(games.length<6)continue;
   const candidates=[];
   const position=String(roster.position??"").toUpperCase();
   for(const market of PROP_MARKETS[sportKey]){
    if(sportKey==="football_nfl"&&((market.startsWith("player_pass_")||market==="player_interceptions")&&position!=="QB"||(market==="player_rec_yds"||market==="player_receptions")&&!["WR","TE","RB","FB"].includes(position)||(market==="player_rush_yds")&&!["RB","QB","WR","FB"].includes(position)))continue;
    const values=games.map(g=>statFor(g,sportKey,market,roster.position)).filter(Number.isFinite);
-   if(values.length<8)continue;
+   if(values.length<6)continue;
    const recent5=weightedMean(values.slice(0,5)),recent10=weightedMean(values.slice(0,10)),recent20=weightedMean(values.slice(0,20));
    if(recent5===null||recent10===null||recent20===null)continue;
    const projection=.50*recent5+.30*recent10+.20*recent20;
@@ -226,7 +226,7 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
     const z=side==="Over"?(projection-line)/sd:(line-projection)/sd;
     const distribution=1/(1+Math.exp(-1.7*z));
     const probability=Math.min(.90,Math.max(.50,.70*empirical+.30*distribution));
-    if(probability<.58)continue;
+    if(probability<.55)continue;
     const fairPrice=fairAmericanOdds(probability);
     const sideValues=values;
     candidates.push({
@@ -239,7 +239,7 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
      maxAgeSeconds:null,estimatedLine:true,
      model:{
       side,probability:Number(probability.toFixed(4)),projectedStat:Number(projection.toFixed(2)),
-      sampleSize:values.length,last5:Number(recent5.toFixed(2)),last10:Number(recent10.toFixed(2)),last20:Number(recent20.toFixed(2)),
+      sampleSize:values.length,confidence:values.length>=15?"medium":"low",last5:Number(recent5.toFixed(2)),last10:Number(recent10.toFixed(2)),last20:Number(recent20.toFixed(2)),
       hit5:recentHitRecord(sideValues.slice(0,5),line,side),hit10:recentHitRecord(sideValues.slice(0,10),line,side),hit20:recentHitRecord(sideValues.slice(0,20),line,side),
       standardDeviation:Number(sd.toFixed(2)),price:fairPrice,bookmaker:"Model fair odds",
       priceSource:"Model-derived fair odds; not a DraftKings quote",
