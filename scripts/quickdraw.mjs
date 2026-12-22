@@ -33,7 +33,7 @@ async function run() {
     for (const row of rows) {
       const drawDate = Date.parse(row.draw_date ?? "");
       if (!Number.isFinite(drawDate) || drawDate < windowStart.getTime()) continue;
-      const numbers = new Set((String(row.winning_numbers ?? "").match(/\\d{1,2}/g) ?? [])
+      const numbers = new Set((String(row.winning_numbers ?? "").match(/\d{1,2}/g) ?? [])
         .map(Number).filter(number => Number.isInteger(number) && number >= 1 && number <= 80));
       if (numbers.size < 10) continue;
       totalDraws++;
@@ -64,13 +64,13 @@ async function run() {
       leaders,
       note: "Four most frequent numbers by number of draws containing each number in the trailing 30-day window. Historical frequency is descriptive only and does not predict future random draws."
     };
-    await fs.writeFile(OUT, JSON.stringify(result, null, 2) + "\\n");
+    await fs.writeFile(OUT, JSON.stringify(result, null, 2) + "\n");
     console.log(JSON.stringify({ totalDraws, leaders, updatedAt: result.updatedAt }, null, 2));
   } catch (error) {
     if (previous?.windowDays === WINDOW_DAYS && previous?.leaders?.length === 4) {
       previous.checkedAt = now();
       previous.lastError = String(error.message ?? error).slice(0, 240);
-      await fs.writeFile(OUT, JSON.stringify(previous, null, 2) + "\\n");
+      await fs.writeFile(OUT, JSON.stringify(previous, null, 2) + "\n");
       console.warn("Quick Draw refresh failed; retaining the last verified 30-day frequency sample:", error.message);
       return;
     }
