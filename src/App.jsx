@@ -73,7 +73,8 @@ export default function App() {
   const [stake, setStake] = useState(5);
   const [propsData, setPropsData] = useState(null);
   const [scheduleData, setScheduleData] = useState(null);
-  const [quickDraw, setQuickDraw] = useState(null);\n  const [statpad, setStatpad] = useState(null);
+  const [quickDraw, setQuickDraw] = useState(null);
+  const [statpad, setStatpad] = useState(null);
   const [loading, setLoading] = useState(true);
   const [feedErrors, setFeedErrors] = useState([]);
   const [lastRefresh, setLastRefresh] = useState(null);
@@ -95,7 +96,8 @@ export default function App() {
     if (schedule.status === "fulfilled") setScheduleData(schedule.value);
     else errors.push("Schedules: " + schedule.reason.message);
     if (draw.status === "fulfilled") setQuickDraw(draw.value);
-    else errors.push("Quick Draw: " + draw.reason.message);\n    if (liveFeed.status === "fulfilled") setStatpad(liveFeed.value);
+    else errors.push("Quick Draw: " + draw.reason.message);
+    if (liveFeed.status === "fulfilled") setStatpad(liveFeed.value);
     setFeedErrors(errors);
     setLastRefresh(new Date().toISOString());
     setLoading(false);
@@ -136,7 +138,8 @@ export default function App() {
         <div><div className="eyebrow">UPCOMING GAME PARLAYS</div><h2>{sport} game builders</h2><p>Each game is built independently. NFL and NBA selections never mix.</p></div>
         <div className="stake-control"><label htmlFor="stake">Paper stake</label><select id="stake" value={stake} onChange={event => setStake(Number(event.target.value))}><option value="1">$1</option><option value="5">$5</option><option value="10">$10</option><option value="20">$20</option></select></div>
       </section>
-      <LiveScores data={statpad} league={config.key === "football_nfl" ? "nfl" : "nba"} />\n      <nav className="sport-tabs" aria-label="Choose sport">
+      <LiveScores data={statpad} league={config.key === "football_nfl" ? "nfl" : "nba"} />
+      <nav className="sport-tabs" aria-label="Choose sport">
         <button className={sport === "NFL" ? "selected" : ""} onClick={() => setSport("NFL")}>NFL <span>PARLAYS</span></button>
         <button className={sport === "NBA" ? "selected" : ""} onClick={() => setSport("NBA")}>NBA <span>PARLAYS</span></button>
       </nav>
