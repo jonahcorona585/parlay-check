@@ -131,6 +131,7 @@ function LegRow({ leg, index }) {
 }
 
 function GameBuilder({ game, stake, index, onAddToWallet, isInWallet, walletSlips, sport }) {
+  const simulation = useMemo(() => simulateGameParlay(game, 5), [game]);
   const rawSummary = game.complete ? summarizeParlay(game.legs, stake) : null;
   const summary = rawSummary ? { ...rawSummary, probability: calibratedComboProbability(rawSummary.probability, sport, walletSlips) } : null;
   return <article className="game-card history-game-card">
