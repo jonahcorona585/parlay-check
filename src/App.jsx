@@ -249,7 +249,7 @@ export default function App() {
         <div className="metric"><span>GAMES TODAY</span><strong>{dailyGames.length}</strong><small>{sport} · Eastern time</small></div>
         <div className="metric"><span>DAILY COMBOS</span><strong>{completeCount}/5</strong><small>10 verified research legs each</small></div>
         <div className="metric"><span>AVAILABLE PICKS</span><strong>{totalLegs}</strong><small>Selected model projections</small></div>
-        <div className="metric"><span>DATA UPDATED</span><strong>{propsData?.generatedAt ? new Date(propsData.generatedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "—"}</strong><small>{sportData.historyCoverage ? sportData.historyCoverage.playersWithAllFiveSeasons + "/" + sportData.historyCoverage.selectedPlayers + " players with all five seasons" : "Five-season historical backfill status pending"}</small></div>
+        <div className="metric"><span>DATA UPDATED</span><strong>{propsData?.generatedAt ? new Date(propsData.generatedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "—"}</strong><small>{sportData.historyCoverage ? sportData.historyCoverage.playersWithAnyHistoricalSeason + "/" + sportData.historyCoverage.selectedPlayers + " players started · " + sportData.historyCoverage.completePercent + "% five-season complete" : "Five-season historical backfill status pending"}</small></div>
       </section>
       <div className="refresh-actions"><button className="refresh" onClick={load} disabled={loading}>{loading ? "Refreshing…" : "Refresh data"}</button><span className="muted">Last checked: {dateTime(lastRefresh)}</span></div>
       {feedErrors.map(error => <div className="feed-alert" key={error}><b>Data feed warning</b><span>{error}</span></div>)}
