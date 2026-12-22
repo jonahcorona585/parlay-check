@@ -140,7 +140,7 @@ export async function fetchQuickDrawSources(fetchImpl = fetch, observedAt = new 
     sourceCount: sources.length
   }));
   const official = successful.find(source => source.id === "official-live-board");
-  const timestamped = successful.filter(source => source.id.startsWith("official-live-board") || source.id.startsWith("official-game-page") || source.id === "official-legacy-game-page" || source.id === "independent-results" || source.id === "statnorth-live" || source.id === "kenosimulator-live");
+  const timestamped = successful.filter(source => source.id.startsWith("official-live-board") || source.id.startsWith("official-game-page") || source.id === "official-legacy-game-page" || source.id === "independent-results" || source.id === "statnorth-live" || source.id === "kenosimulator-live" || source.id === "comparethelotto-live");
   const newestDrawNumber = timestamped.length ? String(Math.max(...timestamped.map(source => Number(source.drawNumber)).filter(Number.isFinite))) : null;
   const latest = (official && (!newestDrawNumber || official.drawNumber === newestDrawNumber) ? official : null) ??
     timestamped.find(source => source.drawNumber === newestDrawNumber) ??
