@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import { parseQuickDrawLiveHtml } from "./quickdraw-live.mjs";
+const ordered=[77,72,49,58,64,67,18,9,70,50,3,39,23,47,26,65,31,35,8,38];
+const html="<main><h2>Latest Draw</h2><div>Draw # 3043976</div><p>Winning numbers: "+ordered.map(n=>String(n).padStart(2,"0")).join(" ")+"</p><p>Multiplier: 2</p><p>Money Dots: number 57</p></main>";
+const parsed=parseQuickDrawLiveHtml(html,"2026-12-22T14:00:00.000Z");
+assert.equal(parsed.drawNumber,"3043976");
+assert.deepEqual(parsed.numbers,ordered);
+assert.equal(parsed.sequenceVerified,true);
+assert.throws(()=>parseQuickDrawLiveHtml("<div>Draw #3043977</div><p>Winning numbers: 01 02</p>"));
+console.log("QuickDraw live-page parser tests passed.");
