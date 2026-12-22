@@ -73,3 +73,15 @@ assert.equal(statnorth.drawNumber, "3044060");
 assert.equal(statnorth.timestamp, "2026-12-22T06:28:00.000Z");
 assert.deepEqual(statnorth.numbers, statnorthNumbers);
 console.log("QuickDraw Statnorth Eastern-time parser test passed.");
+
+
+import { fetchQuickDrawSources } from "./quickdraw-sources.mjs";
+const compareOnlyFetch = async url => url.includes("comparethelotto.com")
+  ? { ok: true, text: async () => compareHtml }
+  : { ok: false, status: 503 };
+const compareOnlyMonitor = await fetchQuickDrawSources(compareOnlyFetch, "2026-12-22T12:00:00.000Z");
+assert.equal(compareOnlyMonitor.latestSourceId, "comparethelotto-live", "CompareTheLotto is used only as a last-resort fallback when all live pages fail");
+assert.equal(compareOnlyMonitor.latest.drawNumber, "3044089");
+assert.equal(compareOnlyMonitor.latest.sequenceVerified, false);
+assert.equal(compareOnlyMonitor.successfulSourceCount, 1);
+console.log("QuickDraw guarded CompareTheLotto fallback test passed.");
