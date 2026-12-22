@@ -162,9 +162,9 @@ export function americanOddsFromProbability(probability) {
   return Math.round(p >= 0.5 ? -100 * p / (1 - p) : 100 * (1 - p) / p);
 }
 
-// Five reproducible Monte Carlo trials for the game's selected ten-leg combo.
-// This is an experimental five-run sample, not a calibrated forecast.
-export function simulateGameParlay(game, runs = 5) {
+// 100 reproducible Monte Carlo trials by default for each game's selected ten-leg combo.
+// This simulation is an experimental estimate, not a calibrated forecast.
+export function simulateGameParlay(game, runs = 100) {
   const trials = Math.max(1, Math.floor(Number(runs) || 5));
   const legs = Array.isArray(game?.legs) ? game.legs : [];
   if (!game?.complete || legs.length !== 10) {
