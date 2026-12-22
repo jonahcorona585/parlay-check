@@ -28,7 +28,6 @@ async function main() {
   const from = iso(new Date(now.getTime() - 2 * 60 * 60 * 1000));
   const to = iso(new Date(now.getTime() + 7 * 86400000));
   const output = { provider: "Statpad", status: "connected", updatedAt: iso(now), sports: {} };
-  let boxscoreUsed = false;
 
   for (const league of ["nfl", "nba"]) {
     try {
@@ -36,18 +35,6 @@ async function main() {
       const payload = await request("/" + league + "/games?" + query.toString());
       const games = Array.isArray(payload.data) ? payload.data : [];
       const liveStates = new Map((payload.live_states ?? []).map(item => [String(item.game_id), item]));
-      const liveGames = games.filter(game => /live|progress|halftime|in.?progress/i.test(String(game.status ?? "")));
-      let boxscore = null;
-      let boxscoreRequested = false;
-      // At most one live box-score request across both leagues per hourly run.
-      if (liveGames.length && !boxscoreUsed) {
-        const game = liveGames[0];
-        try {
-          boxscore = await request("/" + league + "/games/" + encodeURIComponent(game.id) + "/boxscore");
-          boxscoreUsed = true;
-          boxscoreRequested = true;
-        } catch (error) { console.warn(league + " live box score unavailable:", error.message); }
-      }
       output.sports[league] = {
         status: "connected",
         games: games.map(game => ({
@@ -60,8 +47,7 @@ async function main() {
           awayScore: game.away_score ?? liveStates.get(String(game.id))?.away_score ?? null,
           live: /in.?progress|live|halftime/i.test(String(game.status ?? ""))
         })),
-        liveBoxScore: boxscore,
-        requestCount: 1 + (boxscoreRequested ? 1 : 0)
+        requestCount: 1
       };
     } catch (error) {
       output.sports[league] = { status: "error", error: String(error.message).slice(0, 240), games: [] };
