@@ -129,8 +129,8 @@ async function pollSource(source, fetchImpl, observedAt, renderedLiveFetcher) {
 function sameSet(a, b) {
   return [...a].sort((x, y) => x - y).join(",") === [...b].sort((x, y) => x - y).join(",");
 }
-export async function fetchQuickDrawSources(fetchImpl = fetch, observedAt = new Date().toISOString()) {
-  const checks = await Promise.all(SOURCES.map(source => pollSource(source, fetchImpl, observedAt)));
+export async function fetchQuickDrawSources(fetchImpl = fetch, observedAt = new Date().toISOString(), renderedLiveFetcher = fetchQuickDrawRenderedLiveResult) {
+  const checks = await Promise.all(SOURCES.map(source => pollSource(source, fetchImpl, observedAt, renderedLiveFetcher)));
   const validChecks = checks.filter(source => source.status === "ok" || source.status === "stale");
   const maxObservedDrawNumber = validChecks.length ? Math.max(...validChecks.map(source => Number(source.drawNumber)).filter(Number.isFinite)) : null;
   for (const source of validChecks) {
