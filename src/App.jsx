@@ -12,6 +12,7 @@ const STARTING_CREDITS = 500;
 const AUTO_STAKE = 5;
 const GOAL_CREDITS = 10000;
 const QUICKDRAW_PREDICTIONS_KEY = "parlayiq.quickdraw-predictions.v1";
+import { makeQuickDrawPrediction, backtestQuickDrawModel } from "./quickdraw-model.js";
 const newWallet = () => ({ balance: STARTING_CREDITS, slips: [], goalStartedAt: new Date().toISOString() });
 const readWallet = () => {
   try {
@@ -32,42 +33,6 @@ const calibratedComboProbability = (probability, sport, slips) => {
   return Math.max(.001, Math.min(.999, p * (1 - weight) + observed * weight));
 };
 
-function readQuickDrawPredictionHistory() {
-  try {
-    const value = JSON.parse(localStorage.getItem(QUICKDRAW_PREDICTIONS_KEY) || "[]");
-    return Array.isArray(value) ? value.slice(-100) : [];
-  } catch { return []; }
-}
-
-function makeQuickDrawPrediction(draws, bucket) {
-  const counts = new Map(Array.from({ length: 80 }, (_, index) => [index + 1, 0]));
-  const ordered = [...(draws ?? [])].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp)).slice(0, 10);
-  ordered.forEach((draw, index) => {
-    const recencyWeight = Math.max(.25, 1 - index * .075);
-    for (const value of draw.numbers ?? []) {
-      const number = Number(value);
-      if (Number.isInteger(number) && number >= 1 && number <= 80) {
-        counts.set(number, (counts.get(number) ?? 0) + recencyWeight);
-      }
-    }
-  });
-  const pool = [...counts.entries()].map(([number, frequency]) => ({ number, weight: 1 + frequency }));
-  const picks = [];
-  while (picks.length < 5 && pool.length) {
-    const total = pool.reduce((sum, item) => sum + item.weight, 0);
-    let roll = Math.random() * total;
-    let selected = 0;
-    for (let i = 0; i < pool.length; i++) {
-      roll -= pool[i].weight;
-      if (roll <= 0) { selected = i; break; }
-    }
-    picks.push(pool.splice(selected, 1)[0].number);
-  }
-  return { id: "qd-" + bucket, bucket, createdAt: new Date().toISOString(),
-    numbers: picks.sort((a, b) => a - b), basedOnDraws: ordered.length,
-    resultDrawId: null, matchedNumbers: null };
-}
-
 function QuickDrawPage({ data, active = false }) {
   const [clock, setClock] = useState(() => Date.now());
   const [predictions, setPredictions] = useState(readQuickDrawPredictionHistory);
@@ -79,7 +44,7 @@ function QuickDrawPage({ data, active = false }) {
   }, []);
 
   useEffect(() => {
-    const draws = data?.latestDraws ?? [];
+    const draws = data?.modelDraws ?? data?.latestDraws ?? [];
     if (!draws.length) return;
     setPredictions(current => {
       let changed = false;
@@ -94,7 +59,7 @@ function QuickDrawPage({ data, active = false }) {
         return { ...prediction, resultDrawId: nextDraw.id, resultDrawAt: nextDraw.timestamp, matchedNumbers };
       });
       if (changed) {
-        const trimmed = graded.slice(-100);
+        const trimmed = graded.slice(-500);
         try { localStorage.setItem(QUICKDRAW_PREDICTIONS_KEY, JSON.stringify(trimmed)); } catch {}
         return trimmed;
       }
@@ -108,10 +73,10 @@ function QuickDrawPage({ data, active = false }) {
       const bucket = Math.floor(Date.now() / 240000);
       const existing = readQuickDrawPredictionHistory();
       if (existing.some(item => item.bucket === bucket)) return;
-      const sourceDraws = dataRef.current?.latestDraws ?? [];
+      const sourceDraws = dataRef.current?.modelDraws ?? dataRef.current?.latestDraws ?? [];
       if (sourceDraws.length < 10) return;
       const next = makeQuickDrawPrediction(sourceDraws, bucket);
-      const updated = [...existing, next].slice(-100);
+      const updated = [...existing, next].slice(-500);
       try { localStorage.setItem(QUICKDRAW_PREDICTIONS_KEY, JSON.stringify(updated)); } catch {}
       setPredictions(updated);
     };
@@ -121,6 +86,7 @@ function QuickDrawPage({ data, active = false }) {
   }, []);
 
   const latestDraws = (data?.latestDraws ?? []).slice(0, 10);
+  const modelBacktest = useMemo(() => backtestQuickDrawModel(data?.modelDraws ?? latestDraws), [data?.modelDraws, latestDraws.length]);
   const latestDraw = latestDraws[0] ?? null;
   const currentPrediction = predictions[predictions.length - 1] ?? null;
   const nextPredictionAt = (Math.floor(clock / 240000) + 1) * 240000;
@@ -147,14 +113,15 @@ function QuickDrawPage({ data, active = false }) {
       <p className="muted">This in-app board displays the latest result available in the historical archive. It replaces the blocked embed; it is not a live video stream, and archive updates may be delayed. The official live board opens separately.</p>
     </div>
     <div className="quickdraw-prediction-panel">
-      <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers, recalculated every four minutes while this app is open.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
+      <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers selected using multiple historical windows and checked against unseen past draws.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
       {currentPrediction?.numbers?.length === 5 ? <div className="quickdraw-prediction-balls">{currentPrediction.numbers.map(number => <span key={number}>{String(number).padStart(2, "0")}</span>)}</div> : <div className="empty compact">Waiting for historical draw data before generating the first forecast.</div>}
       <div className="quickdraw-stats">
         <div><span>NEXT FORECAST IN</span><b>{countdown}</b></div>
         <div><span>GRADED FORECASTS</span><b>{graded.length}</b></div>
         <div><span>HISTORICAL MATCHES</span><b>{totalMatches}/{totalPicks || 0}</b></div>
+        <div><span>WALK-FORWARD AVG</span><b>{modelBacktest.evaluatedDraws ? modelBacktest.averageHits.toFixed(2) + "/5" : "Collecting"}</b></div>
       </div>
-      <p className="featured-disclaimer">Forecasts use recency-weighted frequencies from the ten displayed results plus a random selection component. QuickDraw is random; historical frequency does not establish a predictive edge. Match tracking is descriptive, not proof of accuracy.</p>
+      <p className="featured-disclaimer">Walk-forward test: {modelBacktest.evaluatedDraws} past draws · random expectation {modelBacktest.randomExpectedHits.toFixed(2)} hits per five picks · model average {modelBacktest.averageHits.toFixed(2)} ({modelBacktest.delta >= 0 ? "+" : ""}{modelBacktest.delta.toFixed(2)} versus chance in this sample). This retrospective score is not evidence of a future edge. QuickDraw is random; no strategy can reliably predict its results.</p>
       <div className="quickdraw-history-list">
         {predictions.slice(-5).reverse().map(item => <article key={item.id}>
           <div><b>{item.numbers.map(number => String(number).padStart(2, "0")).join(" · ")}</b><small>{dateTime(item.createdAt)}</small></div>
@@ -167,7 +134,7 @@ function QuickDrawPage({ data, active = false }) {
       <div className="game-head"><div><div className="kicker">{index === 0 ? "MOST RECENT DRAW" : "DRAW " + (index + 1)}</div><h3>{draw.drawNumber ? "Draw #" + draw.drawNumber : "QuickDraw result"}</h3></div><span className="state settled">{dateTime(draw.timestamp)}</span></div>
       <div className="quickdraw-result-balls">{(draw.numbers ?? []).map((number, numberIndex) => <span key={String(number) + "-" + numberIndex}>{String(number).padStart(2, "0")}</span>)}</div>
     </article>)}</div> : <div className="empty">The historical archive has not published its recent-result snapshot yet. The official board remains available through the link above.</div>}
-    <footer>Historical archive checked {dateTime(data?.checkedAt ?? data?.updatedAt)} · Results are archived records, not a live data feed. Predictions are saved in this browser and generated while the app is open.</footer>
+    <footer>Historical archive checked {dateTime(data?.checkedAt ?? data?.updatedAt)} · Results are archived records, not a live data feed. Predictions are saved in this browser (up to 500) and generated while the app is open. The model backtests against up to 500 published draws.</footer>
   </section>;
 }
 function TonightSchedule({ events = [] }) {
