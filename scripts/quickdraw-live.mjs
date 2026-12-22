@@ -116,7 +116,17 @@ export async function fetchQuickDrawRenderedLiveResult(observedAt = new Date().t
         execFileImpl(binary, args, { encoding: "utf8", timeout: 30000, maxBuffer: 8 * 1024 * 1024, windowsHide: true },
           (error, stdout, stderr) => error ? reject(Object.assign(error, { stderr })) : resolve(stdout));
       });
-      const parsed = parseQuickDrawLiveHtml(html, observedAt, url);
+      let parsed;
+      try {
+        parsed = parseQuickDrawLiveHtml(html, observedAt, url);
+      } catch (parseError) {
+        const plain = visibleText(html);
+        const marker = plain.toLowerCase().indexOf("winning numbers");
+        const excerpt = marker >= 0 ? plain.slice(marker, marker + 180) : plain.slice(0, 180);
+        const title = html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i)?.[1]?.replace(/\\s+/g, " ").trim() ?? "missing";
+        throw new Error("DOM " + html.length + " chars; title=" + title.slice(0, 45) +
+          "; summary=" + excerpt + "; parser=" + String(parseError?.message ?? parseError));
+      }
       return { ...parsed, acquisition: "headless-chromium-rendered-dom" };
     } catch (error) {
       lastError = error;
