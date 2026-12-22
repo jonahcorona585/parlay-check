@@ -102,8 +102,16 @@ function QuickDrawPage({ data, active = false }) {
     const existing = readQuickDrawPredictionHistory();
     if (existing.some(item => item.timerBucket === bucket)) return;
     const latest = [...draws].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))[0];
-    const next = makeQuickDrawPrediction(draws, "timer-" + bucket, (bucket + 1) * 240000);
+    let next = makeQuickDrawPrediction(draws, "timer-" + bucket, (bucket + 1) * 240000);
+    const previous = existing[existing.length - 1];
+    // Ensure a visible forecast refresh at each timer rollover. If weighted sampling
+    // happens to repeat the same five picks, retry with a deterministic alternate seed.
+    for (let attempt = 1; previous?.numbers?.length === 5 &&
+      next.numbers.join(",") === previous.numbers.join(",") && attempt <= 12; attempt++) {
+      next = makeQuickDrawPrediction(draws, "timer-" + bucket + "-retry-" + attempt, (bucket + 1) * 240000);
+    }
     next.timerBucket = bucket;
+    next.refreshReason = "four-minute timer";
     next.afterDrawId = latest?.id ?? null;
     const updated = [...existing, next].slice(-500);
     try { localStorage.setItem(QUICKDRAW_PREDICTIONS_KEY, JSON.stringify(updated)); } catch {}
