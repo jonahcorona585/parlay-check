@@ -1,6 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { buildGameParlays, buildPrizePicksEntry } from "../src/parlay-engine.js";
+import { buildGameParlays, buildPrizePicksEntry, resolvePrizePicksEvents } from "../src/parlay-engine.js";
 
 const fail = message => { throw new Error(message); };
 const readJson = async path => JSON.parse(await readFile(path, "utf8"));
@@ -82,6 +82,27 @@ try {
     fail("The published ESPN schedule contains no remaining games for the current Eastern calendar day.");
   }
 
+  const prizePicksSchedule = dfs.research?.sports ?? {};
+  for (const sportKey of ["football_nfl", "basketball_nba"]) {
+    const resolved = resolvePrizePicksEvents(prizePicksSchedule, sportKey);
+    const expected = prizePicksSchedule?.[sportKey]?.events ?? [];
+    if (!Array.isArray(resolved) || resolved.length !== expected.length || resolved.length === 0) {
+      fail("PrizePicks " + sportKey + " tab cannot resolve its nested ESPN schedule events.");
+    }
+    const todaysGames = resolved.filter(event => {
+      const start = Date.parse(event.commence_time ?? event.commenceTime ?? "");
+      return Number.isFinite(start) && new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date(start)) === easternDay;
+    });
+    const propsForSport = props.sports?.[sportKey]?.props ?? [];
+    const completeToday = todaysGames.filter(game => {
+      const gameStart = Date.parse(game.commence_time ?? game.commenceTime ?? "");
+      const matching = propsForSport.filter(prop => String(prop.eventId) === String(game.id ?? game.espnId));
+      return buildPrizePicksEntry(matching, sportKey, gameStart - 1, 6).complete;
+    }).length;
+    summary[sportKey + "PrizePicks"] = { todaysGames: todaysGames.length, completeSixPickEntries: completeToday };
+  }
   const summary = {};
   for (const sportKey of ["football_nfl", "basketball_nba"]) {
     const rows = props.sports?.[sportKey]?.props;
