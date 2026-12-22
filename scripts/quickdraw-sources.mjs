@@ -4,6 +4,8 @@ const SOURCES = [
   { id: "official-live-board", name: "NY Lottery live board", url: "https://nylottery.ny.gov/live-drawings/quickdraw/", lineage: "official" },
   { id: "official-live-board-bn", name: "NY Lottery Bengali live page", url: "https://nylottery.ny.gov/bn/live-drawings/quickdraw/", lineage: "official-same-publisher" },
   { id: "official-live-board-it", name: "NY Lottery Italian live page", url: "https://nylottery.ny.gov/it/live-drawings/quickdraw/", lineage: "official-same-publisher" },
+  { id: "official-game-page-yi", name: "NY Lottery QuickDraw game page", url: "https://nylottery.ny.gov/yi/draw-game/?game=quickdraw", lineage: "official-same-publisher" },
+  { id: "official-game-page-it", name: "NY Lottery Italian game page", url: "https://nylottery.ny.gov/it/draw-game/?game=quickdraw", lineage: "official-same-publisher" },
   { id: "independent-results", name: "NYLottery.org results", url: "https://www.nylottery.org/quick-draw/results", lineage: "third-party-republisher" },
   { id: "bitsandodds-results", name: "BitsAndOdds results archive", url: "https://bitsandodds.com/new-york/lottery/quick-draw/", lineage: "third-party-republisher-historical" },
   { id: "statnorth-live", name: "Statnorth results page", url: "https://statnorth.us/lottery/ny/quick-draw", lineage: "third-party-republisher" }
@@ -30,6 +32,16 @@ function parseStatnorth(html, observedAt) {
   const timestamp = new Date(dateMatch[1] + " " + time).toISOString();
   return { id: "statnorth-" + match[1], drawNumber: match[1], timestamp, numbers, sequenceVerified: false, source: SOURCES.find(source => source.id === "statnorth-live").url };
 }
+function parseOfficialGamePage(html, observedAt, sourceUrl) {
+  const text = decode(html);
+  const drawMatch = text.match(/DRAW:\\s*(\\d{5,})/i);
+  if (!drawMatch) throw new Error("Official game page did not expose a draw number.");
+  const afterDraw = text.slice(drawMatch.index + drawMatch[0].length);
+  const tokens = (afterDraw.match(/\\b\\d{1,2}\\b/g) ?? []).map(Number);
+  const numbers = tokens.slice(0, 20);
+  if (!validNumbers(numbers)) throw new Error("Official game page did not expose 20 valid winning numbers.");
+  return { id: "official-game-" + drawMatch[1], drawNumber: drawMatch[1], timestamp: null, observedAt, numbers, sequenceVerified: false, source: sourceUrl };
+}
 function parseBitsAndOdds(html, observedAt) {
   const text = decode(html);
   const match = text.match(/#(\d{5,})\s+(\d{1,2}:\d{2}\s*[ap].?m.?\s*ET)\s+((?:\d{2}\s+){19}\d{2})/i);
@@ -50,6 +62,7 @@ async function pollSource(source, fetchImpl, observedAt) {
   try {
     let result;
     if (source.id.startsWith("official-live-board")) result = await fetchQuickDrawLiveResult(fetchImpl, observedAt, source.url);
+    else if (source.id.startsWith("official-game-page")) result = parseOfficialGamePage(await fetchHtml(source.url, fetchImpl), observedAt, source.url);
     else if (source.id === "independent-results") result = await fetchQuickDrawAggregatorResult(fetchImpl, observedAt);
     else if (source.id === "bitsandodds-results") result = parseBitsAndOdds(await fetchHtml(source.url, fetchImpl), observedAt);
     else result = parseStatnorth(await fetchHtml(source.url, fetchImpl), observedAt);
