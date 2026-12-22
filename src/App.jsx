@@ -114,11 +114,14 @@ function QuickDrawPage({ data, active = false }) {
           <div className="quickdraw-board-footer"><span>Published result time</span><b>{dateTime(latestDraw.timestamp)}</b></div>
         </div>
       </> : <div className="empty compact">Waiting for the official results archive to publish a draw. Open the Lottery's official board for the provider's current display.</div>}
-      <p className="muted">This in-app board displays the latest result available in the historical archive. It replaces the blocked embed; it is not a live video stream, and archive updates may be delayed. The official live board opens separately.</p>
+      <p className="muted">The app checks the official NY Lottery live-results page during each background refresh and keeps the historical archive as a fallback. Selection order is preserved where the source provides it; this is a results monitor, not a live video stream.</p>
     </div>
     <div className="quickdraw-prediction-panel">
-      <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers combining recent trends with numbers that recur in the same 30-minute Eastern Time window across different days. A newly published draw triggers the next forecast.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
-      {currentPrediction?.numbers?.length === 5 ? <div className="quickdraw-prediction-balls">{currentPrediction.numbers.map(number => <span key={number}>{String(number).padStart(2, "0")}</span>)}</div> : <div className="empty compact">Waiting for historical draw data before generating the first forecast.</div>}
+      <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers combine recent trends, same-time-of-day patterns, and each number’s historical position in the 20-number draw sequence. A newly detected draw triggers the next forecast.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
+      {currentPrediction?.numbers?.length === 5 ? <>
+        <div className="quickdraw-prediction-balls">{(currentPrediction.predictedOrder ?? currentPrediction.numbers).map(number => <span key={number}>{String(number).padStart(2, "0")}</span>)}</div>
+        <p className="muted">Estimated selection order (earliest → latest), based on each pick’s recency-weighted historical draw position.</p>
+      </> : <div className="empty compact">Waiting for historical draw data before generating the first forecast.</div>}
       <div className="quickdraw-stats">
         <div><span>NEXT RESULT CHECK IN</span><b>{countdown}</b></div>
         <div><span>GRADED FORECASTS</span><b>{graded.length}</b></div>
@@ -138,7 +141,7 @@ function QuickDrawPage({ data, active = false }) {
       <div className="game-head"><div><div className="kicker">{index === 0 ? "MOST RECENT DRAW" : "DRAW " + (index + 1)}</div><h3>{draw.drawNumber ? "Draw #" + draw.drawNumber : "QuickDraw result"}</h3></div><span className="state settled">{dateTime(draw.timestamp)}</span></div>
       <div className="quickdraw-result-balls">{(draw.numbers ?? []).map((number, numberIndex) => <span key={String(number) + "-" + numberIndex}>{String(number).padStart(2, "0")}</span>)}</div>
     </article>)}</div> : <div className="empty">The historical archive has not published its recent-result snapshot yet. The official board remains available through the link above.</div>}
-    <footer>Historical archive checked {dateTime(data?.checkedAt ?? data?.updatedAt)} · Results are archived records, not a live data feed. Predictions are saved in this browser (up to 500) and generated while the app is open. The model backtests against up to 500 published draws.</footer>
+    <footer>Official live page: {data?.liveSourceStatus === "verified" ? "verified on last refresh" : "unavailable on last refresh"} · Last source check {dateTime(data?.liveSourceCheckedAt ?? data?.checkedAt ?? data?.updatedAt)} · Background checks run every five minutes; forecasts are generated in this browser when a new draw is detected. Historical archive remains the fallback.</footer>
   </section>;
 }
 function TonightSchedule({ events = [] }) {
