@@ -1,4 +1,4 @@
-import { fetchQuickDrawLiveResult } from "./quickdraw-live.mjs";
+import { fetchQuickDrawLiveResult, fetchQuickDrawAggregatorResult } from "./quickdraw-live.mjs";
 import fs from "node:fs/promises";
 
 const OUT = "public/data/quickdraw.json";
@@ -84,26 +84,41 @@ async function run() {
 
     let liveResult = null;
     let liveError = null;
+    let officialLiveError = null;
     try {
       liveResult = await fetchQuickDrawLiveResult();
-      if (!liveResult.drawNumberVerified) throw new Error("Official ordered result was found, but its draw number is not explicitly verified; it will not be added to the learning archive.");
-      const existing = allDraws.find(draw => String(draw.drawNumber) === String(liveResult.drawNumber));
-      if (!existing) {
-        allDraws.push({
-          timestamp: Date.parse(liveResult.timestamp),
-          numbers: liveResult.numbers,
-          drawNumber: liveResult.drawNumber,
-          drawTime: "Live page observed",
-          sequenceVerified: true,
-          observedAt: liveResult.observedAt
-        });
-      } else {
-        existing.numbers = liveResult.numbers;
-        existing.sequenceVerified = true;
-      }
+      if (!liveResult.drawNumberVerified) throw new Error("Official ordered result was found, but its draw number is not explicitly verified.");
     } catch (error) {
-      liveError = String(error.message ?? error).slice(0, 240);
-      console.warn("Official live page unavailable; retaining historical archive:", liveError);
+      officialLiveError = String(error.message ?? error).slice(0, 180);
+      try {
+        liveResult = await fetchQuickDrawAggregatorResult();
+      } catch (fallbackError) {
+        liveError = String(fallbackError.message ?? fallbackError).slice(0, 240);
+        console.warn("Official and alternative QuickDraw feeds unavailable; retaining historical archive:", officialLiveError, liveError);
+      }
+    }
+    if (liveResult) {
+      const newestArchivedNumber = Math.max(...allDraws.map(draw => Number(draw.drawNumber) || 0));
+      if (Number(liveResult.drawNumber) < newestArchivedNumber) {
+        liveError = "Alternative/live feed is behind the newest archived draw; stale result ignored.";
+        liveResult = null;
+      } else {
+        const existing = allDraws.find(draw => String(draw.drawNumber) === String(liveResult.drawNumber));
+        if (!existing) {
+          allDraws.push({
+            timestamp: Date.parse(liveResult.timestamp),
+            numbers: liveResult.numbers,
+            drawNumber: liveResult.drawNumber,
+            drawTime: liveResult.provider ? "Alternative feed result" : "Official live page observed",
+            sequenceVerified: Boolean(liveResult.sequenceVerified),
+            observedAt: liveResult.observedAt
+          });
+        } else {
+          existing.numbers = liveResult.numbers;
+          existing.sequenceVerified = Boolean(liveResult.sequenceVerified);
+          existing.observedAt = liveResult.observedAt ?? existing.observedAt;
+        }
+      }
     }
 
     const currentEnd = Date.now();
@@ -127,13 +142,14 @@ async function run() {
     const leaders = frequencyLeaders(selectedDraws);
     const latestDrawDate = new Date(Math.max(...selectedDraws.map(draw => draw.timestamp))).toISOString();
     const result = {
-      provider: liveResult ? "NY Lottery live page + New York State Open Data archive" : "New York State Open Data (live page unavailable)",
+      provider: liveResult ? (liveResult.provider ? liveResult.provider + " + New York State Open Data archive" : "NY Lottery ordered live page + New York State Open Data archive") : "New York State Open Data (live feeds unavailable)",
       source: "Official NY Lottery live board, with historical archive fallback",
-      liveSourceUrl: "https://nylottery.ny.gov/live-drawings/quickdraw/",
-      liveSourceStatus: liveResult ? "verified" : "unavailable",
+      liveSourceUrl: liveResult?.source ?? "https://www.nylottery.org/quick-draw/results",
+      liveSourceStatus: liveResult ? (liveResult.sequenceVerified ? "verified-ordered" : "fallback-unordered") : "unavailable",
       liveSourceCheckedAt: now(),
-      liveSourceError: liveError,
+      liveSourceError: liveError ?? officialLiveError,
       latestLiveDrawNumber: liveResult?.drawNumber ?? null,
+      latestLiveSequenceVerified: Boolean(liveResult?.sequenceVerified),
       sourceUrl: "https://data.ny.gov/Government-Finance/Lottery-Quick-Draw-Winning-Numbers-Beginning-2013/7sqk-ycpk",
       updatedAt: now(),
       checkedAt: now(),
