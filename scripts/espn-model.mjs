@@ -268,11 +268,11 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
      model:{
       side,probability:Number(probability.toFixed(4)),projectedStat:Number(projection.toFixed(2)),
       sampleSize:values.length,confidence:values.length>=15?"medium":"low",last5:Number(recent5.toFixed(2)),last10:Number(recent10.toFixed(2)),last20:Number(recent20.toFixed(2)),
-      opponentSampleSize:opponentValues.length,opponentMean:opponentMean===null?null:Number(opponentMean.toFixed(2)),opponentHitRate:opponentHitRate===null?null:Number(opponentHitRate.toFixed(4)),
+      opponentSampleSize:opponentValues.length,opponentMean:opponentMean===null?null:Number(opponentMean.toFixed(2)),opponentHitRate:opponentHitRate===null?null:Number(opponentHitRate.toFixed(4)),historicalSeasonsChecked,
       hit5:recentHitRecord(sideValues.slice(0,5),line,side),hit10:recentHitRecord(sideValues.slice(0,10),line,side),hit20:recentHitRecord(sideValues.slice(0,20),line,side),
       standardDeviation:Number(sd.toFixed(2)),price:fairPrice,bookmaker:"Model fair odds",
       priceSource:"Model-derived fair odds; not a DraftKings quote",
-      method:"ESPN five-season game logs; 45% L5, 25% L10, 15% L20, 15% long-term mean; 10% opponent adjustment when at least four matchup games exist; smoothed recent and historical hit rates",
+      method:"ESPN game logs ("+historicalSeasonsChecked+"/5 historical seasons queried); 45% L5, 25% L10, 15% L20, 15% long-term mean; 10% opponent adjustment when at least four matchup games exist; smoothed recent and historical hit rates",
       playerId:"espn:"+roster.espn_athlete_id,gameLogFetchedAt:saved.fetchedAt,
       source:"ESPN public athlete gamelog",estimatedLine:true
      }
