@@ -17,7 +17,7 @@ function newYorkOffset(date) {
 function drawTimestamp(row) {
   const date = String(row.draw_date ?? "").slice(0, 10);
   const rawTime = String(row.draw_time ?? "").trim();
-  const match = rawTime.match(/^(\\d{1,2}):(\\d{2})(?::(\\d{2}))?\\s*(AM|PM)?$/i);
+  const match = rawTime.match(/^(\\d{1,2}):(\\d{2})(?::(\\d{2})(?:\\.\\d+)?)?\\s*(AM|PM)?$/i);
   if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || !match) return NaN;
   let hour = Number(match[1]);
   const minute = Number(match[2]);
@@ -64,6 +64,7 @@ async function run() {
     if (!response.ok) throw new Error("NY Open Data returned HTTP " + response.status + ": " + (await response.text()).slice(0, 600));
     const rows = await response.json();
     if (!Array.isArray(rows)) throw new Error("Unexpected Quick Draw dataset response.");
+    console.log("Quick Draw source sample:", JSON.stringify(rows[0] ?? null));
     const allDraws = [];
     for (const row of rows) {
       const timestamp = drawTimestamp(row);
