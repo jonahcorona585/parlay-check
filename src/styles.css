@@ -274,3 +274,8 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 .quickdraw-countdown{font:700 clamp(26px,5vw,38px) 'DM Mono',monospace;letter-spacing:.04em;color:#a9f0dd;line-height:1.1;font-variant-numeric:tabular-nums}
 .quickdraw-update-panel p{margin:0;color:#91aab2;font-size:9px;line-height:1.5}
 @media(max-width:620px){.quickdraw-update-panel{padding:13px}.quickdraw-countdown{font-size:29px}}
+
+
+.broadcast-line { display: flex; align-items: center; gap: 9px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border, rgba(255,255,255,.08)); font-size: .82rem; }
+.broadcast-line span { color: var(--muted, #8b93a7); font-size: .68rem; font-weight: 800; letter-spacing: .12em; }
+.broadcast-line b { color: var(--text, inherit); font-weight: 650; }
