@@ -114,7 +114,7 @@ jobs:
         run: |
           mkdir -p public/data
           if [ ! -f public/data/quickdraw.json ]; then
-            echo '{"windowHours":1,"totalDraws":0,"leaders":[],"note":"Waiting for the first successful New York Open Data refresh."}' > public/data/quickdraw.json
+            echo '{"windowHours":1,"totalDraws":0,"leaders":[],"note":"Waiting for the first successful independent QuickDraw results refresh."}' > public/data/quickdraw.json
           fi
           if [ ! -f public/data/player-props.json ]; then
             echo '{"provider":"ParlayAPI","generatedAt":null,"sports":{"basketball_nba":{"status":"unavailable","props":[]},"football_nfl":{"status":"unavailable","props":[]}}}' > public/data/player-props.json
