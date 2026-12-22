@@ -32,7 +32,7 @@ function parseStatnorth(html, observedAt) {
 }
 function parseBitsAndOdds(html, observedAt) {
   const text = decode(html);
-  const match = text.match(/#(\d{5,})\s+(\d{1,2}:\d{2}\s*[ap]\\.m\\.\s*ET)\s+((?:\d{2}\s+){19}\d{2})/i);
+  const match = text.match(/#(\d{5,})\s+(\d{1,2}:\d{2}\s*[ap].?m.?\s*ET)\s+((?:\d{2}\s+){19}\d{2})/i);
   if (!match) throw new Error("BitsAndOdds page did not expose a parseable draw row.");
   const numbers = match[3].trim().split(/\s+/).map(Number);
   if (!validNumbers(numbers)) throw new Error("BitsAndOdds returned an invalid 20-number result.");
