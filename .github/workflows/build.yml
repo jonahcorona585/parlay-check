@@ -37,6 +37,8 @@ jobs:
       - run: node --check scripts/espn-refresh.mjs
       - run: node --check scripts/quickdraw.mjs
       - run: node --check scripts/smoke-test.mjs
+      - name: Rebuild history-estimated player prop pools from cached ESPN game logs
+        run: node scripts/espn-model.mjs
       - run: npm run build
       - name: Verify production app and published data
         run: node scripts/smoke-test.mjs
