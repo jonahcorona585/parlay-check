@@ -21,7 +21,7 @@ A research-driven NFL/NBA player-prop combo planner. The main builder generates 
 
 ### Primary: ESPN public endpoints
 
-ESPN public scoreboard, team-roster and athlete game-log endpoints provide schedules, player identities and recent performance without an API key. GitHub Actions refreshes schedules hourly and rebuilds cached player-history projections at 7 AM and noon Eastern. Current-season logs refresh daily; one historical season per player is backfilled per model cycle and cached for seven days, limiting repeated requests to ESPN's free public endpoints. The app reads the published JSON snapshot rather than calling ESPN separately from every user's browser.
+ESPN public scoreboard, team-roster and athlete game-log endpoints provide schedules, player identities and recent performance without an API key. GitHub Actions refreshes schedules hourly and rebuilds cached player-history projections at 7 AM and noon Eastern. Current-season logs refresh daily; one historical season per player is backfilled per day and cached for seven days, limiting repeated requests to ESPN's free public endpoints. The app reads the published JSON snapshot rather than calling ESPN separately from every user's browser.
 
 ### Optional backup: Statpad
 
