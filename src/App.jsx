@@ -125,9 +125,9 @@ function QuickDrawPage({ data, active = false }) {
       <p className="muted">This in-app board displays the latest result available in the historical archive. It replaces the blocked embed; it is not a live video stream, and archive updates may be delayed. The official live board opens separately.</p>
     </div>
     <div className="quickdraw-prediction-panel">
+      <button type="button" className="quickdraw-new-numbers" onClick={generatePrediction} disabled={(data?.modelDraws ?? data?.latestDraws ?? []).length < 10} aria-label="Generate a new calculated QuickDraw prediction">NEW NUMBERS</button>
       <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers selected using multiple historical windows and checked against unseen past draws.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
       {currentPrediction?.numbers?.length === 5 ? <div className="quickdraw-prediction-balls">{currentPrediction.numbers.map(number => <span key={number}>{String(number).padStart(2, "0")}</span>)}</div> : <div className="empty compact">Waiting for historical draw data before generating the first forecast.</div>}
-      <button className="quickdraw-new-numbers" onClick={generatePrediction} disabled={(data?.modelDraws ?? data?.latestDraws ?? []).length < 10}>NEW NUMBERS</button>
       <div className="quickdraw-stats">
         <div><span>NEXT FORECAST IN</span><b>{countdown}</b></div>
         <div><span>GRADED FORECASTS</span><b>{graded.length}</b></div>
