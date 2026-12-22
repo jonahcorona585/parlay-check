@@ -88,11 +88,11 @@ function LegRow({ leg, index }) {
   </div>;
 }
 
-function GameBuilder({ game, stake }) {
+function GameBuilder({ game, stake, index }) {
   const summary = game.complete ? summarizeParlay(game.legs, stake) : null;
   return <article className="game-card history-game-card">
     <div className="game-head">
-      <div><div className="kicker">ESPN PLAYER HISTORY · {dateTime(game.commenceTime)}</div><h3>{game.awayTeam} <i>@</i> {game.homeTeam}</h3></div>
+      <div><div className="kicker">POLYMARKET RESEARCH COMBO #{index + 1} · {dateTime(game.commenceTime)}</div><h3>{game.awayTeam} <i>@</i> {game.homeTeam}</h3></div>
       <span className={"state " + (game.complete ? "open" : "pending")}>{game.complete ? "10-LEG PARLAY" : "INCOMPLETE"}</span>
     </div>
     {summary ? <>
@@ -103,7 +103,7 @@ function GameBuilder({ game, stake }) {
         <div><span>Selections</span><b>10 / 10</b></div>
       </div>
       <div className="forecast-list">{game.legs.map((leg, index) => <LegRow key={leg.id} leg={leg} index={index} />)}</div>
-      <p className="featured-disclaimer">Lines and fair odds are model estimates from recent ESPN game logs, not live sportsbook quotes. The combined probability assumes independent outcomes; player results can be correlated.</p>
+      <p className="featured-disclaimer">Player-stat lines and fair prices are research estimates, not verified Polymarket contracts or executable quotes. Confirm that every exact market is listed and eligible for a Polymarket Combo before trading. Combined probability assumes independence; player results can be correlated.</p>
     </> : <div className="empty compact"><b>{game.legs.length} of 10 selections available</b><p>{game.availableCount} qualifying projections found for this matchup. The builder will not invent or duplicate selections. More distinct player history is needed to complete this parlay.</p></div>}
   </article>;
 }
@@ -200,10 +200,22 @@ export default function App() {
   const config = SPORT_CONFIG[sport];
   const sportData = propsData?.sports?.[config.key] ?? {};
   const events = scheduleData?.research?.sports?.[config.key]?.events ?? [];
-  const games = useMemo(() => buildGameParlays({
+  const allGames = useMemo(() => buildGameParlays({
     events, props: sportData.props ?? [], sportKey: config.key
   }), [events, sportData.props, config.key]);
-  const completeCount = games.filter(game => game.complete).length;
+  const easternToday = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(new Date());
+  const dailyGames = allGames.filter(game => {
+    const start = new Date(game.commenceTime ?? "");
+    return Number.isFinite(start.getTime()) && new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(start) === easternToday;
+  });
+  const games = dailyGames.filter(game => game.complete)
+    .sort((a, b) => summarizeParlay(b.legs, 5).probability - summarizeParlay(a.legs, 5).probability)
+    .slice(0, 5);
+  const completeCount = games.length;
   const totalLegs = games.reduce((sum, game) => sum + game.legs.length, 0);
 
   return <main className="app-shell">
@@ -221,10 +233,10 @@ export default function App() {
     {page === "prizepicks" ? <PrizePicksPage propsData={propsData} /> : page === "builder" ? <>
       <section className="builder-hero">
         <div className="hero-topline"><span className="hero-dot"></span> SIMPLE · RESEARCH-BASED · SPORT-SPECIFIC</div>
-        <div className="hero-title"><span>ONE BUILDER. ONE DATA PATH.</span><h1>Parlay <em>Builder</em></h1><p>Ten player-stat selections for each upcoming game, generated from recent player performance.</p></div>
+        <div className="hero-title"><span>FIVE DAILY COMBOS · TEN LEGS EACH</span><h1>Parlay <em>Builder</em></h1><p>Up to five separate NFL or NBA research combos per day, each with ten player-stat selections ranked from historical performance.</p></div>
       </section>
       <section className="featured-controls">
-        <div><div className="eyebrow">UPCOMING GAME PARLAYS</div><h2>{sport} game builders</h2><p>Each game is built independently. NFL and NBA selections never mix.</p></div>
+        <div><div className="eyebrow">TODAY'S EASTERN-TIME SLATE</div><h2>{sport} daily combos</h2><p>Up to five complete ten-leg parlays, one per game. NFL and NBA remain separate.</p></div>
         <div className="stake-control"><label htmlFor="stake">Paper stake</label><select id="stake" value={stake} onChange={event => setStake(Number(event.target.value))}><option value="1">$1</option><option value="5">$5</option><option value="10">$10</option><option value="20">$20</option></select></div>
       </section>
       <LiveScores data={statpad} league={config.key === "football_nfl" ? "nfl" : "nba"} fallbackEvents={events} />
@@ -234,18 +246,18 @@ export default function App() {
         <button className={sport === "NBA" ? "selected" : ""} onClick={() => setSport("NBA")}>NBA <span>PARLAYS</span></button>
       </nav>
       <section className="metrics">
-        <div className="metric"><span>UPCOMING GAMES</span><strong>{games.length}</strong><small>{sport} schedule</small></div>
-        <div className="metric"><span>COMPLETE PARLAYS</span><strong>{completeCount}</strong><small>Exactly 10 legs</small></div>
+        <div className="metric"><span>GAMES TODAY</span><strong>{dailyGames.length}</strong><small>{sport} · Eastern time</small></div>
+        <div className="metric"><span>DAILY COMBOS</span><strong>{completeCount}/5</strong><small>10 verified research legs each</small></div>
         <div className="metric"><span>AVAILABLE PICKS</span><strong>{totalLegs}</strong><small>Selected model projections</small></div>
         <div className="metric"><span>DATA UPDATED</span><strong>{propsData?.generatedAt ? new Date(propsData.generatedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "—"}</strong><small>{propsData?.modelProvider ?? "Waiting for player history"}</small></div>
       </section>
       <div className="refresh-actions"><button className="refresh" onClick={load} disabled={loading}>{loading ? "Refreshing…" : "Refresh data"}</button><span className="muted">Last checked: {dateTime(lastRefresh)}</span></div>
       {feedErrors.map(error => <div className="feed-alert" key={error}><b>Data feed warning</b><span>{error}</span></div>)}
       {loading && !propsData ? <div className="empty">Loading NFL and NBA schedules and player-history projections…</div> :
-        games.length ? <div className="cards">{games.map(game => <GameBuilder key={game.id} game={game} stake={stake} />)}</div> :
-        <div className="empty"><b>No upcoming {sport} games with player-history data were found.</b><p>The app will show a game here only when its schedule and player projections are available. It will never fill the screen with stale or invented selections.</p></div>}
-      <p className="featured-disclaimer">This is a statistical research tool, not a sportsbook. Every projected line and fair price is an estimate. A ten-leg parlay has a very low chance of all legs hitting; the displayed combined estimate is illustrative only.</p>
-      <footer>Projection source: ESPN public player game logs · Schedule source: ESPN public scoreboard · Data refresh: hourly workflow · Page refreshed {dateTime(lastRefresh)}</footer>
+        games.length ? <div className="cards">{games.map((game, index) => <GameBuilder key={game.id} game={game} stake={stake} index={index} />)}</div> :
+        <div className="empty"><b>{dailyGames.length ? "No complete ten-leg " + sport + " combos are supported by today's available data." : "No " + sport + " games are scheduled today."}</b><p>The builder publishes up to five combos only when today's slate contains enough distinct, research-supported player props. It will not fabricate lines, reuse players to pad a parlay, or substitute future games.</p></div>}
+      <p className="featured-disclaimer">Research-only Polymarket combo planner. Estimated player props are not guaranteed to exist as eligible Polymarket contracts; verify exact market availability and the live combo quote in Polymarket. A ten-leg parlay has a low probability of every leg winning. No trades are placed by this app.</p>
+      <footer>Research source: ESPN public player game logs · Schedule source: ESPN public scoreboard · Player model refresh: 7 AM and noon Eastern · Schedule refresh: hourly · Page refreshed {dateTime(lastRefresh)}</footer>
     </> : page === "quickdraw" ? <QuickDrawPage data={quickDraw} /> : <ShowdownOptimizer />}
   </main>;
 }
