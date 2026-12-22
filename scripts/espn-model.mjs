@@ -4,6 +4,7 @@ import fs from "node:fs/promises";
 const PROP_FILE="public/data/player-props.json";
 const DFS_FILE="public/data/dfs-projections.json";
 const CACHE_FILE="public/data/player-game-logs.json";
+const HISTORY_FILE="public/data/prediction-history.json";
 const MAX_PLAYERS_PER_SPORT={football_nfl:240,basketball_nba:300};
 const CACHE_TTL_MS=24*60*60*1000;
 const CONCURRENCY=10;
@@ -190,6 +191,80 @@ const PROP_MARKETS={
  basketball_nba:["player_points","player_rebounds","player_assists","player_threes","player_pra","player_turnovers","player_steals","player_blocks"],
  football_nfl:["player_pass_yds","player_pass_tds","player_pass_completions","player_rush_yds","player_rec_yds","player_receptions","player_anytime_td","player_interceptions"]
 };
+function recordPredictionCandidates(history,source){
+ const known=new Set((history.predictions??[]).map(item=>String(item.id)));
+ for(const sportKey of Object.keys(sportConfig)){
+  for(const prop of source.sports?.[sportKey]?.props??[]){
+   if(!prop?.id||known.has(String(prop.id)))continue;
+   const probability=Number(prop.model?.probability??prop.probability);
+   const line=Number(prop.point);
+   if(!Number.isFinite(probability)||!Number.isFinite(line))continue;
+   history.predictions.push({
+    id:String(prop.id),sportKey,eventId:String(prop.eventId??""),player:prop.player,
+    playerId:prop.model?.playerId??prop.playerId??"",market:prop.market,side:prop.side,
+    line,team:prop.team,opponentTeam:prop.opponentTeam??"",
+    predictedProbability:probability,commenceTime:prop.commenceTime,
+    recordedAt:now(),result:null,actual:null
+   });
+   known.add(String(prop.id));
+  }
+ }
+}
+function gradePendingPredictions(history,cache){
+ for(const prediction of history.predictions??[]){
+  if(prediction.result||!prediction.playerId||!prediction.eventId)continue;
+  const start=Date.parse(prediction.commenceTime??"");
+  if(!Number.isFinite(start)||start>Date.now())continue;
+  const athleteId=String(prediction.playerId).replace(/^espn:/,"");
+  const saved=cache.players?.[prediction.sportKey]?.[athleteId];
+  const game=(saved?.games??[]).find(item=>String(item.eventId)===String(prediction.eventId));
+  if(!game)continue;
+  const actual=statFor(game,prediction.sportKey,prediction.market);
+  if(!Number.isFinite(actual))continue;
+  const line=Number(prediction.line);
+  prediction.actual=actual;
+  prediction.result=actual===line?"push":prediction.side==="Over"?(actual>line?"win":"loss"):(actual<line?"win":"loss");
+  prediction.gradedAt=now();
+ }
+}
+function calibratePropPool(rows,sportKey,history){
+ const graded=(history.predictions??[]).filter(item=>item.sportKey===sportKey&&(item.result==="win"||item.result==="loss"));
+ for(const prop of rows??[]){
+  const raw=Number(prop.model?.probability??prop.probability);
+  if(!Number.isFinite(raw))continue;
+  const bandStart=Math.floor(raw*10)/10;
+  const sample=graded.filter(item=>item.market===prop.market&&Number(item.predictedProbability)>=bandStart&&Number(item.predictedProbability)<bandStart+.1);
+  let adjusted=raw;
+  if(sample.length>=20){
+   const wins=sample.filter(item=>item.result==="win").length;
+   const empirical=(wins+2)/(sample.length+4);
+   adjusted=.80*raw+.20*empirical;
+  }
+  const probability=Number(adjusted.toFixed(4));
+  prop.model??={};
+  prop.model.rawProbability=Number(raw.toFixed(4));
+  prop.model.calibrationSampleSize=sample.length;
+  prop.model.calibratedProbability=probability;
+  prop.model.probability=probability;
+  prop.model.price=fairAmericanOdds(probability);
+  prop.probability=probability;
+  prop.price=prop.model.price;
+  prop.model.method=(prop.model.method??"ESPN player-history model")+"; historical calibration sample: "+sample.length+" settled outcomes";
+ }
+}
+function summarizePredictionHistory(history){
+ const sports={};
+ for(const sportKey of Object.keys(sportConfig)){
+  const all=(history.predictions??[]).filter(item=>item.sportKey===sportKey);
+  const wins=all.filter(item=>item.result==="win").length;
+  const losses=all.filter(item=>item.result==="loss").length;
+  const pushes=all.filter(item=>item.result==="push").length;
+  const settled=wins+losses;
+  const pending=all.filter(item=>!item.result).length;
+  sports[sportKey]={graded:wins+losses+pushes,settled,wins,losses,pushes,pending,accuracy:settled?Number((wins/settled).toFixed(4)):null};
+ }
+ return {generatedAt:now(),totalPredictions:(history.predictions??[]).length,sports};
+}
 function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
  const nowMs=Date.now(),upcoming=events.filter(e=>{const t=Date.parse(e.commence_time);return t>nowMs&&t<=nowMs+7*24*60*60*1000;});
  const teamEvents=new Map();
@@ -288,6 +363,10 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
 
 async function main(){
  const propsData=JSON.parse(await fs.readFile(PROP_FILE,"utf8"));
+ const previousPropsData=JSON.parse(JSON.stringify(propsData));
+ let predictionHistory={generatedAt:null,predictions:[]};
+ try{predictionHistory=JSON.parse(await fs.readFile(HISTORY_FILE,"utf8"));}catch{}
+ predictionHistory.predictions??=[];
  // Featured prop candidates are generated exclusively from ESPN player game logs below.
  // Game-log projections are generated from cached ESPN history even when sportsbook feeds are stale or unavailable.
  const dfs=JSON.parse(await fs.readFile(DFS_FILE,"utf8"));
@@ -400,6 +479,21 @@ async function main(){
 
   dfs.sports??={};dfs.sports[sportKey]=historyProjections;
   modelSummary[sportKey]={rosterMatchedPlayers:rosters.length,selectedPlayers:selected.length,selectedTeams:teamGroups.length,fetched,failed,historyProjectionPlayers:historyProjections.length,historyEstimatedProps:historyProps.length,playersWithAllFiveSeasons,playersWithAnyHistoricalSeason,historySeasons,cacheEntries:Object.keys(bucket).length};
+ }
+ // Grade prior picks from completed ESPN player game logs, then calibrate new probabilities.
+ recordPredictionCandidates(predictionHistory,previousPropsData);
+ gradePendingPredictions(predictionHistory,cache);
+ for(const sportKey of Object.keys(sportConfig)){
+  calibratePropPool(propsData.sports?.[sportKey]?.props??[],sportKey,predictionHistory);
+ }
+ recordPredictionCandidates(predictionHistory,propsData);
+ predictionHistory.predictions=predictionHistory.predictions.slice(-10000);
+ predictionHistory.summary=summarizePredictionHistory(predictionHistory);
+ predictionHistory.generatedAt=now();
+ await fs.writeFile(HISTORY_FILE,JSON.stringify(predictionHistory,null,2)+"\n");
+ for(const sportKey of Object.keys(sportConfig)){
+  const summary=predictionHistory.summary.sports[sportKey];
+  if(propsData.sports?.[sportKey])propsData.sports[sportKey].calibration=summary;
  }
  cache.generatedAt=now();
  await fs.writeFile(CACHE_FILE,JSON.stringify(cache,null,2)+"\n");
