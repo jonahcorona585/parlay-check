@@ -258,11 +258,7 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
 
 async function main(){
  const propsData=JSON.parse(await fs.readFile(PROP_FILE,"utf8"));
- // Preserve the newest raw sportsbook snapshot separately. The prediction board below is rebuilt from player history,
- // while future model runs can compare those historical estimates against newly imported prices and lines.
- if(propsData.provider==="ParlayAPI"&&propsData.sports&&Object.values(propsData.sports).some(s=>s.status!=="history-estimated")){
-  propsData.marketSnapshots={generatedAt:propsData.generatedAt??now(),provider:propsData.provider,books:propsData.books??[],sports:propsData.sports};
- }
+ // Featured prop candidates are generated exclusively from ESPN player game logs below.
  // Game-log projections are generated from cached ESPN history even when sportsbook feeds are stale or unavailable.
  const dfs=JSON.parse(await fs.readFile(DFS_FILE,"utf8"));
  let cache={generatedAt:null,provider:"ESPN public athlete gamelog API",players:{basketball_nba:{},football_nfl:{}}};
@@ -270,19 +266,11 @@ async function main(){
  cache.players??={basketball_nba:{},football_nfl:{}};
  const modelSummary={};
  for(const sportKey of Object.keys(sportConfig)){
-  const props=propsData.sports?.[sportKey]?.props??[];
   const rosters=dfs.research?.sports?.[sportKey]?.rosters??[];
-  const rosterByName=new Map(rosters.filter(p=>p.espn_athlete_id).map(p=>[norm(p.name),p]));
+  // Never seed player selection from sportsbook or imported prop feeds. Rank only ESPN roster players
+  // using cached recent-game fantasy history, then derive every prop line and fair price from game logs.
   const playerScores=new Map();
-  for(const prop of props){
-   const roster=rosterByName.get(norm(prop.player));
-   if(!roster)continue;
-   const key=String(roster.espn_athlete_id);
-   const current=playerScores.get(key)??{roster,score:0};
-   current.score=Math.max(current.score,Number(prop.probability)||0);
-   playerScores.set(key,current);
-  }
-  // If odds feeds are absent or empty, select athletes from upcoming ESPN rosters and cached fantasy-point history instead.
+, select athletes from upcoming ESPN rosters and cached fantasy-point history instead.
   const upcomingTeams=new Set((dfs.research?.sports?.[sportKey]?.events??[]).filter(event=>{
    const start=Date.parse(event.commence_time);return Number.isFinite(start)&&start>Date.now()&&start<=Date.now()+7*24*60*60*1000;
   }).flatMap(event=>[norm(event.home_team),norm(event.away_team)]));
@@ -316,29 +304,13 @@ async function main(){
    }));
    batch.forEach(result=>{if(result.status==="fulfilled"){fetched++;}else{failed++;}});
   }
-  let modeled=0;
-  for(const prop of props){
-   const roster=rosterByName.get(norm(prop.player));
-   const saved=roster?bucket[String(roster.espn_athlete_id)]:null;
-   if(!saved?.games?.length)continue;
-   const projection=modelProjection(saved.games,sportKey,prop.market,Number(prop.point),saved.position);
-   if(!projection)continue;
-   const sideQuotes=(prop.quotes??[]).filter(q=>Number.isFinite(Number(q[projection.side.toLowerCase()+"Price"])));
-   const dkQuote=sideQuotes.find(q=>String(q.book).toLowerCase()==="draftkings");
-   const bestQuote=dkQuote??sideQuotes.sort((a,b)=>{const key=projection.side.toLowerCase()+"Price";const dec=x=>Number(x)>0?1+Number(x)/100:1+100/Math.abs(Number(x));return dec(b[key])-dec(a[key]);})[0];
-   const price=bestQuote?.[projection.side.toLowerCase()+"Price"]??(projection.side==="Over"?prop.bestOverPrice:prop.bestUnderPrice);
-   const bookmaker=bestQuote?.book??(projection.side==="Over"?prop.bestOverBook:prop.bestUnderBook);
-   if(!Number.isFinite(Number(price))||Math.abs(Number(price))>500||!bookmaker)continue;
-   prop.model={...projection,price:Number(price),bookmaker,priceSource:dkQuote||String(bookmaker).toLowerCase()==="draftkings"?"DraftKings historical snapshot":"best available historical sportsbook snapshot",playerId:"espn:"+saved.athleteId,gameLogFetchedAt:saved.fetchedAt,source:"ESPN public athlete gamelog"};
-   modeled++;
-  }
   const historyProjections=buildDkHistoryProjections(bucket,sportKey,rosters,dfs.research?.sports?.[sportKey]?.events??[]);
   const historyProps=buildHistoryProps(bucket,sportKey,rosters,dfs.research?.sports?.[sportKey]?.events??[],dfs.research?.sports?.[sportKey]?.injuries??[]);
   propsData.sports??={};
   propsData.sports[sportKey]={status:"history-estimated",source:"ESPN player game logs",props:historyProps,qualifiedProps:historyProps.length,estimatedLines:true};
 
   dfs.sports??={};dfs.sports[sportKey]=historyProjections;
-  modelSummary[sportKey]={rosterMatchedPlayers:playerScores.size,selectedPlayers:selected.length,fetched,failed,modeledProps:modeled,historyProjectionPlayers:historyProjections.length,historyEstimatedProps:historyProps.length,cacheEntries:Object.keys(bucket).length};
+  modelSummary[sportKey]={rosterMatchedPlayers:playerScores.size,selectedPlayers:selected.length,fetched,failed,historyProjectionPlayers:historyProjections.length,historyEstimatedProps:historyProps.length,cacheEntries:Object.keys(bucket).length};
  }
  cache.generatedAt=now();
  await fs.writeFile(CACHE_FILE,JSON.stringify(cache,null,2)+"\n");
