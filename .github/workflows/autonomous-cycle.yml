@@ -76,7 +76,7 @@ jobs:
         run: node scripts/parlayapi-refresh.mjs
         continue-on-error: true
       - name: Run autonomous research and grading
-        if: false
+        if: ${{ env.PROPLINE_API_KEY != '' && steps.research-window.outputs.run == 'true' }}
         run: node scripts/engine.mjs
         continue-on-error: true
       - name: Create empty data files when provider key is missing
