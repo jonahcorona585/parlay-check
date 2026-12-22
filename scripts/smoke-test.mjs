@@ -43,7 +43,7 @@ try {
   if (!appBundle.includes("LAST 30 DAYS") || !appBundle.includes("TOP 5 NUMBERS ONLY") || appBundle.includes("365-DAY DRAW HISTORY")) fail("Quick Draw tab is not restricted to its 30-day top-five view.");
   if (!appBundle.includes("Automatic player-cost estimates") || !appBundle.includes("recent DraftKings fantasy-point production")) fail("Captain Mode does not explain its history-based salary estimates.");
   if (!appBundle.includes("history-estimated parlay")) fail("Player-prop parlay builder is missing the historical projection mode.");
-  if (!appBundle.includes("5 legs") || !appBundle.includes("10 legs") || !appBundle.includes("15 legs") || !appBundle.includes("20 legs")) fail("Parlay leg-count selector is missing one of its supported sizes.");
+  if (!appBundle.includes("Top 10-leg history-estimated parlay") || !appBundle.includes("const legCount=10") || appBundle.includes("15 legs") || appBundle.includes("20 legs")) fail("Parlay Builder must generate a fixed ten-leg parlay without an adjustable leg-count selector.");
   if (!Array.isArray(ledger.bets) || !Array.isArray(ledger.liveBets)) fail("Ledger JSON is missing pregame/live bet arrays.");
   if (!Array.isArray(dfs.sports?.basketball_nba) || !Array.isArray(dfs.sports?.football_nfl)) fail("DFS snapshot is missing NBA or NFL projection arrays.");
   if (!String(dfs.historyProjectionProvider??"").includes("ESPN recent game logs")) fail("DraftKings fantasy-point projections are not being built from ESPN player history.");
