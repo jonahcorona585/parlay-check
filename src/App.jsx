@@ -10,8 +10,27 @@ const marketName = value => String(value ?? "Player stat").replace(/^player_/, "
 
 function QuickDrawPage({ data }) {
   const leaders = (data?.leaders ?? []).slice(0, 4);
+  const [clock, setClock] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setClock(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const currentHourStart = Math.floor(clock / 3600000) * 3600000;
+  const lastSuccessfulUpdate = Date.parse(data?.updatedAt ?? "");
+  const updatedThisHour = Number.isFinite(lastSuccessfulUpdate) && lastSuccessfulUpdate >= currentHourStart;
+  const nextUpdateAt = updatedThisHour ? currentHourStart + 3600000 : currentHourStart;
+  const remainingMs = Math.max(0, nextUpdateAt - clock);
+  const hours = Math.floor(remainingMs / 3600000);
+  const minutes = Math.floor((remainingMs % 3600000) / 60000);
+  const seconds = Math.floor((remainingMs % 60000) / 1000);
+  const countdown = [hours, minutes, seconds].map(value => String(value).padStart(2, "0")).join(":");
   return <section className="research-schedule">
     <div className="section-heading"><div><div className="eyebrow">NEW YORK LOTTERY · QUICK DRAW</div><h2>4 most frequent numbers</h2><p>{data?.windowMode === "latest-available-hour" ? "Most frequent in the latest available draw hour" : "Most frequent in the last hour"}</p></div><span className="count">{leaders.length} numbers</span></div>
+    <div className="quickdraw-update-panel">
+      <div><div className="eyebrow">NEXT HOURLY DATA CHECK · UTC</div><strong className="quickdraw-countdown" aria-live="off">{countdown}</strong>
+        <p>{remainingMs === 0 ? "Update due — waiting for the scheduled GitHub Actions refresh to publish new data." : "Countdown to the next hourly scheduled refresh."}</p></div>
+      <span className={"state " + (remainingMs === 0 ? "pending" : "open")}>{remainingMs === 0 ? "UPDATE DUE" : "AUTO-UPDATE"}</span>
+    </div>
     {leaders.length === 4 ? <>
       <div className="draw-balls">{leaders.map(item => <span key={item.number}>{String(item.number).padStart(2, "0")}</span>)}</div>
       <div className="cards">{leaders.map((item, index) => <article className="game-card" key={item.number}>
@@ -199,6 +218,24 @@ export default function App() {
     const refresh = setInterval(load, 5 * 60 * 1000);
     return () => clearInterval(refresh);
   }, [load]);
+
+  // Poll the published QuickDraw snapshot once a minute so the countdown
+  // resets as soon as the hourly workflow actually publishes a new file.
+  useEffect(() => {
+    const base = import.meta.env.BASE_URL || "./";
+    const refreshQuickDraw = async () => {
+      try {
+        const response = await fetch(base + "data/quickdraw.json?v=" + Date.now(), { cache: "no-store" });
+        if (!response.ok) throw new Error("QuickDraw refresh returned HTTP " + response.status);
+        setQuickDraw(await response.json());
+      } catch {
+        // Keep the last verified snapshot visible; the countdown remains due
+        // until a newer successful data file is published.
+      }
+    };
+    const timer = setInterval(refreshQuickDraw, 60 * 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   const config = SPORT_CONFIG[sport];
   const sportData = propsData?.sports?.[config.key] ?? {};
