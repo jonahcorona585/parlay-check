@@ -87,7 +87,7 @@ export default function App() {
       return response.json();
     };
     const [props, schedule, draw, liveFeed] = await Promise.allSettled([
-      read("player-props.json"), read("dfs-projections.json"), read("quickdraw.json")
+      read("player-props.json"), read("dfs-projections.json"), read("quickdraw.json"), read("statpad-live.json")
     ]);
     const errors = [];
     if (props.status === "fulfilled") setPropsData(props.value);
