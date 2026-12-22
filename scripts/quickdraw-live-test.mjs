@@ -62,3 +62,14 @@ assert.equal(compare.drawNumber, "3044089");
 assert.deepEqual(compare.numbers, compareNumbers);
 assert.equal(compare.sequenceVerified, false);
 console.log("QuickDraw CompareTheLotto parser test passed.");
+
+
+import { parseStatnorth } from "./quickdraw-sources.mjs";
+const statnorthNumbers = [4,7,10,11,13,20,21,23,24,27,33,38,41,47,49,53,60,66,74,80];
+const statnorthHtml = '<p>Quick Draw Results: Tuesday, December 22, 2026</p><p>Latest draw: #3044060</p>' +
+  '<p>1:28 AM ET ' + statnorthNumbers.join(' ') + '</p>';
+const statnorth = parseStatnorth(statnorthHtml, "2026-12-22T12:00:00.000Z");
+assert.equal(statnorth.drawNumber, "3044060");
+assert.equal(statnorth.timestamp, "2026-12-22T06:28:00.000Z");
+assert.deepEqual(statnorth.numbers, statnorthNumbers);
+console.log("QuickDraw Statnorth Eastern-time parser test passed.");
