@@ -151,14 +151,14 @@ try {
     const perGameLegCounts = {};
     for (const [eventId, eventProps] of byEvent) {
       const sorted = [...eventProps].sort((a,b) => Number(b.model.probability)-Number(a.model.probability) || Number(b.model.sampleSize)-Number(a.model.sampleSize));
-      const chosen = [], playerCounts = new Map(), usedMarkets = new Set();
+      const chosen = [], playerCounts = new Map(), usedProps = new Set();
       for (let pass=0; pass<3 && chosen.length<10; pass++) for (const prop of sorted) {
         if (chosen.length >= 10) break;
         const player = String(prop.player??"").toLowerCase().replace(/[^a-z0-9]/g,"");
-        const marketKey = player + "|" + String(prop.market??"");
+        const propId = String(prop.id??"");
         const count = playerCounts.get(player) ?? 0;
-        if (!player || count > pass || count >= 3 || usedMarkets.has(marketKey)) continue;
-        chosen.push(prop); playerCounts.set(player,count+1); usedMarkets.add(marketKey);
+        if (!player || !propId || count > pass || count >= 3 || usedProps.has(propId)) continue;
+        chosen.push(prop); playerCounts.set(player,count+1); usedProps.add(propId);
       }
       perGameLegCounts[eventId] = chosen.length;
       if (chosen.length !== 10) fail("Main-page " + sport + " game parlay does not generate exactly ten researched legs for event " + eventId + " (built " + chosen.length + ").");
