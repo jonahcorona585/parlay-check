@@ -221,7 +221,7 @@ export default function App() {
   return <main className="app-shell">
     <header className="header">
       <a className="wordmark" href="./"><span className="logo-mark">P</span><span>PARLAY<span>IQ</span><small>PLAYER HISTORY RESEARCH</small></span></a>
-      <div className="header-right"><span className="live-indicator"></span><b>RESEARCH MODE</b><span className="header-divider">·</span><span>NO LIVE SPORTSBOOK ODDS</span></div>
+      <div className="header-right"><span className="live-indicator"></span><b>RESEARCH MODE</b><span className="header-divider">·</span><span>NO LIVE POLYMARKET QUOTES</span></div>
     </header>
     <nav className="main-nav" aria-label="Main pages">
       <button className={page === "builder" ? "active" : ""} onClick={() => setPage("builder")}>Parlay Builder</button>
