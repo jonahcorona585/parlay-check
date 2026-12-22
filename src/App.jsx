@@ -99,12 +99,12 @@ function HistoryGameParlays({propsData,sportKey,legCount=10,stakeAmount=5}){
  for(const p of eligible){const id=String(p.eventId??[p.awayTeam,p.homeTeam,p.commenceTime].join("|"));if(!grouped.has(id))grouped.set(id,{id,awayTeam:p.awayTeam??"Away",homeTeam:p.homeTeam??"Home",commenceTime:p.commenceTime,props:[]});grouped.get(id).props.push(p);}
  const build=items=>{
   const sorted=[...items].sort((a,b)=>Number(b.model.probability)-Number(a.model.probability)||Number(b.model.sampleSize)-Number(a.model.sampleSize));
-  const chosen=[],playerCounts=new Map(),usedMarkets=new Set();
+  const chosen=[],playerCounts=new Map(),usedProps=new Set();
   for(let pass=0;pass<3&&chosen.length<legCount;pass++)for(const p of sorted){
    if(chosen.length>=legCount)break;
-   const player=String(p.player??"").toLowerCase().replace(/[^a-z0-9]/g,""),market=String(p.market??""),marketKey=player+"|"+market,count=playerCounts.get(player)??0;
-   if(!player||count>pass||count>=3||usedMarkets.has(marketKey))continue;
-   chosen.push(p);playerCounts.set(player,count+1);usedMarkets.add(marketKey);
+   const player=String(p.player??"").toLowerCase().replace(/[^a-z0-9]/g,""),propId=String(p.id??""),count=playerCounts.get(player)??0;
+   if(!player||count>pass||count>=3||!propId||usedProps.has(propId))continue;
+   chosen.push(p);playerCounts.set(player,count+1);usedProps.add(propId);
   }
   return chosen;
  };
