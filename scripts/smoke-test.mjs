@@ -67,7 +67,7 @@ try {
   const hasCaptainLineup = sportKey => {
     const sport=sportKey==="basketball_nba"?"NBA":"NFL";
     const projections=new Map((dfs.sports?.[sportKey]??[]).map(row=>[normalizePlayer(row.name),row]));
-    const events=(dfs.research?.sports?.[sportKey]?.events??[]).filter(event=>Date.parse(event.commence_time)>Date.now()&&Date.parse(event.commence_time)<=Date.now()+72*60*60*1000);
+    const events=(dfs.research?.sports?.[sportKey]?.events??[]).filter(event=>Date.parse(event.commence_time)>Date.now()&&Date.parse(event.commence_time)<=Date.now()+7*24*60*60*1000);
     const unavailable=new Set((dfs.research?.sports?.[sportKey]?.injuries??[]).filter(row=>["out","inactive","suspended"].includes(String(row.official_status??row.status??"").toLowerCase())).map(row=>normalizePlayer(row.player_name??row.name)));
     for(const event of events){
       const teams=new Set([normalizePlayer(event.home_team),normalizePlayer(event.away_team)]);
