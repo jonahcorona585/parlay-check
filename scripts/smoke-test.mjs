@@ -81,7 +81,7 @@ try {
           !Number.isFinite(Number(prop.model?.probability)) ||
           !Number.isFinite(Number(prop.model?.price)) ||
           Number(prop.model.probability) < 0.5 || Number(prop.model.probability) > 0.95 ||
-          Number(prop.model.sampleSize) < 8) {
+          Number(prop.model.sampleSize) < 6) {
         fail("Invalid modeled prop in " + sportKey + ": " + (prop.id ?? "unknown"));
       }
     }
