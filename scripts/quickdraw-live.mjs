@@ -102,6 +102,46 @@ export async function fetchQuickDrawAggregatorResult(fetchImpl = fetch, observed
 }
 
 
+
+export function parseQuickDrawLiveReaderText(content, observedAt = new Date().toISOString(), sourceUrl = LIVE_URL) {
+  const text = String(content ?? "").replace(/\\s+/g, " ").trim();
+  const numbersMatch = text.match(/Winning\\s+numbers\\s*:?\\s*((?:\\d{1,2}\\s*,?\\s*){20})(?=\\s*(?:Multiplier|Money\\s+Dots|Next\\s+Drawing|$|[.;]))/i);
+  if (!numbersMatch) throw new Error("Reader proxy did not expose the official 20-number winning summary.");
+  const numbers = numbersMatch[1].match(/\\d{1,2}/g).map(Number);
+  if (numbers.length !== 20 || new Set(numbers).size !== 20 || numbers.some(n => n < 1 || n > 80)) {
+    throw new Error("Reader proxy returned an invalid ordered 20-number result.");
+  }
+  const nextDrawMatch = text.match(/Next\\s+Drawing\\s*#?\\s*(\\d{5,})/i);
+  const explicitDrawMatch = text.match(/(?:Latest\\s+)?Draw\\s*#\\s*(\\d{5,})/i);
+  const drawNumber = explicitDrawMatch?.[1] ?? (nextDrawMatch ? String(Number(nextDrawMatch[1]) - 1) : null);
+  if (!drawNumber) throw new Error("Reader proxy returned winning numbers without a draw number.");
+  const countdownMatch = text.match(/\\b(\\d{2}):(\\d{2})\\b/);
+  const countdownSeconds = countdownMatch ? Number(countdownMatch[1]) * 60 + Number(countdownMatch[2]) : null;
+  const elapsedSeconds = countdownSeconds !== null && countdownSeconds <= 240 ? 240 - countdownSeconds : null;
+  const observed = new Date(observedAt);
+  const timestamp = elapsedSeconds !== null ? new Date(observed.getTime() - elapsedSeconds * 1000).toISOString() : observed.toISOString();
+  return {
+    id: "live-" + drawNumber, drawNumber, drawNumberVerified: Boolean(explicitDrawMatch),
+    drawNumberMethod: explicitDrawMatch ? "explicit-result-label" : "inferred-as-next-draw-minus-one",
+    nextDrawNumber: nextDrawMatch?.[1] ?? null,
+    nextDrawCountdown: countdownMatch?.[0] ?? null,
+    nextDrawCountdownSeconds: countdownSeconds,
+    timestamp, observedAt: observed.toISOString(), numbers, sequenceVerified: true,
+    source: sourceUrl, acquisition: "official-live-board-via-jina-reader"
+  };
+}
+
+export async function fetchQuickDrawJinaLiveResult(fetchImpl = fetch, observedAt = new Date().toISOString()) {
+  const originalUrl = LIVE_URL;
+  const proxyUrl = "https://r.jina.ai/http://nylottery.ny.gov/live-drawings/quickdraw/";
+  const response = await fetchImpl(proxyUrl, {
+    headers: { Accept: "text/plain", "User-Agent": "ParlayIQ QuickDraw official-results monitor" },
+    signal: AbortSignal.timeout(25000)
+  });
+  if (!response.ok) throw new Error("Official-board reader proxy returned HTTP " + response.status);
+  return parseQuickDrawLiveReaderText(await response.text(), observedAt, originalUrl);
+}
+
 export async function fetchQuickDrawRenderedLiveResult(observedAt = new Date().toISOString(), url = LIVE_URL, execFileImpl = execFile) {
   const args = [
     "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage",
