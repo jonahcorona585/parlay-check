@@ -23,8 +23,8 @@ try {
   ]) {
     if (!bundle.includes(required)) fail("Production bundle is missing: " + required);
   }
-  if (!bundle.includes("LIVE DATA BACKUP")) fail("Statpad live-score integration is missing from the bundle.");
-  if (!styles.includes(".history-game-card") || !styles.includes(".live-scoreboard")) {
+  if (!bundle.includes("LIVE SCOREBOARD")) fail("Combined ESPN/Statpad live scoreboard is missing from the bundle.");
+  if (!styles.includes(".history-game-card") || !styles.includes(".research-schedule")) {
     fail("Rebuilt game-card or live-scoreboard styles are missing.");
   }
   if (bundle.includes("ledger.json") || bundle.includes("ledger?.bets")) {
