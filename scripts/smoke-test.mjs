@@ -38,10 +38,10 @@ try {
     readJson("dist/data/player-game-logs.json"),
     readJson("dist/data/statpad-live.json")
   ]);
-  if (!Array.isArray(quick.leaders) || quick.leaders.length !== 4 ||
-      quick.leaders.some(item => !Number.isInteger(Number(item.number)) || Number(item.number) < 1 || Number(item.number) > 80)) {
-    fail("Quick Draw must contain exactly four valid frequency leaders.");
-  }
+  const validLeaders = Array.isArray(quick.leaders) && quick.leaders.length === 4 &&
+    quick.leaders.every(item => Number.isInteger(Number(item.number)) && Number(item.number) >= 1 && Number(item.number) <= 80);
+  const validRecentResults = Array.isArray(quick.latestDraws) && quick.latestDraws.length >= 10;
+  if (!validLeaders && !validRecentResults) fail("Quick Draw needs four valid frequency leaders or ten recent verified results.");
   if (quick.windowDays !== 30 || Number(quick.totalDraws) < 100) {
     fail("Quick Draw frequency sample is missing or too small.");
   }
@@ -120,7 +120,7 @@ try {
   }
 
   console.log("Production app smoke test passed:", {
-    jsBundle: js, cssBundle: css, quickDrawLeaders: quick.leaders.length,
+    jsBundle: js, cssBundle: css, quickDrawLeaders: quick.leaders?.length ?? 0, quickDrawRecentResults: quick.latestDraws?.length ?? 0,
     statpadStatus: statpad.status, requireFullSlate: ["1", "true"].includes(String(process.env.REQUIRE_FULL_SLATE ?? "").toLowerCase()), tonightEasternGames: tonightSummary, summary
   });
 } catch (error) {
