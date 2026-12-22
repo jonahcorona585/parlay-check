@@ -1,3 +1,4 @@
+import { fetchQuickDrawLiveResult } from "./quickdraw-live.mjs";
 import fs from "node:fs/promises";
 
 const OUT = "public/data/quickdraw.json";
@@ -81,6 +82,29 @@ async function run() {
     }
     if (!allDraws.length) throw new Error("No valid timestamped Quick Draw results were returned.");
 
+    let liveResult = null;
+    let liveError = null;
+    try {
+      liveResult = await fetchQuickDrawLiveResult();
+      const existing = allDraws.find(draw => String(draw.drawNumber) === String(liveResult.drawNumber));
+      if (!existing) {
+        allDraws.push({
+          timestamp: Date.parse(liveResult.timestamp),
+          numbers: liveResult.numbers,
+          drawNumber: liveResult.drawNumber,
+          drawTime: "Live page observed",
+          sequenceVerified: true,
+          observedAt: liveResult.observedAt
+        });
+      } else {
+        existing.numbers = liveResult.numbers;
+        existing.sequenceVerified = true;
+      }
+    } catch (error) {
+      liveError = String(error.message ?? error).slice(0, 240);
+      console.warn("Official live page unavailable; retaining historical archive:", liveError);
+    }
+
     const currentEnd = Date.now();
     const currentStart = currentEnd - WINDOW_HOURS * 3600000;
     let selectedDraws = allDraws.filter(draw => draw.timestamp >= currentStart && draw.timestamp <= currentEnd);
@@ -102,8 +126,13 @@ async function run() {
     const leaders = frequencyLeaders(selectedDraws);
     const latestDrawDate = new Date(Math.max(...selectedDraws.map(draw => draw.timestamp))).toISOString();
     const result = {
-      provider: "New York State Open Data",
-      source: "NY Lottery Quick Draw winning numbers",
+      provider: liveResult ? "NY Lottery live page + New York State Open Data archive" : "New York State Open Data (live page unavailable)",
+      source: "Official NY Lottery live board, with historical archive fallback",
+      liveSourceUrl: "https://nylottery.ny.gov/live-drawings/quickdraw/",
+      liveSourceStatus: liveResult ? "verified" : "unavailable",
+      liveSourceCheckedAt: now(),
+      liveSourceError: liveError,
+      latestLiveDrawNumber: liveResult?.drawNumber ?? null,
       sourceUrl: "https://data.ny.gov/Government-Finance/Lottery-Quick-Draw-Winning-Numbers-Beginning-2013/7sqk-ycpk",
       updatedAt: now(),
       checkedAt: now(),
@@ -122,6 +151,8 @@ async function run() {
           drawNumber: draw.drawNumber ?? null,
           timestamp: new Date(draw.timestamp).toISOString(),
           drawTime: draw.drawTime ?? null,
+          sequenceVerified: Boolean(draw.sequenceVerified),
+          observedAt: draw.observedAt ?? null,
           numbers: draw.numbers
         })),
       latestDraws: allDraws
@@ -132,6 +163,8 @@ async function run() {
           drawNumber: draw.drawNumber ?? null,
           timestamp: new Date(draw.timestamp).toISOString(),
           drawTime: draw.drawTime ?? null,
+          sequenceVerified: Boolean(draw.sequenceVerified),
+          observedAt: draw.observedAt ?? null,
           numbers: draw.numbers
         })),
       note: windowMode === "trailing-hour"
