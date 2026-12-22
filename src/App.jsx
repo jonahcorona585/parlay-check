@@ -12,6 +12,12 @@ const STARTING_CREDITS = 500;
 const AUTO_STAKE = 5;
 const GOAL_CREDITS = 10000;
 const QUICKDRAW_PREDICTIONS_KEY = "parlayiq.quickdraw-predictions.v1";
+const readQuickDrawPredictionHistory = () => {
+  try {
+    const value = JSON.parse(localStorage.getItem(QUICKDRAW_PREDICTIONS_KEY) || "[]");
+    return Array.isArray(value) ? value.slice(-500) : [];
+  } catch { return []; }
+};
 import { makeQuickDrawPrediction, backtestQuickDrawModel } from "./quickdraw-model.js";
 const newWallet = () => ({ balance: STARTING_CREDITS, slips: [], goalStartedAt: new Date().toISOString() });
 const readWallet = () => {
