@@ -61,7 +61,7 @@ export function parseQuickDrawLiveHtml(html, observedAt = new Date().toISOString
 }
 
 function parseAggregatorTimestamp(value) {
-  const match = String(value ?? "").match(/([A-Z][a-z]+)\\s+(\\d{1,2})(?:st|nd|rd|th)?\\s+(\\d{4}):\\s*(\\d{1,2}):(\\d{2})\\s*(AM|PM)/i);
+  const match = String(value ?? "").match(/([A-Z][a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\s+(\d{4}):\s*(\d{1,2}):(\d{2})\s*(AM|PM)/i);
   if (!match) return null;
   const month = new Date(match[1] + " 1, 2000").getMonth();
   if (!Number.isInteger(month)) return null;
@@ -73,17 +73,17 @@ function parseAggregatorTimestamp(value) {
   const utcGuess = Date.UTC(Number(match[3]), month, Number(match[2]), hour, minute);
   const offsetName = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", timeZoneName: "shortOffset" })
     .formatToParts(new Date(utcGuess)).find(part => part.type === "timeZoneName")?.value ?? "GMT-5";
-  const offset = offsetName.match(/GMT([+-])(\\d{1,2})(?::(\\d{2}))?/);
+  const offset = offsetName.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
   if (!offset) return null;
   const minutes = (Number(offset[2]) * 60 + Number(offset[3] ?? 0)) * (offset[1] === "-" ? -1 : 1);
   return new Date(utcGuess - minutes * 60000).toISOString();
 }
 export function parseQuickDrawAggregatorHtml(html, observedAt = new Date().toISOString()) {
-  const text = visibleText(String(html ?? "").replace(/<br\\s*\\/?\\s*>/gi, " "));
-  const pattern = /([A-Z][a-z]+\\s+\\d{1,2}(?:st|nd|rd|th)?\\s+\\d{4}:\\s*\\d{1,2}:\\d{2}\\s*(?:AM|PM))\\s*Draw:\\s*#?(\\d{5,})\\s+((?:\\d{1,2}\\s+){19}\\d{1,2})\\s+Money\\s+Dot/i;
+  const text = visibleText(String(html ?? "").replace(/<br\s*\/?\s*>/gi, " "));
+  const pattern = /([A-Z][a-z]+\s+\d{1,2}(?:st|nd|rd|th)?\s+\d{4}:\s*\d{1,2}:\d{2}\s*(?:AM|PM))\s*Draw:\s*#?(\d{5,})\s+((?:\d{1,2}\s+){19}\d{1,2})\s+Money\s+Dot/i;
   const match = text.match(pattern);
   if (!match) throw new Error("Alternative QuickDraw feed did not expose a complete latest draw record.");
-  const numbers = match[3].trim().split(/\\s+/).map(Number);
+  const numbers = match[3].trim().split(/\s+/).map(Number);
   if (numbers.length !== 20 || new Set(numbers).size !== 20 || numbers.some(n => !Number.isInteger(n) || n < 1 || n > 80)) {
     throw new Error("Alternative QuickDraw feed returned an invalid 20-number result.");
   }
