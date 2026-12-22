@@ -76,7 +76,7 @@ function parseAggregatorTimestamp(value) {
 }
 export function parseQuickDrawAggregatorHtml(html, observedAt = new Date().toISOString()) {
   const text = visibleText(String(html ?? "").replace(/<br\s*\/?\s*>/gi, " "));
-  const pattern = /([A-Z][a-z]+\s+\d{1,2}(?:st|nd|rd|th)?\s+\d{4}:\s*\d{1,2}:\d{2}\s*(?:AM|PM))\s*Draw:\s*#?(\d{5,})\s+((?:\d{1,2}\s+){19}\d{1,2})\s+Money\s+Dot/i;
+  const pattern = /([A-Z][a-z]+\s+\d{1,2}(?:st|nd|rd|th)?\s+\d{4}:\s*\d{1,2}:\d{2}\s*(?:AM|PM))\s*Draw:\s*#?(\d{5,})\s+((?:\d{1,2}\s+){19}\d{1,2})(?=\s|$)/i;
   const match = text.match(pattern);
   if (!match) throw new Error("Alternative QuickDraw feed did not expose a complete latest draw record.");
   const numbers = match[3].trim().split(/\s+/).map(Number);
