@@ -132,6 +132,8 @@ jobs:
       - name: Build dashboard
         run: npm run build
       - name: Verify production app and published data
+        env:
+          REQUIRE_FULL_SLATE: ${{ steps.prop-window.outputs.due }}
         run: node scripts/smoke-test.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
