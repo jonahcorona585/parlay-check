@@ -17,7 +17,7 @@ try {
       readFile(join("dist/assets", js), "utf8"),
       readFile(join("dist/assets", css), "utf8")
     ]);
-    for (const label of ["DraftKings Showdown", "NEW YORK QUICK DRAW", "Automatic player-cost estimates", "Using automatic estimates; no official slate CSV imported.", "Every upcoming game", "Compared ", "bookCount", "Moneyline consensus", "L5", "estimated prop lines", "ESPN RECENT-GAME MODEL", "Model fair odds"]) {
+    for (const label of ["DraftKings Showdown", "NEW YORK QUICK DRAW", "Automatic player-cost estimates", "Using automatic estimates; no official slate CSV imported.", "Every upcoming game", "Compared ", "bookCount", "Moneyline consensus", "L5", "estimated prop lines", "ESPN RECENT-GAME MODEL", "Model fair odds", "HISTORY-BASED GAME BUILDERS", "10-leg parlays by game"]) {
       if (!bundle.includes(label)) fail("Built app is missing expected interface section: " + label);
     }
     if (/Choose a service|Select a provider|Upload a DraftKings CSV/i.test(bundle)) {
@@ -46,6 +46,7 @@ try {
   if (!appBundle.includes("history-estimated parlay") || appBundle.includes("15 legs") || appBundle.includes("20 legs")) fail("Parlay Builder must generate a fixed ten-leg parlay without an adjustable leg-count selector.");
   if (!appBundle.includes("This affects live sportsbook quotes only") || !appBundle.includes("Player-history model feed unavailable")) fail("Historical parlay generation is still presented as dependent on sportsbook feed status.");
   const appSource = await readFile("src/App.jsx", "utf8");
+  if (!appSource.includes("function HistoryGameParlays") || !appSource.includes("<HistoryGameParlays propsData={propsFeed}")) fail("Main-page game parlays must render directly from ESPN history props, not the sportsbook ledger.");
   if (!appSource.includes("const historyModelReady=") || !appSource.includes("propsData?.modelProvider") || !appSource.includes("source?.estimatedLines===true") || !appSource.includes("history-estimated")) fail("Featured parlays must use the ESPN player-history model exclusively.");
   if (!Array.isArray(ledger.bets) || !Array.isArray(ledger.liveBets)) fail("Ledger JSON is missing pregame/live bet arrays.");
   if (!Array.isArray(dfs.sports?.basketball_nba) || !Array.isArray(dfs.sports?.football_nfl)) fail("DFS snapshot is missing NBA or NFL projection arrays.");
@@ -141,6 +142,29 @@ try {
     const uniquePlayers = new Set(upcoming.map(prop => String(prop.player).toLowerCase().replace(/\\s*\\([a-z]{2,3}\\)\\s*$/i, "").replace(/[^a-z0-9]/g, "")));
     if (uniquePlayers.size < 10) fail("History-based " + sport + " parlay pool has fewer than 10 distinct upcoming players.");
     historyPropCounts[sport] = {props:rows.length,upcoming:upcoming.length,uniquePlayers:uniquePlayers.size};
+    const byEvent = new Map();
+    for (const prop of upcoming.filter(p => p.model && Number(p.model.probability) >= .52 && Number.isFinite(Number(p.model.price)) && Math.abs(Number(p.model.price)) <= 1000)) {
+      const id = String(prop.eventId ?? [prop.awayTeam, prop.homeTeam, prop.commenceTime].join("|"));
+      if (!byEvent.has(id)) byEvent.set(id, []);
+      byEvent.get(id).push(prop);
+    }
+    const perGameLegCounts = {};
+    for (const [eventId, eventProps] of byEvent) {
+      const sorted = [...eventProps].sort((a,b) => Number(b.model.probability)-Number(a.model.probability) || Number(b.model.sampleSize)-Number(a.model.sampleSize));
+      const chosen = [], playerCounts = new Map(), usedMarkets = new Set();
+      for (let pass=0; pass<3 && chosen.length<10; pass++) for (const prop of sorted) {
+        if (chosen.length >= 10) break;
+        const player = String(prop.player??"").toLowerCase().replace(/[^a-z0-9]/g,"");
+        const marketKey = player + "|" + String(prop.market??"");
+        const count = playerCounts.get(player) ?? 0;
+        if (!player || count > pass || count >= 3 || usedMarkets.has(marketKey)) continue;
+        chosen.push(prop); playerCounts.set(player,count+1); usedMarkets.add(marketKey);
+      }
+      perGameLegCounts[eventId] = chosen.length;
+      if (chosen.length !== 10) fail("Main-page " + sport + " game parlay does not generate exactly ten researched legs for event " + eventId + " (built " + chosen.length + ").");
+    }
+    if (!byEvent.size) fail("Main-page " + sport + " history model has no upcoming game groups.");
+    historyPropCounts[sport].perGameLegCounts = perGameLegCounts;
   }
   console.log("Production smoke test passed:", {
     jsBundle: js, cssBundle: css,
