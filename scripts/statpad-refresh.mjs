@@ -27,7 +27,7 @@ async function main() {
 
   const from = iso(new Date(now.getTime() - 2 * 60 * 60 * 1000));
   const to = iso(new Date(now.getTime() + 7 * 86400000));
-  const output = { provider: "Statpad", status: "connected", updatedAt: iso(now), sports: {} };
+  const output = { provider: "Statpad", status: "connected", updatedAt: iso(now), sports: {} };\n  let boxscoreUsed = false;
 
   for (const league of ["nfl", "nba"]) {
     try {
