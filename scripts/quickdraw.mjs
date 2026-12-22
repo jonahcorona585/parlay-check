@@ -1,4 +1,4 @@
-import { fetchQuickDrawAggregatorResult } from "./quickdraw-live.mjs";
+import { fetchQuickDrawSources } from "./quickdraw-sources.mjs";
 import fs from "node:fs/promises";
 
 const OUT = "public/data/quickdraw.json";
@@ -19,17 +19,19 @@ async function run() {
   let previous = null;
   try { previous = JSON.parse(await fs.readFile(OUT, "utf8")); } catch {}
   try {
-    // Independent third-party HTML results page; no NY Lottery/Open Data JSON endpoint.
-    const incoming = await fetchQuickDrawAggregatorResult();
-    if (!incoming.drawNumberVerified || incoming.sequenceVerified) {
-      throw new Error("Alternative source metadata failed validation.");
+    // Poll official and third-party HTML pages in parallel; no NY Lottery/Open Data JSON endpoint.
+    const monitor = await fetchQuickDrawSources();
+    const incoming = monitor.latest;
+    if (!incoming) throw new Error("All QuickDraw HTML sources failed validation.");
+    if (!incoming.drawNumber || !Array.isArray(incoming.numbers) || incoming.numbers.length !== 20) {
+      throw new Error("Multi-source monitor did not return a valid draw.");
     }
     const archive = Array.isArray(previous?.modelDraws) ? previous.modelDraws : [];
     const byDraw = new Map(archive.map(draw => [String(draw.drawNumber ?? draw.id), draw]));
     byDraw.set(String(incoming.drawNumber), {
       id: incoming.id, drawNumber: incoming.drawNumber, timestamp: incoming.timestamp,
-      drawTime: "NYLottery.org independent results page",
-      sequenceVerified: false, observedAt: incoming.observedAt, numbers: incoming.numbers
+      drawTime: "QuickDraw multi-source HTML monitor",
+      sequenceVerified: Boolean(incoming.sequenceVerified), observedAt: incoming.observedAt, numbers: incoming.numbers
     });
     const allDraws = [...byDraw.values()]
       .filter(draw => Number.isFinite(Date.parse(draw.timestamp)) &&
@@ -56,26 +58,31 @@ async function run() {
     if (!selectedDraws.length) selectedDraws = allDraws.slice(0, 1);
     const latestDrawDate = allDraws[0].timestamp;
     const result = {
-      provider: "NYLottery.org independent HTML results page (not affiliated with NY Lottery)",
-      source: "Independent third-party Quick Draw results page",
+      provider: incoming.sequenceVerified ? "NY Lottery official live board + multi-source HTML verification" : "Multi-source QuickDraw HTML monitor",
+      source: "Parallel official and third-party HTML results monitoring",
+      sourceChecks: monitor.sourceChecks,
+      sourceAgreement: monitor.agreement,
+      successfulSourceCount: monitor.successfulSourceCount,
+      latestAgreement: monitor.latestAgreement,
+      latestSourceId: monitor.latestSourceId,
       liveSourceUrl: "https://www.nylottery.org/quick-draw/results",
-      liveSourceStatus: "fallback-unordered",
-      liveSourceCheckedAt: now(),
-      liveSourceError: null,
+      liveSourceStatus: monitor.successfulSourceCount ? "multi-source-polled" : "unavailable",
+      liveSourceCheckedAt: monitor.checkedAt,
+      liveSourceError: monitor.successfulSourceCount ? null : "No source returned a valid result.",
       latestLiveDrawNumber: incoming.drawNumber,
-      latestLiveSequenceVerified: false,
+      latestLiveSequenceVerified: Boolean(incoming.sequenceVerified),
       officialLiveBoardUrl: "https://nylottery.ny.gov/live-drawings/quickdraw/",
-      sourceUrl: "https://www.nylottery.org/quick-draw/results",
+      sourceUrl: incoming.source,
       updatedAt: now(), checkedAt: now(), windowHours: WINDOW_HOURS, windowMode,
       windowStart: new Date(windowStart).toISOString(), windowEnd: new Date(windowEnd).toISOString(),
       latestDrawDate, totalDraws: selectedDraws.length,
       leaders: frequencyLeaders(selectedDraws),
       modelDraws: allDraws,
       latestDraws: allDraws.slice(0, 10),
-      note: "Results are imported from an independent third-party HTML page. Its number list is sorted, not selection order; sequence learning is disabled for these records. Historical frequency is descriptive only and does not predict random draws."
+      note: "Official and third-party HTML pages are polled in parallel. Third-party mirrors may republish the same official data and are not independent draw authorities. Only the official live board's ordered result summary is marked as selection order; sorted archive results are not used for sequence learning. Historical frequency is descriptive only and does not predict random draws."
     };
     await fs.writeFile(OUT, JSON.stringify(result, null, 2) + "\n");
-    console.log(JSON.stringify({ provider: result.provider, latestDraw: incoming.drawNumber, archivedDraws: allDraws.length, sequenceVerified: false, updatedAt: result.updatedAt }, null, 2));
+    console.log(JSON.stringify({ provider: result.provider, latestDraw: incoming.drawNumber, archivedDraws: allDraws.length, successfulSources: monitor.successfulSourceCount, agreement: monitor.latestAgreement, sequenceVerified: Boolean(incoming.sequenceVerified), updatedAt: result.updatedAt }, null, 2));
   } catch (error) {
     if (previous?.modelDraws?.length && previous?.latestDraws?.length) {
       previous.checkedAt = now();
