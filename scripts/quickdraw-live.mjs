@@ -11,9 +11,9 @@ function visibleText(html) {
 }
 function extractSection(html, headingId) {
   const source = String(html ?? "");
-  const openingTags = source.match(/<section\\b[^>]*>/gi) ?? [];
+  const openingTags = source.match(/<section\b[^>]*>/gi) ?? [];
   for (const opening of openingTags) {
-    const label = opening.match(/aria-labelledby\\s*=\\s*["']([^"']+)["']/i)?.[1];
+    const label = opening.match(/aria-labelledby\s*=\s*["']([^"']+)["']/i)?.[1];
     if (label !== headingId) continue;
     const start = source.indexOf(opening);
     const end = source.indexOf("</section>", start);
