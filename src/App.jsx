@@ -253,7 +253,7 @@ export default function App() {
         <div className="metric"><span>GAMES TODAY</span><strong>{dailyGames.length}</strong><small>{sport} · Eastern time</small></div>
         <div className="metric"><span>DAILY COMBOS</span><strong>{completeCount}/5</strong><small>10 verified research legs each</small></div>
         <div className="metric"><span>AVAILABLE PICKS</span><strong>{totalLegs}</strong><small>Selected model projections</small></div>
-        <div className="metric"><span>MODEL TRACK RECORD</span><strong>{calibration.accuracy == null ? "Learning" : percent(calibration.accuracy)}</strong><small>{calibration.settled ?? 0} settled props · {calibration.pending ?? 0} pending</small></div>
+        <div className="metric"><span>MODEL TRACK RECORD</span><strong>{calibration.accuracy == null ? "Learning" : percent(calibration.accuracy)}</strong><small>{calibration.settled ?? 0} settled · {calibration.pending ?? 0} pending · {sportData.historyCoverage ? sportData.historyCoverage.playersWithAnyHistoricalSeason + "/" + sportData.historyCoverage.selectedPlayers + " players started; " + sportData.historyCoverage.completePercent + "% five-season queries complete" : "Historical backfill pending"}</small></div>
       </section>
       <div className="refresh-actions"><button className="refresh" onClick={load} disabled={loading}>{loading ? "Refreshing…" : "Refresh data"}</button><span className="muted">Last checked: {dateTime(lastRefresh)}</span></div>
       {feedErrors.map(error => <div className="feed-alert" key={error}><b>Data feed warning</b><span>{error}</span></div>)}
