@@ -9,7 +9,7 @@ function newYorkOffset(date) {
   const name = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/New_York", timeZoneName: "shortOffset"
   }).formatToParts(date).find(part => part.type === "timeZoneName")?.value ?? "GMT-5";
-  const match = name.match(/GMT([+-])(\\d{1,2})(?::(\\d{2}))?/);
+  const match = name.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
   if (!match) return "-05:00";
   return match[1] + match[2].padStart(2, "0") + ":" + (match[3] ?? "00");
 }
@@ -17,8 +17,8 @@ function newYorkOffset(date) {
 function drawTimestamp(row) {
   const date = String(row.draw_date ?? "").slice(0, 10);
   const rawTime = String(row.draw_time ?? "").trim();
-  const match = rawTime.match(/^(\\d{1,2}):(\\d{2})(?::(\\d{2})(?:\\.\\d+)?)?\\s*(AM|PM)?$/i);
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || !match) return NaN;
+  const match = rawTime.match(/^(\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s*(AM|PM)?$/i);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !match) return NaN;
   let hour = Number(match[1]);
   const minute = Number(match[2]);
   const second = Number(match[3] ?? 0);
@@ -74,7 +74,7 @@ async function run() {
     for (const row of rows) {
       const timestamp = drawTimestamp(row);
       if (!Number.isFinite(timestamp)) continue;
-      const numbers = [...new Set((String(row.winning_numbers ?? "").match(/\\d{1,2}/g) ?? [])
+      const numbers = [...new Set((String(row.winning_numbers ?? "").match(/\d{1,2}/g) ?? [])
         .map(Number).filter(number => Number.isInteger(number) && number >= 1 && number <= 80))];
       if (numbers.length < 10) continue;
       allDraws.push({ timestamp, numbers });
