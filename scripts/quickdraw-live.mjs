@@ -42,9 +42,8 @@ export function parseQuickDrawLiveHtml(html, observedAt = new Date().toISOString
   const countdownMatch = nextText.match(/\b(\d{2}):(\d{2})\b/);
   const explicitDrawMatch = resultText.match(/(?:Latest\s+)?Draw\s*#\s*(\d{5,})/i);
   const nextDrawNumber = nextDrawMatch?.[1] ?? null;
-  const inferredDrawNumber = !explicitDrawMatch && nextDrawNumber ? String(Number(nextDrawNumber) - 1) : null;
-  const drawNumber = explicitDrawMatch?.[1] ?? inferredDrawNumber;
-  if (!drawNumber) throw new Error("Winning numbers were found, but no draw number or next-draw number was available to identify the result.");
+  const drawNumber = explicitDrawMatch?.[1] ?? null;
+  if (!drawNumber) throw new Error("Winning numbers were found, but the live-page fallback did not expose an explicit result draw number; refusing to infer it from the next drawing.");
   const multiplierMatch = resultText.match(/Multiplier\s*:?\s*(\d+)/i);
   const countdownSeconds = countdownMatch ? Number(countdownMatch[1]) * 60 + Number(countdownMatch[2]) : null;
   const stamp = new Date(observedAt).toISOString();
