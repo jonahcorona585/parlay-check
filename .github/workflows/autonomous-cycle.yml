@@ -42,7 +42,9 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Validate engine and smoke-test syntax
-        run: node --check scripts/engine.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlayapi-probe.mjs && node --check scripts/parlayapi-refresh.mjs && node --check scripts/espn-model.mjs
+        run: node --check scripts/engine.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlay-engine-test.mjs && node --check scripts/parlayapi-probe.mjs && node --check scripts/parlayapi-refresh.mjs && node --check scripts/espn-model.mjs && node --check scripts/statpad-refresh.mjs && node --check src/parlay-engine.js
+      - name: Test simplified game-by-game parlay engine
+        run: node scripts/parlay-engine-test.mjs
       - name: Use history-only player research
         run: echo "Featured NFL and NBA parlays are generated only from ESPN recent-game history. Sportsbook prop feeds are disabled."
       - name: Check scheduled Eastern provider window
@@ -71,7 +73,7 @@ jobs:
             echo '{"generatedAt":null,"sports":{"basketball_nba":[],"football_nfl":[]}}' > public/data/dfs-projections.json
           fi
           if [ ! -f public/data/player-game-logs.json ]; then
-            echo '{"generatedAt":null,"provider":"ESPN public athlete gamelog API","players":{"basketball_nba":{},"football_nfl":{}}}' > public/data/player-game-logs.json
+            echo '{"generatedAt":null,"provider":"ESPN public athlete gamelog API","players":{"basketball_nba":{},"football_nfl":{}}}' > public/data/player-game-logs.json public/data/statpad-live.json
           fi
       - name: Refresh free ESPN game schedules and team rosters
         timeout-minutes: 4
@@ -92,6 +94,19 @@ jobs:
         timeout-minutes: 2
         run: node scripts/quickdraw.mjs
         continue-on-error: true
+      - name: Refresh optional Statpad live sports feed
+        timeout-minutes: 3
+        env:
+          STATPAD_API_KEY: ${{ secrets.STATPAD_API_KEY }}
+        run: node scripts/statpad-refresh.mjs
+        continue-on-error: true
+      - name: Ensure optional Statpad data file exists
+        if: always()
+        run: |
+          mkdir -p public/data
+          if [ ! -f public/data/statpad-live.json ]; then
+            echo '{"provider":"Statpad","status":"unavailable","sports":{}}' > public/data/statpad-live.json
+          fi
       - name: Keep dashboard deployable if lottery source is temporarily unavailable
         if: always()
         run: |
