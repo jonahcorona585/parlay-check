@@ -19,7 +19,7 @@ try {
 
   for (const required of [
     "ONE BUILDER. ONE DATA PATH.", "10-LEG PARLAY",
-    "DraftKings Showdown", "Last 10 results", "Games in progress", "Tonight’s games", "EASTERN TIME"
+    "DraftKings Showdown", "4 most frequent numbers", "Games in progress", "Tonight’s games", "EASTERN TIME"
   ]) {
     if (!bundle.includes(required)) fail("Production bundle is missing: " + required);
   }
@@ -38,8 +38,12 @@ try {
     readJson("dist/data/player-game-logs.json"),
     readJson("dist/data/statpad-live.json")
   ]);
-  if (!Array.isArray(quick.latestDraws) || quick.latestDraws.length < 10) {
-    fail("Quick Draw does not contain ten recent results.");
+  if (!Array.isArray(quick.leaders) || quick.leaders.length !== 4 ||
+      quick.leaders.some(item => !Number.isInteger(Number(item.number)) || Number(item.number) < 1 || Number(item.number) > 80)) {
+    fail("Quick Draw must contain exactly four valid frequency leaders.");
+  }
+  if (quick.windowDays !== 30 || Number(quick.totalDraws) < 100) {
+    fail("Quick Draw frequency sample is missing or too small.");
   }
   if (!playerLogs.players?.basketball_nba || !playerLogs.players?.football_nfl) {
     fail("ESPN game-log cache is missing an NFL or NBA bucket.");
@@ -107,7 +111,7 @@ try {
   }
 
   console.log("Production app smoke test passed:", {
-    jsBundle: js, cssBundle: css, quickDrawResults: quick.latestDraws.length,
+    jsBundle: js, cssBundle: css, quickDrawLeaders: quick.leaders.length,
     statpadStatus: statpad.status, tonightEasternGames: tonightSummary, summary
   });
 } catch (error) {
