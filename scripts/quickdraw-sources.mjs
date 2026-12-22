@@ -6,9 +6,11 @@ const SOURCES = [
   { id: "official-live-board-it", name: "NY Lottery Italian live page", url: "https://nylottery.ny.gov/it/live-drawings/quickdraw/", lineage: "official-same-publisher" },
   { id: "official-game-page-yi", name: "NY Lottery QuickDraw game page", url: "https://nylottery.ny.gov/yi/draw-game/?game=quickdraw", lineage: "official-same-publisher" },
   { id: "official-game-page-it", name: "NY Lottery Italian game page", url: "https://nylottery.ny.gov/it/draw-game/?game=quickdraw", lineage: "official-same-publisher" },
+  { id: "official-legacy-game-page", name: "NY Lottery legacy game page", url: "https://nodeprod2.nylottery.ny.gov/draw-game/?game=quickdraw", lineage: "official-same-publisher-legacy" },
   { id: "independent-results", name: "NYLottery.org results", url: "https://www.nylottery.org/quick-draw/results", lineage: "third-party-republisher" },
   { id: "bitsandodds-results", name: "BitsAndOdds results archive", url: "https://bitsandodds.com/new-york/lottery/quick-draw/", lineage: "third-party-republisher-historical" },
-  { id: "statnorth-live", name: "Statnorth results page", url: "https://statnorth.us/lottery/ny/quick-draw", lineage: "third-party-republisher" }
+  { id: "statnorth-live", name: "Statnorth results page", url: "https://statnorth.us/lottery/ny/quick-draw", lineage: "third-party-republisher" },
+  { id: "kenosimulator-live", name: "KenoSimulator New York results", url: "https://kenosimulator.com/results/", lineage: "third-party-results-aggregator" }
 ];
 
 function decode(html) {
@@ -42,6 +44,15 @@ function parseOfficialGamePage(html, observedAt, sourceUrl) {
   if (!validNumbers(numbers)) throw new Error("Official game page did not expose 20 valid winning numbers.");
   return { id: "official-game-" + drawMatch[1], drawNumber: drawMatch[1], timestamp: null, observedAt, numbers, sequenceVerified: false, source: sourceUrl };
 }
+function parseKenoSimulator(html, observedAt) {
+  const text = decode(html);
+  const match = text.match(/New York Quick Draw\\s+Draw\\s+(\\d{5,})\\s+·\\s+([A-Z][a-z]+\\s+\\d{1,2},\\s+\\d{4}),\\s+(\\d{1,2}:\\d{2}\\s*[AP]M)\\s+[A-Z]{2,4}([\\s\\S]*?)Full New York Results/i);
+  if (!match) throw new Error("KenoSimulator did not expose a parseable New York draw block.");
+  const numbers = (match[4].match(/\\b\\d{1,2}\\b/g) ?? []).map(Number);
+  if (!validNumbers(numbers)) throw new Error("KenoSimulator returned an invalid 20-number result.");
+  const timestamp = new Date(match[2] + " " + match[3] + " EST").toISOString();
+  return { id: "kenosimulator-" + match[1], drawNumber: match[1], timestamp, observedAt, numbers, sequenceVerified: false, source: "https://kenosimulator.com/results/" };
+}
 function parseBitsAndOdds(html, observedAt) {
   const text = decode(html);
   const match = text.match(/#(\d{5,})\s+(\d{1,2}:\d{2}\s*[ap].?m.?\s*ET)\s+((?:\d{2}\s+){19}\d{2})/i);
@@ -62,9 +73,10 @@ async function pollSource(source, fetchImpl, observedAt) {
   try {
     let result;
     if (source.id.startsWith("official-live-board")) result = await fetchQuickDrawLiveResult(fetchImpl, observedAt, source.url);
-    else if (source.id.startsWith("official-game-page")) result = parseOfficialGamePage(await fetchHtml(source.url, fetchImpl), observedAt, source.url);
+    else if (source.id.startsWith("official-game-page") || source.id === "official-legacy-game-page") result = parseOfficialGamePage(await fetchHtml(source.url, fetchImpl), observedAt, source.url);
     else if (source.id === "independent-results") result = await fetchQuickDrawAggregatorResult(fetchImpl, observedAt);
     else if (source.id === "bitsandodds-results") result = parseBitsAndOdds(await fetchHtml(source.url, fetchImpl), observedAt);
+    else if (source.id === "kenosimulator-live") result = parseKenoSimulator(await fetchHtml(source.url, fetchImpl), observedAt);
     else result = parseStatnorth(await fetchHtml(source.url, fetchImpl), observedAt);
     if (!validNumbers(result.numbers) || !result.drawNumber) throw new Error("Source result failed validation.");
     return { ...source, status: "ok", checkedAt: observedAt, drawNumber: String(result.drawNumber), timestamp: result.timestamp, numbers: result.numbers, sequenceVerified: Boolean(result.sequenceVerified), result };
@@ -90,7 +102,7 @@ export async function fetchQuickDrawSources(fetchImpl = fetch, observedAt = new 
     sourceCount: sources.length
   }));
   const official = successful.find(source => source.id === "official-live-board");
-  const timestamped = successful.filter(source => source.id.startsWith("official-live-board") || source.id === "independent-results" || source.id === "statnorth-live");
+  const timestamped = successful.filter(source => source.id.startsWith("official-live-board") || source.id === "independent-results" || source.id === "statnorth-live" || source.id === "kenosimulator-live");
   const newestDrawNumber = timestamped.length ? String(Math.max(...timestamped.map(source => Number(source.drawNumber)).filter(Number.isFinite))) : null;
   const latest = (official && (!newestDrawNumber || official.drawNumber === newestDrawNumber) ? official : null) ??
     timestamped.find(source => source.drawNumber === newestDrawNumber) ??
