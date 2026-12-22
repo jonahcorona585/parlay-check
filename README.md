@@ -1,6 +1,6 @@
 # ParlayIQ
 
-A simplified NFL/NBA player-history research app. The main page has one shared generation engine: it groups projections by scheduled game and builds a ten-leg parlay for each game with enough distinct player-stat selections.
+A research-driven NFL/NBA player-prop combo planner. The main builder generates up to five complete ten-leg combos per sport for the current Eastern calendar day, one per scheduled game. It never fills missing legs with fabricated lines or duplicate players.
 
 ## Open the app
 
@@ -9,17 +9,19 @@ A simplified NFL/NBA player-history research app. The main page has one shared g
 ## Main builder
 
 - NFL and NBA have separate tabs. A parlay never mixes sports.
-- Each upcoming matchup is built independently from the same tested selection function.
+- The daily builder only uses games scheduled for the current Eastern calendar day and ranks complete game combos by their modeled combined probability.
 - A complete game card contains exactly ten distinct prop IDs. Player-name suffix variants such as “Kenneth Walker” and “Kenneth Walker III” are normalized so the same player is not counted twice.
 - If a game does not have ten usable projections, the app reports the actual number available. It never invents legs or pads the card with duplicate selections.
-- Player projections, estimated prop lines and fair prices come from recent ESPN public athlete game logs. They are research estimates, not live sportsbook quotes.
-- The main builder no longer depends on the legacy sportsbook ledger or a sportsbook-props API.
+- ESPN player game logs are backfilled one season at a time across the current season and the prior four seasons. The five-season backfill is incremental; the app exposes per-sport coverage so incomplete historical coverage is never presented as complete.
+- Projections blend recent L5/L10/L20 performance with a longer-term five-season average and empirical hit rates.
+- Player projections, estimated prop lines and fair prices are research estimates, not live Polymarket contracts, market prices or execution quotes. Confirm that the exact player market is listed and eligible for a Polymarket Combo before trading.
+- The main builder does not depend on a sportsbook-odds or player-props API. Polymarket contract availability and live Combo pricing are not queried by this research-only build.
 
 ## Data feeds
 
 ### Primary: ESPN public endpoints
 
-ESPN public scoreboard, team-roster and athlete game-log endpoints provide schedules, player identities and recent performance without an API key. GitHub Actions refreshes schedules hourly and rebuilds cached player-history projections at 7 AM and noon Eastern. Player logs are cached to avoid unnecessary calls. The app reads the published JSON snapshot rather than calling ESPN separately from every user's browser.
+ESPN public scoreboard, team-roster and athlete game-log endpoints provide schedules, player identities and recent performance without an API key. GitHub Actions refreshes schedules hourly and rebuilds cached player-history projections at 7 AM and noon Eastern. Current-season logs refresh daily; one historical season per player is backfilled per model cycle and cached for seven days, limiting repeated requests to ESPN's free public endpoints. The app reads the published JSON snapshot rather than calling ESPN separately from every user's browser.
 
 ### Optional backup: Statpad
 
