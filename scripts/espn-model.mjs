@@ -284,6 +284,7 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
   if(!rosterEvents.length||!roster.espn_athlete_id)continue;
   const saved=bucket[String(roster.espn_athlete_id)];
   const games=(saved?.games??[]);
+  const historicalSeasonsChecked=Object.keys(saved?.seasonFetchedAt??{}).length;
   if(games.length<6)continue;
   const position=String(roster.position??"").toUpperCase();
   // A team can play more than once in the seven-day window. Generate a fresh
