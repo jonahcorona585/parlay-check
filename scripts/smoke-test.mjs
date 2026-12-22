@@ -19,7 +19,7 @@ try {
 
   for (const required of [
     "NBA", "NFL", "Quick Draw", "DAILY PLAYER PROJECTIONS", "Every scheduled game today",
-    "Today's player research", "MAIN MENU", "AI QuickDraw predictions",
+    "TODAY'S PLAYER RESEARCH", "MAIN MENU", "AI QuickDraw predictions",
     "Last 10 QuickDraw results", "LATEST OFFICIAL DRAW", "NEW NUMBERS"
   ]) {
     if (!bundle.includes(required)) fail("Production bundle is missing: " + required);
