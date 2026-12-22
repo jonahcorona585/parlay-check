@@ -86,7 +86,7 @@ jobs:
         run: node scripts/quickdraw.mjs
         continue-on-error: true
       - name: Refresh optional Statpad live sports feed
-        if: github.event_name != 'schedule' || steps.statpad-window.outputs.due == 'true'
+        if: steps.statpad-window.outputs.due == 'true'
         timeout-minutes: 3
         env:
           STATPAD_API_KEY: ${{ secrets.STATPAD_API_KEY }}
