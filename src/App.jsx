@@ -239,14 +239,15 @@ function GameBuilder({ game, index, isInWallet, walletSlips, sport }) {
 }
 
 
-function PrizePicksPage({ propsData, events = [] }) {
+function PrizePicksPage({ propsData, events = {} }) {
   const [sport, setSport] = useState("basketball_nba");
   const sportLabel = sport === "basketball_nba" ? "NBA" : "NFL";
+  const leagueEvents = Array.isArray(events) ? events : (events?.[sport] ?? []);
   const rows = propsData?.sports?.[sport]?.props ?? [];
   const easternToday = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
   }).format(new Date());
-  const todaysGames = useMemo(() => (Array.isArray(events) ? events : [])
+  const todaysGames = useMemo(() => (Array.isArray(leagueEvents) ? leagueEvents : [])
     .filter(game => {
       const start = Date.parse(game.commence_time ?? game.commenceTime ?? "");
       if (!Number.isFinite(start)) return false;
@@ -271,7 +272,7 @@ function PrizePicksPage({ propsData, events = [] }) {
       const entry = buildPrizePicksEntry(matchingRows, sport, gameStart - 1, 6);
       return { id: gameId || String(gameStart), awayTeam: gameAway, homeTeam: gameHome,
         commenceTime: game.commence_time ?? game.commenceTime, entry };
-    }), [events, rows, sport, easternToday]);
+    }), [leagueEvents, rows, sport, easternToday]);
   const completeEntries = todaysGames.filter(game => game.entry.complete).length;
   const totalPicks = todaysGames.reduce((sum, game) => sum + game.entry.legs.length, 0);
   return <section className="prizepicks-page">
@@ -559,7 +560,7 @@ export default function App() {
 
     <div style={{ display: page === "quickdraw" ? "block" : "none" }}><QuickDrawPage data={quickDraw} active={page === "quickdraw"} /></div>
 
-    {page === "wallet" ? <VirtualWalletPage wallet={wallet} onReset={resetWallet} /> : page === "prizepicks" ? <PrizePicksPage propsData={propsData} events={scheduleData?.research?.sports?.[sport]?.events ?? []} /> : page === "builder" ? <>
+    {page === "wallet" ? <VirtualWalletPage wallet={wallet} onReset={resetWallet} /> : page === "prizepicks" ? <PrizePicksPage propsData={propsData} events={scheduleData?.research?.sports ?? {}} /> : page === "builder" ? <>
       <section className="builder-hero">
         <div className="hero-topline"><span className="hero-dot"></span> SIMPLE · RESEARCH-BASED · SPORT-SPECIFIC</div>
         <div className="hero-title"><span>FIVE DAILY COMBOS · TEN LEGS EACH</span><h1>Parlay <em>Builder</em></h1><p>Up to five separate NFL or NBA research combos per day, each with ten player-stat selections ranked from historical performance.</p></div>
