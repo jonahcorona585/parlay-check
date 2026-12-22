@@ -21,6 +21,33 @@ function QuickDrawPage({ data }) {
   </section>;
 }
 
+function TonightSchedule({ events = [] }) {
+  const easternDay = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(new Date());
+  const todaysGames = events.filter(event => {
+    const start = new Date(event.commence_time ?? event.commenceTime ?? "");
+    if (!Number.isFinite(start.getTime())) return false;
+    const day = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(start);
+    const status = String(event.status ?? "");
+    return day === easternDay && !/FINAL|CANCEL|POSTPONED/i.test(status);
+  }).sort((a, b) => Date.parse(a.commence_time ?? a.commenceTime) - Date.parse(b.commence_time ?? b.commenceTime));
+  if (!todaysGames.length) return <section className="research-schedule"><div className="section-heading"><div><div className="eyebrow">EASTERN TIME</div><h2>Tonight’s schedule</h2></div></div><p className="muted">No remaining games scheduled today.</p></section>;
+  return <section className="research-schedule">
+    <div className="section-heading"><div><div className="eyebrow">ESPN OFFICIAL SCHEDULE · EASTERN TIME</div><h2>Tonight’s games</h2></div><span className="count">{todaysGames.length} games</span></div>
+    <div className="cards">{todaysGames.map(game => {
+      const live = game.is_live || /IN_PROGRESS|HALFTIME|END_PERIOD|STATUS_IN_PROGRESS|STATUS_END_PERIOD|STATUS_HALFTIME/i.test(String(game.status ?? ""));
+      const time = new Date(game.commence_time ?? game.commenceTime);
+      return <article className={"game-card" + (live ? " is-live" : "")} key={String(game.id ?? game.espnId)}>
+        <div className="game-head"><div><div className="kicker">{live ? (game.statusDetail ?? "IN PROGRESS") : "STARTS " + time.toLocaleTimeString("en-US", {timeZone:"America/New_York",hour:"numeric",minute:"2-digit"}) + " ET"}</div><h3>{game.away_team ?? game.awayTeam} <i>@</i> {game.home_team ?? game.homeTeam}</h3></div><span className={"state " + (live ? "open" : "pending")}>{live ? "LIVE" : "SCHEDULED"}</span></div>
+        {live ? <div className="game-stats"><div><span>{game.away_team ?? game.awayTeam}</span><b>{game.away_score ?? "—"}</b></div><div><span>{game.home_team ?? game.homeTeam}</span><b>{game.home_score ?? "—"}</b></div><div><span>Game status</span><b>{game.statusDetail ?? "In progress"}</b></div></div> : null}
+      </article>;
+    })}</div>
+  </section>;
+}
+
 function LiveScores({ data, league, fallbackEvents = [] }) {
   const statpadGames = (data?.sports?.[league]?.games ?? []).filter(game => game.live);
   const espnGames = (fallbackEvents ?? []).filter(event =>
@@ -150,6 +177,7 @@ export default function App() {
         <div className="stake-control"><label htmlFor="stake">Paper stake</label><select id="stake" value={stake} onChange={event => setStake(Number(event.target.value))}><option value="1">$1</option><option value="5">$5</option><option value="10">$10</option><option value="20">$20</option></select></div>
       </section>
       <LiveScores data={statpad} league={config.key === "football_nfl" ? "nfl" : "nba"} fallbackEvents={events} />
+      <TonightSchedule events={events} />
       <nav className="sport-tabs" aria-label="Choose sport">
         <button className={sport === "NFL" ? "selected" : ""} onClick={() => setSport("NFL")}>NFL <span>PARLAYS</span></button>
         <button className={sport === "NBA" ? "selected" : ""} onClick={() => setSport("NBA")}>NBA <span>PARLAYS</span></button>
