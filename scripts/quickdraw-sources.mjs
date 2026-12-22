@@ -36,7 +36,8 @@ function parseStatnorth(html, observedAt) {
 }
 function parseOfficialGamePage(html, observedAt, sourceUrl) {
   const text = decode(html);
-  const drawMatch = text.match(/DRAW:\s*(\d{5,})/i);
+  const drawMatches = [...text.matchAll(/DRAW:\s*(\d{5,})/gi)];
+  const drawMatch = drawMatches.at(-1);
   if (!drawMatch) throw new Error("Official game page did not expose a draw number.");
   const afterDraw = text.slice(drawMatch.index + drawMatch[0].length);
   const tokens = (afterDraw.match(/\b\d{1,2}\b/g) ?? []).map(Number);
@@ -46,11 +47,11 @@ function parseOfficialGamePage(html, observedAt, sourceUrl) {
 }
 function parseKenoSimulator(html, observedAt) {
   const text = decode(html);
-  const match = text.match(/New York Quick Draw\\s+Draw\\s+(\\d{5,})\\s+·\\s+([A-Z][a-z]+\\s+\\d{1,2},\\s+\\d{4}),\\s+(\\d{1,2}:\\d{2}\\s*[AP]M)\\s+[A-Z]{2,4}([\\s\\S]*?)Full New York Results/i);
+  const match = text.match(/New York Quick Draw\s+Draw\s+(\d{5,})\s+·\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4}),\s+(\d{1,2}:\d{2}\s*[AP]M)\s+([A-Z]{2,4})([\s\S]*?)Full New York Results/i);
   if (!match) throw new Error("KenoSimulator did not expose a parseable New York draw block.");
-  const numbers = (match[4].match(/\\b\\d{1,2}\\b/g) ?? []).map(Number);
+  const numbers = (match[5].match(/\b\d{1,2}\b/g) ?? []).map(Number);
   if (!validNumbers(numbers)) throw new Error("KenoSimulator returned an invalid 20-number result.");
-  const timestamp = new Date(match[2] + " " + match[3] + " EST").toISOString();
+  const timestamp = new Date(match[2] + " " + match[3] + " " + match[4]).toISOString();
   return { id: "kenosimulator-" + match[1], drawNumber: match[1], timestamp, observedAt, numbers, sequenceVerified: false, source: "https://kenosimulator.com/results/" };
 }
 function parseBitsAndOdds(html, observedAt) {
