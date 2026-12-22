@@ -34,6 +34,8 @@ jobs:
       - run: node --check scripts/espn-model.mjs
       - run: node --check scripts/espn-refresh.mjs
       - run: node --check scripts/quickdraw.mjs
+      - run: node --check scripts/parlay-engine-test.mjs
+      - run: npm test
       - run: node --check scripts/smoke-test.mjs
       - run: node --check scripts/statpad-refresh.mjs
       - run: node --check src/parlay-engine.js
