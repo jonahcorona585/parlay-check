@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import ShowdownOptimizer from "./ShowdownOptimizer.jsx";
-import { buildGameParlays, summarizeParlay, SPORT_CONFIG } from "./parlay-engine.js";
+import { buildGameParlays, buildPrizePicksEntry, summarizeParlay, SPORT_CONFIG } from "./parlay-engine.js";
 
 const money = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value) || 0);
 const percent = value => Number.isFinite(Number(value)) ? (Number(value) * 100).toFixed(1) + "%" : "—";
@@ -108,6 +108,53 @@ function GameBuilder({ game, stake }) {
   </article>;
 }
 
+
+function PrizePicksPage({ propsData }) {
+  const [sport, setSport] = useState("basketball_nba");
+  const sportLabel = sport === "basketball_nba" ? "NBA" : "NFL";
+  const rows = propsData?.sports?.[sport]?.props ?? [];
+  const entry = useMemo(() => buildPrizePicksEntry(rows, sport, Date.now(), 6), [rows, sport]);
+  const combinedEstimate = entry.legs.reduce((value, leg) =>
+    value * Number(leg.model?.probability ?? leg.probability), 1);
+  return <section className="prizepicks-page">
+    <div className="builder-hero prizepicks-hero">
+      <div className="hero-topline"><span className="hero-dot"></span> PLAYER PROPS · RESEARCH GENERATED</div>
+      <div className="hero-title"><span>SEPARATE ENTRIES BY SPORT</span><h1>PrizePicks <em>Builder</em></h1>
+        <p>Six-pick entries built from recent player performance and upcoming game schedules.</p></div>
+    </div>
+    <div className="featured-controls">
+      <div><div className="eyebrow">GENERATED ENTRY</div><h2>{sportLabel} 6-pick entry</h2>
+        <p>One selection per player. NFL and NBA are kept separate.</p></div>
+    </div>
+    <nav className="sport-tabs" aria-label="Choose PrizePicks sport">
+      <button className={sport === "basketball_nba" ? "selected" : ""} onClick={() => setSport("basketball_nba")}>NBA <span>PRIZEPICKS</span></button>
+      <button className={sport === "football_nfl" ? "selected" : ""} onClick={() => setSport("football_nfl")}>NFL <span>PRIZEPICKS</span></button>
+    </nav>
+    <div className="metrics">
+      <div className="metric"><span>QUALIFYING PROPS</span><strong>{entry.candidateCount}</strong><small>{sportLabel} · next 7 days</small></div>
+      <div className="metric"><span>ENTRY PICKS</span><strong>{entry.legs.length}/6</strong><small>Unique players</small></div>
+      <div className="metric"><span>MODEL COMBINED ESTIMATE</span><strong>{entry.complete ? percent(combinedEstimate) : "—"}</strong><small>Illustrative only</small></div>
+      <div className="metric"><span>PROJECTION UPDATED</span><strong>{propsData?.generatedAt ? new Date(propsData.generatedAt).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}) : "—"}</strong><small>ESPN player history</small></div>
+    </div>
+    {entry.complete ? <article className="game-card history-game-card prizepicks-entry">
+      <div className="game-head"><div><div className="kicker">RESEARCH-BASED · {sportLabel}</div><h3>{sportLabel} PrizePicks-style entry</h3></div><span className="state open">6 PICKS</span></div>
+      <div className="forecast-list">{entry.legs.map((leg,index) => <div className="forecast-row" key={leg.id}>
+        <div className="forecast-index">{String(index+1).padStart(2,"0")}</div>
+        <div className="forecast-main"><b>{leg.player}</b>
+          <div className="forecast-number">{leg.side === "Over" ? "MORE" : "LESS"} {leg.prizePicksEstimatedLine} <span>{marketName(leg.market)}</span></div>
+          <small>{leg.team} · vs {leg.side === "Over" ? "line over" : "line under"} · L5 {leg.model?.last5 ?? "—"} · L10 {leg.model?.last10 ?? "—"} · L20 {leg.model?.last20 ?? "—"}</small>
+        </div>
+        <div className="forecast-side"><strong>{percent(leg.model?.probability ?? leg.probability)}</strong><small>Model estimate</small><span>{leg.model?.sampleSize ?? "—"} game sample</span></div>
+      </div>)}</div>
+      <p className="featured-disclaimer">All six lines are estimated from ESPN game-log projections and are not verified live PrizePicks board lines. Confirm the exact player, market, line, and game availability in PrizePicks before using an entry. Combined estimate assumes independent outcomes; player props may be correlated.</p>
+    </article> : <div className="empty">
+      <b>{entry.legs.length} of 6 qualifying picks currently available.</b>
+      <p>The generator will not invent picks or repeat players to fill an entry. More upcoming-game player projections are needed for a complete six-pick entry.</p>
+    </div>}
+    <footer>Source: ESPN public player game logs and schedules · Lines are research estimates, not live PrizePicks quotes. PrizePicks payouts and entry rules are not modeled.</footer>
+  </section>;
+}
+
 export default function App() {
   const [sport, setSport] = useState("NFL");
   const [page, setPage] = useState("builder");
@@ -166,11 +213,12 @@ export default function App() {
     </header>
     <nav className="main-nav" aria-label="Main pages">
       <button className={page === "builder" ? "active" : ""} onClick={() => setPage("builder")}>Parlay Builder</button>
+      <button className={page === "prizepicks" ? "active" : ""} onClick={() => setPage("prizepicks")}>PrizePicks</button>
       <button className={page === "quickdraw" ? "active" : ""} onClick={() => setPage("quickdraw")}>QuickDraw</button>
       <button className={page === "showdown" ? "active" : ""} onClick={() => setPage("showdown")}>DraftKings Showdown</button>
     </nav>
 
-    {page === "builder" ? <>
+    {page === "prizepicks" ? <PrizePicksPage propsData={propsData} /> : page === "builder" ? <>
       <section className="builder-hero">
         <div className="hero-topline"><span className="hero-dot"></span> SIMPLE · RESEARCH-BASED · SPORT-SPECIFIC</div>
         <div className="hero-title"><span>ONE BUILDER. ONE DATA PATH.</span><h1>Parlay <em>Builder</em></h1><p>Ten player-stat selections for each upcoming game, generated from recent player performance.</p></div>
