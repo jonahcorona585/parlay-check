@@ -19,7 +19,7 @@ try {
 
   for (const required of [
     "FIVE DAILY COMBOS · TEN LEGS EACH", "10-LEG PARLAY",
-    "DraftKings Showdown", "PrizePicks", "6-pick entry", "4 most frequent numbers", "Games in progress", "Tonight’s games", "EASTERN TIME"
+    "DraftKings Showdown", "PrizePicks", "6-pick entry", "AI QuickDraw predictions", "Last 10 QuickDraw results", "LIVE DRAWING BOARD", "Games in progress", "Tonight’s games", "EASTERN TIME"
   ]) {
     if (!bundle.includes(required)) fail("Production bundle is missing: " + required);
   }
@@ -46,8 +46,9 @@ try {
   }
   const validLeaders = Array.isArray(quick.leaders) && quick.leaders.length === 4 &&
     quick.leaders.every(item => Number.isInteger(Number(item.number)) && Number(item.number) >= 1 && Number(item.number) <= 80);
-  const validRecentResults = Array.isArray(quick.latestDraws) && quick.latestDraws.length >= 10;
+  const validRecentResults = Array.isArray(quick.latestDraws) && quick.latestDraws.length === 10 && quick.latestDraws.every(draw => Array.isArray(draw.numbers) && draw.numbers.length === 20 && draw.numbers.every(number => Number.isInteger(number) && number >= 1 && number <= 80));
   if (!validLeaders && !validRecentResults) fail("Quick Draw needs four valid frequency leaders or ten recent verified results.");
+  if (!validRecentResults) fail("Quick Draw must publish exactly ten recent historical results with 20 valid numbers each.");
   if (quick.windowHours !== 1 || Number(quick.totalDraws) < 1) {
     fail("Quick Draw must contain four leaders ranked from the available draws in the latest one-hour window.");
   }
