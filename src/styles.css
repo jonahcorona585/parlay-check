@@ -279,3 +279,6 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 .broadcast-line { display: flex; align-items: center; gap: 9px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border, rgba(255,255,255,.08)); font-size: .82rem; }
 .broadcast-line span { color: var(--muted, #8b93a7); font-size: .68rem; font-weight: 800; letter-spacing: .12em; }
 .broadcast-line b { color: var(--text, inherit); font-weight: 650; }
+
+.broadcast-line a { margin-left: auto; color: var(--accent, #8ab4ff); font-size: .75rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.broadcast-line a:hover { text-decoration: underline; }
