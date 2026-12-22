@@ -256,7 +256,7 @@ function VirtualWalletPage({ wallet, onReset }) {
 export default function App() {
   const [sport, setSport] = useState("NFL");
   const [page, setPage] = useState("builder");
-  const [stake, setStake] = useState(5);
+  const [stake, setStake] = useState(1);
   const [wallet, setWallet] = useState(readWallet);
   const [propsData, setPropsData] = useState(null);
   const [scheduleData, setScheduleData] = useState(null);
