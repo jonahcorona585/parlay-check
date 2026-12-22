@@ -344,7 +344,7 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 .quickdraw-panel-heading p{margin:0;color:#91aab2;font-size:9px;line-height:1.5}
 .quickdraw-prediction-balls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:14px 0}
 .quickdraw-prediction-balls span{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;border:1px solid #68ad9c;background:radial-gradient(circle at 35% 25%,#2b6a62,#123238 72%);color:#e1fff4;font:700 18px 'DM Mono',monospace;box-shadow:0 5px 15px #0003}
-.quickdraw-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0;padding:11px 0;border-top:1px solid #29434b;border-bottom:1px solid #29434b}
+.quickdraw-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0;padding:11px 0;border-top:1px solid #29434b;border-bottom:1px solid #29434b}
 .quickdraw-stats div{display:grid;gap:5px}.quickdraw-stats span{font:8px 'DM Mono',monospace;color:#8ba7af}.quickdraw-stats b{font:600 14px 'DM Mono',monospace;color:#b5eedc}
 .quickdraw-history-list{display:grid;gap:6px;margin-top:10px}
 .quickdraw-history-list article{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid #263e48;border-radius:8px;background:#0b1820}
