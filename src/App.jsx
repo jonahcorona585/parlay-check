@@ -179,7 +179,7 @@ function QuickDrawPage({ data, active = false }) {
       <div className="game-head"><div><div className="kicker">{index === 0 ? "MOST RECENT DRAW" : "DRAW " + (index + 1)}</div><h3>{draw.drawNumber ? "Draw #" + draw.drawNumber : "QuickDraw result"}</h3></div><span className="state settled">{dateTime(draw.timestamp)}</span></div>
       <div className="quickdraw-result-balls">{(draw.numbers ?? []).map((number, numberIndex) => <span key={String(number) + "-" + numberIndex}>{String(number).padStart(2, "0")}</span>)}</div>
     </article>)}</div> : <div className="empty">The historical archive has not published its recent-result snapshot yet. The official board remains available through the link above.</div>}
-    <footer>Official live page: {data?.liveSourceStatus === "verified" ? "verified on last refresh" : "unavailable on last refresh"} · Last source check {dateTime(data?.liveSourceCheckedAt ?? data?.checkedAt ?? data?.updatedAt)} · Background checks run every five minutes; forecasts are recalculated in this browser after each four-minute timer rollover and whenever a new draw is detected. Historical archive remains the fallback.</footer>
+    <footer>Official live board link is above · Last source check {dateTime(data?.liveSourceCheckedAt ?? data?.checkedAt ?? data?.updatedAt)} · Background checks run every five minutes; forecasts are recalculated in this browser after each four-minute timer rollover and whenever a new draw is detected. Historical archive remains the fallback.</footer>
   </section>;
 }
 function TonightSchedule({ events = [] }) {
