@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T02:42:48.623Z",
+  "generatedAt": "2026-12-22T03:35:19.915Z",
   "source": "Cached player-history projections plus hourly ESPN public schedules and rosters",
   "scoringVersion": "draftkings-showdown-v1",
   "research": {
@@ -7381,13 +7381,13 @@
             "away_team": "Portland Trail Blazers",
             "commence_time": "2026-12-22T00:30Z",
             "source": "ESPN public scoreboard",
-            "status": "STATUS_IN_PROGRESS",
-            "statusDetail": "7:56 - 4th",
+            "status": "STATUS_FINAL",
+            "statusDetail": "Final",
             "period": 4,
-            "clock": "7:56",
-            "home_score": 102,
-            "away_score": 79,
-            "is_live": true
+            "clock": "0.0",
+            "home_score": 112,
+            "away_score": 95,
+            "is_live": false
           },
           {
             "id": "401910163",
@@ -7396,13 +7396,13 @@
             "away_team": "Chicago Bulls",
             "commence_time": "2026-12-22T00:30Z",
             "source": "ESPN public scoreboard",
-            "status": "STATUS_IN_PROGRESS",
-            "statusDetail": "7:32 - 4th",
+            "status": "STATUS_FINAL",
+            "statusDetail": "Final",
             "period": 4,
-            "clock": "7:32",
-            "home_score": 106,
-            "away_score": 97,
-            "is_live": true
+            "clock": "0.0",
+            "home_score": 128,
+            "away_score": 122,
+            "is_live": false
           },
           {
             "id": "401910164",
@@ -7411,13 +7411,13 @@
             "away_team": "Phoenix Suns",
             "commence_time": "2026-12-22T01:00Z",
             "source": "ESPN public scoreboard",
-            "status": "STATUS_IN_PROGRESS",
-            "statusDetail": "4:12 - 3rd",
-            "period": 3,
-            "clock": "4:12",
-            "home_score": 78,
-            "away_score": 82,
-            "is_live": true
+            "status": "STATUS_FINAL",
+            "statusDetail": "Final",
+            "period": 4,
+            "clock": "0.0",
+            "home_score": 113,
+            "away_score": 119,
+            "is_live": false
           },
           {
             "id": "401910165",
@@ -7426,13 +7426,13 @@
             "away_team": "Memphis Grizzlies",
             "commence_time": "2026-12-22T01:00Z",
             "source": "ESPN public scoreboard",
-            "status": "STATUS_IN_PROGRESS",
-            "statusDetail": "2:59 - 3rd",
-            "period": 3,
-            "clock": "2:59",
-            "home_score": 53,
-            "away_score": 67,
-            "is_live": true
+            "status": "STATUS_FINAL",
+            "statusDetail": "Final",
+            "period": 4,
+            "clock": "0.0",
+            "home_score": 90,
+            "away_score": 102,
+            "is_live": false
           },
           {
             "id": "401910166",
@@ -7441,13 +7441,13 @@
             "away_team": "Milwaukee Bucks",
             "commence_time": "2026-12-22T01:00Z",
             "source": "ESPN public scoreboard",
-            "status": "STATUS_IN_PROGRESS",
-            "statusDetail": "48.7 - 3rd",
-            "period": 3,
-            "clock": "48.7",
-            "home_score": 78,
-            "away_score": 73,
-            "is_live": true
+            "status": "STATUS_FINAL",
+            "statusDetail": "Final",
+            "period": 4,
+            "clock": "12:00",
+            "home_score": 118,
+            "away_score": 103,
+            "is_live": false
           },
           {
             "id": "401910167",
@@ -7456,13 +7456,13 @@
             "away_team": "Indiana Pacers",
             "commence_time": "2026-12-22T03:00Z",
             "source": "ESPN public scoreboard",
-            "status": "STATUS_SCHEDULED",
-            "statusDetail": "12/21 - 10:00 PM EST",
-            "period": 0,
-            "clock": "0.0",
-            "home_score": 0,
-            "away_score": 0,
-            "is_live": false
+            "status": "STATUS_IN_PROGRESS",
+            "statusDetail": "28.3 - 1st",
+            "period": 1,
+            "clock": "28.3",
+            "home_score": 32,
+            "away_score": 20,
+            "is_live": true
           },
           {
             "id": "401910168",
@@ -28026,7 +28026,7 @@
             ]
           }
         },
-        "espnFetchedAt": "2026-12-22T02:42:48.144Z",
+        "espnFetchedAt": "2026-12-22T03:35:19.425Z",
         "espnSource": "ESPN public scoreboard and team roster endpoints",
         "espnErrors": []
       },
@@ -47464,11 +47464,11 @@
             "away_team": "New England Patriots",
             "commence_time": "2026-12-22T01:15Z",
             "source": "ESPN public scoreboard",
-            "status": "STATUS_HALFTIME",
-            "statusDetail": "Halftime",
-            "period": 2,
-            "clock": "0:00",
-            "home_score": 14,
+            "status": "STATUS_IN_PROGRESS",
+            "statusDetail": "14:23 - 4th",
+            "period": 4,
+            "clock": "14:23",
+            "home_score": 20,
             "away_score": 13,
             "is_live": true
           },
@@ -127417,7 +127417,7 @@
             ]
           }
         },
-        "espnFetchedAt": "2026-12-22T02:42:48.221Z",
+        "espnFetchedAt": "2026-12-22T03:35:19.915Z",
         "espnSource": "ESPN public scoreboard and team roster endpoints",
         "espnErrors": []
       }
