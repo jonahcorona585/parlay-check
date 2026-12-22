@@ -1,5 +1,5 @@
 {
-  "provider": "NY Lottery official live board + multi-source HTML verification",
+  "provider": "Multi-source QuickDraw HTML monitor",
   "source": "Parallel official and third-party HTML results monitoring",
   "sourceChecks": [
     {
@@ -7,11 +7,12 @@
       "name": "NY Lottery live board",
       "url": "https://nylottery.ny.gov/live-drawings/quickdraw/",
       "lineage": "official",
-      "status": "ok",
-      "checkedAt": "2026-12-22T16:11:51.021Z",
+      "status": "stale",
+      "checkedAt": "2026-12-22T16:21:33.835Z",
       "drawNumber": "3044194",
-      "timestamp": "2026-12-22T16:11:51.021Z",
-      "sequenceVerified": true
+      "timestamp": "2026-12-22T16:21:33.835Z",
+      "sequenceVerified": true,
+      "error": "Behind the newest observed draw by 4 draws."
     },
     {
       "id": "official-game-page-en",
@@ -19,7 +20,7 @@
       "url": "https://nylottery.ny.gov/draw-game/?game=quickdraw",
       "lineage": "official-same-publisher",
       "status": "error",
-      "checkedAt": "2026-12-22T16:11:51.021Z",
+      "checkedAt": "2026-12-22T16:21:33.835Z",
       "error": "Official game page did not expose a draw number."
     },
     {
@@ -28,7 +29,7 @@
       "url": "https://nylottery.ny.gov/bn/live-drawings/quickdraw/",
       "lineage": "official-same-publisher",
       "status": "error",
-      "checkedAt": "2026-12-22T16:11:51.021Z",
+      "checkedAt": "2026-12-22T16:21:33.835Z",
       "error": "Official live page did not expose 20 valid winning numbers in its accessible results summary."
     },
     {
@@ -37,7 +38,7 @@
       "url": "https://nylottery.ny.gov/it/live-drawings/quickdraw/",
       "lineage": "official-same-publisher",
       "status": "error",
-      "checkedAt": "2026-12-22T16:11:51.021Z",
+      "checkedAt": "2026-12-22T16:21:33.835Z",
       "error": "Official live page did not expose 20 valid winning numbers in its accessible results summary."
     },
     {
@@ -46,7 +47,7 @@
       "url": "https://nylottery.ny.gov/yi/draw-game/?game=quickdraw",
       "lineage": "official-same-publisher",
       "status": "error",
-      "checkedAt": "2026-12-22T16:11:51.021Z",
+      "checkedAt": "2026-12-22T16:21:33.835Z",
       "error": "Official game page did not expose a draw number."
     },
     {
@@ -55,7 +56,7 @@
       "url": "https://nylottery.ny.gov/it/draw-game/?game=quickdraw",
       "lineage": "official-same-publisher",
       "status": "error",
-      "checkedAt": "2026-12-22T16:11:51.021Z",
+      "checkedAt": "2026-12-22T16:21:33.835Z",
       "error": "Official game page did not expose a draw number."
     },
     {
@@ -64,7 +65,7 @@
       "url": "https://nodeprod2.nylottery.ny.gov/draw-game/?game=quickdraw",
       "lineage": "official-same-publisher-legacy",
       "status": "error",
-      "checkedAt": "2026-12-22T16:11:51.021Z",
+      "checkedAt": "2026-12-22T16:21:33.835Z",
       "error": "Official game page did not expose a draw number."
     },
     {
@@ -72,9 +73,10 @@
       "name": "NYLottery.org results",
       "url": "https://www.nylottery.org/quick-draw/results",
       "lineage": "third-party-republisher",
-      "status": "error",
-      "checkedAt": "2026-12-22T16:11:51.021Z",
-      "error": "fetch failed"
+      "status": "ok",
+      "checkedAt": "2026-12-22T16:21:33.835Z",
+      "drawNumber": "3044197",
+      "timestamp": "2026-12-22T16:12:00.000Z"
     },
     {
       "id": "bitsandodds-results",
@@ -82,7 +84,7 @@
       "url": "https://bitsandodds.com/new-york/lottery/quick-draw/",
       "lineage": "third-party-republisher-historical",
       "status": "error",
-      "checkedAt": "2026-12-22T16:11:51.021Z",
+      "checkedAt": "2026-12-22T16:21:33.835Z",
       "error": "HTTP 403"
     },
     {
@@ -91,7 +93,7 @@
       "url": "https://statnorth.us/lottery/ny/quick-draw",
       "lineage": "third-party-republisher",
       "status": "error",
-      "checkedAt": "2026-12-22T16:11:51.021Z",
+      "checkedAt": "2026-12-22T16:21:33.835Z",
       "error": "HTTP 403"
     },
     {
@@ -99,20 +101,20 @@
       "name": "KenoSimulator New York results",
       "url": "https://kenosimulator.com/results/",
       "lineage": "third-party-results-aggregator",
-      "status": "stale",
-      "checkedAt": "2026-12-22T16:11:51.021Z",
-      "drawNumber": "3044182",
-      "timestamp": "2026-12-22T15:12:00.000Z",
-      "error": "Published draw is 59 minutes old."
+      "status": "ok",
+      "checkedAt": "2026-12-22T16:21:33.835Z",
+      "drawNumber": "3044198",
+      "timestamp": "2026-12-22T16:16:00.000Z"
     },
     {
       "id": "comparethelotto-live",
       "name": "CompareTheLotto New York results",
       "url": "https://www.comparethelotto.com/us/results-new-york-quick-draw?refresh=true",
       "lineage": "third-party-results-aggregator",
-      "status": "error",
-      "checkedAt": "2026-12-22T16:11:51.021Z",
-      "error": "CompareTheLotto did not expose a parseable latest draw."
+      "status": "ok",
+      "checkedAt": "2026-12-22T16:21:33.835Z",
+      "drawNumber": "3044197",
+      "timestamp": "2026-12-22T16:21:33.835Z"
     }
   ],
   "sourceAgreement": [
@@ -125,7 +127,16 @@
       "sourceCount": 1
     },
     {
-      "drawNumber": "3044182",
+      "drawNumber": "3044197",
+      "sourceIds": [
+        "independent-results",
+        "comparethelotto-live"
+      ],
+      "numbersAgree": true,
+      "sourceCount": 2
+    },
+    {
+      "drawNumber": "3044198",
       "sourceIds": [
         "kenosimulator-live"
       ],
@@ -133,37 +144,37 @@
       "sourceCount": 1
     }
   ],
-  "successfulSourceCount": 1,
+  "successfulSourceCount": 3,
   "latestAgreement": {
-    "drawNumber": "3044194",
+    "drawNumber": "3044198",
     "sourceIds": [
-      "official-live-board"
+      "kenosimulator-live"
     ],
     "numbersAgree": true,
     "sourceCount": 1
   },
-  "latestSourceId": "official-live-board",
-  "liveSourceUrl": "https://nylottery.ny.gov/live-drawings/quickdraw/",
+  "latestSourceId": "kenosimulator-live",
+  "liveSourceUrl": "https://kenosimulator.com/results/",
   "liveSourceStatus": "multi-source-polled",
-  "liveSourceCheckedAt": "2026-12-22T16:11:51.021Z",
+  "liveSourceCheckedAt": "2026-12-22T16:21:33.835Z",
   "liveSourceError": null,
-  "latestLiveDrawNumber": "3044194",
-  "latestLiveSequenceVerified": true,
+  "latestLiveDrawNumber": "3044198",
+  "latestLiveSequenceVerified": false,
   "officialLiveBoardUrl": "https://nylottery.ny.gov/live-drawings/quickdraw/",
-  "sourceUrl": "https://nylottery.ny.gov/live-drawings/quickdraw/",
-  "updatedAt": "2026-12-22T16:12:01.582Z",
-  "checkedAt": "2026-12-22T16:12:01.582Z",
+  "sourceUrl": "https://kenosimulator.com/results/",
+  "updatedAt": "2026-12-22T16:21:35.647Z",
+  "checkedAt": "2026-12-22T16:21:35.647Z",
   "windowHours": 1,
   "windowMode": "trailing-hour",
-  "windowStart": "2026-12-22T15:12:01.580Z",
-  "windowEnd": "2026-12-22T16:12:01.580Z",
-  "latestDrawDate": "2026-12-22T16:11:51.021Z",
+  "windowStart": "2026-12-22T15:21:35.645Z",
+  "windowEnd": "2026-12-22T16:21:35.645Z",
+  "latestDrawDate": "2026-12-22T16:16:00.000Z",
   "totalDraws": 7,
   "leaders": [
     {
       "number": 15,
-      "draws": 6,
-      "frequencyPercent": 85.71
+      "draws": 5,
+      "frequencyPercent": 71.43
     },
     {
       "number": 41,
@@ -176,12 +187,42 @@
       "frequencyPercent": 57.14
     },
     {
-      "number": 75,
+      "number": 7,
       "draws": 4,
       "frequencyPercent": 57.14
     }
   ],
   "modelDraws": [
+    {
+      "id": "kenosimulator-3044198",
+      "drawNumber": "3044198",
+      "timestamp": "2026-12-22T16:16:00.000Z",
+      "drawTime": "QuickDraw multi-source HTML monitor",
+      "sequenceVerified": false,
+      "observedAt": "2026-12-22T16:21:33.835Z",
+      "numbers": [
+        6,
+        7,
+        8,
+        17,
+        30,
+        35,
+        37,
+        38,
+        41,
+        42,
+        47,
+        49,
+        53,
+        61,
+        63,
+        65,
+        67,
+        69,
+        72,
+        73
+      ]
+    },
     {
       "id": "live-3044194",
       "drawNumber": "3044194",
@@ -300151,39 +300192,39 @@
         68,
         80
       ]
-    },
-    {
-      "id": "2026-11-23T21:32:00.000Z-3034098",
-      "drawNumber": "3034098",
-      "timestamp": "2026-11-23T21:32:00.000Z",
-      "drawTime": "16:32",
-      "sequenceVerified": false,
-      "observedAt": null,
-      "numbers": [
-        11,
-        24,
-        28,
-        29,
-        36,
-        40,
-        41,
-        44,
-        48,
-        50,
-        51,
-        55,
-        56,
-        61,
-        62,
-        63,
-        73,
-        74,
-        75,
-        78
-      ]
     }
   ],
   "latestDraws": [
+    {
+      "id": "kenosimulator-3044198",
+      "drawNumber": "3044198",
+      "timestamp": "2026-12-22T16:16:00.000Z",
+      "drawTime": "QuickDraw multi-source HTML monitor",
+      "sequenceVerified": false,
+      "observedAt": "2026-12-22T16:21:33.835Z",
+      "numbers": [
+        6,
+        7,
+        8,
+        17,
+        30,
+        35,
+        37,
+        38,
+        41,
+        42,
+        47,
+        49,
+        53,
+        61,
+        63,
+        65,
+        67,
+        69,
+        72,
+        73
+      ]
+    },
     {
       "id": "live-3044194",
       "drawNumber": "3044194",
@@ -300452,36 +300493,6 @@
         62,
         63,
         69
-      ]
-    },
-    {
-      "id": "2026-12-22T08:20:00.000Z-3044088",
-      "drawNumber": "3044088",
-      "timestamp": "2026-12-22T08:20:00.000Z",
-      "drawTime": "27:20",
-      "sequenceVerified": false,
-      "observedAt": null,
-      "numbers": [
-        1,
-        3,
-        4,
-        13,
-        15,
-        16,
-        18,
-        23,
-        33,
-        45,
-        48,
-        58,
-        59,
-        64,
-        65,
-        67,
-        68,
-        74,
-        75,
-        79
       ]
     }
   ],
