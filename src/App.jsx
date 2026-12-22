@@ -226,7 +226,7 @@ function VirtualWalletPage({ wallet, onReset }) {
       <div className="metric"><span>NET SIMULATED P/L</span><strong className={net >= 0 ? "wallet-positive" : "wallet-negative"}>{net >= 0 ? "+" : ""}{money(net)}</strong><small>{money(staked)} total stakes placed</small></div>
     </div>
     <div className="wallet-goal">
-      <div className="wallet-goal-head"><div><div className="eyebrow">SIX-MONTH PAPER CHALLENGE</div><h2>$100 → $10,000 goal</h2><p>Target date: {goalDeadline.toLocaleDateString()} · {daysRemaining} days remaining</p></div><strong>{goalProgress.toFixed(2)}%</strong></div>
+      <div className="wallet-goal-head"><div><div className="eyebrow">SIX-MONTH PAPER CHALLENGE</div><h2>$500 → $10,000 goal</h2><p>Target date: {goalDeadline.toLocaleDateString()} · {daysRemaining} days remaining</p></div><strong>{goalProgress.toFixed(2)}%</strong></div>
       <div className="wallet-goal-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={goalProgress}><span style={{width: goalProgress + "%"}} /></div>
       <div className="wallet-goal-stats"><span>Current paper balance <b>{money(wallet.balance)}</b></span><span>Target <b>{money(GOAL_CREDITS)}</b></span><span>Remaining <b>{money(goalRemaining)}</b></span></div>
       <p className="wallet-goal-warning">This is an aspirational tracking target, not a forecast or promise. Reaching $10,000 from $500 in six months would require about 64.7% compounded growth every month. The app must not chase the target by increasing stakes or presenting risky picks as safe; protect the paper bankroll and report actual results honestly.</p>
