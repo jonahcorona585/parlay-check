@@ -93,7 +93,7 @@ try {
     const games = buildGameParlays({ events, props: rows, sportKey, now: Date.now() });
     if (!games.length) fail("No upcoming " + sportKey + " games were found.");
     const incomplete = games.filter(game => !game.complete);
-    const requireFullSlate = process.env.REQUIRE_FULL_SLATE === "1";
+    const requireFullSlate = ["1", "true"].includes(String(process.env.REQUIRE_FULL_SLATE ?? "").toLowerCase());
     if (!games.some(game => game.complete)) {
       fail("No complete ten-leg parlay was generated for " + sportKey + ".");
     }
@@ -121,7 +121,7 @@ try {
 
   console.log("Production app smoke test passed:", {
     jsBundle: js, cssBundle: css, quickDrawLeaders: quick.leaders.length,
-    statpadStatus: statpad.status, requireFullSlate: process.env.REQUIRE_FULL_SLATE === "1", tonightEasternGames: tonightSummary, summary
+    statpadStatus: statpad.status, requireFullSlate: ["1", "true"].includes(String(process.env.REQUIRE_FULL_SLATE ?? "").toLowerCase()), tonightEasternGames: tonightSummary, summary
   });
 } catch (error) {
   console.error("PRODUCTION SMOKE TEST FAILED:", error.message);
