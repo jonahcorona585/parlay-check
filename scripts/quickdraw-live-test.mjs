@@ -14,6 +14,7 @@ assert.equal(readerParsed.nextDrawNumber, "3044173");
 assert.equal(readerParsed.nextDrawCountdownSeconds, 26);
 assert.equal(readerParsed.sequenceVerified, true);
 assert.equal(readerParsed.acquisition, "official-live-board-via-jina-reader");
+assert.throws(() => parseQuickDrawLiveReaderText("Winning numbers: " + numbers + " Next Drawing#3044173 00:26"), /explicit draw number/);
 assert.throws(() => parseQuickDrawLiveReaderText("Attention Required! | Cloudflare Please enable cookies."), /official 20-number winning summary/);
 let chromeArgs = null;
 const rendered = await fetchQuickDrawRenderedLiveResult("2026-12-22T14:34:00.000Z", "https://nylottery.ny.gov/live-drawings/quickdraw/",
