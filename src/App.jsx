@@ -9,15 +9,18 @@ const dateTime = value => value ? new Date(value).toLocaleString([], { dateStyle
 const marketName = value => String(value ?? "Player stat").replace(/^player_/, "").replaceAll("_", " ");
 
 function QuickDrawPage({ data }) {
-  const draws = (data?.latestDraws ?? []).slice(0, 10);
+  const leaders = (data?.leaders ?? []).slice(0, 4);
   return <section className="research-schedule">
-    <div className="section-heading"><div><div className="eyebrow">NEW YORK LOTTERY · QUICK DRAW</div><h2>Last 10 results</h2></div><span className="count">{draws.length} results</span></div>
-    {draws.length ? <div className="cards">{draws.map(draw => <article className="game-card" key={draw.drawNumber}>
-      <div className="game-head"><div><div className="kicker">{dateTime(draw.drawDate)} · Draw {draw.drawNumber}</div><h3>Winning numbers</h3></div></div>
-      <div className="draw-balls">{(draw.winningNumbers ?? []).map(number => <span key={number}>{String(number).padStart(2, "0")}</span>)}</div>
-      <div className="muted">Multiplier: {draw.extraMultiplier ?? "—"} · Money Dots: {draw.moneyDotsNumber ?? "—"}</div>
-    </article>)}</div> : <div className="empty">Quick Draw results are not available in the latest data snapshot.</div>}
-    <footer>Updated {dateTime(data?.updatedAt)} · <a href="https://nylottery.ny.gov/draw-game/?game=quickdraw" target="_blank" rel="noreferrer">Official New York Lottery results</a></footer>
+    <div className="section-heading"><div><div className="eyebrow">NEW YORK LOTTERY · QUICK DRAW</div><h2>4 most frequent numbers</h2><p>Most frequently drawn in the last {data?.windowDays ?? 30} days</p></div><span className="count">{leaders.length} numbers</span></div>
+    {leaders.length === 4 ? <>
+      <div className="draw-balls">{leaders.map(item => <span key={item.number}>{String(item.number).padStart(2, "0")}</span>)}</div>
+      <div className="cards">{leaders.map((item, index) => <article className="game-card" key={item.number}>
+        <div className="game-head"><div><div className="kicker">RANK #{index + 1}</div><h3>Number {String(item.number).padStart(2, "0")}</h3></div><span className="state pending">{item.frequencyPercent}%</span></div>
+        <div className="muted">Appeared in {Number(item.draws).toLocaleString()} of {Number(data?.totalDraws ?? 0).toLocaleString()} draws</div>
+      </article>)}</div>
+    </> : <div className="empty">Four verified Quick Draw frequency leaders are not available yet.</div>}
+    <p className="featured-disclaimer">Ranked by actual draw frequency across the latest {data?.windowDays ?? 30}-day sample. Past frequency does not predict or improve the odds of a future random draw.</p>
+    <footer>Data checked {dateTime(data?.checkedAt ?? data?.updatedAt)} · Latest source draw {data?.latestDrawDate ? dateTime(data.latestDrawDate) : "not reported"} · <a href="https://nylottery.ny.gov/draw-game/?game=quickdraw" target="_blank" rel="noreferrer">Official New York Lottery results</a></footer>
   </section>;
 }
 
