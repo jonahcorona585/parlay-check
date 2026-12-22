@@ -1,45 +1,125 @@
 {
-  "provider": "NYLottery.org independent HTML results page (not affiliated with NY Lottery)",
-  "source": "Independent third-party Quick Draw results page",
+  "provider": "Multi-source QuickDraw HTML monitor",
+  "source": "Parallel official and third-party HTML results monitoring",
+  "sourceChecks": [
+    {
+      "id": "official-live-board",
+      "name": "NY Lottery live board",
+      "url": "https://nylottery.ny.gov/live-drawings/quickdraw/",
+      "lineage": "official",
+      "status": "error",
+      "checkedAt": "2026-12-22T15:30:23.054Z",
+      "error": "Official live page did not expose 20 valid winning numbers in its accessible results summary."
+    },
+    {
+      "id": "independent-results",
+      "name": "NYLottery.org results",
+      "url": "https://www.nylottery.org/quick-draw/results",
+      "lineage": "third-party-republisher",
+      "status": "ok",
+      "checkedAt": "2026-12-22T15:30:23.054Z",
+      "drawNumber": "3044184",
+      "timestamp": "2026-12-22T15:20:00.000Z"
+    },
+    {
+      "id": "statnorth-live",
+      "name": "Statnorth results page",
+      "url": "https://statnorth.us/lottery/ny/quick-draw",
+      "lineage": "third-party-republisher",
+      "status": "error",
+      "checkedAt": "2026-12-22T15:30:23.054Z",
+      "error": "HTTP 403"
+    }
+  ],
+  "sourceAgreement": [
+    {
+      "drawNumber": "3044184",
+      "sourceIds": [
+        "independent-results"
+      ],
+      "numbersAgree": true,
+      "sourceCount": 1
+    }
+  ],
+  "successfulSourceCount": 1,
+  "latestAgreement": {
+    "drawNumber": "3044184",
+    "sourceIds": [
+      "independent-results"
+    ],
+    "numbersAgree": true,
+    "sourceCount": 1
+  },
+  "latestSourceId": "independent-results",
   "liveSourceUrl": "https://www.nylottery.org/quick-draw/results",
-  "liveSourceStatus": "fallback-unordered",
-  "liveSourceCheckedAt": "2026-12-22T15:13:47.009Z",
+  "liveSourceStatus": "multi-source-polled",
+  "liveSourceCheckedAt": "2026-12-22T15:30:23.054Z",
   "liveSourceError": null,
-  "latestLiveDrawNumber": "3044179",
+  "latestLiveDrawNumber": "3044184",
   "latestLiveSequenceVerified": false,
   "officialLiveBoardUrl": "https://nylottery.ny.gov/live-drawings/quickdraw/",
   "sourceUrl": "https://www.nylottery.org/quick-draw/results",
-  "updatedAt": "2026-12-22T15:13:47.009Z",
-  "checkedAt": "2026-12-22T15:13:47.009Z",
+  "updatedAt": "2026-12-22T15:30:23.521Z",
+  "checkedAt": "2026-12-22T15:30:23.521Z",
   "windowHours": 1,
   "windowMode": "trailing-hour",
-  "windowStart": "2026-12-22T14:13:47.006Z",
-  "windowEnd": "2026-12-22T15:13:47.006Z",
-  "latestDrawDate": "2026-12-22T15:00:00.000Z",
-  "totalDraws": 1,
+  "windowStart": "2026-12-22T14:30:23.518Z",
+  "windowEnd": "2026-12-22T15:30:23.518Z",
+  "latestDrawDate": "2026-12-22T15:20:00.000Z",
+  "totalDraws": 2,
   "leaders": [
     {
-      "number": 1,
-      "draws": 1,
+      "number": 11,
+      "draws": 2,
       "frequencyPercent": 100
     },
     {
-      "number": 5,
-      "draws": 1,
+      "number": 17,
+      "draws": 2,
       "frequencyPercent": 100
     },
     {
-      "number": 7,
-      "draws": 1,
+      "number": 25,
+      "draws": 2,
       "frequencyPercent": 100
     },
     {
-      "number": 9,
-      "draws": 1,
+      "number": 41,
+      "draws": 2,
       "frequencyPercent": 100
     }
   ],
   "modelDraws": [
+    {
+      "id": "aggregator-3044184",
+      "drawNumber": "3044184",
+      "timestamp": "2026-12-22T15:20:00.000Z",
+      "drawTime": "QuickDraw multi-source HTML monitor",
+      "sequenceVerified": false,
+      "observedAt": "2026-12-22T15:30:23.054Z",
+      "numbers": [
+        6,
+        11,
+        15,
+        16,
+        17,
+        24,
+        25,
+        29,
+        33,
+        34,
+        35,
+        41,
+        52,
+        55,
+        65,
+        66,
+        68,
+        72,
+        74,
+        77
+      ]
+    },
     {
       "id": "aggregator-3044179",
       "drawNumber": "3044179",
@@ -300009,39 +300089,39 @@
         76,
         80
       ]
-    },
-    {
-      "id": "2026-11-23T21:04:00.000Z-3034091",
-      "drawNumber": "3034091",
-      "timestamp": "2026-11-23T21:04:00.000Z",
-      "drawTime": "16:04",
-      "sequenceVerified": false,
-      "observedAt": null,
-      "numbers": [
-        6,
-        8,
-        10,
-        22,
-        23,
-        26,
-        27,
-        28,
-        29,
-        32,
-        38,
-        49,
-        65,
-        67,
-        69,
-        70,
-        72,
-        74,
-        78,
-        80
-      ]
     }
   ],
   "latestDraws": [
+    {
+      "id": "aggregator-3044184",
+      "drawNumber": "3044184",
+      "timestamp": "2026-12-22T15:20:00.000Z",
+      "drawTime": "QuickDraw multi-source HTML monitor",
+      "sequenceVerified": false,
+      "observedAt": "2026-12-22T15:30:23.054Z",
+      "numbers": [
+        6,
+        11,
+        15,
+        16,
+        17,
+        24,
+        25,
+        29,
+        33,
+        34,
+        35,
+        41,
+        52,
+        55,
+        65,
+        66,
+        68,
+        72,
+        74,
+        77
+      ]
+    },
     {
       "id": "aggregator-3044179",
       "drawNumber": "3044179",
@@ -300311,37 +300391,7 @@
         71,
         80
       ]
-    },
-    {
-      "id": "2026-12-22T07:52:00.000Z-3044081",
-      "drawNumber": "3044081",
-      "timestamp": "2026-12-22T07:52:00.000Z",
-      "drawTime": "26:52",
-      "sequenceVerified": false,
-      "observedAt": null,
-      "numbers": [
-        1,
-        19,
-        20,
-        28,
-        32,
-        35,
-        40,
-        41,
-        45,
-        46,
-        48,
-        50,
-        54,
-        57,
-        58,
-        60,
-        63,
-        64,
-        71,
-        75
-      ]
     }
   ],
-  "note": "Results are imported from an independent third-party HTML page. Its number list is sorted, not selection order; sequence learning is disabled for these records. Historical frequency is descriptive only and does not predict random draws."
+  "note": "Official and third-party HTML pages are polled in parallel. Third-party mirrors may republish the same official data and are not independent draw authorities. Only the official live board's ordered result summary is marked as selection order; sorted archive results are not used for sequence learning. Historical frequency is descriptive only and does not predict random draws."
 }
