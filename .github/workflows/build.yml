@@ -31,6 +31,8 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - run: node --check scripts/eastern-dates.mjs
+      - run: node --check scripts/eastern-dates-test.mjs
       - run: node --check scripts/espn-model.mjs
       - run: node --check scripts/espn-refresh.mjs
       - run: node --check scripts/quickdraw.mjs
