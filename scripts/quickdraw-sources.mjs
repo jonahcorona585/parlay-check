@@ -15,7 +15,8 @@ const SOURCES = [
 
 function decode(html) {
   return String(html ?? "").replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim();
+    .replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&")
+    .replace(/&middot;|&#183;/gi, "·").replace(/&bull;|&#8226;/gi, "·").replace(/\s+/g, " ").trim();
 }
 function validNumbers(numbers) {
   return Array.isArray(numbers) && numbers.length === 20 && new Set(numbers).size === 20 &&
@@ -34,7 +35,7 @@ function parseStatnorth(html, observedAt) {
   const timestamp = new Date(dateMatch[1] + " " + time).toISOString();
   return { id: "statnorth-" + match[1], drawNumber: match[1], timestamp, numbers, sequenceVerified: false, source: SOURCES.find(source => source.id === "statnorth-live").url };
 }
-function parseOfficialGamePage(html, observedAt, sourceUrl) {
+export function parseOfficialGamePage(html, observedAt, sourceUrl) {
   const text = decode(html);
   const drawMatches = [...text.matchAll(/DRAW:\s*(\d{5,})/gi)];
   const drawMatch = drawMatches.at(-1);
@@ -43,9 +44,9 @@ function parseOfficialGamePage(html, observedAt, sourceUrl) {
   const tokens = (afterDraw.match(/\b\d{1,2}\b/g) ?? []).map(Number);
   const numbers = tokens.slice(0, 20);
   if (!validNumbers(numbers)) throw new Error("Official game page did not expose 20 valid winning numbers.");
-  return { id: "official-game-" + drawMatch[1], drawNumber: drawMatch[1], timestamp: null, observedAt, numbers, sequenceVerified: false, source: sourceUrl };
+  return { id: "official-game-" + drawMatch[1], drawNumber: drawMatch[1], timestamp: observedAt, observedAt, numbers, sequenceVerified: false, source: sourceUrl };
 }
-function parseKenoSimulator(html, observedAt) {
+export function parseKenoSimulator(html, observedAt) {
   const text = decode(html);
   const match = text.match(/New York Quick Draw\s+Draw\s+(\d{5,})\s+·\s+([A-Z][a-z]+\s+\d{1,2},\s+\d{4}),\s+(\d{1,2}:\d{2}\s*[AP]M)\s+([A-Z]{2,4})([\s\S]*?)Full New York Results/i);
   if (!match) throw new Error("KenoSimulator did not expose a parseable New York draw block.");
@@ -103,7 +104,7 @@ export async function fetchQuickDrawSources(fetchImpl = fetch, observedAt = new 
     sourceCount: sources.length
   }));
   const official = successful.find(source => source.id === "official-live-board");
-  const timestamped = successful.filter(source => source.id.startsWith("official-live-board") || source.id === "independent-results" || source.id === "statnorth-live" || source.id === "kenosimulator-live");
+  const timestamped = successful.filter(source => source.id.startsWith("official-live-board") || source.id.startsWith("official-game-page") || source.id === "official-legacy-game-page" || source.id === "independent-results" || source.id === "statnorth-live" || source.id === "kenosimulator-live");
   const newestDrawNumber = timestamped.length ? String(Math.max(...timestamped.map(source => Number(source.drawNumber)).filter(Number.isFinite))) : null;
   const latest = (official && (!newestDrawNumber || official.drawNumber === newestDrawNumber) ? official : null) ??
     timestamped.find(source => source.drawNumber === newestDrawNumber) ??
