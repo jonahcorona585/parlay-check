@@ -13,7 +13,8 @@ function extractSection(html, headingId) {
   const source = String(html ?? "");
   const openingTags = source.match(/<section\\b[^>]*>/gi) ?? [];
   for (const opening of openingTags) {
-    if (!new RegExp('aria-labelledby=["\\\\\\']' + headingId + '["\\\\\\']', "i").test(opening)) continue;
+    const label = opening.match(/aria-labelledby\\s*=\\s*["']([^"']+)["']/i)?.[1];
+    if (label !== headingId) continue;
     const start = source.indexOf(opening);
     const end = source.indexOf("</section>", start);
     if (end >= 0) return source.slice(start, end + "</section>".length);
