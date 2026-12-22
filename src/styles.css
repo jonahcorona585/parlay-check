@@ -185,3 +185,15 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 .parlay-settings>label{display:flex;flex-direction:column;gap:8px;min-width:130px;font-size:12px;color:#9fb3bb}
 .parlay-settings>label strong{font-size:18px;color:#edf4f5}
 .parlay-settings input,.parlay-settings select{width:100%;min-height:42px;padding:9px 12px;border:1px solid #29434b;border-radius:10px;background:#10212a;color:#edf4f5;font:inherit}
+
+
+/* Simplified ParlayIQ rebuild */
+.stake-control{display:flex;align-items:center;gap:10px;margin-left:auto}
+.stake-control label{font-size:12px;color:#9eabc0}
+.stake-control select{background:#111c2d;color:#fff;border:1px solid #34445d;border-radius:8px;padding:9px 12px}
+.state.pending{background:#374151;color:#e5e7eb}
+.empty.compact{padding:16px;margin:0}
+.empty.compact p{margin-bottom:0}
+.refresh-actions{display:flex;align-items:center;gap:14px;margin:12px 0 20px;flex-wrap:wrap}
+.refresh-actions .muted{font-size:12px}
+.featured-disclaimer{line-height:1.55}
