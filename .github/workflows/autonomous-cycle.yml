@@ -42,50 +42,26 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
-      - name: Validate engine and smoke-test syntax
-        run: node --check scripts/engine.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/quickdraw.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlay-engine-test.mjs && node --check scripts/parlayapi-probe.mjs && node --check scripts/parlayapi-refresh.mjs && node --check scripts/espn-model.mjs && node --check scripts/statpad-refresh.mjs && node --check src/parlay-engine.js
+      - name: Validate core data and parlay scripts
+        run: node --check scripts/espn-refresh.mjs && node --check scripts/espn-model.mjs && node --check scripts/quickdraw.mjs && node --check scripts/statpad-refresh.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlay-engine-test.mjs && node --check src/parlay-engine.js
       - name: Test simplified game-by-game parlay engine
         run: node scripts/parlay-engine-test.mjs
-      - name: Use history-only player research
-        run: echo "Featured NFL and NBA parlays are generated only from ESPN recent-game history. Sportsbook prop feeds are disabled."
-      - name: Check scheduled Eastern provider window
-        id: research-window
-        shell: bash
-        run: |
-          local_hour="$(TZ=America/New_York date +%H)"
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && { [ "$local_hour" = "07" ] || [ "$local_hour" = "12" ]; }; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "Scheduled provider refresh authorized for ${local_hour}:00 Eastern."
-          elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "Manual research run authorized."
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "Provider-based parlay pricing disabled; player props are generated from player history."
-          fi
-      - name: Create empty data files when provider key is missing
-        if: ${{ env.PROPLINE_API_KEY == '' }}
+      - name: Ensure ESPN data files exist
         run: |
           mkdir -p public/data
-          if [ ! -f public/data/ledger.json ]; then
-            echo '{"version":1,"bankrollStart":100,"bets":[],"liveBets":[],"runs":[]}' > public/data/ledger.json
-          fi
           if [ ! -f public/data/dfs-projections.json ]; then
-            echo '{"generatedAt":null,"sports":{"basketball_nba":[],"football_nfl":[]}}' > public/data/dfs-projections.json
+            echo '{"generatedAt":null,"sports":{"basketball_nba":[],"football_nfl":[]},"research":{"sports":{}}}' > public/data/dfs-projections.json
           fi
           if [ ! -f public/data/player-game-logs.json ]; then
             echo '{"generatedAt":null,"provider":"ESPN public athlete gamelog API","players":{"basketball_nba":{},"football_nfl":{}}}' > public/data/player-game-logs.json
+          fi
+          if [ ! -f public/data/player-props.json ]; then
+            echo '{"provider":"ESPN public athlete gamelog","modelProvider":"ESPN public athlete gamelog","sports":{"basketball_nba":{"status":"waiting","props":[]},"football_nfl":{"status":"waiting","props":[]}}}' > public/data/player-props.json
           fi
       - name: Refresh free ESPN game schedules and team rosters
         timeout-minutes: 4
         run: node scripts/espn-refresh.mjs
         continue-on-error: true
-      - name: Ensure ESPN game-log cache exists
-        run: |
-          mkdir -p public/data
-          if [ ! -f public/data/player-game-logs.json ]; then
-            echo '{"generatedAt":null,"provider":"ESPN public athlete gamelog API","players":{"basketball_nba":{},"football_nfl":{}}}' > public/data/player-game-logs.json
-          fi
       - name: Build independent ESPN recent-game player projections
         timeout-minutes: 8
         env:
@@ -118,11 +94,11 @@ jobs:
           if [ ! -f public/data/player-props.json ]; then
             echo '{"provider":"ParlayAPI","generatedAt":null,"sports":{"basketball_nba":{"status":"unavailable","props":[]},"football_nfl":{"status":"unavailable","props":[]}}}' > public/data/player-props.json
           fi
-      - name: Persist immutable ledger and Quick Draw snapshots
+      - name: Persist current research snapshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/ledger.json public/data/quickdraw.json public/data/dfs-projections.json public/data/player-props.json public/data/player-game-logs.json public/data/statpad-live.json
+          git add public/data/quickdraw.json public/data/dfs-projections.json public/data/player-props.json public/data/player-game-logs.json public/data/statpad-live.json
           if ! git diff --cached --quiet; then
             git commit -m "Update autonomous paper picks and Quick Draw frequency data"
             pushed=false
