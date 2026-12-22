@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-22T20:15:50.299Z",
+  "generatedAt": "2026-12-22T21:11:43.405Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -52497,11 +52497,79 @@
       "recordedAt": "2026-12-22T20:15:50.298Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "football_nfl:401873148:4239944:player_rec_yds:Under:9.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873148",
+      "player": "Hunter Long",
+      "playerId": "espn:4239944",
+      "market": "player_rec_yds",
+      "side": "Under",
+      "line": 9.5,
+      "team": "Arizona Cardinals",
+      "opponentTeam": "New Orleans Saints",
+      "predictedProbability": 0.6762,
+      "commenceTime": "2026-12-27T18:00Z",
+      "recordedAt": "2026-12-22T21:11:43.405Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "football_nfl:401873147:3916945:player_rec_yds:Over:25",
+      "sportKey": "football_nfl",
+      "eventId": "401873147",
+      "player": "Darius Slayton",
+      "playerId": "espn:3916945",
+      "market": "player_rec_yds",
+      "side": "Over",
+      "line": 25,
+      "team": "Minnesota Vikings",
+      "opponentTeam": "Washington Commanders",
+      "predictedProbability": 0.6262,
+      "commenceTime": "2026-12-27T01:00Z",
+      "recordedAt": "2026-12-22T21:11:43.405Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "football_nfl:401873148:4239944:player_rec_yds:Over:2",
+      "sportKey": "football_nfl",
+      "eventId": "401873148",
+      "player": "Hunter Long",
+      "playerId": "espn:4239944",
+      "market": "player_rec_yds",
+      "side": "Over",
+      "line": 2,
+      "team": "Arizona Cardinals",
+      "opponentTeam": "New Orleans Saints",
+      "predictedProbability": 0.588,
+      "commenceTime": "2026-12-27T18:00Z",
+      "recordedAt": "2026-12-22T21:11:43.405Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "football_nfl:401873140:3843945:player_receptions:Over:0.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873140",
+      "player": "Foster Moreau",
+      "playerId": "espn:3843945",
+      "market": "player_receptions",
+      "side": "Over",
+      "line": 0.5,
+      "team": "Houston Texans",
+      "opponentTeam": "Philadelphia Eagles",
+      "predictedProbability": 0.5541,
+      "commenceTime": "2026-12-25T01:15Z",
+      "recordedAt": "2026-12-22T21:11:43.405Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-22T20:15:50.299Z",
-    "totalPredictions": 3088,
+    "generatedAt": "2026-12-22T21:11:43.405Z",
+    "totalPredictions": 3092,
     "sports": {
       "basketball_nba": {
         "graded": 0,
@@ -52518,7 +52586,7 @@
         "wins": 0,
         "losses": 0,
         "pushes": 0,
-        "pending": 1795,
+        "pending": 1799,
         "accuracy": null
       }
     }
