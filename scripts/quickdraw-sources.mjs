@@ -49,9 +49,9 @@ export function parseOfficialGamePage(html, observedAt, sourceUrl) {
 }
 export function parseCompareTheLotto(html, observedAt) {
   const text = decode(html);
-  const match = text.match(/(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\s+\\d{1,2}(?:st|nd|rd|th)?\\s+[A-Z][a-z]+\\s+\\d{4}\\s+·\\s+Draw\\s+#(\\d{5,})[\\s\\S]{0,100}?((?:\\d{1,2}\\s+){19}\\d{1,2})/i);
+  const match = text.match(/(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+\d{1,2}(?:st|nd|rd|th)?\s+[A-Z][a-z]+\s+\d{4}\s+·\s+Draw\s+#(\d{5,})[\s\S]{0,100}?((?:\d{1,2}\s+){19}\d{1,2})/i);
   if (!match) throw new Error("CompareTheLotto did not expose a parseable latest draw.");
-  const numbers = match[2].trim().split(/\\s+/).map(Number);
+  const numbers = match[2].trim().split(/\s+/).map(Number);
   if (!validNumbers(numbers)) throw new Error("CompareTheLotto returned an invalid 20-number result.");
   return { id: "comparethelotto-" + match[1], drawNumber: match[1], timestamp: observedAt, observedAt, numbers, sequenceVerified: false, source: "https://www.comparethelotto.com/us/results-new-york-quick-draw?refresh=true" };
 }
