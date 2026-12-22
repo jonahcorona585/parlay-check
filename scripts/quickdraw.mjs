@@ -112,13 +112,13 @@ async function run() {
         ? "Four most frequent numbers across draws in the trailing one-hour window. Historical frequency is descriptive only and does not predict future random draws."
         : "The current hour had not yet appeared in the daily-published source, so these are the four most frequent numbers in the latest available draw hour. Historical frequency is descriptive only and does not predict future random draws."
     };
-    await fs.writeFile(OUT, JSON.stringify(result, null, 2) + "\\n");
+    await fs.writeFile(OUT, JSON.stringify(result, null, 2) + "\n");
     console.log(JSON.stringify({ windowMode, totalDraws: result.totalDraws, leaders, latestDrawDate, updatedAt: result.updatedAt }, null, 2));
   } catch (error) {
     if (previous?.windowHours === WINDOW_HOURS && previous?.leaders?.length === 4) {
       previous.checkedAt = now();
       previous.lastError = String(error.message ?? error).slice(0, 240);
-      await fs.writeFile(OUT, JSON.stringify(previous, null, 2) + "\\n");
+      await fs.writeFile(OUT, JSON.stringify(previous, null, 2) + "\n");
       console.warn("Quick Draw refresh failed; retaining the last verified hourly sample:", error.message);
       return;
     }
