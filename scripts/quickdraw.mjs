@@ -59,14 +59,15 @@ async function run() {
     if (!selectedDraws.length) selectedDraws = allDraws.slice(0, 1);
     const latestDrawDate = allDraws[0].timestamp;
     const result = {
-      provider: incoming.sequenceVerified ? "NY Lottery official live board + multi-source HTML verification" : "Multi-source QuickDraw HTML monitor",
+      provider: monitor.latestSourceId === "comparethelotto-live" ? "CompareTheLotto results fallback (selection order unavailable)" :
+        incoming.sequenceVerified ? "NY Lottery official live board + multi-source HTML verification" : "Multi-source QuickDraw HTML monitor",
       source: "Parallel official and third-party HTML results monitoring",
       sourceChecks: monitor.sourceChecks,
       sourceAgreement: monitor.agreement,
       successfulSourceCount: monitor.successfulSourceCount,
       latestAgreement: monitor.latestAgreement,
       latestSourceId: monitor.latestSourceId,
-      liveSourceUrl: "https://www.nylottery.org/quick-draw/results",
+      liveSourceUrl: incoming.source ?? "https://www.nylottery.org/quick-draw/results",
       liveSourceStatus: monitor.successfulSourceCount ? "multi-source-polled" : "unavailable",
       liveSourceCheckedAt: monitor.checkedAt,
       liveSourceError: monitor.successfulSourceCount ? null : "No source returned a valid result.",
