@@ -43,6 +43,7 @@ function QuickDrawPage({ data, active = false }) {
   const [clock, setClock] = useState(() => Date.now());
   const [predictions, setPredictions] = useState(readQuickDrawPredictionHistory);
   const dataRef = useRef(data);
+  const predictionIntervalBucket = useRef(Math.floor(Date.now() / 240000));
   useEffect(() => { dataRef.current = data; }, [data]);
   useEffect(() => {
     const timer = setInterval(() => setClock(Date.now()), 1000);
@@ -89,6 +90,26 @@ function QuickDrawPage({ data, active = false }) {
     setPredictions(updated);
   }, [data?.latestDraws?.[0]?.id, data?.modelDraws?.[0]?.id]);
 
+  // The four-minute countdown is an actual forecast cadence, not just a visual clock.
+  // Recalculate once when its bucket rolls over, even if the publisher has not exposed
+  // a new draw yet. The new bucket seeds tie-breaking without fabricating new evidence.
+  useEffect(() => {
+    const bucket = Math.floor(clock / 240000);
+    if (bucket <= predictionIntervalBucket.current) return;
+    predictionIntervalBucket.current = bucket;
+    const draws = dataRef.current?.modelDraws ?? dataRef.current?.latestDraws ?? [];
+    if (!draws.length) return;
+    const existing = readQuickDrawPredictionHistory();
+    if (existing.some(item => item.timerBucket === bucket)) return;
+    const latest = [...draws].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))[0];
+    const next = makeQuickDrawPrediction(draws, "timer-" + bucket, (bucket + 1) * 240000);
+    next.timerBucket = bucket;
+    next.afterDrawId = latest?.id ?? null;
+    const updated = [...existing, next].slice(-500);
+    try { localStorage.setItem(QUICKDRAW_PREDICTIONS_KEY, JSON.stringify(updated)); } catch {}
+    setPredictions(updated);
+  }, [clock]);
+
   const latestDraws = (data?.latestDraws ?? []).slice(0, 10);
   const modelBacktest = useMemo(() => backtestQuickDrawModel(data?.modelDraws ?? latestDraws), [data?.modelDraws, latestDraws.length]);
   const latestDraw = latestDraws[0] ?? null;
@@ -117,7 +138,7 @@ function QuickDrawPage({ data, active = false }) {
       <p className="muted">The app checks the official NY Lottery live-results page during each background refresh and keeps the historical archive as a fallback. Selection order is preserved where the source provides it; this is a results monitor, not a live video stream.</p>
     </div>
     <div className="quickdraw-prediction-panel">
-      <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers combine recent trends, same-time-of-day patterns, and each number’s historical position in the 20-number draw sequence. A newly detected draw triggers the next forecast.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
+      <div className="quickdraw-panel-heading"><div><div className="eyebrow">STATISTICAL NUMBER FORECAST</div><h3>AI QuickDraw predictions</h3><p>Five distinct numbers combine recent trends, same-time-of-day patterns, and each number’s historical position in the 20-number draw sequence. A newly detected draw or each four-minute timer rollover triggers a fresh forecast.</p></div><span className="state open">5-NUMBER LIMIT</span></div>
       {currentPrediction?.numbers?.length === 5 ? <>
         <div className="quickdraw-prediction-balls">{(currentPrediction.predictedOrder ?? currentPrediction.numbers).map(number => <span key={number}>{String(number).padStart(2, "0")}</span>)}</div>
         <p className="muted">Estimated selection order (earliest → latest), based on each pick’s recency-weighted historical draw position.</p>
@@ -141,7 +162,7 @@ function QuickDrawPage({ data, active = false }) {
       <div className="game-head"><div><div className="kicker">{index === 0 ? "MOST RECENT DRAW" : "DRAW " + (index + 1)}</div><h3>{draw.drawNumber ? "Draw #" + draw.drawNumber : "QuickDraw result"}</h3></div><span className="state settled">{dateTime(draw.timestamp)}</span></div>
       <div className="quickdraw-result-balls">{(draw.numbers ?? []).map((number, numberIndex) => <span key={String(number) + "-" + numberIndex}>{String(number).padStart(2, "0")}</span>)}</div>
     </article>)}</div> : <div className="empty">The historical archive has not published its recent-result snapshot yet. The official board remains available through the link above.</div>}
-    <footer>Official live page: {data?.liveSourceStatus === "verified" ? "verified on last refresh" : "unavailable on last refresh"} · Last source check {dateTime(data?.liveSourceCheckedAt ?? data?.checkedAt ?? data?.updatedAt)} · Background checks run every five minutes; forecasts are generated in this browser when a new draw is detected. Historical archive remains the fallback.</footer>
+    <footer>Official live page: {data?.liveSourceStatus === "verified" ? "verified on last refresh" : "unavailable on last refresh"} · Last source check {dateTime(data?.liveSourceCheckedAt ?? data?.checkedAt ?? data?.updatedAt)} · Background checks run every five minutes; forecasts are recalculated in this browser after each four-minute timer rollover and whenever a new draw is detected. Historical archive remains the fallback.</footer>
   </section>;
 }
 function TonightSchedule({ events = [] }) {
