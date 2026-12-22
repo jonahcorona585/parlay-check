@@ -58,7 +58,7 @@ async function main() {
           away: [game.away_team_market, game.away_team_name].filter(Boolean).join(" "),
           homeScore: game.home_score ?? liveStates.get(String(game.id))?.home_score ?? null,
           awayScore: game.away_score ?? liveStates.get(String(game.id))?.away_score ?? null,
-          live: liveStates.has(String(game.id)) || /live|progress|halftime|in.?progress/i.test(String(game.status ?? ""))
+          live: /in.?progress|live|halftime/i.test(String(game.status ?? ""))
         })),
         liveBoxScore: boxscore,
         requestCount: 1 + (boxscoreRequested ? 1 : 0)
