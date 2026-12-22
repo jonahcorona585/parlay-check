@@ -1,8 +1,8 @@
 name: Autonomous betting cycle and deploy
 on:
   schedule:
-    # Refresh player projections and parlay inputs every 30 minutes; Quick Draw archive is also checked each cycle.
-    - cron: "*/30 * * * *"
+    # Check Quick Draw every five minutes (GitHub Actions minimum); player projections remain every 30 minutes.
+    - cron: "*/5 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -62,11 +62,22 @@ jobs:
           if [ ! -f public/data/player-props.json ]; then
             echo '{"provider":"ESPN public athlete gamelog","modelProvider":"ESPN public athlete gamelog","sports":{"basketball_nba":{"status":"waiting","props":[]},"football_nfl":{"status":"waiting","props":[]}}}' > public/data/player-props.json
           fi
+      - name: Determine whether the 30-minute player projection refresh is due
+        id: projection-window
+        run: |
+          minute=$(TZ=America/New_York date +%M)
+          if [ "$((10#$minute % 30))" -eq 0 ]; then
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "due=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Refresh free ESPN game schedules and team rosters
+        if: github.event_name != 'schedule' || steps.projection-window.outputs.due == 'true'
         timeout-minutes: 4
         run: node scripts/espn-refresh.mjs
         continue-on-error: true
       - name: Build independent ESPN recent-game player projections
+        if: github.event_name != 'schedule' || steps.projection-window.outputs.due == 'true'
         timeout-minutes: 8
         env:
           ESPN_FORCE_REFRESH: '0'
