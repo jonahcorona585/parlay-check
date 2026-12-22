@@ -1,10 +1,18 @@
 import assert from "node:assert/strict";
-import { parseQuickDrawLiveHtml } from "./quickdraw-live.mjs";
+import { parseQuickDrawLiveHtml, fetchQuickDrawRenderedLiveResult } from "./quickdraw-live.mjs";
 const ordered = [58,50,33,1,76,39,63,73,71,70,7,59,48,10,21,20,38,32,43,67];
 const numbers = ordered.join(", ");
 const html = '<section aria-labelledby="qdls-winning-numbers-heading"><h2 id="qdls-winning-numbers-heading">Winning numbers and Money Dots</h2><div class="sr-only"><p>Winning numbers: ' + numbers + '.</p><p>Multiplier: 1.</p><p>Money Dots: number 05 equals $5.</p></div></section>' +
 '<section aria-labelledby="qdls-next-drawing-heading"><h2 id="qdls-next-drawing-heading">Next drawing</h2><div><span>Next Drawing</span><strong>#3044173</strong><div>00:26</div></div></section>';
 const parsed = parseQuickDrawLiveHtml(html, "2026-12-22T14:34:00.000Z");
+let chromeArgs = null;
+const rendered = await fetchQuickDrawRenderedLiveResult("2026-12-22T14:34:00.000Z", "https://nylottery.ny.gov/live-drawings/quickdraw/",
+  (binary, args, options, callback) => { chromeArgs = { binary, args, options }; callback(null, html, ""); });
+assert.deepEqual(rendered.numbers, ordered, "headless browser DOM preserves the official displayed order");
+assert.equal(rendered.sequenceVerified, true);
+assert.equal(rendered.acquisition, "headless-chromium-rendered-dom");
+assert.ok(chromeArgs.args.includes("--dump-dom"), "rendered monitor uses browser DOM after JavaScript hydration");
+assert.ok(chromeArgs.args.includes("--virtual-time-budget=12000"), "rendered monitor allows the live board JavaScript to hydrate");
 assert.deepEqual(parsed.numbers, ordered, "preserves official displayed selection order");
 assert.equal(parsed.drawNumber, "3044172");
 assert.equal(parsed.drawNumberVerified, false);
@@ -86,7 +94,7 @@ import { fetchQuickDrawSources } from "./quickdraw-sources.mjs";
 const compareOnlyFetch = async url => url.includes("comparethelotto.com")
   ? { ok: true, text: async () => compareHtml }
   : { ok: false, status: 503 };
-const compareOnlyMonitor = await fetchQuickDrawSources(compareOnlyFetch, "2026-12-22T12:00:00.000Z");
+const compareOnlyMonitor = await fetchQuickDrawSources(compareOnlyFetch, "2026-12-22T12:00:00.000Z", async () => { throw new Error("Browser intentionally disabled in parser-only test"); });
 assert.equal(compareOnlyMonitor.latestSourceId, "comparethelotto-live", "CompareTheLotto is used only as a last-resort fallback when all live pages fail");
 assert.equal(compareOnlyMonitor.latest.drawNumber, "3044089");
 assert.equal(compareOnlyMonitor.latest.sequenceVerified, false);
