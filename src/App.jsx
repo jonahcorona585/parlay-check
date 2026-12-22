@@ -229,7 +229,7 @@ function VirtualWalletPage({ wallet, onReset }) {
       <div className="wallet-goal-head"><div><div className="eyebrow">SIX-MONTH PAPER CHALLENGE</div><h2>$100 → $10,000 goal</h2><p>Target date: {goalDeadline.toLocaleDateString()} · {daysRemaining} days remaining</p></div><strong>{goalProgress.toFixed(2)}%</strong></div>
       <div className="wallet-goal-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow={goalProgress}><span style={{width: goalProgress + "%"}} /></div>
       <div className="wallet-goal-stats"><span>Current paper balance <b>{money(wallet.balance)}</b></span><span>Target <b>{money(GOAL_CREDITS)}</b></span><span>Remaining <b>{money(goalRemaining)}</b></span></div>
-      <p className="wallet-goal-warning">This is an aspirational tracking target, not a forecast or promise. Reaching $10,000 from $100 in six months would require about 115% compounded growth every month. The app must not chase the target by increasing stakes or presenting risky picks as safe; protect the paper bankroll and report actual results honestly.</p>
+      <p className="wallet-goal-warning">This is an aspirational tracking target, not a forecast or promise. Reaching $10,000 from $500 in six months would require about 64.7% compounded growth every month. The app must not chase the target by increasing stakes or presenting risky picks as safe; protect the paper bankroll and report actual results honestly.</p>
     </div>
     <div className="wallet-learning">
       <b>How the learning loop works</b>
@@ -400,7 +400,7 @@ export default function App() {
       </section>
       <section className="featured-controls">
         <div><div className="eyebrow">TODAY'S EASTERN-TIME SLATE</div><h2>{sport} daily combos</h2><p>Up to five complete ten-leg parlays, one per game. NFL and NBA remain separate.</p></div>
-        <div className="stake-control"><label htmlFor="stake">Paper stake</label><select id="stake" value={stake} onChange={event => setStake(Number(event.target.value))}><option value="1">$1</option><option value="5">$5</option><option value="10">$10</option><option value="20">$20</option></select></div>
+        <div className="stake-control"><label htmlFor="stake">Paper stake</label><select id="stake" value={stake} onChange={event => setStake(Number(event.target.value))}><option value="5">$5</option><option value="10">$10</option><option value="20">$20</option></select></div>
       </section>
       <LiveScores data={statpad} league={config.key === "football_nfl" ? "nfl" : "nba"} fallbackEvents={events} />
       <TonightSchedule events={events} />
