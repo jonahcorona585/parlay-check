@@ -38,11 +38,15 @@ async function main() {
       const liveStates = new Map((payload.live_states ?? []).map(item => [String(item.game_id), item]));
       const liveGames = games.filter(game => /live|progress|halftime|in.?progress/i.test(String(game.status ?? "")));
       let boxscore = null;
-      // One live box-score request per league per hourly run keeps the free quota predictable.
-      if (liveGames.length) {
+      let boxscoreRequested = false;
+      // At most one live box-score request across both leagues per hourly run.
+      if (liveGames.length && !boxscoreUsed) {
         const game = liveGames[0];
-        try { boxscore = await request("/" + league + "/games/" + encodeURIComponent(game.id) + "/boxscore"); }
-        catch (error) { console.warn(league + " live box score unavailable:", error.message); }
+        try {
+          boxscore = await request("/" + league + "/games/" + encodeURIComponent(game.id) + "/boxscore");
+          boxscoreUsed = true;
+          boxscoreRequested = true;
+        } catch (error) { console.warn(league + " live box score unavailable:", error.message); }
       }
       output.sports[league] = {
         status: "connected",
