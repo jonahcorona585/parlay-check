@@ -1,43 +1,74 @@
 {
-  "provider": "New York State Open Data (live page unavailable)",
+  "provider": "NYLottery.org independent results page + New York State Open Data archive",
   "source": "Official NY Lottery live board, with historical archive fallback",
-  "liveSourceUrl": "https://nylottery.ny.gov/live-drawings/quickdraw/",
-  "liveSourceStatus": "unavailable",
-  "liveSourceCheckedAt": "2026-12-22T14:44:12.145Z",
+  "liveSourceUrl": "https://www.nylottery.org/quick-draw/results",
+  "liveSourceStatus": "fallback-unordered",
+  "liveSourceCheckedAt": "2026-12-22T14:45:51.759Z",
   "liveSourceError": "Official live page did not expose 20 valid winning numbers in its accessible results summary.",
-  "latestLiveDrawNumber": null,
+  "latestLiveDrawNumber": "3044174",
+  "latestLiveSequenceVerified": false,
   "sourceUrl": "https://data.ny.gov/Government-Finance/Lottery-Quick-Draw-Winning-Numbers-Beginning-2013/7sqk-ycpk",
-  "updatedAt": "2026-12-22T14:44:12.145Z",
-  "checkedAt": "2026-12-22T14:44:12.145Z",
+  "updatedAt": "2026-12-22T14:45:51.759Z",
+  "checkedAt": "2026-12-22T14:45:51.759Z",
   "windowHours": 1,
-  "windowMode": "latest-available-hour",
-  "windowStart": "2026-12-22T08:00:00.000Z",
-  "windowEnd": "2026-12-22T09:00:00.000Z",
-  "latestDrawDate": "2026-12-22T08:24:00.000Z",
-  "totalDraws": 7,
+  "windowMode": "trailing-hour",
+  "windowStart": "2026-12-22T13:45:51.759Z",
+  "windowEnd": "2026-12-22T14:45:51.759Z",
+  "latestDrawDate": "2026-12-22T14:40:00.000Z",
+  "totalDraws": 1,
   "leaders": [
     {
-      "number": 14,
-      "draws": 6,
-      "frequencyPercent": 85.71
+      "number": 2,
+      "draws": 1,
+      "frequencyPercent": 100
     },
     {
-      "number": 57,
-      "draws": 5,
-      "frequencyPercent": 71.43
+      "number": 5,
+      "draws": 1,
+      "frequencyPercent": 100
     },
     {
-      "number": 58,
-      "draws": 5,
-      "frequencyPercent": 71.43
+      "number": 8,
+      "draws": 1,
+      "frequencyPercent": 100
     },
     {
-      "number": 1,
-      "draws": 4,
-      "frequencyPercent": 57.14
+      "number": 13,
+      "draws": 1,
+      "frequencyPercent": 100
     }
   ],
   "modelDraws": [
+    {
+      "id": "2026-12-22T14:40:00.000Z-3044174",
+      "drawNumber": "3044174",
+      "timestamp": "2026-12-22T14:40:00.000Z",
+      "drawTime": "Alternative feed result",
+      "sequenceVerified": false,
+      "observedAt": "2026-12-22T14:45:51.639Z",
+      "numbers": [
+        2,
+        5,
+        8,
+        13,
+        18,
+        24,
+        25,
+        26,
+        31,
+        32,
+        33,
+        39,
+        41,
+        45,
+        52,
+        53,
+        61,
+        67,
+        68,
+        76
+      ]
+    },
     {
       "id": "2026-12-22T08:24:00.000Z-3044089",
       "drawNumber": "3044089",
@@ -300007,39 +300038,39 @@
         78,
         80
       ]
-    },
-    {
-      "id": "2026-11-23T21:00:00.000Z-3034090",
-      "drawNumber": "3034090",
-      "timestamp": "2026-11-23T21:00:00.000Z",
-      "drawTime": "16:00",
-      "sequenceVerified": false,
-      "observedAt": null,
-      "numbers": [
-        5,
-        9,
-        19,
-        21,
-        22,
-        25,
-        28,
-        44,
-        46,
-        48,
-        54,
-        55,
-        58,
-        60,
-        64,
-        68,
-        70,
-        71,
-        73,
-        79
-      ]
     }
   ],
   "latestDraws": [
+    {
+      "id": "2026-12-22T14:40:00.000Z-3044174",
+      "drawNumber": "3044174",
+      "timestamp": "2026-12-22T14:40:00.000Z",
+      "drawTime": "Alternative feed result",
+      "sequenceVerified": false,
+      "observedAt": "2026-12-22T14:45:51.639Z",
+      "numbers": [
+        2,
+        5,
+        8,
+        13,
+        18,
+        24,
+        25,
+        26,
+        31,
+        32,
+        33,
+        39,
+        41,
+        45,
+        52,
+        53,
+        61,
+        67,
+        68,
+        76
+      ]
+    },
     {
       "id": "2026-12-22T08:24:00.000Z-3044089",
       "drawNumber": "3044089",
@@ -300309,37 +300340,7 @@
         71,
         75
       ]
-    },
-    {
-      "id": "2026-12-22T07:48:00.000Z-3044080",
-      "drawNumber": "3044080",
-      "timestamp": "2026-12-22T07:48:00.000Z",
-      "drawTime": "26:48",
-      "sequenceVerified": false,
-      "observedAt": null,
-      "numbers": [
-        6,
-        7,
-        10,
-        11,
-        19,
-        32,
-        39,
-        42,
-        48,
-        49,
-        51,
-        55,
-        57,
-        58,
-        61,
-        65,
-        69,
-        70,
-        72,
-        74
-      ]
     }
   ],
-  "note": "The current hour had not yet appeared in the daily-published source, so these are the four most frequent numbers in the latest available draw hour. Historical frequency is descriptive only and does not predict future random draws."
+  "note": "Four most frequent numbers across draws in the trailing one-hour window. Historical frequency is descriptive only and does not predict future random draws."
 }
