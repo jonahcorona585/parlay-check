@@ -23,7 +23,7 @@ ESPN public scoreboard, team-roster and athlete game-log endpoints provide sched
 
 ### Optional backup: Statpad
 
-The integration in `scripts/statpad-refresh.mjs` uses Statpad's REST API for NFL/NBA schedules, live scores and game box scores. Its Free tier advertises 2,500 requests per month with no credit card, but it requires a free account and an API key. The refresh job keeps usage predictable: two schedule requests per hourly run and at most one live box-score request across both leagues per run.
+The integration in `scripts/statpad-refresh.mjs` uses Statpad's REST API for NFL/NBA schedules and live scores. Its Free tier advertises 2,500 requests per month with no credit card, but it requires a free account and an API key. The refresh job keeps usage predictable: two schedule requests per hourly run and at most one live box-score request across both leagues per run.
 
 To enable it, create a free Statpad key and add it to GitHub repository Actions secrets as `STATPAD_API_KEY`. The key is only used in the server-side GitHub Actions workflow; it is never exposed in the browser bundle. If the secret is absent, the Statpad step writes a clear “not configured” snapshot and ESPN continues as the no-key source.
 
