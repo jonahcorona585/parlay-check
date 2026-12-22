@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 const PROP_FILE="public/data/player-props.json";
 const DFS_FILE="public/data/dfs-projections.json";
 const CACHE_FILE="public/data/player-game-logs.json";
-const MAX_PLAYERS_PER_SPORT=240;
+const MAX_PLAYERS_PER_SPORT={football_nfl:240,basketball_nba:300};
 const CACHE_TTL_MS=24*60*60*1000;
 const CONCURRENCY=10;
 const FORCE_REFRESH=process.env.ESPN_FORCE_REFRESH==="1";
@@ -290,10 +290,11 @@ async function main(){
   }
   const teamGroups=[...byTeam.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([team,players])=>[team,[...players.values()].sort((a,b)=>b.score-a.score)]);
   const selected=[];
-  for(let round=0;selected.length<MAX_PLAYERS_PER_SPORT;round++){
+  const playerLimit=MAX_PLAYERS_PER_SPORT[sportKey]??240;
+  for(let round=0;selected.length<playerLimit;round++){
    let added=false;
    for(const [,players] of teamGroups){
-    if(players[round]&&selected.length<MAX_PLAYERS_PER_SPORT){selected.push(players[round]);added=true;}
+    if(players[round]&&selected.length<playerLimit){selected.push(players[round]);added=true;}
    }
    if(!added)break;
   }
