@@ -8,7 +8,25 @@
       "url": "https://nylottery.ny.gov/live-drawings/quickdraw/",
       "lineage": "official",
       "status": "error",
-      "checkedAt": "2026-12-22T15:30:23.054Z",
+      "checkedAt": "2026-12-22T15:32:15.763Z",
+      "error": "Official live page did not expose 20 valid winning numbers in its accessible results summary."
+    },
+    {
+      "id": "official-live-board-bn",
+      "name": "NY Lottery Bengali live page",
+      "url": "https://nylottery.ny.gov/bn/live-drawings/quickdraw/",
+      "lineage": "official-same-publisher",
+      "status": "error",
+      "checkedAt": "2026-12-22T15:32:15.763Z",
+      "error": "Official live page did not expose 20 valid winning numbers in its accessible results summary."
+    },
+    {
+      "id": "official-live-board-it",
+      "name": "NY Lottery Italian live page",
+      "url": "https://nylottery.ny.gov/it/live-drawings/quickdraw/",
+      "lineage": "official-same-publisher",
+      "status": "error",
+      "checkedAt": "2026-12-22T15:32:15.763Z",
       "error": "Official live page did not expose 20 valid winning numbers in its accessible results summary."
     },
     {
@@ -17,9 +35,18 @@
       "url": "https://www.nylottery.org/quick-draw/results",
       "lineage": "third-party-republisher",
       "status": "ok",
-      "checkedAt": "2026-12-22T15:30:23.054Z",
+      "checkedAt": "2026-12-22T15:32:15.763Z",
       "drawNumber": "3044184",
       "timestamp": "2026-12-22T15:20:00.000Z"
+    },
+    {
+      "id": "bitsandodds-results",
+      "name": "BitsAndOdds results archive",
+      "url": "https://bitsandodds.com/new-york/lottery/quick-draw/",
+      "lineage": "third-party-republisher-historical",
+      "status": "error",
+      "checkedAt": "2026-12-22T15:32:15.763Z",
+      "error": "HTTP 403"
     },
     {
       "id": "statnorth-live",
@@ -27,7 +54,7 @@
       "url": "https://statnorth.us/lottery/ny/quick-draw",
       "lineage": "third-party-republisher",
       "status": "error",
-      "checkedAt": "2026-12-22T15:30:23.054Z",
+      "checkedAt": "2026-12-22T15:32:15.763Z",
       "error": "HTTP 403"
     }
   ],
@@ -53,18 +80,18 @@
   "latestSourceId": "independent-results",
   "liveSourceUrl": "https://www.nylottery.org/quick-draw/results",
   "liveSourceStatus": "multi-source-polled",
-  "liveSourceCheckedAt": "2026-12-22T15:30:23.054Z",
+  "liveSourceCheckedAt": "2026-12-22T15:32:15.763Z",
   "liveSourceError": null,
   "latestLiveDrawNumber": "3044184",
   "latestLiveSequenceVerified": false,
   "officialLiveBoardUrl": "https://nylottery.ny.gov/live-drawings/quickdraw/",
   "sourceUrl": "https://www.nylottery.org/quick-draw/results",
-  "updatedAt": "2026-12-22T15:30:23.521Z",
-  "checkedAt": "2026-12-22T15:30:23.521Z",
+  "updatedAt": "2026-12-22T15:32:16.251Z",
+  "checkedAt": "2026-12-22T15:32:16.251Z",
   "windowHours": 1,
   "windowMode": "trailing-hour",
-  "windowStart": "2026-12-22T14:30:23.518Z",
-  "windowEnd": "2026-12-22T15:30:23.518Z",
+  "windowStart": "2026-12-22T14:32:16.248Z",
+  "windowEnd": "2026-12-22T15:32:16.248Z",
   "latestDrawDate": "2026-12-22T15:20:00.000Z",
   "totalDraws": 2,
   "leaders": [
@@ -96,7 +123,7 @@
       "timestamp": "2026-12-22T15:20:00.000Z",
       "drawTime": "QuickDraw multi-source HTML monitor",
       "sequenceVerified": false,
-      "observedAt": "2026-12-22T15:30:23.054Z",
+      "observedAt": "2026-12-22T15:32:15.763Z",
       "numbers": [
         6,
         11,
@@ -300098,7 +300125,7 @@
       "timestamp": "2026-12-22T15:20:00.000Z",
       "drawTime": "QuickDraw multi-source HTML monitor",
       "sequenceVerified": false,
-      "observedAt": "2026-12-22T15:30:23.054Z",
+      "observedAt": "2026-12-22T15:32:15.763Z",
       "numbers": [
         6,
         11,
