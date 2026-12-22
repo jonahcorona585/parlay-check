@@ -216,6 +216,13 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
   // overwriting earlier events in a single team->event map.
   for(const event of rosterEvents){
    const candidates=[];
+   const isHome=norm(event.home_team)===norm(roster.team);
+   const opponentTeam=isHome?event.away_team:event.home_team;
+   const opponentAbbr=isHome?event.away_abbr:event.home_abbr;
+   const opponentGames=games.filter(game=>{
+    const logged=norm(game.opponent),full=norm(opponentTeam),abbr=norm(opponentAbbr);
+    return Boolean(logged)&&((full.length>=4&&(logged===full||logged.includes(full)||full.includes(logged)))||(abbr.length>=2&&logged===abbr));
+   });
    for(const market of PROP_MARKETS[sportKey]){
    if(sportKey==="football_nfl"&&((market.startsWith("player_pass_")||market==="player_interceptions")&&position!=="QB"||(market==="player_rec_yds"||market==="player_receptions")&&!["WR","TE","RB","FB"].includes(position)||(market==="player_rush_yds")&&!["RB","QB","WR","FB"].includes(position)))continue;
    const values=games.map(g=>statFor(g,sportKey,market,roster.position)).filter(Number.isFinite);
@@ -223,12 +230,16 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
    const recent5=weightedMean(values.slice(0,5)),recent10=weightedMean(values.slice(0,10)),recent20=weightedMean(values.slice(0,20));
    if(recent5===null||recent10===null||recent20===null)continue;
    const longTermMean=values.reduce((sum,value)=>sum+value,0)/values.length;
-   const projection=.45*recent5+.25*recent10+.15*recent20+.15*longTermMean;
+   const opponentValues=opponentGames.map(game=>statFor(game,sportKey,market,roster.position)).filter(Number.isFinite);
+   const opponentMean=opponentValues.length>=4?weightedMean(opponentValues.slice(0,10)):null;
+   const baseProjection=.45*recent5+.25*recent10+.15*recent20+.15*longTermMean;
+   const projection=opponentMean===null?baseProjection:.90*baseProjection+.10*opponentMean;
    const variance=values.reduce((sum,v)=>sum+(v-projection)**2,0)/Math.max(1,values.length-1);
    const sd=Math.max(.75,Math.sqrt(variance));
+   const lineValues=values.slice(0,20);
    const lines=market==="player_anytime_td"?[{side:"Over",line:.5}]:[
-    {side:"Over",line:Math.floor(quantile(values,.35)*2)/2+.5},
-    {side:"Under",line:Math.ceil(quantile(values,.65)*2)/2-.5}
+    {side:"Over",line:Math.floor(quantile(lineValues,.35)*2)/2+.5},
+    {side:"Under",line:Math.ceil(quantile(lineValues,.65)*2)/2-.5}
    ];
    for(const candidate of lines){
     const {side,line}=candidate;
@@ -249,7 +260,7 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
     candidates.push({
      id:[sportKey,event.id??event.uid??"",roster.espn_athlete_id,market,side,line].join(":"),
      sportKey,sportLabel:sportKey==="football_nfl"?"NFL":"NBA",
-     eventId:String(event.id??event.uid??""),player:roster.name,team:roster.team,
+     eventId:String(event.id??event.uid??""),player:roster.name,team:roster.team,opponentTeam,
      market,period:"FULL",point:line,side,price:fairPrice,bookmaker:"Model fair odds",
      probability:Number(probability.toFixed(4)),commenceTime:event.commence_time,
      homeTeam:event.home_team,awayTeam:event.away_team,bookCount:0,books:[],
@@ -257,10 +268,11 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
      model:{
       side,probability:Number(probability.toFixed(4)),projectedStat:Number(projection.toFixed(2)),
       sampleSize:values.length,confidence:values.length>=15?"medium":"low",last5:Number(recent5.toFixed(2)),last10:Number(recent10.toFixed(2)),last20:Number(recent20.toFixed(2)),
+      opponentSampleSize:opponentValues.length,opponentMean:opponentMean===null?null:Number(opponentMean.toFixed(2)),opponentHitRate:opponentHitRate===null?null:Number(opponentHitRate.toFixed(4)),
       hit5:recentHitRecord(sideValues.slice(0,5),line,side),hit10:recentHitRecord(sideValues.slice(0,10),line,side),hit20:recentHitRecord(sideValues.slice(0,20),line,side),
       standardDeviation:Number(sd.toFixed(2)),price:fairPrice,bookmaker:"Model fair odds",
       priceSource:"Model-derived fair odds; not a DraftKings quote",
-      method:"ESPN recent game logs; 50% L5, 30% L10, 20% L20 weighted projection with smoothed empirical hit rate",
+      method:"ESPN five-season game logs; 45% L5, 25% L10, 15% L20, 15% long-term mean; 10% opponent adjustment when at least four matchup games exist; smoothed recent and historical hit rates",
       playerId:"espn:"+roster.espn_athlete_id,gameLogFetchedAt:saved.fetchedAt,
       source:"ESPN public athlete gamelog",estimatedLine:true
      }
