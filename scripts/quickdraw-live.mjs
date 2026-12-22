@@ -1,3 +1,5 @@
+import { execFile } from "node:child_process";
+
 const LIVE_URL = "https://nylottery.ny.gov/live-drawings/quickdraw/";
 
 function decodeHtml(value) {
@@ -97,6 +99,32 @@ export async function fetchQuickDrawAggregatorResult(fetchImpl = fetch, observed
   const response = await fetchImpl(url, { headers: { Accept: "text/html", "User-Agent": "Mozilla/5.0 ParlayIQ QuickDraw monitor" }, signal: AbortSignal.timeout(20000) });
   if (!response.ok) throw new Error("Alternative QuickDraw feed returned HTTP " + response.status);
   return parseQuickDrawAggregatorHtml(await response.text(), observedAt);
+}
+
+
+export async function fetchQuickDrawRenderedLiveResult(observedAt = new Date().toISOString(), url = LIVE_URL, execFileImpl = execFile) {
+  const args = [
+    "--headless=new", "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage",
+    "--disable-background-networking", "--no-first-run", "--no-default-browser-check",
+    "--virtual-time-budget=12000", "--dump-dom", url
+  ];
+  const binaries = [process.env.QUICKDRAW_CHROME_BIN, "google-chrome", "google-chrome-stable", "chromium", "chromium-browser"].filter(Boolean);
+  let lastError = null;
+  for (const binary of binaries) {
+    try {
+      const html = await new Promise((resolve, reject) => {
+        execFileImpl(binary, args, { encoding: "utf8", timeout: 30000, maxBuffer: 8 * 1024 * 1024, windowsHide: true },
+          (error, stdout, stderr) => error ? reject(Object.assign(error, { stderr })) : resolve(stdout));
+      });
+      const parsed = parseQuickDrawLiveHtml(html, observedAt, url);
+      return { ...parsed, acquisition: "headless-chromium-rendered-dom" };
+    } catch (error) {
+      lastError = error;
+      if (error?.code === "ENOENT") continue;
+      throw new Error("Rendered official live board could not be parsed: " + String(error?.message ?? error).slice(0, 180));
+    }
+  }
+  throw new Error("No headless Chrome/Chromium executable was found. " + String(lastError?.message ?? "Browser unavailable"));
 }
 
 export async function fetchQuickDrawLiveResult(fetchImpl = fetch, observedAt = new Date().toISOString(), url = LIVE_URL) {
