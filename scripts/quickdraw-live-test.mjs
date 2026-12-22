@@ -6,5 +6,7 @@ const parsed=parseQuickDrawLiveHtml(html,"2026-12-22T14:00:00.000Z");
 assert.equal(parsed.drawNumber,"3043976");
 assert.deepEqual(parsed.numbers,ordered);
 assert.equal(parsed.sequenceVerified,true);
+const commaHtml="<div>Draw #3043978</div><p>Winning numbers: "+ordered.join(", ")+"</p><p>Multiplier: 1</p>";
+assert.deepEqual(parseQuickDrawLiveHtml(commaHtml).numbers,ordered);
 assert.throws(()=>parseQuickDrawLiveHtml("<div>Draw #3043977</div><p>Winning numbers: 01 02</p>"));
 console.log("QuickDraw live-page parser tests passed.");
