@@ -95,7 +95,7 @@ export default function App() {
     if (schedule.status === "fulfilled") setScheduleData(schedule.value);
     else errors.push("Schedules: " + schedule.reason.message);
     if (draw.status === "fulfilled") setQuickDraw(draw.value);
-    else errors.push("Quick Draw: " + draw.reason.message);
+    else errors.push("Quick Draw: " + draw.reason.message);\n    if (liveFeed.status === "fulfilled") setStatpad(liveFeed.value);
     setFeedErrors(errors);
     setLastRefresh(new Date().toISOString());
     setLoading(false);
