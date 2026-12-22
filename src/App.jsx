@@ -143,15 +143,15 @@ function QuickDrawPage({ data, active = false }) {
           <div className="quickdraw-board-footer"><span>Published result time</span><b>{dateTime(latestDraw.timestamp)}</b></div>
         </div>
       </> : <div className="empty compact">Waiting for the official results archive to publish a draw. Open the Lottery's official board for the provider's current display.</div>}
-      <p className="muted">QuickDraw results are checked against the official live board and two third-party results pages. Third-party pages may republish official data, so matching feeds are cross-checks rather than independent draw authorities. Only verified ordered results train selection-order learning.</p>
+      <p className="muted">QuickDraw results are checked across official and third-party pages in parallel. Third-party pages may republish official data, so matching feeds are cross-checks rather than independent draw authorities. Only verified ordered results train selection-order learning.</p>
       <div className="quickdraw-source-status">
         <div className="eyebrow">MULTI-SOURCE MONITOR · LAST CHECK {dateTime(data?.liveSourceCheckedAt ?? data?.checkedAt)}</div>
         {(data?.sourceChecks ?? []).map(source => <div className="quickdraw-source-row" key={source.id}>
-          <span className={source.status === "ok" ? "state settled" : "state unavailable"}>{source.status === "ok" ? "ONLINE" : "UNAVAILABLE"}</span>
+          <span className={source.status === "ok" ? "state settled" : source.status === "stale" ? "state pending" : "state unavailable"}>{source.status === "ok" ? "ONLINE" : source.status === "stale" ? "STALE" : "UNAVAILABLE"}</span>
           <span>{source.name}</span>
           <span>{source.drawNumber ? "#" + source.drawNumber : source.error ?? "Waiting for check"}</span>
         </div>)}
-        <p className="muted">{data?.successfulSourceCount ?? 0} of {(data?.sourceChecks ?? []).length} sources returned valid results. {data?.latestAgreement?.sourceCount > 1 ? "Matching draw ID found across " + data.latestAgreement.sourceCount + " sources." : "No multi-source draw agreement yet."}</p>
+        <p className="muted">{data?.successfulSourceCount ?? 0} of {(data?.sourceChecks ?? []).length} endpoints are current. {(data?.sourceChecks ?? []).filter(source => source.status === "stale").length} stale. {data?.latestAgreement?.sourceCount > 1 ? "Matching draw ID found across " + data.latestAgreement.sourceCount + " sources." : "No multi-source draw agreement yet."}</p>
       </div>
     </div>
     <div className="quickdraw-prediction-panel">
