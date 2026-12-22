@@ -1,4 +1,4 @@
-import { fetchQuickDrawAggregatorResult, fetchQuickDrawLiveResult } from "./quickdraw-live.mjs";
+import { fetchQuickDrawAggregatorResult, fetchQuickDrawLiveResult, fetchQuickDrawRenderedLiveResult } from "./quickdraw-live.mjs";
 
 const SOURCES = [
   { id: "official-live-board", name: "NY Lottery live board", url: "https://nylottery.ny.gov/live-drawings/quickdraw/", lineage: "official" },
@@ -92,10 +92,21 @@ async function fetchHtml(url, fetchImpl) {
   if (!response.ok) throw new Error("HTTP " + response.status);
   return response.text();
 }
-async function pollSource(source, fetchImpl, observedAt) {
+async function pollSource(source, fetchImpl, observedAt, renderedLiveFetcher) {
   try {
     let result;
-    if (source.id.startsWith("official-live-board")) result = await fetchQuickDrawLiveResult(fetchImpl, observedAt, source.url);
+    if (source.id === "official-live-board") {
+      try {
+        result = await renderedLiveFetcher(observedAt, source.url);
+      } catch (renderError) {
+        try {
+          result = await fetchQuickDrawLiveResult(fetchImpl, observedAt, source.url);
+        } catch (fetchError) {
+          throw new Error("Rendered board: " + String(renderError?.message ?? renderError).slice(0, 100) +
+            "; direct HTML: " + String(fetchError?.message ?? fetchError).slice(0, 100));
+        }
+      }
+    } else if (source.id.startsWith("official-live-board")) result = await fetchQuickDrawLiveResult(fetchImpl, observedAt, source.url);
     else if (source.id.startsWith("official-game-page") || source.id === "official-legacy-game-page") result = parseOfficialGamePage(await fetchHtml(source.url, fetchImpl), observedAt, source.url);
     else if (source.id === "independent-results") result = await fetchQuickDrawAggregatorResult(fetchImpl, observedAt);
     else if (source.id === "bitsandodds-results") result = parseBitsAndOdds(await fetchHtml(source.url, fetchImpl), observedAt);
