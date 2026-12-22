@@ -18,14 +18,17 @@ try {
   ]);
 
   for (const required of [
-    "FIVE DAILY COMBOS · TEN LEGS EACH", "10-LEG PARLAY",
-    "DraftKings Showdown", "PrizePicks", "ONE ENTRY FOR EVERY GAME TODAY", "six-pick entries for every scheduled game today", "AI QuickDraw predictions", "Last 10 QuickDraw results", "LATEST OFFICIAL DRAW", "Games in progress", "Tonight’s games", "EASTERN TIME"
+    "NBA", "NFL", "Quick Draw", "DAILY PLAYER PROJECTIONS", "Every scheduled game today",
+    "Today's player research", "MAIN MENU", "AI QuickDraw predictions",
+    "Last 10 QuickDraw results", "LATEST OFFICIAL DRAW", "NEW NUMBERS"
   ]) {
     if (!bundle.includes(required)) fail("Production bundle is missing: " + required);
   }
-  if (!bundle.includes("LIVE SCOREBOARD")) fail("Combined ESPN/Statpad live scoreboard is missing from the bundle.");
-  if (!styles.includes(".history-game-card") || !styles.includes(".research-schedule")) {
-    fail("Rebuilt game-card or live-scoreboard styles are missing.");
+  if (bundle.includes("DraftKings Showdown") || bundle.includes("PrizePicks Builder")) {
+    fail("Legacy secondary betting pages remain in the rebuilt app navigation.");
+  }
+  if (!styles.includes(".home-menu-buttons") || !styles.includes(".projection-players") || !styles.includes(".quickdraw-native-board")) {
+    fail("Three-button home, player projection, or preserved QuickDraw styles are missing.");
   }
   if (bundle.includes("ledger.json") || bundle.includes("ledger?.bets")) {
     fail("Legacy sportsbook-ledger dependency remains in the rebuilt UI.");
