@@ -3,17 +3,57 @@ import fs from "node:fs/promises";
 const OUT = "public/data/quickdraw.json";
 const SOURCE = "https://data.ny.gov/resource/7sqk-ycpk.json";
 const WINDOW_HOURS = 1;
-const MINIMUM_DRAWS = 1;
 const now = () => new Date().toISOString();
+
+function newYorkOffset(date) {
+  const name = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York", timeZoneName: "shortOffset"
+  }).formatToParts(date).find(part => part.type === "timeZoneName")?.value ?? "GMT-5";
+  const match = name.match(/GMT([+-])(\\d{1,2})(?::(\\d{2}))?/);
+  if (!match) return "-05:00";
+  return match[1] + match[2].padStart(2, "0") + ":" + (match[3] ?? "00");
+}
+
+function drawTimestamp(row) {
+  const date = String(row.draw_date ?? "").slice(0, 10);
+  const rawTime = String(row.draw_time ?? "").trim();
+  const match = rawTime.match(/^(\\d{1,2}):(\\d{2})(?::(\\d{2}))?\\s*(AM|PM)?$/i);
+  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || !match) return NaN;
+  let hour = Number(match[1]);
+  const minute = Number(match[2]);
+  const second = Number(match[3] ?? 0);
+  const meridiem = match[4]?.toUpperCase();
+  if (meridiem) {
+    if (hour < 1 || hour > 12) return NaN;
+    hour = hour % 12 + (meridiem === "PM" ? 12 : 0);
+  }
+  if (hour > 23 || minute > 59 || second > 59) return NaN;
+  const localTime = date + "T" + String(hour).padStart(2, "0") + ":" +
+    String(minute).padStart(2, "0") + ":" + String(second).padStart(2, "0") +
+    newYorkOffset(new Date());
+  return Date.parse(localTime);
+}
+
+function frequencyLeaders(draws) {
+  const counts = new Map(Array.from({ length: 80 }, (_, index) => [index + 1, 0]));
+  for (const draw of draws) for (const number of draw.numbers) counts.set(number, counts.get(number) + 1);
+  return [...counts.entries()]
+    .map(([number, appearances]) => ({
+      number,
+      draws: appearances,
+      frequencyPercent: draws.length ? Number((100 * appearances / draws.length).toFixed(2)) : 0
+    }))
+    .sort((a, b) => b.draws - a.draws || a.number - b.number)
+    .slice(0, 4);
+}
 
 async function run() {
   await fs.mkdir("public/data", { recursive: true });
   let previous = null;
   try { previous = JSON.parse(await fs.readFile(OUT, "utf8")); } catch {}
   try {
-    const windowStart = new Date(Date.now() - WINDOW_HOURS * 3600000);
     const params = new URLSearchParams({
-      "$select": "draw_date,draw_number,winning_numbers",
+      "$select": "draw_date,draw_number,draw_time,winning_numbers",
       "$order": "draw_date DESC,draw_number DESC",
       "$limit": "50000"
     });
@@ -24,24 +64,37 @@ async function run() {
     if (!response.ok) throw new Error("NY Open Data returned HTTP " + response.status + ": " + (await response.text()).slice(0, 600));
     const rows = await response.json();
     if (!Array.isArray(rows)) throw new Error("Unexpected Quick Draw dataset response.");
-    const counts = new Map(Array.from({ length: 80 }, (_, index) => [index + 1, 0]));
-    let totalDraws = 0;
-    let latestDrawDate = null;
+    const allDraws = [];
     for (const row of rows) {
-      const drawDate = Date.parse(row.draw_date ?? "");
-      if (!Number.isFinite(drawDate) || drawDate < windowStart.getTime()) continue;
-      const numbers = new Set((String(row.winning_numbers ?? "").match(/\d{1,2}/g) ?? [])
-        .map(Number).filter(number => Number.isInteger(number) && number >= 1 && number <= 80));
-      if (numbers.size < 10) continue;
-      totalDraws++;
-      if (!latestDrawDate || drawDate > Date.parse(latestDrawDate)) latestDrawDate = new Date(drawDate).toISOString();
-      for (const number of numbers) counts.set(number, counts.get(number) + 1);
+      const timestamp = drawTimestamp(row);
+      if (!Number.isFinite(timestamp)) continue;
+      const numbers = [...new Set((String(row.winning_numbers ?? "").match(/\\d{1,2}/g) ?? [])
+        .map(Number).filter(number => Number.isInteger(number) && number >= 1 && number <= 80))];
+      if (numbers.length < 10) continue;
+      allDraws.push({ timestamp, numbers });
     }
-    if (totalDraws < MINIMUM_DRAWS) throw new Error("Fewer than " + MINIMUM_DRAWS + " valid draws were returned for the one-hour frequency sample.");
-    const leaders = [...counts.entries()]
-      .map(([number, draws]) => ({ number, draws, frequencyPercent: Number((100 * draws / totalDraws).toFixed(2)) }))
-      .sort((a, b) => b.draws - a.draws || a.number - b.number)
-      .slice(0, 4);
+    if (!allDraws.length) throw new Error("No valid timestamped Quick Draw results were returned.");
+
+    const currentEnd = Date.now();
+    const currentStart = currentEnd - WINDOW_HOURS * 3600000;
+    let selectedDraws = allDraws.filter(draw => draw.timestamp >= currentStart && draw.timestamp <= currentEnd);
+    let windowMode = "trailing-hour";
+    let windowStart = currentStart;
+    let windowEnd = currentEnd;
+
+    // NY Open Data is published daily. If the current hour has not been published yet,
+    // use the latest completed hour actually present in the official results.
+    if (!selectedDraws.length) {
+      const latestTimestamp = Math.max(...allDraws.map(draw => draw.timestamp));
+      windowStart = Math.floor(latestTimestamp / 3600000) * 3600000;
+      windowEnd = windowStart + 3600000;
+      selectedDraws = allDraws.filter(draw => draw.timestamp >= windowStart && draw.timestamp < windowEnd);
+      windowMode = "latest-available-hour";
+    }
+    if (!selectedDraws.length) throw new Error("No Quick Draw results were available for the latest hourly sample.");
+
+    const leaders = frequencyLeaders(selectedDraws);
+    const latestDrawDate = new Date(Math.max(...selectedDraws.map(draw => draw.timestamp))).toISOString();
     const result = {
       provider: "New York State Open Data",
       source: "NY Lottery Quick Draw winning numbers",
@@ -49,20 +102,24 @@ async function run() {
       updatedAt: now(),
       checkedAt: now(),
       windowHours: WINDOW_HOURS,
-      windowStart: windowStart.toISOString(),
+      windowMode,
+      windowStart: new Date(windowStart).toISOString(),
+      windowEnd: new Date(windowEnd).toISOString(),
       latestDrawDate,
-      totalDraws,
+      totalDraws: selectedDraws.length,
       leaders,
-      note: "Four most frequent numbers by number of draws containing each number in the trailing one-hour window. Historical frequency is descriptive only and does not predict future random draws."
+      note: windowMode === "trailing-hour"
+        ? "Four most frequent numbers across draws in the trailing one-hour window. Historical frequency is descriptive only and does not predict future random draws."
+        : "The current hour had not yet appeared in the daily-published source, so these are the four most frequent numbers in the latest available draw hour. Historical frequency is descriptive only and does not predict future random draws."
     };
-    await fs.writeFile(OUT, JSON.stringify(result, null, 2) + "\n");
-    console.log(JSON.stringify({ totalDraws, leaders, updatedAt: result.updatedAt }, null, 2));
+    await fs.writeFile(OUT, JSON.stringify(result, null, 2) + "\\n");
+    console.log(JSON.stringify({ windowMode, totalDraws: result.totalDraws, leaders, latestDrawDate, updatedAt: result.updatedAt }, null, 2));
   } catch (error) {
     if (previous?.windowHours === WINDOW_HOURS && previous?.leaders?.length === 4) {
       previous.checkedAt = now();
       previous.lastError = String(error.message ?? error).slice(0, 240);
-      await fs.writeFile(OUT, JSON.stringify(previous, null, 2) + "\n");
-      console.warn("Quick Draw refresh failed; retaining the last verified one-hour frequency sample:", error.message);
+      await fs.writeFile(OUT, JSON.stringify(previous, null, 2) + "\\n");
+      console.warn("Quick Draw refresh failed; retaining the last verified hourly sample:", error.message);
       return;
     }
     throw error;
