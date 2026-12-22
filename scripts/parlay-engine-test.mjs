@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { buildGameParlays, chooseTenLegs, normalizePlayerName } from "../src/parlay-engine.js";
 
 const now = Date.parse("2026-12-21T12:00:00Z");
-const props = Array.from({ length: 12 }, (_, index) => ({
+const props = Array.from({ length: 14 }, (_, index) => ({
   id: "p" + index, sportKey: "basketball_nba", eventId: "game-1",
   player: "Player " + Math.floor(index / 2), point: 10.5,
   price: -110, probability: 0.62,
@@ -10,20 +10,38 @@ const props = Array.from({ length: 12 }, (_, index) => ({
   homeTeam: "Boston Celtics", awayTeam: "Portland Trail Blazers",
   model: { probability: 0.62 - index / 1000, price: -110, sampleSize: 12 }
 }));
-const chosen = chooseTenLegs(props, now);
-assert.equal(chosen.length, 10, "builder must make exactly ten legs when enough valid options exist");
+// Add ten genuinely distinct players so the builder can fill all ten slots.
+const uniqueProps = Array.from({ length: 12 }, (_, index) => ({
+  id: "unique-" + index, sportKey: "basketball_nba", eventId: "game-1",
+  player: "Distinct Player " + index, point: 10.5, price: -110, probability: 0.62,
+  commenceTime: "2026-12-22T01:00:00Z", homeTeam: "Boston Celtics",
+  awayTeam: "Portland Trail Blazers",
+  model: { probability: 0.62 - index / 1000, price: -110, sampleSize: 12 }
+}));
+const chosen = chooseTenLegs(uniqueProps, now);
+assert.equal(chosen.length, 10, "builder must make exactly ten legs when ten distinct valid players exist");
 assert.equal(new Set(chosen.map(p => p.id)).size, 10, "no duplicated prop ids");
+assert.equal(new Set(chosen.map(p => normalizePlayerName(p.player))).size, 10, "no player may appear twice in one game parlay");
 assert.ok(chosen.every(p => Number.isFinite(p.model.probability)), "every leg has a probability");
 assert.equal(normalizePlayerName("Kenneth Walker III"), normalizePlayerName("Kenneth Walker"), "suffix variants normalize to one player");
+
+const duplicateMarkets = [
+  { ...uniqueProps[0], id: "same-player-points", player: "Kenneth Walker III", model: { ...uniqueProps[0].model, probability: 0.9 } },
+  { ...uniqueProps[1], id: "same-player-rush", player: "Kenneth Walker", model: { ...uniqueProps[1].model, probability: 0.8 } },
+  { ...uniqueProps[2], id: "another-player", player: "Kenneth Walker Jr.", model: { ...uniqueProps[2].model, probability: 0.7 } }
+];
+const duplicateChosen = chooseTenLegs(duplicateMarkets, now);
+assert.equal(duplicateChosen.length, 1, "suffix and market variants of one player must collapse to one leg");
 
 const games = buildGameParlays({
   sportKey: "basketball_nba", now,
   events: [{ id: "game-1", home_team: "Boston Celtics", away_team: "Portland Trail Blazers", commence_time: "2026-12-22T01:00:00Z" }],
-  props
+  props: uniqueProps
 });
 assert.equal(games.length, 1);
 assert.equal(games[0].legs.length, 10);
 assert.equal(games[0].complete, true);
+assert.equal(new Set(games[0].legs.map(p => normalizePlayerName(p.player))).size, 10);
 
 const tooFew = buildGameParlays({
   sportKey: "basketball_nba", now,
@@ -31,5 +49,5 @@ const tooFew = buildGameParlays({
   props: props.slice(0, 4).map(p => ({ ...p, eventId: "game-2" }))
 });
 assert.equal(tooFew[0].complete, false, "incomplete games must be reported, never padded");
-assert.equal(tooFew[0].legs.length, 4);
-console.log("Parlay engine tests passed: exact 10-leg build, unique prop IDs, duplicate player suffixes, incomplete-game handling.");
+assert.equal(tooFew[0].legs.length, 2, "duplicate players must not be used to pad an incomplete parlay");
+console.log("Parlay engine tests passed: exact 10-leg build, one leg per player, suffix-variant deduplication, incomplete-game handling.");
