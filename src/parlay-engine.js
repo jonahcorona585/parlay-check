@@ -27,21 +27,19 @@ export function chooseTenLegs(props, now = Date.now()) {
       Number(b.model?.sampleSize ?? 0) - Number(a.model?.sampleSize ?? 0)
     );
   const chosen = [];
-  const playerCounts = new Map();
+  const usedPlayers = new Set();
   const usedIds = new Set();
 
-  // First pass: one forecast per player. Second/third passes only fill remaining slots.
-  for (let pass = 0; pass < 3 && chosen.length < 10; pass += 1) {
-    for (const prop of sorted) {
-      if (chosen.length === 10) break;
-      const player = normalizePlayerName(prop.player);
-      const id = String(prop.id);
-      const count = playerCounts.get(player) ?? 0;
-      if (!player || usedIds.has(id) || count !== pass) continue;
-      chosen.push(prop);
-      usedIds.add(id);
-      playerCounts.set(player, count + 1);
-    }
+  // A player can contribute only one leg to a game parlay, even when the
+  // source offers several markets or uses suffix variants of the same name.
+  for (const prop of sorted) {
+    if (chosen.length === 10) break;
+    const player = normalizePlayerName(prop.player);
+    const id = String(prop.id);
+    if (!player || usedPlayers.has(player) || usedIds.has(id)) continue;
+    chosen.push(prop);
+    usedPlayers.add(player);
+    usedIds.add(id);
   }
   return chosen;
 }
