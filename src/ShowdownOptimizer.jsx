@@ -170,7 +170,7 @@ function summarizeMarket(event){
  return {total:median(totals),spreads:[...spreads].map(([team,values])=>({team,point:median(values)})),moneylines:[...moneylines].map(([team,values])=>({team,price:median(values)})),books:[...books.values()],bookCount:books.size};
 }
 export default function ShowdownOptimizer(){
- const [sport,setSport]=useState("NBA"),[projectionData,setProjectionData]=useState(null),[ledgerData,setLedgerData]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[refresh,setRefresh]=useState(0);
+ const [sport,setSport]=useState("NBA"),[projectionData,setProjectionData]=useState(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[refresh,setRefresh]=useState(0);
  const [salaryPool,setSalaryPool]=useState(()=>{try{return JSON.parse(localStorage.getItem("parlaycheck-dk-salaries")||"[]");}catch{return [];}});
  const [salaryMeta,setSalaryMeta]=useState(()=>{try{return JSON.parse(localStorage.getItem("parlaycheck-dk-salary-meta")||"null");}catch{return null;}});
  const [salaryError,setSalaryError]=useState("");
@@ -195,10 +195,7 @@ export default function ShowdownOptimizer(){
  },[salaryPool]);
  useEffect(()=>{
   let active=true;setLoading(true);setError("");
-  Promise.all([
-   fetch("./data/dfs-projections.json?ts="+Date.now()).then(r=>{if(!r.ok)throw new Error("The automatic game research snapshot is not published yet.");return r.json();}),
-   fetch("./data/ledger.json?ts="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)
-  ]).then(([data,ledger])=>{if(active){setProjectionData(data);setLedgerData(ledger);}}).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setLoading(false);});
+  fetch((import.meta.env.BASE_URL||"./")+"data/dfs-projections.json?ts="+Date.now()).then(r=>{if(!r.ok)throw new Error("The automatic game research snapshot is not published yet.");return r.json();}).then(data=>{if(active)setProjectionData(data);}).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setLoading(false);});
   return ()=>{active=false;};
  },[refresh]);
  const sportKey=sport==="NBA"?"basketball_nba":"football_nfl";
@@ -209,14 +206,12 @@ export default function ShowdownOptimizer(){
  const projectionMap=useMemo(()=>new Map(projectionRows.map(p=>[playerKey(p.name),p])),[projectionRows]);
  const playerNames=useMemo(()=>{
   const names=new Map();
-  for(const bet of [...(ledgerData?.bets??[]),...(ledgerData?.liveBets??[])])for(const leg of bet.legs??[])if(leg.player)names.set(playerKey(leg.player),leg.player);
   for(const player of research.rosters??[])if(player.name)names.set(playerKey(player.name),player.name);
   for(const game of research.lineups??[])for(const team of game.teams??[])for(const player of team.players??[])if(player.player_name)names.set(playerKey(player.player_name),player.player_name);
   return names;
- },[ledgerData,research.rosters,research.lineups]);
+ },[research.rosters,research.lineups]);
  const games=useMemo(()=>{
-  const ledgerEvents=(ledgerData?.bets??[]).filter(b=>b.sportKey===sportKey&&b.eventId&&b.homeTeam&&b.awayTeam&&b.commenceTime).map(b=>({id:String(b.eventId),home_team:b.homeTeam,away_team:b.awayTeam,commence_time:b.commenceTime}));
-  const sourceEvents=(research.events?.length?research.events:ledgerEvents);
+  const sourceEvents=research.events??[];
   const events=sourceEvents.filter(e=>{
    const start=Date.parse(e.commence_time);
    return e.id&&Number.isFinite(start)&&start>Date.now()&&start<=Date.now()+72*60*60*1000;
@@ -250,7 +245,7 @@ export default function ShowdownOptimizer(){
    }
    return {...event,lineupGame,market,pool,lineups:bestProjectionLineups(pool,1)};
   });
- },[research.events,research.lineups,research.marketEvents,research.rosters,projectionMap,injuryMap,playerNames,ledgerData,sportKey,salaryMap]);
+ },[research.events,research.lineups,research.marketEvents,research.rosters,projectionMap,injuryMap,playerNames,sportKey,salaryMap]);
  const available=games.filter(g=>g.lineupGame).length,projected=games.filter(g=>g.lineups.length>0).length;
  const quotaNotice="Player projections and estimated DraftKings salaries use recent game history; actual slate salaries can differ. No sportsbook odds feed is required for Captain Mode.";
  return <section className="showdown-page">
