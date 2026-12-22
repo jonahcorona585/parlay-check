@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { easternDateKeys } from "./eastern-dates.mjs";
 
 const FILE="public/data/dfs-projections.json";
 const now=()=>new Date().toISOString();
@@ -13,9 +14,10 @@ async function getJson(url){
 }
 async function refreshSport(sportKey,previous={}){
   const {sport,league}=config[sportKey],base="https://site.api.espn.com/apis/site/v2/sports/"+sport+"/"+league;
-  const dates=[];
   const horizonDays=sportKey==="football_nfl"?7:3;
-  for(let offset=0;offset<horizonDays;offset++){const d=new Date(Date.now()+offset*86400000);dates.push(d.getUTCFullYear()+String(d.getUTCMonth()+1).padStart(2,"0")+String(d.getUTCDate()).padStart(2,"0"));}
+  // ESPN's scoreboard `dates` parameter uses the Eastern calendar day, not UTC.
+  // UTC date keys skip tonight's slate after 7 PM ET, when UTC has rolled over.
+  const dates=easternDateKeys(new Date(),horizonDays);
   const results=await Promise.allSettled(dates.map(date=>getJson(base+"/scoreboard?dates="+date+"&limit=100")));
   const eventsById=new Map(),sourceEvents=new Map();
   for(const result of results)if(result.status==="fulfilled")for(const event of result.value.events??[]){
