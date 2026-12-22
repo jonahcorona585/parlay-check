@@ -31,3 +31,21 @@ assert.equal(alternative.timestamp, "2026-12-22T08:12:00.000Z");
 assert.deepEqual(alternative.numbers, [1,3,10,11,12,14,16,24,26,31,37,48,54,57,58,65,66,72,73,80]);
 assert.equal(alternative.sequenceVerified, false, "sorted third-party results must never be treated as selection order");
 assert.throws(() => parseQuickDrawAggregatorHtml("<p>Draw: #3044086 1 2 3 Money Dot</p>"), /complete latest draw record/);
+
+
+import { parseKenoSimulator, parseOfficialGamePage } from "./quickdraw-sources.mjs";
+const kenoNumbers = [9,10,16,21,23,29,35,40,42,44,45,47,50,53,55,63,68,73,74,78];
+const kenoHtml = '<h2>New York Quick Draw</h2><p>Draw 3044133 &middot; Dec 22, 2026, 6:56 AM EST</p>' +
+  kenoNumbers.map(number => '<li>' + number + '</li>').join('') + '<a>Full New York Results</a>';
+const keno = parseKenoSimulator(kenoHtml, "2026-12-22T12:00:00.000Z");
+assert.equal(keno.drawNumber, "3044133");
+assert.equal(keno.timestamp, "2026-12-22T11:56:00.000Z");
+assert.deepEqual(keno.numbers, kenoNumbers);
+assert.equal(keno.sequenceVerified, false);
+const officialGameHtml = '<p>DRAW: 3044133 Next Drawing every 4 minutes</p><p>Winning Numbers</p><p>DRAW: 3044133</p>' +
+  kenoNumbers.map(number => '<span>' + String(number).padStart(2, "0") + '</span>').join('');
+const officialGame = parseOfficialGamePage(officialGameHtml, "2026-12-22T12:00:00.000Z", "https://example.test");
+assert.equal(officialGame.drawNumber, "3044133");
+assert.deepEqual(officialGame.numbers, kenoNumbers);
+assert.equal(officialGame.timestamp, "2026-12-22T12:00:00.000Z");
+console.log("QuickDraw official game-page and KenoSimulator source parser tests passed.");
