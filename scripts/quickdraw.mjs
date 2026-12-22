@@ -61,7 +61,7 @@ async function run() {
     const params = new URLSearchParams({
       "$select": "draw_date,draw_number,draw_time,winning_numbers",
       "$order": "draw_date DESC,draw_number DESC",
-      "$limit": "50000"
+      "$limit": "500"
     });
     const response = await fetch(SOURCE + "?" + params.toString(), {
       headers: { Accept: "application/json" },
