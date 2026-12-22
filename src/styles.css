@@ -267,3 +267,10 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 .prizepicks-entry .forecast-row{grid-template-columns:30px minmax(0,1fr) 100px}
 .prizepicks-entry .forecast-number{color:#a9e9d8}
 @media(max-width:650px){.prizepicks-entry .forecast-row{grid-template-columns:23px minmax(0,1fr) 78px}.prizepicks-entry .forecast-side{min-width:0}}
+
+
+.quickdraw-update-panel{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0;padding:15px 17px;border:1px solid #31545a;border-radius:12px;background:linear-gradient(120deg,#102b30,#101e29)}
+.quickdraw-update-panel>div{display:grid;gap:5px;min-width:0}
+.quickdraw-countdown{font:700 clamp(26px,5vw,38px) 'DM Mono',monospace;letter-spacing:.04em;color:#a9f0dd;line-height:1.1;font-variant-numeric:tabular-nums}
+.quickdraw-update-panel p{margin:0;color:#91aab2;font-size:9px;line-height:1.5}
+@media(max-width:620px){.quickdraw-update-panel{padding:13px}.quickdraw-countdown{font-size:29px}}
