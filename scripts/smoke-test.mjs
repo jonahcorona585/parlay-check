@@ -1,6 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { buildGameParlays } from "../src/parlay-engine.js";
+import { buildGameParlays, buildPrizePicksEntry } from "../src/parlay-engine.js";
 
 const fail = message => { throw new Error(message); };
 const readJson = async path => JSON.parse(await readFile(path, "utf8"));
@@ -19,7 +19,7 @@ try {
 
   for (const required of [
     "ONE BUILDER. ONE DATA PATH.", "10-LEG PARLAY",
-    "DraftKings Showdown", "4 most frequent numbers", "Games in progress", "Tonight’s games", "EASTERN TIME"
+    "DraftKings Showdown", "PrizePicks", "6-pick entry", "4 most frequent numbers", "Games in progress", "Tonight’s games", "EASTERN TIME"
   ]) {
     if (!bundle.includes(required)) fail("Production bundle is missing: " + required);
   }
@@ -91,6 +91,17 @@ try {
     }
 
     const games = buildGameParlays({ events, props: rows, sportKey, now: Date.now() });
+    const prizeEntry = buildPrizePicksEntry(rows, sportKey, Date.now(), 6);
+    if (prizeEntry.legs.length > 6 ||
+        new Set(prizeEntry.legs.map(leg => String(leg.player).toLowerCase().replace(/[^a-z0-9]/g, ""))).size !== prizeEntry.legs.length) {
+      fail("PrizePicks " + sportKey + " entry contains duplicate players or more than six picks.");
+    }
+    if (prizeEntry.complete && prizeEntry.legs.length !== 6) {
+      fail("A complete PrizePicks " + sportKey + " entry does not contain exactly six picks.");
+    }
+    if (prizeEntry.legs.some(leg => !leg.estimatedLine && !leg.model?.estimatedLine)) {
+      fail("PrizePicks entry contains a line that is not marked as estimated.");
+    }
     if (!games.length) fail("No upcoming " + sportKey + " games were found.");
     const incomplete = games.filter(game => !game.complete);
     const requireFullSlate = ["1", "true"].includes(String(process.env.REQUIRE_FULL_SLATE ?? "").toLowerCase());
