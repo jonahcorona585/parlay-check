@@ -21,15 +21,26 @@ function QuickDrawPage({ data }) {
   </section>;
 }
 
-function LiveScores({ data, league }) {
-  const games = (data?.sports?.[league]?.games ?? []).filter(game => game.live);
+function LiveScores({ data, league, fallbackEvents = [] }) {
+  const statpadGames = (data?.sports?.[league]?.games ?? []).filter(game => game.live);
+  const espnGames = (fallbackEvents ?? []).filter(event =>
+    event.is_live || /IN_PROGRESS|HALFTIME|LIVE/i.test(String(event.status ?? ""))
+  ).map(event => ({
+    id: String(event.id ?? event.espnId),
+    status: event.statusDetail ?? event.status ?? "LIVE",
+    away: event.away_team, home: event.home_team,
+    awayScore: event.away_score, homeScore: event.home_score,
+    start: event.commence_time
+  }));
+  const seen = new Set(statpadGames.map(game => String(game.id)));
+  const games = [...statpadGames, ...espnGames.filter(game => !seen.has(String(game.id)))];
   if (!games.length) return null;
   return <section className="research-schedule">
-    <div className="section-heading"><div><div className="eyebrow">STATPAD LIVE SCORE FEED</div><h2>Games in progress</h2></div><span className="count">{games.length} live</span></div>
-    <div className="cards">{games.map(game => <article className="game-card" key={game.id}>
+    <div className="section-heading"><div><div className="eyebrow">LIVE SCOREBOARD · ESPN + STATPAD</div><h2>Games in progress</h2></div><span className="count">{games.length} live</span></div>
+    <div className="cards">{games.map(game => <article className="game-card is-live" key={game.id}>
       <div className="game-head"><div><div className="kicker">{String(game.status ?? "LIVE").replaceAll("_", " ")}</div><h3>{game.away} @ {game.home}</h3></div>
         <span className="state open">LIVE</span></div>
-      <div className="game-stats"><div><span>{game.away}</span><b>{game.awayScore ?? "—"}</b></div><div><span>{game.home}</span><b>{game.homeScore ?? "—"}</b></div><div><span>Scheduled</span><b>{dateTime(game.start)}</b></div></div>
+      <div className="game-stats"><div><span>{game.away}</span><b>{game.awayScore ?? "—"}</b></div><div><span>{game.home}</span><b>{game.homeScore ?? "—"}</b></div><div><span>Start</span><b>{dateTime(game.start)}</b></div></div>
     </article>)}</div>
   </section>;
 }
@@ -138,7 +149,7 @@ export default function App() {
         <div><div className="eyebrow">UPCOMING GAME PARLAYS</div><h2>{sport} game builders</h2><p>Each game is built independently. NFL and NBA selections never mix.</p></div>
         <div className="stake-control"><label htmlFor="stake">Paper stake</label><select id="stake" value={stake} onChange={event => setStake(Number(event.target.value))}><option value="1">$1</option><option value="5">$5</option><option value="10">$10</option><option value="20">$20</option></select></div>
       </section>
-      <LiveScores data={statpad} league={config.key === "football_nfl" ? "nfl" : "nba"} />
+      <LiveScores data={statpad} league={config.key === "football_nfl" ? "nfl" : "nba"} fallbackEvents={events} />
       <nav className="sport-tabs" aria-label="Choose sport">
         <button className={sport === "NFL" ? "selected" : ""} onClick={() => setSport("NFL")}>NFL <span>PARLAYS</span></button>
         <button className={sport === "NBA" ? "selected" : ""} onClick={() => setSport("NBA")}>NBA <span>PARLAYS</span></button>
