@@ -320,7 +320,10 @@ async function main(){
   const pending=selected.filter(({roster})=>{
    const saved=bucket[String(roster.espn_athlete_id)]??{};
    const currentStale=FORCE_REFRESH||!saved.fetchedAt||Date.now()-Date.parse(saved.fetchedAt)>=CACHE_TTL_MS;
-   const historyStale=FORCE_REFRESH||!saved.historicalFetchedAt||Date.now()-Date.parse(saved.historicalFetchedAt)>=7*24*60*60*1000;
+   const seasonSlot=Math.floor(Date.now()/3600000)%5;
+   const historySeason=new Date().getFullYear()-seasonSlot;
+   const seasonFetchedAt={...(saved.seasonFetchedAt??{})};
+   const historyStale=FORCE_REFRESH||!seasonFetchedAt[historySeason]||Date.now()-Date.parse(seasonFetchedAt[historySeason])>=7*24*60*60*1000;
    return currentStale||historyStale;
   });
   for(let i=0;i<pending.length;i+=CONCURRENCY){
@@ -331,39 +334,34 @@ async function main(){
     let mergedGames=Array.isArray(saved.games)?saved.games:[];
     let latestPayload=null;
     const currentStale=FORCE_REFRESH||!saved.fetchedAt||Date.now()-Date.parse(saved.fetchedAt)>=CACHE_TTL_MS;
-    const historyStale=FORCE_REFRESH||!saved.historicalFetchedAt||Date.now()-Date.parse(saved.historicalFetchedAt)>=7*24*60*60*1000;
+    const seasonSlot=Math.floor(Date.now()/3600000)%5;
+    const historySeason=new Date().getFullYear()-seasonSlot;
+    const seasonFetchedAt=saved.seasonFetchedAt??{};
+    const historyStale=FORCE_REFRESH||!seasonFetchedAt[historySeason]||Date.now()-Date.parse(seasonFetchedAt[historySeason])>=7*24*60*60*1000;
     if(currentStale){
      const response=await fetch(baseUrl,{headers:{Accept:"application/json","User-Agent":"ParlayBuilder-free-player-model/1.0"},signal:AbortSignal.timeout(15000)});
      if(!response.ok)throw new Error("ESPN current gamelog HTTP "+response.status);
      latestPayload=await response.json();
      mergedGames=[...mergedGames.filter(game=>new Date(game.date).getFullYear()!==new Date().getFullYear()),...parseGameLog(latestPayload)];
     }
-    let historicalFetchedAt=saved.historicalFetchedAt??null;
     let historyFailures=[];
     if(historyStale){
-     const currentYear=new Date().getFullYear();
-     const seasons=Array.from({length:5},(_,index)=>currentYear-index);
-     const seasonResults=await Promise.allSettled(seasons.map(async season=>{
-      const response=await fetch(baseUrl+"?season="+season,{headers:{Accept:"application/json","User-Agent":"ParlayBuilder-free-player-model/1.0"},signal:AbortSignal.timeout(15000)});
-      if(!response.ok)throw new Error("ESPN "+season+" gamelog HTTP "+response.status);
-      return parseGameLog(await response.json());
-     }));
-     const seasonGames=[];
-     seasonResults.forEach((result,index)=>{
-      if(result.status==="fulfilled")seasonGames.push(...result.value);
-      else historyFailures.push(seasons[index]+": "+String(result.reason?.message??result.reason).slice(0,120));
-     });
-     if(seasonGames.length){
+     try{
+      const response=await fetch(baseUrl+"?season="+historySeason,{headers:{Accept:"application/json","User-Agent":"ParlayBuilder-free-player-model/1.0"},signal:AbortSignal.timeout(15000)});
+      if(!response.ok)throw new Error("ESPN "+historySeason+" gamelog HTTP "+response.status);
+      const seasonGames=parseGameLog(await response.json());
       const byEvent=new Map(mergedGames.map(game=>[String(game.eventId),game]));
       for(const game of seasonGames)byEvent.set(String(game.eventId),game);
       mergedGames=[...byEvent.values()].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+      seasonFetchedAt[historySeason]=now();
+     }catch(error){
+      historyFailures.push(historySeason+": "+String(error?.message??error).slice(0,120));
      }
-     if(historyFailures.length===0)historicalFetchedAt=now();
     }
     const byEvent=new Map();
     for(const game of mergedGames)byEvent.set(String(game.eventId),game);
     mergedGames=[...byEvent.values()].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
-    bucket[id]={...saved,playerName:roster.name,team:roster.team,position:roster.position??"",athleteId:id,fetchedAt:currentStale?now():(saved.fetchedAt??now()),historicalFetchedAt,games:mergedGames,error:mergedGames.length?null:"No parsed completed game rows",historyFailures};
+    bucket[id]={...saved,playerName:roster.name,team:roster.team,position:roster.position??"",athleteId:id,fetchedAt:currentStale?now():(saved.fetchedAt??now()),seasonFetchedAt,games:mergedGames,error:mergedGames.length?null:"No parsed completed game rows",historyFailures};
     if(latestPayload){
      if(!cache.diagnostics)cache.diagnostics={};
      if(!cache.diagnostics[sportKey])cache.diagnostics[sportKey]={payloadKeys:Object.keys(latestPayload),rootLabels:latestPayload.labels??null,rootCategories:latestPayload.categories??null,seasonTypes:(latestPayload.seasonTypes??[]).map(st=>({displayName:st.displayName,categories:(st.categories??[]).map(cat=>({name:cat.name,displayName:cat.displayName,labels:cat.labels??null,sampleStats:cat.events?.[0]?.stats??null,sampleRowKeys:cat.events?.[0]?Object.keys(cat.events[0]):[]}))}))};
