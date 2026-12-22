@@ -73,7 +73,7 @@ function parseGameLog(payload){
    }
   }
  }
- return [...games.values()].filter(g=>Object.keys(g.categories).length).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,30);
+ return [...games.values()].filter(g=>Object.keys(g.categories).length).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,250);
 }
 function category(game,name){
  const target=norm(name);
@@ -208,7 +208,7 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
   const rosterEvents=teamEvents.get(norm(roster.team))??[];
   if(!rosterEvents.length||!roster.espn_athlete_id)continue;
   const saved=bucket[String(roster.espn_athlete_id)];
-  const games=(saved?.games??[]).slice(0,20);
+  const games=(saved?.games??[]);
   if(games.length<6)continue;
   const position=String(roster.position??"").toUpperCase();
   // A team can play more than once in the seven-day window. Generate a fresh
@@ -222,7 +222,8 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
    if(values.length<6)continue;
    const recent5=weightedMean(values.slice(0,5)),recent10=weightedMean(values.slice(0,10)),recent20=weightedMean(values.slice(0,20));
    if(recent5===null||recent10===null||recent20===null)continue;
-   const projection=.50*recent5+.30*recent10+.20*recent20;
+   const longTermMean=values.reduce((sum,value)=>sum+value,0)/values.length;
+   const projection=.45*recent5+.25*recent10+.15*recent20+.15*longTermMean;
    const variance=values.reduce((sum,v)=>sum+(v-projection)**2,0)/Math.max(1,values.length-1);
    const sd=Math.max(.75,Math.sqrt(variance));
    const lines=market==="player_anytime_td"?[{side:"Over",line:.5}]:[
@@ -231,8 +232,12 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
    ];
    for(const candidate of lines){
     const {side,line}=candidate;
-    const hits=values.filter(v=>side==="Over"?v>line:v<line).length;
-    const empirical=(hits+2)/(values.length+4);
+    const recentValues=values.slice(0,20);
+    const recentHits=recentValues.filter(v=>side==="Over"?v>line:v<line).length;
+    const historicalHits=values.filter(v=>side==="Over"?v>line:v<line).length;
+    const recentRate=(recentHits+2)/(recentValues.length+4);
+    const historicalRate=(historicalHits+2)/(values.length+4);
+    const empirical=.70*recentRate+.30*historicalRate;
     const z=side==="Over"?(projection-line)/sd:(line-projection)/sd;
     const distribution=1/(1+Math.exp(-1.7*z));
     const probability=Math.min(.90,Math.max(.50,.70*empirical+.30*distribution));
@@ -313,21 +318,57 @@ async function main(){
   const cfg=sportConfig[sportKey];
   let fetched=0,failed=0;
   const pending=selected.filter(({roster})=>{
-   const saved=bucket[String(roster.espn_athlete_id)];
-   return FORCE_REFRESH||!saved?.fetchedAt||Date.now()-Date.parse(saved.fetchedAt)>=CACHE_TTL_MS;
+   const saved=bucket[String(roster.espn_athlete_id)]??{};
+   const currentStale=FORCE_REFRESH||!saved.fetchedAt||Date.now()-Date.parse(saved.fetchedAt)>=CACHE_TTL_MS;
+   const historyStale=FORCE_REFRESH||!saved.historicalFetchedAt||Date.now()-Date.parse(saved.historicalFetchedAt)>=7*24*60*60*1000;
+   return currentStale||historyStale;
   });
   for(let i=0;i<pending.length;i+=CONCURRENCY){
    const batch=await Promise.allSettled(pending.slice(i,i+CONCURRENCY).map(async({roster})=>{
     const id=String(roster.espn_athlete_id);
-    const url="https://site.web.api.espn.com/apis/common/v3/sports/"+cfg.sport+"/"+cfg.league+"/athletes/"+encodeURIComponent(id)+"/gamelog";
-    const response=await fetch(url,{headers:{Accept:"application/json","User-Agent":"ParlayBuilder-free-player-model/1.0"},signal:AbortSignal.timeout(15000)});
-    if(!response.ok)throw new Error("ESPN gamelog HTTP "+response.status);
-    const payload=await response.json();
-    const games=parseGameLog(payload);
-    bucket[id]={playerName:roster.name,team:roster.team,position:roster.position??"",athleteId:id,fetchedAt:now(),games,error:games.length?null:"No parsed completed game rows"};
-    if(!cache.diagnostics)cache.diagnostics={};
-    if(!cache.diagnostics[sportKey])cache.diagnostics[sportKey]={payloadKeys:Object.keys(payload),rootLabels:payload.labels??null,rootCategories:payload.categories??null,seasonTypes:(payload.seasonTypes??[]).map(st=>({displayName:st.displayName,categories:(st.categories??[]).map(cat=>({name:cat.name,displayName:cat.displayName,labels:cat.labels??null,sampleStats:cat.events?.[0]?.stats??null,sampleRowKeys:cat.events?.[0]?Object.keys(cat.events[0]):[]}))}))};
-    return games.length;
+    const baseUrl="https://site.web.api.espn.com/apis/common/v3/sports/"+cfg.sport+"/"+cfg.league+"/athletes/"+encodeURIComponent(id)+"/gamelog";
+    const saved=bucket[id]??{};
+    let mergedGames=Array.isArray(saved.games)?saved.games:[];
+    let latestPayload=null;
+    const currentStale=FORCE_REFRESH||!saved.fetchedAt||Date.now()-Date.parse(saved.fetchedAt)>=CACHE_TTL_MS;
+    const historyStale=FORCE_REFRESH||!saved.historicalFetchedAt||Date.now()-Date.parse(saved.historicalFetchedAt)>=7*24*60*60*1000;
+    if(currentStale){
+     const response=await fetch(baseUrl,{headers:{Accept:"application/json","User-Agent":"ParlayBuilder-free-player-model/1.0"},signal:AbortSignal.timeout(15000)});
+     if(!response.ok)throw new Error("ESPN current gamelog HTTP "+response.status);
+     latestPayload=await response.json();
+     mergedGames=[...mergedGames.filter(game=>new Date(game.date).getFullYear()!==new Date().getFullYear()),...parseGameLog(latestPayload)];
+    }
+    let historicalFetchedAt=saved.historicalFetchedAt??null;
+    let historyFailures=[];
+    if(historyStale){
+     const currentYear=new Date().getFullYear();
+     const seasons=Array.from({length:5},(_,index)=>currentYear-index);
+     const seasonResults=await Promise.allSettled(seasons.map(async season=>{
+      const response=await fetch(baseUrl+"?season="+season,{headers:{Accept:"application/json","User-Agent":"ParlayBuilder-free-player-model/1.0"},signal:AbortSignal.timeout(15000)});
+      if(!response.ok)throw new Error("ESPN "+season+" gamelog HTTP "+response.status);
+      return parseGameLog(await response.json());
+     }));
+     const seasonGames=[];
+     seasonResults.forEach((result,index)=>{
+      if(result.status==="fulfilled")seasonGames.push(...result.value);
+      else historyFailures.push(seasons[index]+": "+String(result.reason?.message??result.reason).slice(0,120));
+     });
+     if(seasonGames.length){
+      const byEvent=new Map(mergedGames.map(game=>[String(game.eventId),game]));
+      for(const game of seasonGames)byEvent.set(String(game.eventId),game);
+      mergedGames=[...byEvent.values()].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+     }
+     if(historyFailures.length===0)historicalFetchedAt=now();
+    }
+    const byEvent=new Map();
+    for(const game of mergedGames)byEvent.set(String(game.eventId),game);
+    mergedGames=[...byEvent.values()].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+    bucket[id]={...saved,playerName:roster.name,team:roster.team,position:roster.position??"",athleteId:id,fetchedAt:currentStale?now():(saved.fetchedAt??now()),historicalFetchedAt,games:mergedGames,error:mergedGames.length?null:"No parsed completed game rows",historyFailures};
+    if(latestPayload){
+     if(!cache.diagnostics)cache.diagnostics={};
+     if(!cache.diagnostics[sportKey])cache.diagnostics[sportKey]={payloadKeys:Object.keys(latestPayload),rootLabels:latestPayload.labels??null,rootCategories:latestPayload.categories??null,seasonTypes:(latestPayload.seasonTypes??[]).map(st=>({displayName:st.displayName,categories:(st.categories??[]).map(cat=>({name:cat.name,displayName:cat.displayName,labels:cat.labels??null,sampleStats:cat.events?.[0]?.stats??null,sampleRowKeys:cat.events?.[0]?Object.keys(cat.events[0]):[]}))}))};
+    }
+    return mergedGames.length;
    }));
    batch.forEach(result=>{if(result.status==="fulfilled"){fetched++;}else{failed++;}});
   }
