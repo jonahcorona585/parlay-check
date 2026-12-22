@@ -100,3 +100,45 @@ export function summarizeParlay(legs, stake = 5) {
     value * Number(leg.model?.probability ?? leg.probability), 1);
   return { payout: stake * multiplier, probability };
 }
+
+
+// PrizePicks-style entries are generated from the same ESPN history model.
+// Lines remain estimates until a verified PrizePicks board is connected.
+export function buildPrizePicksEntry(props, sportKey, now = Date.now(), pickCount = 6) {
+  const candidates = (Array.isArray(props) ? props : [])
+    .filter(prop => {
+      const start = Date.parse(prop?.commenceTime ?? "");
+      const probability = Number(prop?.model?.probability ?? prop?.probability);
+      return prop?.sportKey === sportKey &&
+        Number.isFinite(start) && start > now && start <= now + 7 * 86400000 &&
+        Number.isFinite(Number(prop?.point)) &&
+        Number.isFinite(Number(prop?.model?.projectedStat)) &&
+        Number.isFinite(probability) && probability >= 0.55 && probability <= 0.95 &&
+        Number(prop?.model?.sampleSize ?? 0) >= 6 &&
+        Boolean(prop?.player) && Boolean(prop?.id);
+    })
+    .sort((a, b) =>
+      Number(b.model?.probability ?? b.probability) - Number(a.model?.probability ?? a.probability) ||
+      Number(b.model?.sampleSize ?? 0) - Number(a.model?.sampleSize ?? 0)
+    );
+  const chosen = [];
+  const usedPlayers = new Set();
+  const usedIds = new Set();
+  for (const prop of candidates) {
+    const player = normalizePlayerName(prop.player);
+    const id = String(prop.id);
+    if (!player || usedPlayers.has(player) || usedIds.has(id)) continue;
+    chosen.push({ ...prop, prizePicksEstimatedLine: Number(prop.point) });
+    usedPlayers.add(player);
+    usedIds.add(id);
+    if (chosen.length === pickCount) break;
+  }
+  return {
+    sportKey,
+    pickCount,
+    legs: chosen,
+    complete: chosen.length === pickCount,
+    candidateCount: candidates.length,
+    generatedAt: new Date(now).toISOString()
+  };
+}
