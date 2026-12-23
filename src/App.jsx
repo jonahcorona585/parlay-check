@@ -361,11 +361,12 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
         ]
       : [
           ["td","Touchdowns",game=>sumStats(game,[["passing","td"],["rushing","td"],["receiving","td"]])],
+          ["pra","PRA (Pass + Rush + Receiving yards)",game=>sumStats(game,[["passing","yds"],["rushing","yds"],["receiving","yds"]])],
           ["pass-yds","Passing yards",game=>gameStat(game,"passing","yds")],
           ["rec-yds","Receiving yards",game=>gameStat(game,"receiving","yds")],
           ["rec","Receptions",game=>gameStat(game,"receiving","rec")],
           ["rush-yds","Rushing yards",game=>gameStat(game,"rushing","yds")],
-          ["def-int","Interceptions",game=>gameStat(game,"defensive","int")],
+          ["def-int","Interceptions",game=>gameStat(game,"interceptions","int")],
           ["car","Rushes",game=>gameStat(game,"rushing","car")],
           ["pass-int","Interceptions thrown",game=>gameStat(game,"passing","int")]
         ];
