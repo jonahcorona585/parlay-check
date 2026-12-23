@@ -421,3 +421,17 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 .projection-trends b{color:#b5c9c8;font-weight:500}
 @media(max-width:700px){.projection-players{grid-template-columns:1fr}.projection-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.home-menu{margin:38px auto}.home-menu-button{padding:15px;gap:11px}.home-menu-icon{width:47px;height:47px}.home-menu-button b{font-size:15px}.home-menu-button small{font-size:9px}.projection-heading{align-items:flex-start}.projection-heading .refresh{flex:none}.projection-market{gap:6px}.subpage-topbar{align-items:flex-start;flex-direction:column}}
+
+/* Bright-green circular historical accuracy marker beside each player stat. */
+.projection-market { grid-template-columns: minmax(130px, 1.35fr) auto auto minmax(100px, .9fr) auto; align-items: center; }
+.projection-stat-label { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.projection-accuracy { width: 54px; height: 54px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #39f36b; color: #05210d; border: 2px solid #8bffab; box-shadow: 0 0 14px rgba(57,243,107,.42); flex-shrink: 0; }
+.projection-accuracy span { font-size: 14px; line-height: 1; font-weight: 900; font-variant-numeric: tabular-nums; }
+.projection-accuracy small { margin-top: 3px; font-size: 8px; line-height: 1; text-transform: uppercase; letter-spacing: .04em; color: #063c17; }
+@media (max-width: 640px) {
+  .projection-market { grid-template-columns: minmax(0,1fr) auto auto; gap: 10px; }
+  .projection-stat-label { grid-column: 1 / 2; }
+  .projection-accuracy { grid-column: 3; grid-row: 1; width: 48px; height: 48px; }
+  .projection-trends { grid-column: 1 / -1; }
+}
+
