@@ -18,7 +18,7 @@ try {
   ]);
 
   for (const required of [
-    "NBA", "NFL", "Quick Draw", "DAILY PLAYER PROJECTIONS", "Every current roster player", "All available historical stat data", "Last 5 avg", "L10", "L20", "ROSTER PLAYERS", "WITH PROJECTIONS",
+    "NBA", "NFL", "Quick Draw", "DAILY PLAYER PROJECTIONS", "Every current roster player", "Accuracy", "projection-stat-row", "ROSTER PLAYERS", "WITH PROJECTIONS",
     "TODAY'S PLAYER RESEARCH", "MAIN MENU", "AI QuickDraw predictions",
     "Last 10 QuickDraw results", "LATEST OFFICIAL DRAW", "NEW NUMBERS"
   ]) {
@@ -27,7 +27,7 @@ try {
   if (bundle.includes("DraftKings Showdown") || bundle.includes("PrizePicks Builder")) {
     fail("Legacy secondary betting pages remain in the rebuilt app navigation.");
   }
-  if (!styles.includes(".home-menu-buttons") || !styles.includes(".projection-players") || !styles.includes(".quickdraw-native-board")) {
+  if (!styles.includes(".home-menu-buttons") || !styles.includes(".projection-players") || !styles.includes(".projection-stat-row") || !styles.includes(".quickdraw-native-board")) {
     fail("Three-button home, player projection, or preserved QuickDraw styles are missing.");
   }
   if (bundle.includes("ledger.json") || bundle.includes("ledger?.bets")) {
