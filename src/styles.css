@@ -897,3 +897,82 @@ body { width:100%; overflow-x:clip; }
 @media(prefers-reduced-motion:reduce) {
   .home-team-logo { transition:none; }
 }
+
+
+/* Holiday + New Year home-screen refresh: vivid team marks and festive button finishes. */
+.home-team-logo {
+  opacity:.68;
+  filter:saturate(1.8) contrast(1.18) drop-shadow(0 2px 5px rgba(0,0,0,.72));
+  mix-blend-mode:normal;
+}
+.home-menu-button {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  border-width:1px;
+  box-shadow:0 8px 24px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.home-menu-button::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.72;
+  background:
+    radial-gradient(circle at 92% 18%, rgba(255,255,255,.16) 0 1px, transparent 2px),
+    radial-gradient(circle at 84% 76%, rgba(255,215,120,.22) 0 1.5px, transparent 2.5px),
+    linear-gradient(112deg, transparent 35%, rgba(255,255,255,.055) 50%, transparent 66%);
+}
+.home-menu-buttons .home-menu-button:nth-child(1) {
+  border-color:#b53d4b;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(224,52,67,.34), transparent 48%),
+    linear-gradient(112deg,#123d31 0%,#174b39 48%,#632b36 100%);
+}
+.home-menu-buttons .home-menu-button:nth-child(1) .home-menu-icon {
+  color:#fff1d2;
+  background:linear-gradient(145deg,#a51f36,#176344);
+  border-color:#e1b76d;
+  box-shadow:0 0 18px rgba(226,185,105,.22);
+}
+.home-menu-buttons .home-menu-button:nth-child(2) {
+  border-color:#668ab6;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(209,225,255,.25), transparent 48%),
+    linear-gradient(112deg,#132d50 0%,#1c426c 52%,#642d3a 100%);
+}
+.home-menu-buttons .home-menu-button:nth-child(2) .home-menu-icon {
+  color:#fff;
+  background:linear-gradient(145deg,#214f83,#a83245);
+  border-color:#d5e3f7;
+  box-shadow:0 0 18px rgba(180,210,255,.2);
+}
+.home-menu-buttons .home-menu-button:nth-child(3) {
+  border-color:#c69b4d;
+  background:
+    radial-gradient(circle at 88% 22%, rgba(255,221,128,.28), transparent 23%),
+    radial-gradient(circle at 12% 100%, rgba(119,74,180,.3), transparent 42%),
+    linear-gradient(112deg,#171d42 0%,#292653 54%,#68452d 100%);
+}
+.home-menu-buttons .home-menu-button:nth-child(3) .home-menu-icon {
+  color:#fff0bd;
+  background:linear-gradient(145deg,#37306f,#94652e);
+  border-color:#e5c477;
+  box-shadow:0 0 20px rgba(246,204,111,.25);
+}
+.home-menu-buttons .home-menu-button:hover {
+  transform:translateY(-3px);
+  border-color:#f1d18a;
+  filter:brightness(1.14);
+  box-shadow:0 12px 30px rgba(0,0,0,.36),0 0 18px rgba(224,190,115,.14);
+}
+.home-menu-button b { color:#fffaf0; }
+.home-menu-button small { color:#e1e8e8; }
+.home-menu-arrow { color:#ffe2a1; }
+@media(max-width:700px) {
+  .home-team-logo {
+    opacity:.58;
+    filter:saturate(1.7) contrast(1.15) drop-shadow(0 2px 4px rgba(0,0,0,.72));
+  }
+}
