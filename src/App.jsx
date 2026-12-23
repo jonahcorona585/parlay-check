@@ -514,8 +514,8 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
     {loading && !propsData ? <div className="empty">Loading today's {sportLabel} schedule and player projections…</div> :
       games.length ? <div className="projection-games">{games.map(game => <article className="projection-game" key={game.id}>
         <div className="projection-game-heading"><div><div className="kicker">GAME · {dateTime(game.start)}</div><h2>{game.away} <i>@</i> {game.home}</h2></div>
-          <span className="state settled">{game.players.filter(player => (player.statLines ?? []).some(line => Number.isFinite(line.projection))).length} PLAYERS</span></div>
-        {game.players.some(player => (player.statLines ?? []).some(line => Number.isFinite(line.projection))) ? <div className="projection-players">{game.players.filter(player => (player.statLines ?? []).some(line => Number.isFinite(line.projection))).map(player => {
+          <span className="state settled">{game.players.filter(player => (player.statLines ?? []).some(line => Number.isFinite(line.projection) && line.projection > 0 && player.props.some(row => (marketForStat[line.key] ?? []).includes(row.market) && Number(row.model?.probability ?? row.probability) > 0.60))).length} PLAYERS</span></div>
+        {game.players.some(player => (player.statLines ?? []).some(line => Number.isFinite(line.projection) && line.projection > 0)) ? <div className="projection-players">{game.players.filter(player => (player.statLines ?? []).some(line => Number.isFinite(line.projection) && line.projection > 0 && player.props.some(row => (marketForStat[line.key] ?? []).includes(row.market) && Number(row.model?.probability ?? row.probability) > 0.60))).map(player => {
           const marketForStat = {
             pts: ["player_points"], reb: ["player_rebounds"], ast: ["player_assists"],
             blk: ["player_blocks"], stl: ["player_steals"], "3pm": ["player_threes"],
@@ -525,19 +525,19 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
             "def-int": ["player_interceptions"], "pass-int": ["player_interceptions"]
           };
           const topLines = (player.statLines ?? [])
-            .filter(line => Number.isFinite(line.projection))
             .map(line => {
               const marketKeys = marketForStat[line.key] ?? [];
-              const parlayPick = player.props.find(row => marketKeys.includes(row.market));
-              const rawSide = parlayPick?.side ?? parlayPick?.model?.side ?? null;
-              const side = String(rawSide ?? "").toLowerCase();
-              const direction = side === "over" ? "Over" : side === "under" ? "Under" :
-                Number.isFinite(line.l10) && line.projection > line.l10 ? "Up" :
-                Number.isFinite(line.l10) && line.projection < line.l10 ? "Down" : "Flat";
-              return { ...line, direction };
+              const matchingProps = player.props.filter(row => marketKeys.includes(row.market));
+              const bestProp = matchingProps
+                .map(row => ({ row, probability: Number(row.model?.probability ?? row.probability) }))
+                .filter(item => Number.isFinite(item.probability))
+                .sort((a, b) => b.probability - a.probability)[0];
+              return { ...line, probability: bestProp?.probability ?? null,
+                side: bestProp?.row?.side ?? bestProp?.row?.model?.side ?? null };
             })
-            .sort((a, b) => (Number.isFinite(b.accuracy) ? b.accuracy : -1) - (Number.isFinite(a.accuracy) ? a.accuracy : -1))
-            .slice(0, 2);
+            .filter(line => Number.isFinite(line.projection) && line.projection > 0 &&
+              Number.isFinite(line.probability) && line.probability > 0.60)
+            .sort((a, b) => b.probability - a.probability);
           return <section className="projection-player" key={player.id}>
             <div className="projection-player-heading">
               <span className="projection-player-avatar" aria-hidden="true">
@@ -557,12 +557,12 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
             </div>
             {topLines.length ? <div className="projection-top-lines">{topLines.map(line => <div className="projection-top-line" key={line.key}>
               <span className="projection-top-label">{line.label}</span>
-              <strong className="projection-top-value">{line.projection.toFixed(1)}<span className={`projection-direction-arrow ${line.direction === "Over" || line.direction === "Up" ? "is-over" : line.direction === "Under" || line.direction === "Down" ? "is-under" : "is-flat"}`} title={line.direction === "Over" ? "Today's parlay pick: Over" : line.direction === "Under" ? "Today's parlay pick: Under" : line.direction === "Up" ? "Projection is above this player's recent average" : line.direction === "Down" ? "Projection is below this player's recent average" : "Projection is level with this player's recent average"} aria-label={line.direction}>{line.direction === "Over" || line.direction === "Up" ? "↑" : line.direction === "Under" || line.direction === "Down" ? "↓" : "→"}</span></strong>
-              <span className="projection-top-accuracy" title={Number.isFinite(line.accuracy) ? "Historical walk-forward accuracy" : "Projection available; not enough past tests to calculate accuracy"}>{Number.isFinite(line.accuracy) ? Math.round(line.accuracy) + "%" : "—"}</span>
-            </div>)}</div> : <div className="projection-no-lines">Not enough validated history yet</div>}
+              <strong className="projection-top-value">{line.projection.toFixed(1)}</strong>
+              <span className="projection-top-accuracy" title="Model-estimated probability for the matching player market">{(line.probability * 100).toFixed(1)}%</span>
+            </div>)}</div> : null}
           </section>;
         })}</div> : <div className="empty compact">The schedule is available, but current roster data has not arrived for this matchup.</div>}
-        <p className="featured-disclaimer">Projections are model estimates built from historical player performance, not guaranteed outcomes or verified sportsbook/PrizePicks lines. Players without sufficient history remain listed without a fabricated estimate.</p>
+        <p className="featured-disclaimer">Projections use historical player performance; displayed probability comes from the matching player-market model estimate. Only positive projections above 60% model probability are shown. These are estimates, not guarantees or live sportsbook quotes.</p>
       </article>)}</div> : <div className="empty"><b>No {sportLabel} games scheduled for today.</b><p>This page follows the Eastern calendar date and will populate when today's schedule is available.</p></div>}
     <footer>Research: ESPN public player game logs · Only the selected NBA and NFL stat lines are shown; estimates are historical averages, not sportsbook lines.</footer>
   </section>;
