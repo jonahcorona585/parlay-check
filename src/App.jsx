@@ -54,7 +54,7 @@ function HomeLogoField() {
       return <img key={team.sport + "-" + team.code} className="home-team-logo"
         src={"https://a.espncdn.com/i/teamlogos/" + team.sport + "/500/" + team.code + ".png"}
         alt="" loading="lazy" decoding="async"
-        style={{ left: ((column + .5) / 8 * 100) + "%", top: ((row + .5) / 8 * 100) + "%", width: width + "px" }} />;
+        style={{ left: ((column + .5) / 8 * 100) + "%", top: ((row + .5) / 8 * 100) + "%", width: width + "px", opacity: 0.88, filter: "saturate(2.1) contrast(1.3) drop-shadow(0 2px 7px rgba(0,0,0,.85))" }} />;
     })}
   </div>;
 }
@@ -794,9 +794,9 @@ export default function App() {
     {page === "home" ? <><HomeLogoField /><section className="home-menu">
       <div className="home-menu-intro"><div className="eyebrow">TODAY'S PLAYER RESEARCH</div><h1>PARLAY<em>IQ</em></h1><p>Choose a league to view every game and available player projection for today, or open Quick Draw.</p></div>
       <div className="home-menu-buttons">
-        <button className="home-menu-button" onClick={() => setPage("nba")}><span className="home-menu-icon">NBA</span><span><b>NBA</b><small>Today's games · All available player projections</small></span><span className="home-menu-arrow">↗</span></button>
-        <button className="home-menu-button" onClick={() => setPage("nfl")}><span className="home-menu-icon">NFL</span><span><b>NFL</b><small>Today's games · All available player projections</small></span><span className="home-menu-arrow">↗</span></button>
-        <button className="home-menu-button quickdraw-home-button" onClick={() => setPage("quickdraw")}><span className="home-menu-icon">QD</span><span><b>Quick Draw</b><small>Official results, AI forecasts and prediction history</small></span><span className="home-menu-arrow">↗</span></button>
+        <button className="home-menu-button" style={{ background:"linear-gradient(112deg,#0b6b3a 0%,#16834a 45%,#c52e43 100%)", border:"2px solid #f1c76b", boxShadow:"0 0 0 2px rgba(255,255,255,.12),0 8px 28px rgba(0,0,0,.42)" }} onClick={() => setPage("nba")}><span className="home-menu-icon">NBA</span><span><b>NBA</b><small>Today's games · All available player projections</small></span><span className="home-menu-arrow">↗</span></button>
+        <button className="home-menu-button" style={{ background:"linear-gradient(112deg,#174c91 0%,#3977bd 48%,#b72e45 100%)", border:"2px solid #d9e9ff", boxShadow:"0 0 0 2px rgba(255,255,255,.12),0 8px 28px rgba(0,0,0,.42)" }} onClick={() => setPage("nfl")}><span className="home-menu-icon">NFL</span><span><b>NFL</b><small>Today's games · All available player projections</small></span><span className="home-menu-arrow">↗</span></button>
+        <button className="home-menu-button quickdraw-home-button" style={{ background:"linear-gradient(112deg,#171b54 0%,#49317d 55%,#b77b26 100%)", border:"2px solid #ffd978", boxShadow:"0 0 0 2px rgba(255,255,255,.12),0 8px 28px rgba(0,0,0,.42)" }} onClick={() => setPage("quickdraw")}><span className="home-menu-icon">QD</span><span><b>Quick Draw</b><small>Official results, AI forecasts and prediction history</small></span><span className="home-menu-arrow">↗</span></button>
       </div>
     </section></> : <>
       <div className="subpage-topbar"><button className="refresh" onClick={() => setPage("home")}>← MAIN MENU</button>
