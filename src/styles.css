@@ -1017,3 +1017,43 @@ body { width:100%; overflow-x:clip; }
 @media(max-width:360px) {
   .daily-projections-page .projection-players { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
 }
+
+
+/* Fixed three-row player viewport: the roster grid scrolls internally. */
+.daily-projections-page .projection-players {
+  height: 368px !important;
+  max-height: 368px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  align-content: start !important;
+  grid-auto-rows: 112px !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 8px !important;
+  padding: 4px 5px 8px 0 !important;
+  scrollbar-width: thin;
+  scrollbar-color: #527782 #10212a;
+}
+.daily-projections-page .projection-player {
+  height: 112px !important;
+  min-height: 112px !important;
+  max-height: 112px !important;
+  overflow-y: auto !important;
+  padding: 7px 9px !important;
+}
+.daily-projections-page .projection-player-heading { min-height: 30px !important; margin-bottom: 3px !important; }
+.daily-projections-page .projection-player-avatar { width: 30px !important; height: 30px !important; flex-basis: 30px !important; }
+.daily-projections-page .projection-player-heading b { font-size: 13px !important; }
+.daily-projections-page .projection-top-lines { gap: 0 !important; }
+.daily-projections-page .projection-top-line { min-height: 22px !important; padding: 2px 0 !important; gap: 6px !important; }
+.daily-projections-page .projection-top-label { font-size: 11px !important; }
+.daily-projections-page .projection-top-value { font-size: 13px !important; }
+.daily-projections-page .projection-top-accuracy { min-width: 48px !important; padding: 4px 5px !important; font-size: 10px !important; }
+.daily-projections-page .projection-direction-arrow { display:none !important; }
+@media(max-width:600px) {
+  .daily-projections-page .projection-players { height: 344px !important; max-height:344px !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; grid-auto-rows:108px !important; gap:7px !important; }
+  .daily-projections-page .projection-player { height:108px !important; min-height:108px !important; max-height:108px !important; padding:6px !important; }
+  .daily-projections-page .projection-player-heading b { font-size:11px !important; }
+  .daily-projections-page .projection-top-label { font-size:9px !important; }
+  .daily-projections-page .projection-top-value { font-size:11px !important; }
+  .daily-projections-page .projection-top-accuracy { min-width:41px !important; font-size:9px !important; }
+}
