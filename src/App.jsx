@@ -574,6 +574,14 @@ export default function App() {
     if (liveFeed.status === "fulfilled") setStatpad(liveFeed.value);
     if (history.status === "fulfilled") setPredictionHistory(history.value);
     else errors.push("Prediction history: " + history.reason.message);
+    if (gameLogs.status === "fulfilled") {
+      const archive = gameLogs.value;
+      const hasPlayerArchive = archive?.players && typeof archive.players === "object";
+      if (hasPlayerArchive) setPlayerGameLogs(archive);
+      else errors.push("Player game logs: archive loaded but has an invalid players structure");
+    } else {
+      errors.push("Player game logs: " + gameLogs.reason.message);
+    }
     setFeedErrors(errors);
     setLastRefresh(new Date().toISOString());
     setLoading(false);
