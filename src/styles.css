@@ -435,3 +435,32 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
   .projection-trends { grid-column: 1 / -1; }
 }
 
+
+
+/* Compact four-player-at-a-glance projection layout: keep every stat visible. */
+.projection-game{padding:10px}
+.projection-game-heading{padding-bottom:8px}
+.projection-players{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:8px}
+.projection-player{padding:8px}
+.projection-player-heading{margin-bottom:5px;gap:5px}
+.projection-player-heading b{font-size:10px;line-height:1.2}
+.projection-player-heading span{font-size:7px}
+.projection-markets{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
+.projection-market{min-width:0;grid-template-columns:minmax(0,1fr) auto;gap:3px 5px;padding:5px 0}
+.projection-stat-label{grid-column:1;grid-row:1;gap:2px}
+.projection-stat-label b{font-size:8px;line-height:1.15}
+.projection-stat-label small{font-size:6px;line-height:1.1}
+.projection-accuracy{grid-column:2;grid-row:1 / span 2;width:30px;height:30px;border-width:1px;box-shadow:0 0 7px rgba(57,243,107,.25)}
+.projection-accuracy span{font-size:9px}
+.projection-accuracy small{font-size:5px;margin-top:1px}
+.projection-market .projection-value{grid-column:1;grid-row:2;display:flex;align-items:baseline;justify-content:flex-start;gap:4px;text-align:left}
+.projection-market .projection-value strong{font-size:9px}
+.projection-market .projection-value small{font-size:6px}
+.projection-market .projection-value:nth-of-type(4){grid-column:1;grid-row:3}
+.projection-trends{grid-column:1 / -1;grid-row:4;display:flex;flex-wrap:wrap;gap:3px 8px;font-size:6px;line-height:1.15}
+.projection-player .empty{font-size:8px;line-height:1.35}
+@media(max-width:359px){
+  .projection-players{grid-template-columns:1fr}
+  .projection-player{padding:9px}
+  .projection-markets{column-gap:10px}
+}
