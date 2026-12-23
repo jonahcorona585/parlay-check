@@ -333,10 +333,23 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
   const unavailable = new Set(injuries.filter(item => /out|injured reserve|\bir\b|suspended|inactive/i.test(String(item.status_code ?? item.status ?? ""))).map(item => normalize(item.player_name ?? item.playerName ?? item.name)));
 
   const statLinesFor = rosterPlayer => {
-    const id = String(rosterPlayer.espn_athlete_id ?? rosterPlayer.player_id ?? "");
-    const saved = playerGameLogs?.players?.[sportKey]?.[id];
+    const archivePlayers = playerGameLogs?.players?.[sportKey] ?? {};
+    const rawIds = [rosterPlayer.espn_athlete_id, rosterPlayer.player_id]
+      .filter(value => value != null).map(value => String(value).replace(/^espn:/i, ""));
+    let saved = rawIds.map(id => archivePlayers[id]).find(Boolean);
+    // Roster feeds sometimes prefix IDs or omit the ESPN ID; recover by exact normalized name.
+    if (!saved) {
+      const wantedName = normalize(rosterPlayer.name ?? rosterPlayer.player_name);
+      saved = Object.values(archivePlayers).find(item =>
+        normalize(item?.playerName) === wantedName && wantedName
+      );
+    }
     const history = (saved?.games ?? []).slice(0, 20);
-    if (!history.length) return [];
+    if (!history.length) {
+      return sportKey === "basketball_nba"
+        ? [{key:"3pm",label:"3-Pointers Made",projection:null,l5:null,l10:null,l20:null,sample:0,accuracy:null,accuracySample:0}]
+        : [];
+    }
     function gameStat(game, category, key) {
       const groups = Object.entries(game.categories ?? {});
       const entries = category ? groups.filter(([name]) => name === category) : groups;
@@ -384,7 +397,11 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
     };
     return definitions.flatMap(([key,label,getValue])=>{
       const values=history.map(getValue).filter(Number.isFinite);
-      if(!values.length)return [];
+      if(!values.length) {
+        return key === "3pm"
+          ? [{key,label,projection:null,l5:null,l10:null,l20:null,sample:0,accuracy:null,accuracySample:0}]
+          : [];
+      }
       const l5=weighted(values.slice(0,5)),l10=weighted(values.slice(0,10)),l20=weighted(values.slice(0,20));
       if(![l5,l10,l20].every(Number.isFinite))return [];
       // Walk-forward validation: each past game is forecast using only older games.
@@ -481,9 +498,9 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
             <div className="projection-accuracy" title={line.accuracy == null ? "Not enough historical games to validate accuracy" : "Walk-forward historical accuracy across " + line.accuracySample + " tested games"}>
               <span>{line.accuracy == null ? "—" : Math.round(line.accuracy) + "%"}</span><small>Accuracy</small>
             </div>
-            <div className="projection-value"><strong>{line.projection.toFixed(1)}</strong><small>Projected</small></div>
-            <div className="projection-value"><strong>{line.l5.toFixed(1)}</strong><small>Last 5 avg</small></div>
-            <div className="projection-trends"><span>L10 <b>{line.l10.toFixed(1)}</b></span><span>L20 <b>{line.l20.toFixed(1)}</b></span></div>
+            <div className="projection-value"><strong>{Number.isFinite(line.projection) ? line.projection.toFixed(1) : "—"}</strong><small>Projected</small></div>
+            <div className="projection-value"><strong>{Number.isFinite(line.l5) ? line.l5.toFixed(1) : "—"}</strong><small>Last 5 avg</small></div>
+            <div className="projection-trends"><span>L10 <b>{Number.isFinite(line.l10) ? line.l10.toFixed(1) : "—"}</b></span><span>L20 <b>{Number.isFinite(line.l20) ? line.l20.toFixed(1) : "—"}</b></span></div>
           </div>)}</div> : player.props.length ? <div className="projection-markets">{player.props.map(row => {
             const model = row.model ?? {};
             const projection = Number(model.projectedStat);
