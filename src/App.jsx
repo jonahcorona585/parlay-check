@@ -364,16 +364,32 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
       }
     }
     const lines = [];
+    const weighted = list => {
+      let total = 0, weight = 0;
+      list.forEach((value, index) => { const w = Math.pow(.9, index); total += value*w; weight += w; });
+      return weight ? total/weight : null;
+    };
     for (const [category, stats] of groups) for (const [key, values] of stats) {
       if (!values.length) continue;
-      const weighted = list => {
-        let total = 0, weight = 0;
-        list.forEach((value, index) => { const w = Math.pow(.9, index); total += value*w; weight += w; });
-        return weight ? total/weight : null;
-      };
       const l5 = weighted(values.slice(0,5)), l10 = weighted(values.slice(0,10)), l20 = weighted(values.slice(0,20));
       if (l5 === null || l10 === null || l20 === null) continue;
       lines.push({ key: category + ":" + key, label: statLabel(category,key), projection: .5*l5 + .3*l10 + .2*l20, l5, l10, l20, sample: values.length });
+    }
+    // PRA is a derived NBA line: add points, rebounds, and assists from each
+    // individual game before calculating the same recency-weighted averages.
+    if (sportKey === "basketball_nba") {
+      const praValues = history.map(game => {
+        const allStats = Object.values(game.categories ?? {}).flatMap(stats => Object.entries(stats ?? {}));
+        const values = Object.fromEntries(allStats.map(([key, value]) => [String(key).toLowerCase(), Number(value)]));
+        if (!["pts", "reb", "ast"].every(key => Number.isFinite(values[key]))) return null;
+        return values.pts + values.reb + values.ast;
+      }).filter(value => value !== null);
+      if (praValues.length) {
+        const l5 = weighted(praValues.slice(0,5)), l10 = weighted(praValues.slice(0,10)), l20 = weighted(praValues.slice(0,20));
+        if ([l5,l10,l20].every(Number.isFinite)) {
+          lines.push({ key: "game:pra", label: "Points + Rebounds + Assists (PRA)", projection: .5*l5 + .3*l10 + .2*l20, l5, l10, l20, sample: praValues.length });
+        }
+      }
     }
     return lines.sort((a,b) => a.label.localeCompare(b.label));
   };
@@ -416,11 +432,12 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
         if (existing) {
           existing.position = rosterPlayer.position ?? "";
           existing.rosterStatus = rosterPlayer.status ?? "active";
+          existing.statLines = statLinesFor(rosterPlayer);
           continue;
         }
         byPlayer.set(key, {
           id: key, name, team: rosterPlayer.team, position: rosterPlayer.position ?? "",
-          rosterStatus: rosterPlayer.status ?? "active", props: [], statLines
+          rosterStatus: rosterPlayer.status ?? "active", props: [], statLines: statLinesFor(rosterPlayer)
         });
       }
       const players = [...byPlayer.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -429,7 +446,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
     }), [events, rows, rosters, unavailable, today, playerGameLogs]);
   const playerCount = games.reduce((sum, game) => sum + game.players.length, 0);
   const projectionCount = games.reduce((sum, game) => sum + game.projectionCount, 0);
-  const modeledPlayerCount = games.reduce((sum, game) => sum + game.players.filter(player => player.props.length).length, 0);
+  const modeledPlayerCount = games.reduce((sum, game) => sum + game.players.filter(player => player.statLines?.length || player.props.length).length, 0);
   return <section className="daily-projections-page">
     <div className="projection-heading">
       <div><div className="eyebrow">DAILY PLAYER PROJECTIONS · EASTERN TIME</div><h1>{sportLabel} <em>Projections</em></h1>
