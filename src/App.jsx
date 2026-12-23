@@ -456,15 +456,20 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
         const key = normalize(rosterPlayer.espn_athlete_id ?? rosterPlayer.player_id ?? name);
         if (!key || unavailable.has(normalize(name))) continue;
         const existing = [...byPlayer.values()].find(player => normalize(player.name) === normalize(name));
+        const athleteId = String(rosterPlayer.espn_athlete_id ?? rosterPlayer.player_id ?? "").replace(/^espn:/i, "");
+        const suppliedHeadshot = rosterPlayer.headshot ?? rosterPlayer.headshot_url ?? rosterPlayer.image ?? rosterPlayer.photo ?? "";
+        const headshot = suppliedHeadshot || (/^\\d+$/.test(athleteId) ? `https://a.espncdn.com/i/headshots/${sportKey === "basketball_nba" ? "nba" : "nfl"}/players/full/${athleteId}.png` : "");
         if (existing) {
           existing.position = rosterPlayer.position ?? "";
           existing.rosterStatus = rosterPlayer.status ?? "active";
+          existing.imageUrl = headshot;
           existing.statLines = statLinesFor(rosterPlayer);
           continue;
         }
         byPlayer.set(key, {
           id: key, name, team: rosterPlayer.team, position: rosterPlayer.position ?? "",
-          rosterStatus: rosterPlayer.status ?? "active", props: [], statLines: statLinesFor(rosterPlayer)
+          imageUrl: headshot, rosterStatus: rosterPlayer.status ?? "active",
+          props: [], statLines: statLinesFor(rosterPlayer)
         });
       }
       const players = [...byPlayer.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -491,25 +496,23 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
       games.length ? <div className="projection-games">{games.map(game => <article className="projection-game" key={game.id}>
         <div className="projection-game-heading"><div><div className="kicker">GAME · {dateTime(game.start)}</div><h2>{game.away} <i>@</i> {game.home}</h2></div>
           <span className="state settled">{game.players.length} PLAYERS</span></div>
-        {game.players.length ? <div className="projection-players">{game.players.map(player => <section className="projection-player" key={player.id}>
-          <div className="projection-player-heading"><b>{player.name}</b><span>{player.team}{player.position ? " · " + player.position : ""}</span></div>
-          {player.statLines?.length ? <div className="projection-markets">{player.statLines.map(line => <div className="projection-market projection-stat-row" key={line.key}>
-            <div className="projection-stat-label" title={line.sample + " historical games"}><b>{line.label}</b></div>
-            <div className="projection-value"><strong>{Number.isFinite(line.projection) ? line.projection.toFixed(1) : "—"}</strong></div>
-            <div className="projection-accuracy" title={line.accuracy == null ? "Not enough historical games to validate accuracy" : "Walk-forward historical accuracy across " + line.accuracySample + " tested games"}>
-              <span>{line.accuracy == null ? "—" : Math.round(line.accuracy) + "%"}</span><small>Accuracy</small>
+        {game.players.length ? <div className="projection-players">{game.players.map(player => {
+          const topLines = (player.statLines ?? [])
+            .filter(line => Number.isFinite(line.accuracy) && Number.isFinite(line.projection))
+            .sort((a, b) => b.accuracy - a.accuracy)
+            .slice(0, 2);
+          return <section className="projection-player" key={player.id}>
+            <div className="projection-player-heading">
+              {player.imageUrl ? <img className="projection-player-photo" src={player.imageUrl} alt="" loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} /> : null}
+              <b>{player.name}</b>
             </div>
-          </div>)}</div> : player.props.length ? <div className="projection-markets">{player.props.map(row => {
-            const model = row.model ?? {};
-            const projection = Number(model.projectedStat);
-            return <div className="projection-market" key={row.id}>
-              <div><b>{marketName(row.market)}</b><small>{row.side} {row.point} · {model.sampleSize ?? "—"} historical games</small></div>
-              <div className="projection-value"><strong>{Number.isFinite(projection) ? projection.toFixed(1) : "—"}</strong><small>Projected</small></div>
-              <div className="projection-value"><strong>{percent(model.probability ?? row.probability)}</strong><small>Model estimate</small></div>
-              <div className="projection-trends"><span>L5 <b>{model.last5 ?? "—"}</b></span><span>L10 <b>{model.last10 ?? "—"}</b></span><span>L20 <b>{model.last20 ?? "—"}</b></span></div>
-            </div>;
-          })}</div> : <div className="empty compact">Rostered player · no historical stat lines are available in the current game-log archive yet.</div>}
-        </section>)}</div> : <div className="empty compact">The schedule is available, but current roster data has not arrived for this matchup.</div>}
+            {topLines.length ? <div className="projection-top-lines">{topLines.map(line => <div className="projection-top-line" key={line.key}>
+              <span className="projection-top-label">{line.label}</span>
+              <strong className="projection-top-value">{line.projection.toFixed(1)}</strong>
+              <span className="projection-top-accuracy">{Math.round(line.accuracy)}%</span>
+            </div>)}</div> : <div className="projection-no-lines">Not enough validated history yet</div>}
+          </section>;
+        })}</div> : <div className="empty compact">The schedule is available, but current roster data has not arrived for this matchup.</div>}
         <p className="featured-disclaimer">Projections are model estimates built from historical player performance, not guaranteed outcomes or verified sportsbook/PrizePicks lines. Players without sufficient history remain listed without a fabricated estimate.</p>
       </article>)}</div> : <div className="empty"><b>No {sportLabel} games scheduled for today.</b><p>This page follows the Eastern calendar date and will populate when today's schedule is available.</p></div>}
     <footer>Research: ESPN public player game logs · Only the selected NBA and NFL stat lines are shown; estimates are historical averages, not sportsbook lines.</footer>
