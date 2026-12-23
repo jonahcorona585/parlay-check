@@ -426,7 +426,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
       const players = [...byPlayer.values()].sort((a, b) => a.name.localeCompare(b.name));
       for (const player of players) player.props.sort((a, b) => String(a.market).localeCompare(String(b.market)));
       return { id: eventId || String(start), away, home, start, status: game.statusDetail ?? game.status, players, projectionCount: gameRows.length };
-    }), [events, rows, rosters, unavailable, today]);
+    }), [events, rows, rosters, unavailable, today, playerGameLogs]);
   const playerCount = games.reduce((sum, game) => sum + game.players.length, 0);
   const projectionCount = games.reduce((sum, game) => sum + game.projectionCount, 0);
   const modeledPlayerCount = games.reduce((sum, game) => sum + game.players.filter(player => player.props.length).length, 0);
