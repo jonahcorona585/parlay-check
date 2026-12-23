@@ -358,7 +358,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
           ["blk","Blocks",game=>gameStat(game,null,"blk")],
           ["stl","Steals",game=>gameStat(game,null,"stl")],
           ["3pm","3-Pointers Made",game=>{
-            for (const key of ["fg3m","3pm","threePointFieldGoalsMade","three_point_field_goals_made","threePointersMade"]) {
+            for (const key of ["fg3m","3pm","3pt","3p","3fg","3ptm","threePointFieldGoalsMade","three_point_field_goals_made","threePointersMade"]) {
               const value=gameStat(game,null,key);
               if(Number.isFinite(value))return value;
             }
