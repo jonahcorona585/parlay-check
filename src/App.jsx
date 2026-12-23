@@ -514,8 +514,8 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
     {loading && !propsData ? <div className="empty">Loading today's {sportLabel} schedule and player projections…</div> :
       games.length ? <div className="projection-games">{games.map(game => <article className="projection-game" key={game.id}>
         <div className="projection-game-heading"><div><div className="kicker">GAME · {dateTime(game.start)}</div><h2>{game.away} <i>@</i> {game.home}</h2></div>
-          <span className="state settled">{game.players.length} PLAYERS</span></div>
-        {game.players.length ? <div className="projection-players">{game.players.map(player => {
+          <span className="state settled">{game.players.filter(player => (player.statLines ?? []).some(line => Number.isFinite(line.accuracy) && Number.isFinite(line.projection))).length} PLAYERS</span></div>
+        {game.players.some(player => (player.statLines ?? []).some(line => Number.isFinite(line.accuracy) && Number.isFinite(line.projection))) ? <div className="projection-players">{game.players.filter(player => (player.statLines ?? []).some(line => Number.isFinite(line.accuracy) && Number.isFinite(line.projection))).map(player => {
           const marketForStat = {
             pts: ["player_points"], reb: ["player_rebounds"], ast: ["player_assists"],
             blk: ["player_blocks"], stl: ["player_steals"], "3pm": ["player_threes"],
@@ -529,8 +529,12 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
             .map(line => {
               const marketKeys = marketForStat[line.key] ?? [];
               const parlayPick = player.props.find(row => marketKeys.includes(row.market));
-              const direction = parlayPick?.side ?? parlayPick?.model?.side ?? null;
-              return { ...line, direction: direction === "Over" || direction === "Under" ? direction : null };
+              const rawSide = parlayPick?.side ?? parlayPick?.model?.side ?? null;
+              const side = String(rawSide ?? "").toLowerCase();
+              const direction = side === "over" ? "Over" : side === "under" ? "Under" :
+                Number.isFinite(line.l10) && line.projection > line.l10 ? "Up" :
+                Number.isFinite(line.l10) && line.projection < line.l10 ? "Down" : "Flat";
+              return { ...line, direction };
             })
             .sort((a, b) => b.accuracy - a.accuracy)
             .slice(0, 2);
@@ -541,7 +545,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
             </div>
             {topLines.length ? <div className="projection-top-lines">{topLines.map(line => <div className="projection-top-line" key={line.key}>
               <span className="projection-top-label">{line.label}</span>
-              <strong className="projection-top-value">{line.projection.toFixed(1)}{line.direction ? <span className={`projection-direction-arrow ${line.direction === "Over" ? "is-over" : "is-under"}`} title={line.direction === "Over" ? "Today's parlay predicts Over" : "Today's parlay predicts Under"} aria-label={line.direction}>{line.direction === "Over" ? "↑" : "↓"}</span> : null}</strong>
+              <strong className="projection-top-value">{line.projection.toFixed(1)}<span className={`projection-direction-arrow ${line.direction === "Over" || line.direction === "Up" ? "is-over" : line.direction === "Under" || line.direction === "Down" ? "is-under" : "is-flat"}`} title={line.direction === "Over" ? "Today's parlay pick: Over" : line.direction === "Under" ? "Today's parlay pick: Under" : line.direction === "Up" ? "Projection is above this player's recent average" : line.direction === "Down" ? "Projection is below this player's recent average" : "Projection is level with this player's recent average"} aria-label={line.direction}>{line.direction === "Over" || line.direction === "Up" ? "↑" : line.direction === "Under" || line.direction === "Down" ? "↓" : "→"}</span></strong>
               <span className="projection-top-accuracy">{Math.round(line.accuracy)}%</span>
             </div>)}</div> : <div className="projection-no-lines">Not enough validated history yet</div>}
           </section>;
