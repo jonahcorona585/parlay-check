@@ -498,6 +498,19 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
   const playerCount = games.reduce((sum, game) => sum + game.players.length, 0);
   const projectionCount = games.reduce((sum, game) => sum + game.projectionCount, 0);
   const modeledPlayerCount = games.reduce((sum, game) => sum + game.players.filter(player => player.statLines?.length || player.props.length).length, 0);
+  const marketForStat = {
+    pts: ["player_points"], reb: ["player_rebounds"], ast: ["player_assists"],
+    blk: ["player_blocks"], stl: ["player_steals"], "3pm": ["player_threes"],
+    pra: ["player_pra"], td: ["player_anytime_td", "player_pass_tds"],
+    "pass-yds": ["player_pass_yds"], "rec-yds": ["player_rec_yds"],
+    rec: ["player_receptions"], "rush-yds": ["player_rush_yds"],
+    "def-int": ["player_interceptions"], "pass-int": ["player_interceptions"]
+  };
+  const hasQualifyingLine = player => (player.statLines ?? []).some(line =>
+    Number.isFinite(line.projection) && line.projection > 0 &&
+    player.props.some(row => (marketForStat[line.key] ?? []).includes(row.market) &&
+      Number(row.model?.probability ?? row.probability) > 0.60)
+  );
   return <section className="daily-projections-page">
     <div className="projection-heading">
       <div><div className="eyebrow">DAILY PLAYER PROJECTIONS · EASTERN TIME</div><h1>{sportLabel} <em>Projections</em></h1>
@@ -514,16 +527,8 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
     {loading && !propsData ? <div className="empty">Loading today's {sportLabel} schedule and player projections…</div> :
       games.length ? <div className="projection-games">{games.map(game => <article className="projection-game" key={game.id}>
         <div className="projection-game-heading"><div><div className="kicker">GAME · {dateTime(game.start)}</div><h2>{game.away} <i>@</i> {game.home}</h2></div>
-          <span className="state settled">{game.players.filter(player => (player.statLines ?? []).some(line => Number.isFinite(line.projection) && line.projection > 0 && player.props.some(row => (marketForStat[line.key] ?? []).includes(row.market) && Number(row.model?.probability ?? row.probability) > 0.60))).length} PLAYERS</span></div>
-        {game.players.some(player => (player.statLines ?? []).some(line => Number.isFinite(line.projection) && line.projection > 0)) ? <div className="projection-players">{game.players.filter(player => (player.statLines ?? []).some(line => Number.isFinite(line.projection) && line.projection > 0 && player.props.some(row => (marketForStat[line.key] ?? []).includes(row.market) && Number(row.model?.probability ?? row.probability) > 0.60))).map(player => {
-          const marketForStat = {
-            pts: ["player_points"], reb: ["player_rebounds"], ast: ["player_assists"],
-            blk: ["player_blocks"], stl: ["player_steals"], "3pm": ["player_threes"],
-            pra: ["player_pra"], td: ["player_anytime_td", "player_pass_tds"],
-            "pass-yds": ["player_pass_yds"], "rec-yds": ["player_rec_yds"],
-            rec: ["player_receptions"], "rush-yds": ["player_rush_yds"],
-            "def-int": ["player_interceptions"], "pass-int": ["player_interceptions"]
-          };
+          <span className="state settled">{game.players.filter(hasQualifyingLine).length} PLAYERS</span></div>
+        {game.players.some(hasQualifyingLine) ? <div className="projection-players">{game.players.filter(hasQualifyingLine).map(player => {
           const topLines = (player.statLines ?? [])
             .map(line => {
               const marketKeys = marketForStat[line.key] ?? [];
