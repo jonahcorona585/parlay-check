@@ -380,7 +380,20 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
       if(!values.length)return [];
       const l5=weighted(values.slice(0,5)),l10=weighted(values.slice(0,10)),l20=weighted(values.slice(0,20));
       if(![l5,l10,l20].every(Number.isFinite))return [];
-      return [{key,label,projection:.5*l5+.3*l10+.2*l20,l5,l10,l20,sample:values.length}];
+      // Walk-forward validation: each past game is forecast using only older games.
+      // Accuracy is 1 - normalized absolute error, averaged across at least 3 tests.
+      const tests=[];
+      for(let i=0;i<history.length;i++){
+        const actual=getValue(history[i]);
+        const prior=history.slice(i+1,i+6).map(getValue).filter(Number.isFinite);
+        if(!Number.isFinite(actual)||prior.length<3)continue;
+        const predicted=weighted(prior);
+        if(!Number.isFinite(predicted))continue;
+        const error=Math.abs(predicted-actual)/Math.max(Math.abs(actual),1);
+        tests.push(Math.max(0,1-error)*100);
+      }
+      const accuracy=tests.length>=3?tests.reduce((sum,value)=>sum+value,0)/tests.length:null;
+      return [{key,label,projection:.5*l5+.3*l10+.2*l20,l5,l10,l20,sample:values.length,accuracy,accuracySample:tests.length}];
     });
   };
   const today = new Intl.DateTimeFormat("en-CA", {
@@ -457,7 +470,10 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
         {game.players.length ? <div className="projection-players">{game.players.map(player => <section className="projection-player" key={player.id}>
           <div className="projection-player-heading"><b>{player.name}</b><span>{player.team}{player.position ? " · " + player.position : ""}</span></div>
           {player.statLines?.length ? <div className="projection-markets">{player.statLines.map(line => <div className="projection-market" key={line.key}>
-            <div><b>{line.label}</b><small>All available historical stat data · {line.sample} games</small></div>
+            <div className="projection-stat-label"><b>{line.label}</b><small>Historical sample · {line.sample} games</small></div>
+            <div className="projection-accuracy" title={line.accuracy == null ? "Not enough historical games to validate accuracy" : "Walk-forward historical accuracy across " + line.accuracySample + " tested games"}>
+              <span>{line.accuracy == null ? "—" : Math.round(line.accuracy) + "%"}</span><small>Accuracy</small>
+            </div>
             <div className="projection-value"><strong>{line.projection.toFixed(1)}</strong><small>Projected</small></div>
             <div className="projection-value"><strong>{line.l5.toFixed(1)}</strong><small>Last 5 avg</small></div>
             <div className="projection-trends"><span>L10 <b>{line.l10.toFixed(1)}</b></span><span>L20 <b>{line.l20.toFixed(1)}</b></span></div>
