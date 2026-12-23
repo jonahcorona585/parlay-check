@@ -2,34 +2,34 @@
   "provider": "New York State Open Data",
   "source": "NY Lottery Quick Draw winning numbers",
   "sourceUrl": "https://data.ny.gov/Government-Finance/Lottery-Quick-Draw-Winning-Numbers-Beginning-2013/7sqk-ycpk",
-  "updatedAt": "2026-12-23T08:51:38.466Z",
-  "checkedAt": "2026-12-23T08:51:38.466Z",
+  "updatedAt": "2026-12-23T09:43:46.135Z",
+  "checkedAt": "2026-12-23T09:43:46.135Z",
   "windowHours": 1,
-  "windowMode": "trailing-hour",
-  "windowStart": "2026-12-23T07:51:38.466Z",
-  "windowEnd": "2026-12-23T08:51:38.466Z",
+  "windowMode": "latest-available-hour",
+  "windowStart": "2026-12-23T08:00:00.000Z",
+  "windowEnd": "2026-12-23T09:00:00.000Z",
   "latestDrawDate": "2026-12-23T08:24:00.000Z",
-  "totalDraws": 9,
+  "totalDraws": 7,
   "leaders": [
-    {
-      "number": 8,
-      "draws": 6,
-      "frequencyPercent": 66.67
-    },
     {
       "number": 37,
       "draws": 6,
-      "frequencyPercent": 66.67
+      "frequencyPercent": 85.71
     },
     {
-      "number": 26,
+      "number": 8,
       "draws": 5,
-      "frequencyPercent": 55.56
+      "frequencyPercent": 71.43
     },
     {
-      "number": 41,
-      "draws": 5,
-      "frequencyPercent": 55.56
+      "number": 3,
+      "draws": 4,
+      "frequencyPercent": 57.14
+    },
+    {
+      "number": 1,
+      "draws": 3,
+      "frequencyPercent": 42.86
     }
   ],
   "modelDraws": [
@@ -14316,5 +14316,5 @@
       ]
     }
   ],
-  "note": "Four most frequent numbers across draws in the trailing one-hour window. Historical frequency is descriptive only and does not predict future random draws."
+  "note": "The current hour had not yet appeared in the daily-published source, so these are the four most frequent numbers in the latest available draw hour. Historical frequency is descriptive only and does not predict future random draws."
 }
