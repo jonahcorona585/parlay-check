@@ -983,3 +983,37 @@ body { width:100%; overflow-x:clip; }
 .daily-projections-page .projection-player-avatar { position:relative; display:grid; place-items:center; width:48px; height:48px; flex:0 0 48px; overflow:hidden; border-radius:50%; border:1px solid #648b96; background:radial-gradient(circle at 30% 20%,#315a68,#142a36 72%); }
 .daily-projections-page .projection-player-photo-fallback { display:grid; place-items:center; width:100%; height:100%; color:#d9f4ed; font:800 14px 'DM Mono',monospace; letter-spacing:.04em; }
 .daily-projections-page .projection-player-avatar .projection-player-photo { position:absolute; inset:0; display:block; width:100%; height:100%; max-width:none; flex:none; border:0; border-radius:50%; object-fit:cover; object-position:top center; background:#203640; }
+
+
+/* Keep three compact rows of player cards in view before the next scroll. */
+.daily-projections-page .projection-players {
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  grid-auto-rows:minmax(112px,auto);
+  gap:8px !important;
+}
+.daily-projections-page .projection-player {
+  min-height:112px !important;
+  padding:9px 11px !important;
+}
+.daily-projections-page .projection-player-heading {
+  margin-bottom:6px !important;
+}
+.daily-projections-page .projection-top-line {
+  min-height:25px !important;
+  padding:3px 0 !important;
+}
+@media(max-width:600px) {
+  .daily-projections-page .projection-players {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-auto-rows:minmax(108px,auto);
+    gap:7px !important;
+  }
+  .daily-projections-page .projection-player {
+    min-height:108px !important;
+    padding:8px !important;
+  }
+  .daily-projections-page .projection-top-line { min-height:24px !important; }
+}
+@media(max-width:360px) {
+  .daily-projections-page .projection-players { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
