@@ -332,66 +332,55 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
   const normalize = value => String(value ?? "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
   const unavailable = new Set(injuries.filter(item => /out|injured reserve|\bir\b|suspended|inactive/i.test(String(item.status_code ?? item.status ?? ""))).map(item => normalize(item.player_name ?? item.playerName ?? item.name)));
 
-  const statLabel = (category, key) => {
-    const labels = {
-      min:"Minutes", fg:"Field-goal %", fgm:"Field goals made", fga:"Field-goal attempts",
-      "3pt":"Three-pointers made", "3p":"Three-point %", ft:"Free-throw %", ftm:"Free throws made", fta:"Free-throw attempts",
-      reb:"Rebounds", ast:"Assists", blk:"Blocks", stl:"Steals", pf:"Personal fouls", to:"Turnovers", pts:"Points",
-      cmp:"Completion %", comp:"Completions", att:"Attempts", yds:"Yards", avg:"Yards per attempt", td:"Touchdowns",
-      int:"Interceptions", lng:"Longest", long:"Longest", sack:"Sacks", rtg:"Passer rating", qbr:"QBR",
-      car:"Carries", rec:"Receptions", tar:"Targets", fum:"Fumbles", lost:"Fumbles lost", fuml:"Fumbles lost"
-    };
-    const pretty = labels[key] ?? key.toUpperCase();
-    const group = sportKey === "football_nfl" ? ({passing:"Passing",rushing:"Rushing",receiving:"Receiving",fumbles:"Fumbles",defensive:"Defense",kicking:"Kicking"}[category] ?? category) : "";
-    return group ? group + " · " + pretty : pretty;
-  };
   const statLinesFor = rosterPlayer => {
     const id = String(rosterPlayer.espn_athlete_id ?? rosterPlayer.player_id ?? "");
     const saved = playerGameLogs?.players?.[sportKey]?.[id];
     const history = (saved?.games ?? []).slice(0, 20);
     if (!history.length) return [];
-    const groups = new Map();
-    for (const game of history) {
-      for (const [category, stats] of Object.entries(game.categories ?? {})) {
-        const group = sportKey === "basketball_nba" ? "game" : category;
-        if (!groups.has(group)) groups.set(group, new Map());
-        for (const [key, value] of Object.entries(stats ?? {})) {
-          if (!Number.isFinite(Number(value))) continue;
-          const statKey = String(key).toLowerCase();
-          if (!groups.get(group).has(statKey)) groups.get(group).set(statKey, []);
-          groups.get(group).get(statKey).push(Number(value));
-        }
+    function gameStat(game, category, key) {
+      const groups = Object.entries(game.categories ?? {});
+      const entries = category ? groups.filter(([name]) => name === category) : groups;
+      for (const [, stats] of entries) if (stats && Object.prototype.hasOwnProperty.call(stats, key)) {
+        const value = Number(stats[key]);
+        if (Number.isFinite(value)) return value;
       }
+      return null;
     }
-    const lines = [];
+    function sumStats(game, pairs) {
+      const values = pairs.map(([category,key]) => gameStat(game,category,key)).filter(Number.isFinite);
+      return values.length ? values.reduce((sum,value)=>sum+value,0) : null;
+    }
+    const definitions = sportKey === "basketball_nba"
+      ? [
+          ["pts","Points",game=>gameStat(game,null,"pts")],
+          ["reb","Rebounds",game=>gameStat(game,null,"reb")],
+          ["ast","Assists",game=>gameStat(game,null,"ast")],
+          ["blk","Blocks",game=>gameStat(game,null,"blk")],
+          ["stl","Steals",game=>gameStat(game,null,"stl")],
+          ["pra","PRA",game=>{const p=gameStat(game,null,"pts"),r=gameStat(game,null,"reb"),a=gameStat(game,null,"ast");return [p,r,a].every(Number.isFinite)?p+r+a:null;}]
+        ]
+      : [
+          ["td","Touchdowns",game=>sumStats(game,[["passing","td"],["rushing","td"],["receiving","td"]])],
+          ["pass-yds","Passing yards",game=>gameStat(game,"passing","yds")],
+          ["rec-yds","Receiving yards",game=>gameStat(game,"receiving","yds")],
+          ["rec","Receptions",game=>gameStat(game,"receiving","rec")],
+          ["rush-yds","Rushing yards",game=>gameStat(game,"rushing","yds")],
+          ["def-int","Interceptions",game=>gameStat(game,"defensive","int")],
+          ["car","Rushes",game=>gameStat(game,"rushing","car")],
+          ["pass-int","Interceptions thrown",game=>gameStat(game,"passing","int")]
+        ];
     const weighted = list => {
-      let total = 0, weight = 0;
-      list.forEach((value, index) => { const w = Math.pow(.9, index); total += value*w; weight += w; });
-      return weight ? total/weight : null;
+      let total=0,weight=0;
+      list.forEach((value,index)=>{const w=Math.pow(.9,index);total+=value*w;weight+=w;});
+      return weight?total/weight:null;
     };
-    for (const [category, stats] of groups) for (const [key, values] of stats) {
-      if (!values.length) continue;
-      const l5 = weighted(values.slice(0,5)), l10 = weighted(values.slice(0,10)), l20 = weighted(values.slice(0,20));
-      if (l5 === null || l10 === null || l20 === null) continue;
-      lines.push({ key: category + ":" + key, label: statLabel(category,key), projection: .5*l5 + .3*l10 + .2*l20, l5, l10, l20, sample: values.length });
-    }
-    // PRA is a derived NBA line: add points, rebounds, and assists from each
-    // individual game before calculating the same recency-weighted averages.
-    if (sportKey === "basketball_nba") {
-      const praValues = history.map(game => {
-        const allStats = Object.values(game.categories ?? {}).flatMap(stats => Object.entries(stats ?? {}));
-        const values = Object.fromEntries(allStats.map(([key, value]) => [String(key).toLowerCase(), Number(value)]));
-        if (!["pts", "reb", "ast"].every(key => Number.isFinite(values[key]))) return null;
-        return values.pts + values.reb + values.ast;
-      }).filter(value => value !== null);
-      if (praValues.length) {
-        const l5 = weighted(praValues.slice(0,5)), l10 = weighted(praValues.slice(0,10)), l20 = weighted(praValues.slice(0,20));
-        if ([l5,l10,l20].every(Number.isFinite)) {
-          lines.push({ key: "game:pra", label: "Points + Rebounds + Assists (PRA)", projection: .5*l5 + .3*l10 + .2*l20, l5, l10, l20, sample: praValues.length });
-        }
-      }
-    }
-    return lines.sort((a,b) => a.label.localeCompare(b.label));
+    return definitions.flatMap(([key,label,getValue])=>{
+      const values=history.map(getValue).filter(Number.isFinite);
+      if(!values.length)return [];
+      const l5=weighted(values.slice(0,5)),l10=weighted(values.slice(0,10)),l20=weighted(values.slice(0,20));
+      if(![l5,l10,l20].every(Number.isFinite))return [];
+      return [{key,label,projection:.5*l5+.3*l10+.2*l20,l5,l10,l20,sample:values.length}];
+    });
   };
   const today = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
@@ -450,7 +439,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
   return <section className="daily-projections-page">
     <div className="projection-heading">
       <div><div className="eyebrow">DAILY PLAYER PROJECTIONS · EASTERN TIME</div><h1>{sportLabel} <em>Projections</em></h1>
-        <p>Every current roster player, with all stat categories available in the historical game logs and a separate estimate for each category.</p></div>
+        <p>Every current roster player, with only the selected core stat lines and model-based historical estimates.</p></div>
       <button className="refresh" onClick={onRefresh} disabled={loading}>{loading ? "Refreshing…" : "Refresh"}</button>
     </div>
     <div className="projection-summary">
@@ -484,7 +473,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
         </section>)}</div> : <div className="empty compact">The schedule is available, but current roster data has not arrived for this matchup.</div>}
         <p className="featured-disclaimer">Projections are model estimates built from historical player performance, not guaranteed outcomes or verified sportsbook/PrizePicks lines. Players without sufficient history remain listed without a fabricated estimate.</p>
       </article>)}</div> : <div className="empty"><b>No {sportLabel} games scheduled for today.</b><p>This page follows the Eastern calendar date and will populate when today's schedule is available.</p></div>}
-    <footer>Research: ESPN public player game logs · Every numeric stat category present in each player’s archived game logs is shown; estimates are historical averages, not sportsbook lines.</footer>
+    <footer>Research: ESPN public player game logs · Only the selected NBA and NFL stat lines are shown; estimates are historical averages, not sportsbook lines.</footer>
   </section>;
 }
 
