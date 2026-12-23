@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-23T20:30:29.546Z",
+  "generatedAt": "2026-12-23T21:29:41.020Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -63516,11 +63516,62 @@
       "recordedAt": "2026-12-23T18:39:49.181Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "football_nfl:401873141:4257364:player_rec_yds:Under:2.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873141",
+      "player": "Zavier Scott",
+      "playerId": "espn:4257364",
+      "market": "player_rec_yds",
+      "side": "Under",
+      "line": 2.5,
+      "team": "Chicago Bears",
+      "opponentTeam": "Green Bay Packers",
+      "predictedProbability": 0.5904,
+      "commenceTime": "2026-12-25T18:00Z",
+      "recordedAt": "2026-12-23T21:29:41.019Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "football_nfl:401873141:4257364:player_receptions:Under:0.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873141",
+      "player": "Zavier Scott",
+      "playerId": "espn:4257364",
+      "market": "player_receptions",
+      "side": "Under",
+      "line": 0.5,
+      "team": "Chicago Bears",
+      "opponentTeam": "Green Bay Packers",
+      "predictedProbability": 0.5743,
+      "commenceTime": "2026-12-25T18:00Z",
+      "recordedAt": "2026-12-23T21:29:41.019Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "football_nfl:401873141:4257364:player_rush_yds:Under:3.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873141",
+      "player": "Zavier Scott",
+      "playerId": "espn:4257364",
+      "market": "player_rush_yds",
+      "side": "Under",
+      "line": 3.5,
+      "team": "Chicago Bears",
+      "opponentTeam": "Green Bay Packers",
+      "predictedProbability": 0.5668,
+      "commenceTime": "2026-12-25T18:00Z",
+      "recordedAt": "2026-12-23T21:29:41.019Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-23T20:30:29.546Z",
-    "totalPredictions": 3733,
+    "generatedAt": "2026-12-23T21:29:41.020Z",
+    "totalPredictions": 3736,
     "sports": {
       "basketball_nba": {
         "graded": 54,
@@ -63537,7 +63588,7 @@
         "wins": 0,
         "losses": 0,
         "pushes": 0,
-        "pending": 2056,
+        "pending": 2059,
         "accuracy": null
       }
     }

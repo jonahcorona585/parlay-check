@@ -1,6 +1,6 @@
 {
   "provider": "ESPN public athlete gamelog",
-  "generatedAt": "2026-12-23T20:30:29.941Z",
+  "generatedAt": "2026-12-23T21:29:41.487Z",
   "maxAgeSeconds": 900,
   "books": [
     "draftkings",
@@ -99694,6 +99694,70 @@
           }
         },
         {
+          "id": "football_nfl:401873141:4257364:player_rec_yds:Under:2.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873141",
+          "player": "Zavier Scott",
+          "team": "Chicago Bears",
+          "opponentTeam": "Green Bay Packers",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 2.5,
+          "side": "Under",
+          "price": -144,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5904,
+          "commenceTime": "2026-12-25T18:00Z",
+          "homeTeam": "Chicago Bears",
+          "awayTeam": "Green Bay Packers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.5904,
+            "projectedStat": 2.26,
+            "sampleSize": 20,
+            "confidence": "medium",
+            "last5": 1.28,
+            "last10": 2.03,
+            "last20": 2.92,
+            "opponentSampleSize": 3,
+            "opponentMean": null,
+            "opponentHitRate": null,
+            "historicalSeasonsChecked": 5,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 13,
+              "total": 20,
+              "rate": 0.65
+            },
+            "standardDeviation": 10.63,
+            "price": -144,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN game logs (5/5 historical seasons queried); 45% L5, 25% L10, 15% L20, 15% long-term mean; 10% opponent adjustment when at least four matchup games exist; smoothed recent and historical hit rates; historical calibration sample: 0 settled outcomes",
+            "playerId": "espn:4257364",
+            "gameLogFetchedAt": "2026-12-23T17:38:38.554Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true,
+            "rawProbability": 0.5904,
+            "calibrationSampleSize": 0,
+            "calibratedProbability": 0.5904
+          }
+        },
+        {
           "id": "football_nfl:401873148:4426339:player_pass_completions:Over:14",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -105518,6 +105582,70 @@
           }
         },
         {
+          "id": "football_nfl:401873141:4257364:player_receptions:Under:0.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873141",
+          "player": "Zavier Scott",
+          "team": "Chicago Bears",
+          "opponentTeam": "Green Bay Packers",
+          "market": "player_receptions",
+          "period": "FULL",
+          "point": 0.5,
+          "side": "Under",
+          "price": -135,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5743,
+          "commenceTime": "2026-12-25T18:00Z",
+          "homeTeam": "Chicago Bears",
+          "awayTeam": "Green Bay Packers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.5743,
+            "projectedStat": 0.32,
+            "sampleSize": 20,
+            "confidence": "medium",
+            "last5": 0.16,
+            "last10": 0.31,
+            "last20": 0.43,
+            "opponentSampleSize": 3,
+            "opponentMean": null,
+            "opponentHitRate": null,
+            "historicalSeasonsChecked": 5,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 20,
+              "rate": 0.6
+            },
+            "standardDeviation": 1.43,
+            "price": -135,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN game logs (5/5 historical seasons queried); 45% L5, 25% L10, 15% L20, 15% long-term mean; 10% opponent adjustment when at least four matchup games exist; smoothed recent and historical hit rates; historical calibration sample: 0 settled outcomes",
+            "playerId": "espn:4257364",
+            "gameLogFetchedAt": "2026-12-23T17:38:38.554Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true,
+            "rawProbability": 0.5743,
+            "calibrationSampleSize": 0,
+            "calibratedProbability": 0.5743
+          }
+        },
+        {
           "id": "football_nfl:401873146:4608810:player_rec_yds:Under:17.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -107819,6 +107947,70 @@
             "rawProbability": 0.567,
             "calibrationSampleSize": 0,
             "calibratedProbability": 0.567
+          }
+        },
+        {
+          "id": "football_nfl:401873141:4257364:player_rush_yds:Under:3.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873141",
+          "player": "Zavier Scott",
+          "team": "Chicago Bears",
+          "opponentTeam": "Green Bay Packers",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 3.5,
+          "side": "Under",
+          "price": -131,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5668,
+          "commenceTime": "2026-12-25T18:00Z",
+          "homeTeam": "Chicago Bears",
+          "awayTeam": "Green Bay Packers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.5668,
+            "projectedStat": 2.89,
+            "sampleSize": 20,
+            "confidence": "medium",
+            "last5": 1.44,
+            "last10": 3.24,
+            "last20": 3.82,
+            "opponentSampleSize": 3,
+            "opponentMean": null,
+            "opponentHitRate": null,
+            "historicalSeasonsChecked": 5,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 20,
+              "rate": 0.6
+            },
+            "standardDeviation": 9.22,
+            "price": -131,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN game logs (5/5 historical seasons queried); 45% L5, 25% L10, 15% L20, 15% long-term mean; 10% opponent adjustment when at least four matchup games exist; smoothed recent and historical hit rates; historical calibration sample: 0 settled outcomes",
+            "playerId": "espn:4257364",
+            "gameLogFetchedAt": "2026-12-23T17:38:38.554Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true,
+            "rawProbability": 0.5668,
+            "calibrationSampleSize": 0,
+            "calibratedProbability": 0.5668
           }
         },
         {
@@ -111982,7 +112174,7 @@
           }
         }
       ],
-      "qualifiedProps": 782,
+      "qualifiedProps": 785,
       "estimatedLines": true,
       "historyCoverage": {
         "seasons": [
@@ -111992,11 +112184,11 @@
           2023,
           2022
         ],
-        "playersWithAllFiveSeasons": 498,
+        "playersWithAllFiveSeasons": 500,
         "playersWithAnyHistoricalSeason": 500,
         "selectedPlayers": 500,
-        "completePercent": 99.6,
-        "backfillStatus": "in-progress"
+        "completePercent": 100,
+        "backfillStatus": "complete"
       },
       "calibration": {
         "graded": 0,
@@ -112004,12 +112196,12 @@
         "wins": 0,
         "losses": 0,
         "pushes": 0,
-        "pending": 2056,
+        "pending": 2059,
         "accuracy": null
       }
     }
   },
   "modelProvider": "ESPN public athlete gamelog",
-  "modelGeneratedAt": "2026-12-23T20:30:29.941Z",
+  "modelGeneratedAt": "2026-12-23T21:29:41.487Z",
   "estimatedLines": true
 }
