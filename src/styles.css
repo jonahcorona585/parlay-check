@@ -489,7 +489,7 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 /* Enforce the requested 33% enlargement at the app root in the shipped stylesheet. */
 html, body { min-height: 100%; }
 #root {
-  zoom: 1.33 !important;
+  zoom: 1.7689 !important;
   transform: none !important;
   width: auto !important;
   max-width: none !important;
