@@ -484,3 +484,13 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
   .projection-game-heading h2{font-size:17.6px}
   .projection-player-heading b{font-size:10.45px}
 }
+
+
+/* Enforce the requested 33% enlargement at the app root in the shipped stylesheet. */
+html, body { min-height: 100%; }
+#root {
+  zoom: 1.33 !important;
+  transform: none !important;
+  width: auto !important;
+  max-width: none !important;
+}
