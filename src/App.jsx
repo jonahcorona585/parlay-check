@@ -477,7 +477,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
         const existing = [...byPlayer.values()].find(player => normalize(player.name) === normalize(name));
         const athleteId = String(rosterPlayer.espn_athlete_id ?? rosterPlayer.player_id ?? "").replace(/^espn:/i, "");
         const suppliedHeadshot = rosterPlayer.headshot ?? rosterPlayer.headshot_url ?? rosterPlayer.image ?? rosterPlayer.photo ?? "";
-        const headshot = suppliedHeadshot || (/^\\d+$/.test(athleteId) ? `https://a.espncdn.com/i/headshots/${sportKey === "basketball_nba" ? "nba" : "nfl"}/players/full/${athleteId}.png` : "");
+        const headshot = suppliedHeadshot || (/^\d+$/.test(athleteId) ? `https://a.espncdn.com/i/headshots/${sportKey === "basketball_nba" ? "nba" : "nfl"}/players/full/${athleteId}.png` : "");
         if (existing) {
           existing.position = rosterPlayer.position ?? "";
           existing.rosterStatus = rosterPlayer.status ?? "active";
@@ -540,7 +540,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
             .slice(0, 2);
           return <section className="projection-player" key={player.id}>
             <div className="projection-player-heading">
-              {player.imageUrl ? <img className="projection-player-photo" src={player.imageUrl} alt="" loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} /> : null}
+              {player.imageUrl ? <img className="projection-player-photo" src={player.imageUrl} alt={`${player.name} headshot`} loading="lazy" referrerPolicy="no-referrer" onError={event => { event.currentTarget.style.display = "none"; }} /> : <span className="projection-player-photo projection-player-photo-fallback" aria-hidden="true">{player.name.split(/\s+/).map(part => part[0] ?? "").join("").slice(0,2).toUpperCase()}</span>}
               <b>{player.name}</b>
             </div>
             {topLines.length ? <div className="projection-top-lines">{topLines.map(line => <div className="projection-top-line" key={line.key}>
