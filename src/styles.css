@@ -856,6 +856,7 @@ body { width:100%; overflow-x:clip; }
 }
 .projection-direction-arrow.is-over { color:#35df78; }
 .projection-direction-arrow.is-under { color:#ff565e; }
+.projection-direction-arrow.is-flat { color:#b9c8d2; }
 
 
 /* Low-contrast, evenly spaced NBA + NFL team-logo backdrop on the main menu. */
