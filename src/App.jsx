@@ -330,7 +330,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
   const rosters = Array.isArray(rosterData?.rosters) ? rosterData.rosters : [];
   const injuries = Array.isArray(rosterData?.injuries) ? rosterData.injuries : [];
   const normalize = value => String(value ?? "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
-  const unavailable = new Set(injuries.filter(item => /out|injured reserve|\\bir\\b|suspended|inactive/i.test(String(item.status_code ?? item.status ?? ""))).map(item => normalize(item.player_name ?? item.playerName ?? item.name)));
+  const unavailable = new Set(injuries.filter(item => /out|injured reserve|\bir\b|suspended|inactive/i.test(String(item.status_code ?? item.status ?? ""))).map(item => normalize(item.player_name ?? item.playerName ?? item.name)));
   const today = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
   }).format(new Date());
