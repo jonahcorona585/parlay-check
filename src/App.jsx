@@ -470,7 +470,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
         {game.players.length ? <div className="projection-players">{game.players.map(player => <section className="projection-player" key={player.id}>
           <div className="projection-player-heading"><b>{player.name}</b><span>{player.team}{player.position ? " · " + player.position : ""}</span></div>
           {player.statLines?.length ? <div className="projection-markets">{player.statLines.map(line => <div className="projection-market" key={line.key}>
-            <div className="projection-stat-label"><b>{line.label}</b><small>Historical sample · {line.sample} games</small></div>
+            <div className="projection-stat-label"><b>{line.label}</b><small>All available historical stat data · {line.sample} games</small></div>
             <div className="projection-accuracy" title={line.accuracy == null ? "Not enough historical games to validate accuracy" : "Walk-forward historical accuracy across " + line.accuracySample + " tested games"}>
               <span>{line.accuracy == null ? "—" : Math.round(line.accuracy) + "%"}</span><small>Accuracy</small>
             </div>
