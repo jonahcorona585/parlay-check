@@ -6,6 +6,13 @@
     <meta name="theme-color" content="#101827" />
     <meta name="description" content="NFL and NBA player-history parlay research and DraftKings Showdown tools." />
     <title>ParlayIQ — Player History Research</title>
+    <style>
+      /* Global 33% interface enlargement across every ParlayIQ screen. */
+      #root { zoom: 1.33; }
+      @supports not (zoom: 1.33) {
+        #root { transform: scale(1.33); transform-origin: top left; width: 75.19%; }
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
