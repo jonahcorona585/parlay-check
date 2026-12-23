@@ -540,7 +540,19 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
             .slice(0, 2);
           return <section className="projection-player" key={player.id}>
             <div className="projection-player-heading">
-              {player.imageUrl ? <img className="projection-player-photo" src={player.imageUrl} alt={`${player.name} headshot`} loading="lazy" referrerPolicy="no-referrer" onError={event => { event.currentTarget.style.display = "none"; }} /> : <span className="projection-player-photo projection-player-photo-fallback" aria-hidden="true">{player.name.split(/\s+/).map(part => part[0] ?? "").join("").slice(0,2).toUpperCase()}</span>}
+              <span className="projection-player-avatar" aria-hidden="true">
+                <span className="projection-player-photo-fallback">{player.name.split(/\s+/).map(part => part[0] ?? "").join("").slice(0,2).toUpperCase()}</span>
+                {player.imageUrl ? <img className="projection-player-photo" src={player.imageUrl} alt={`${player.name} headshot`} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => {
+                  const image = event.currentTarget;
+                  const fallback = image.dataset.fallbackSrc;
+                  if (fallback && !image.dataset.fallbackAttempted) {
+                    image.dataset.fallbackAttempted = "1";
+                    image.src = fallback;
+                  } else {
+                    image.style.display = "none";
+                  }
+                }} data-fallback-src={player.imageUrl.replace("https://a.espncdn.com/i/headshots/", "https://a.espncdn.com/combiner/i?img=/i/headshots/") + "&w=350&h=254&scale=crop&cquality=80"} /> : null}
+              </span>
               <b>{player.name}</b>
             </div>
             {topLines.length ? <div className="projection-top-lines">{topLines.map(line => <div className="projection-top-line" key={line.key}>
