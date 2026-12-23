@@ -497,8 +497,22 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
         <div className="projection-game-heading"><div><div className="kicker">GAME · {dateTime(game.start)}</div><h2>{game.away} <i>@</i> {game.home}</h2></div>
           <span className="state settled">{game.players.length} PLAYERS</span></div>
         {game.players.length ? <div className="projection-players">{game.players.map(player => {
+          const marketForStat = {
+            pts: ["player_points"], reb: ["player_rebounds"], ast: ["player_assists"],
+            blk: ["player_blocks"], stl: ["player_steals"], "3pm": ["player_threes"],
+            pra: ["player_pra"], td: ["player_anytime_td", "player_pass_tds"],
+            "pass-yds": ["player_pass_yds"], "rec-yds": ["player_rec_yds"],
+            rec: ["player_receptions"], "rush-yds": ["player_rush_yds"],
+            "def-int": ["player_interceptions"], "pass-int": ["player_interceptions"]
+          };
           const topLines = (player.statLines ?? [])
             .filter(line => Number.isFinite(line.accuracy) && Number.isFinite(line.projection))
+            .map(line => {
+              const marketKeys = marketForStat[line.key] ?? [];
+              const parlayPick = player.props.find(row => marketKeys.includes(row.market));
+              const direction = parlayPick?.side ?? parlayPick?.model?.side ?? null;
+              return { ...line, direction: direction === "Over" || direction === "Under" ? direction : null };
+            })
             .sort((a, b) => b.accuracy - a.accuracy)
             .slice(0, 2);
           return <section className="projection-player" key={player.id}>
@@ -508,7 +522,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
             </div>
             {topLines.length ? <div className="projection-top-lines">{topLines.map(line => <div className="projection-top-line" key={line.key}>
               <span className="projection-top-label">{line.label}</span>
-              <strong className="projection-top-value">{line.projection.toFixed(1)}</strong>
+              <strong className="projection-top-value">{line.projection.toFixed(1)}{line.direction ? <span className={`projection-direction-arrow ${line.direction === "Over" ? "is-over" : "is-under"}`} title={line.direction === "Over" ? "Today's parlay predicts Over" : "Today's parlay predicts Under"} aria-label={line.direction}>{line.direction === "Over" ? "↑" : "↓"}</span> : null}</strong>
               <span className="projection-top-accuracy">{Math.round(line.accuracy)}%</span>
             </div>)}</div> : <div className="projection-no-lines">Not enough validated history yet</div>}
           </section>;
