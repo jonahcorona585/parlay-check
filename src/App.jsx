@@ -39,6 +39,25 @@ const calibratedComboProbability = (probability, sport, slips) => {
   return Math.max(.001, Math.min(.999, p * (1 - weight) + observed * weight));
 };
 
+const HOME_TEAM_LOGOS = [
+  ...["atl","bos","bkn","cha","chi","cle","dal","den","det","gs","hou","ind","lac","lal","mem","mia","mil","min","no","ny","okc","orl","phi","phx","por","sac","sa","tor","utah","wsh"].map(code => ({ sport:"nba", code, name:code.toUpperCase() })),
+  ...["ari","atl","bal","buf","car","chi","cin","cle","dal","den","det","gb","hou","ind","jax","kc","lv","lac","lar","mia","min","ne","no","nyg","nyj","phi","pit","sf","sea","tb","ten","wsh"].map(code => ({ sport:"nfl", code, name:code.toUpperCase() }))
+];
+
+function HomeLogoField() {
+  return <div className="home-logo-field" aria-hidden="true">
+    {HOME_TEAM_LOGOS.map((team, index) => {
+      const slot = (index * 37 + 11) % 64;
+      const column = slot % 8;
+      const row = Math.floor(slot / 8);
+      const width = 30 + ((index * 7) % 3) * 7;
+      return <img key={team.sport + "-" + team.code} className="home-team-logo"
+        src={"https://a.espncdn.com/i/teamlogos/" + team.sport + "/500/" + team.code + ".png"}
+        alt="" loading="lazy" decoding="async"
+        style={{ left: ((column + .5) / 8 * 100) + "%", top: ((row + .5) / 8 * 100) + "%", width: width + "px" }} />;
+    })}
+  </div>;
+}
 function QuickDrawPage({ data, active = false }) {
   const [clock, setClock] = useState(() => Date.now());
   const [predictions, setPredictions] = useState(readQuickDrawPredictionHistory);
@@ -772,14 +791,14 @@ export default function App() {
       <div className="header-right"><span className="live-indicator"></span><b>RESEARCH MODE</b><span className="header-divider">·</span><span>DAILY PLAYER PROJECTIONS</span></div>
     </header>
 
-    {page === "home" ? <section className="home-menu">
+    {page === "home" ? <><HomeLogoField /><section className="home-menu">
       <div className="home-menu-intro"><div className="eyebrow">TODAY'S PLAYER RESEARCH</div><h1>PARLAY<em>IQ</em></h1><p>Choose a league to view every game and available player projection for today, or open Quick Draw.</p></div>
       <div className="home-menu-buttons">
         <button className="home-menu-button" onClick={() => setPage("nba")}><span className="home-menu-icon">NBA</span><span><b>NBA</b><small>Today's games · All available player projections</small></span><span className="home-menu-arrow">↗</span></button>
         <button className="home-menu-button" onClick={() => setPage("nfl")}><span className="home-menu-icon">NFL</span><span><b>NFL</b><small>Today's games · All available player projections</small></span><span className="home-menu-arrow">↗</span></button>
         <button className="home-menu-button quickdraw-home-button" onClick={() => setPage("quickdraw")}><span className="home-menu-icon">QD</span><span><b>Quick Draw</b><small>Official results, AI forecasts and prediction history</small></span><span className="home-menu-arrow">↗</span></button>
       </div>
-    </section> : <>
+    </section></> : <>
       <div className="subpage-topbar"><button className="refresh" onClick={() => setPage("home")}>← MAIN MENU</button>
         {page !== "quickdraw" ? <span className="muted">Daily player projections · NBA and NFL are separate</span> : null}
       </div>
