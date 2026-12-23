@@ -489,10 +489,13 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
 /* Enforce the requested 33% enlargement at the app root in the shipped stylesheet. */
 html, body { min-height: 100%; }
 #root {
-  zoom: 1.7689 !important;
+  /* Scale up only when the viewport has room; never force desktop sizing onto phones. */
+  zoom: clamp(1, 0.09091vw, 1.7689) !important;
   transform: none !important;
-  width: auto !important;
+  width: 100% !important;
   max-width: none !important;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 
@@ -553,4 +556,32 @@ body { overflow-x:hidden; }
 @media(max-width:700px) {
   .projection-market { grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px !important; }
   .projection-accuracy { width:36px !important; height:36px !important; }
+}
+
+
+/* Device-fit behavior: respect safe areas, dynamic mobile browser chrome, and narrow screens. */
+html, body { min-height: 100%; min-height: 100dvh; }
+body { width:100%; overflow-x:clip; }
+#root { min-height:100vh; min-height:100dvh; }
+.app-shell {
+  box-sizing:border-box;
+  min-height:100vh;
+  min-height:100dvh;
+  padding-top:max(12px, env(safe-area-inset-top)) !important;
+  padding-bottom:max(18px, env(safe-area-inset-bottom)) !important;
+}
+@media (max-width: 700px) {
+  #root { zoom:1 !important; }
+  .app-shell { padding-left:max(8px, env(safe-area-inset-left)) !important; padding-right:max(8px, env(safe-area-inset-right)) !important; }
+  .projection-players { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 390px) {
+  .projection-players { grid-template-columns:1fr; }
+  .home-menu { margin-top:clamp(22px, 6vh, 38px); }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  #root { zoom:1 !important; }
+  .home-menu { margin-top:18px; margin-bottom:22px; }
+  .home-menu-intro { margin-bottom:14px; }
+  .home-menu-button { padding:10px 14px; }
 }
