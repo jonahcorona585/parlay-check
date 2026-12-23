@@ -464,3 +464,23 @@ button,input{font:inherit}button{cursor:pointer}a{color:#77dfcb}
   .projection-player{padding:9px}
   .projection-markets{column-gap:10px}
 }
+
+
+/* Improve projection-page readability by 10%; keep accuracy percentage badges unchanged. */
+.projection-game-heading h2{font-size:18.7px}
+.projection-player-heading b{font-size:11px}
+.projection-player-heading span{font-size:7.7px}
+.projection-stat-label b{font-size:8.8px}
+.projection-stat-label small{font-size:6.6px}
+.projection-market .projection-value strong{font-size:9.9px}
+.projection-market .projection-value small{font-size:6.6px}
+.projection-trends{font-size:6.6px}
+.projection-summary span{font-size:8.8px}
+.projection-summary b{font-size:23.1px}
+.projection-refresh-note{font-size:8.8px}
+.projection-heading p{font-size:12.1px}
+.projection-game-heading h2 i{font-size:inherit}
+@media(max-width:540px){
+  .projection-game-heading h2{font-size:17.6px}
+  .projection-player-heading b{font-size:10.45px}
+}
