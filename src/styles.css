@@ -731,3 +731,112 @@ body { width:100%; overflow-x:clip; }
   .projection-stat-row .projection-accuracy span { font-size:12px !important; }
   .projection-stat-row .projection-accuracy small { font-size:8px !important; }
 }
+
+
+/* Projection-card redesign: two best validated stats, four players at a glance. */
+.daily-projections-page .projection-summary,
+.daily-projections-page .projection-refresh-note { display:none !important; }
+.daily-projections-page .projection-heading { margin-bottom:16px; }
+.daily-projections-page .projection-games { gap:14px; }
+.daily-projections-page .projection-game { padding:12px !important; }
+.daily-projections-page .projection-game-heading { padding-bottom:10px; }
+.daily-projections-page .projection-players {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:12px !important;
+  padding-top:12px !important;
+}
+.daily-projections-page .projection-player {
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  min-width:0;
+  min-height:142px;
+  box-sizing:border-box;
+  padding:14px !important;
+  border:1px solid #34515b;
+  border-radius:13px;
+  background:linear-gradient(145deg,#142b36,#0d1a23);
+}
+.daily-projections-page .projection-player-heading {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  flex-direction:row !important;
+  gap:10px !important;
+  min-height:42px;
+  margin:0 0 10px !important;
+}
+.daily-projections-page .projection-player-heading b {
+  min-width:0;
+  color:#f1f8f6;
+  font-size:clamp(15px,1.35vw,20px) !important;
+  line-height:1.2 !important;
+  overflow-wrap:anywhere;
+}
+.projection-player-photo {
+  width:42px;
+  height:42px;
+  flex:0 0 42px;
+  object-fit:cover;
+  object-position:top center;
+  border-radius:50%;
+  border:1px solid #52737b;
+  background:#203640;
+}
+.projection-top-lines { display:grid; gap:7px; }
+.projection-top-line {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:9px;
+  min-height:32px;
+  padding-top:7px;
+  border-top:1px solid rgba(126,163,174,.2);
+}
+.projection-top-label {
+  min-width:0;
+  color:#c8ddda;
+  font-size:clamp(12px,1.05vw,15px);
+  font-weight:700;
+  line-height:1.2;
+}
+.projection-top-value {
+  color:#a7edc7;
+  font:800 clamp(15px,1.3vw,19px)/1 'DM Mono',monospace;
+  font-variant-numeric:tabular-nums;
+}
+.projection-top-accuracy {
+  min-width:58px;
+  padding:6px 8px;
+  border:1px solid rgba(91,224,139,.45);
+  border-radius:8px;
+  background:rgba(30,112,69,.22);
+  color:#b8ffd0;
+  text-align:center;
+  font:800 clamp(12px,1.05vw,15px)/1 'DM Mono',monospace;
+  font-variant-numeric:tabular-nums;
+}
+.projection-no-lines {
+  padding:8px 0;
+  color:#91a8b1;
+  font-size:12px;
+  line-height:1.35;
+}
+@media(min-width:1100px) {
+  .daily-projections-page .projection-players { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media(max-width:600px) {
+  .daily-projections-page .projection-players { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; }
+  .daily-projections-page .projection-player { min-height:132px; padding:10px !important; }
+  .daily-projections-page .projection-player-heading { gap:7px !important; min-height:34px; margin-bottom:8px !important; }
+  .projection-player-photo { width:34px; height:34px; flex-basis:34px; }
+  .daily-projections-page .projection-player-heading b { font-size:13px !important; }
+  .projection-top-line { gap:5px; min-height:29px; }
+  .projection-top-label { font-size:11px; }
+  .projection-top-value { font-size:13px; }
+  .projection-top-accuracy { min-width:47px; padding:5px 4px; font-size:11px; }
+}
+@media(max-width:360px) {
+  .daily-projections-page .projection-players { grid-template-columns:1fr !important; }
+}
