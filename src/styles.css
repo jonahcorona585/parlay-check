@@ -856,3 +856,44 @@ body { width:100%; overflow-x:clip; }
 }
 .projection-direction-arrow.is-over { color:#35df78; }
 .projection-direction-arrow.is-under { color:#ff565e; }
+
+
+/* Low-contrast, evenly spaced NBA + NFL team-logo backdrop on the main menu. */
+.home-logo-field {
+  position:fixed;
+  inset:72px 0 0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+  user-select:none;
+}
+.home-team-logo {
+  position:absolute;
+  display:block;
+  height:auto;
+  max-height:clamp(22px,3.1vw,46px);
+  width:clamp(22px,3.1vw,46px) !important;
+  object-fit:contain;
+  object-position:center;
+  opacity:.17;
+  filter:saturate(.82);
+  transform:translate(-50%,-50%);
+}
+.header { position:relative; z-index:2; }
+.home-menu {
+  position:relative;
+  z-index:1;
+  isolation:isolate;
+}
+.home-menu-intro { text-shadow:0 2px 16px rgba(0,0,0,.72); }
+@media(max-width:700px) {
+  .home-logo-field { inset:62px 0 0; }
+  .home-team-logo {
+    width:clamp(19px,5vw,30px) !important;
+    max-height:30px;
+    opacity:.14;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-team-logo { transition:none; }
+}
