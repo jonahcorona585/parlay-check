@@ -514,8 +514,8 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
     {loading && !propsData ? <div className="empty">Loading today's {sportLabel} schedule and player projections…</div> :
       games.length ? <div className="projection-games">{games.map(game => <article className="projection-game" key={game.id}>
         <div className="projection-game-heading"><div><div className="kicker">GAME · {dateTime(game.start)}</div><h2>{game.away} <i>@</i> {game.home}</h2></div>
-          <span className="state settled">{game.players.filter(player => (player.statLines ?? []).some(line => Number.isFinite(line.accuracy) && Number.isFinite(line.projection))).length} PLAYERS</span></div>
-        {game.players.some(player => (player.statLines ?? []).some(line => Number.isFinite(line.accuracy) && Number.isFinite(line.projection))) ? <div className="projection-players">{game.players.filter(player => (player.statLines ?? []).some(line => Number.isFinite(line.accuracy) && Number.isFinite(line.projection))).map(player => {
+          <span className="state settled">{game.players.filter(player => (player.statLines ?? []).some(line => Number.isFinite(line.projection))).length} PLAYERS</span></div>
+        {game.players.some(player => (player.statLines ?? []).some(line => Number.isFinite(line.projection))) ? <div className="projection-players">{game.players.filter(player => (player.statLines ?? []).some(line => Number.isFinite(line.projection))).map(player => {
           const marketForStat = {
             pts: ["player_points"], reb: ["player_rebounds"], ast: ["player_assists"],
             blk: ["player_blocks"], stl: ["player_steals"], "3pm": ["player_threes"],
@@ -525,7 +525,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
             "def-int": ["player_interceptions"], "pass-int": ["player_interceptions"]
           };
           const topLines = (player.statLines ?? [])
-            .filter(line => Number.isFinite(line.accuracy) && Number.isFinite(line.projection))
+            .filter(line => Number.isFinite(line.projection))
             .map(line => {
               const marketKeys = marketForStat[line.key] ?? [];
               const parlayPick = player.props.find(row => marketKeys.includes(row.market));
@@ -536,7 +536,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
                 Number.isFinite(line.l10) && line.projection < line.l10 ? "Down" : "Flat";
               return { ...line, direction };
             })
-            .sort((a, b) => b.accuracy - a.accuracy)
+            .sort((a, b) => (Number.isFinite(b.accuracy) ? b.accuracy : -1) - (Number.isFinite(a.accuracy) ? a.accuracy : -1))
             .slice(0, 2);
           return <section className="projection-player" key={player.id}>
             <div className="projection-player-heading">
@@ -558,7 +558,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
             {topLines.length ? <div className="projection-top-lines">{topLines.map(line => <div className="projection-top-line" key={line.key}>
               <span className="projection-top-label">{line.label}</span>
               <strong className="projection-top-value">{line.projection.toFixed(1)}<span className={`projection-direction-arrow ${line.direction === "Over" || line.direction === "Up" ? "is-over" : line.direction === "Under" || line.direction === "Down" ? "is-under" : "is-flat"}`} title={line.direction === "Over" ? "Today's parlay pick: Over" : line.direction === "Under" ? "Today's parlay pick: Under" : line.direction === "Up" ? "Projection is above this player's recent average" : line.direction === "Down" ? "Projection is below this player's recent average" : "Projection is level with this player's recent average"} aria-label={line.direction}>{line.direction === "Over" || line.direction === "Up" ? "↑" : line.direction === "Under" || line.direction === "Down" ? "↓" : "→"}</span></strong>
-              <span className="projection-top-accuracy">{Math.round(line.accuracy)}%</span>
+              <span className="projection-top-accuracy" title={Number.isFinite(line.accuracy) ? "Historical walk-forward accuracy" : "Projection available; not enough past tests to calculate accuracy"}>{Number.isFinite(line.accuracy) ? Math.round(line.accuracy) + "%" : "—"}</span>
             </div>)}</div> : <div className="projection-no-lines">Not enough validated history yet</div>}
           </section>;
         })}</div> : <div className="empty compact">The schedule is available, but current roster data has not arrived for this matchup.</div>}
