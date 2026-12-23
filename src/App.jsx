@@ -324,13 +324,59 @@ function PrizePicksPage({ propsData, events = {} }) {
 }
 
 
-function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {}, loading, lastRefresh, onRefresh }) {
+function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {}, playerGameLogs = {}, loading, lastRefresh, onRefresh }) {
   const sportLabel = sportKey === "basketball_nba" ? "NBA" : "NFL";
   const rows = propsData?.sports?.[sportKey]?.props ?? [];
   const rosters = Array.isArray(rosterData?.rosters) ? rosterData.rosters : [];
   const injuries = Array.isArray(rosterData?.injuries) ? rosterData.injuries : [];
   const normalize = value => String(value ?? "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
   const unavailable = new Set(injuries.filter(item => /out|injured reserve|\bir\b|suspended|inactive/i.test(String(item.status_code ?? item.status ?? ""))).map(item => normalize(item.player_name ?? item.playerName ?? item.name)));
+
+  const statLabel = (category, key) => {
+    const labels = {
+      min:"Minutes", fg:"Field-goal %", fgm:"Field goals made", fga:"Field-goal attempts",
+      "3pt":"Three-pointers made", "3p":"Three-point %", ft:"Free-throw %", ftm:"Free throws made", fta:"Free-throw attempts",
+      reb:"Rebounds", ast:"Assists", blk:"Blocks", stl:"Steals", pf:"Personal fouls", to:"Turnovers", pts:"Points",
+      cmp:"Completion %", comp:"Completions", att:"Attempts", yds:"Yards", avg:"Yards per attempt", td:"Touchdowns",
+      int:"Interceptions", lng:"Longest", long:"Longest", sack:"Sacks", rtg:"Passer rating", qbr:"QBR",
+      car:"Carries", rec:"Receptions", tar:"Targets", fum:"Fumbles", lost:"Fumbles lost", fuml:"Fumbles lost"
+    };
+    const pretty = labels[key] ?? key.toUpperCase();
+    const group = sportKey === "football_nfl" ? ({passing:"Passing",rushing:"Rushing",receiving:"Receiving",fumbles:"Fumbles",defensive:"Defense",kicking:"Kicking"}[category] ?? category) : "";
+    return group ? group + " · " + pretty : pretty;
+  };
+  const statLinesFor = rosterPlayer => {
+    const id = String(rosterPlayer.espn_athlete_id ?? rosterPlayer.player_id ?? "");
+    const saved = playerGameLogs?.players?.[sportKey]?.[id];
+    const history = (saved?.games ?? []).slice(0, 20);
+    if (!history.length) return [];
+    const groups = new Map();
+    for (const game of history) {
+      for (const [category, stats] of Object.entries(game.categories ?? {})) {
+        const group = sportKey === "basketball_nba" ? "game" : category;
+        if (!groups.has(group)) groups.set(group, new Map());
+        for (const [key, value] of Object.entries(stats ?? {})) {
+          if (!Number.isFinite(Number(value))) continue;
+          const statKey = String(key).toLowerCase();
+          if (!groups.get(group).has(statKey)) groups.get(group).set(statKey, []);
+          groups.get(group).get(statKey).push(Number(value));
+        }
+      }
+    }
+    const lines = [];
+    for (const [category, stats] of groups) for (const [key, values] of stats) {
+      if (!values.length) continue;
+      const weighted = list => {
+        let total = 0, weight = 0;
+        list.forEach((value, index) => { const w = Math.pow(.9, index); total += value*w; weight += w; });
+        return weight ? total/weight : null;
+      };
+      const l5 = weighted(values.slice(0,5)), l10 = weighted(values.slice(0,10)), l20 = weighted(values.slice(0,20));
+      if (l5 === null || l10 === null || l20 === null) continue;
+      lines.push({ key: category + ":" + key, label: statLabel(category,key), projection: .5*l5 + .3*l10 + .2*l20, l5, l10, l20, sample: values.length });
+    }
+    return lines.sort((a,b) => a.label.localeCompare(b.label));
+  };
   const today = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
   }).format(new Date());
@@ -374,7 +420,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
         }
         byPlayer.set(key, {
           id: key, name, team: rosterPlayer.team, position: rosterPlayer.position ?? "",
-          rosterStatus: rosterPlayer.status ?? "active", props: []
+          rosterStatus: rosterPlayer.status ?? "active", props: [], statLines
         });
       }
       const players = [...byPlayer.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -387,7 +433,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
   return <section className="daily-projections-page">
     <div className="projection-heading">
       <div><div className="eyebrow">DAILY PLAYER PROJECTIONS · EASTERN TIME</div><h1>{sportLabel} <em>Projections</em></h1>
-        <p>Current roster players for every scheduled game today. Historical projections appear wherever the available player logs support a reliable estimate.</p></div>
+        <p>Every current roster player, with all stat categories available in the historical game logs and a separate estimate for each category.</p></div>
       <button className="refresh" onClick={onRefresh} disabled={loading}>{loading ? "Refreshing…" : "Refresh"}</button>
     </div>
     <div className="projection-summary">
@@ -403,7 +449,12 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
           <span className="state settled">{game.players.length} PLAYERS</span></div>
         {game.players.length ? <div className="projection-players">{game.players.map(player => <section className="projection-player" key={player.id}>
           <div className="projection-player-heading"><b>{player.name}</b><span>{player.team}{player.position ? " · " + player.position : ""}</span></div>
-          {player.props.length ? <div className="projection-markets">{player.props.map(row => {
+          {player.statLines?.length ? <div className="projection-markets">{player.statLines.map(line => <div className="projection-market" key={line.key}>
+            <div><b>{line.label}</b><small>All available historical stat data · {line.sample} games</small></div>
+            <div className="projection-value"><strong>{line.projection.toFixed(1)}</strong><small>Projected</small></div>
+            <div className="projection-value"><strong>{line.l5.toFixed(1)}</strong><small>Last 5 avg</small></div>
+            <div className="projection-trends"><span>L10 <b>{line.l10.toFixed(1)}</b></span><span>L20 <b>{line.l20.toFixed(1)}</b></span></div>
+          </div>)}</div> : player.props.length ? <div className="projection-markets">{player.props.map(row => {
             const model = row.model ?? {};
             const projection = Number(model.projectedStat);
             return <div className="projection-market" key={row.id}>
@@ -412,11 +463,11 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
               <div className="projection-value"><strong>{percent(model.probability ?? row.probability)}</strong><small>Model estimate</small></div>
               <div className="projection-trends"><span>L5 <b>{model.last5 ?? "—"}</b></span><span>L10 <b>{model.last10 ?? "—"}</b></span><span>L20 <b>{model.last20 ?? "—"}</b></span></div>
             </div>;
-          })}</div> : <div className="empty compact">Rostered player · no reliable modeled market is available yet. Historical sample or supported stat coverage is insufficient; no projection has been invented.</div>}
+          })}</div> : <div className="empty compact">Rostered player · no historical stat lines are available in the current game-log archive yet.</div>}
         </section>)}</div> : <div className="empty compact">The schedule is available, but current roster data has not arrived for this matchup.</div>}
         <p className="featured-disclaimer">Projections are model estimates built from historical player performance, not guaranteed outcomes or verified sportsbook/PrizePicks lines. Players without sufficient history remain listed without a fabricated estimate.</p>
       </article>)}</div> : <div className="empty"><b>No {sportLabel} games scheduled for today.</b><p>This page follows the Eastern calendar date and will populate when today's schedule is available.</p></div>}
-    <footer>Research: ESPN public player game logs · Rosters and schedule: ESPN public roster and scoreboard feeds · Estimates update as new source data is published.</footer>
+    <footer>Research: ESPN public player game logs · Every numeric stat category present in each player’s archived game logs is shown; estimates are historical averages, not sportsbook lines.</footer>
   </section>;
 }
 
@@ -477,6 +528,7 @@ export default function App() {
   const [wallet, setWallet] = useState(readWallet);
   const [propsData, setPropsData] = useState(null);
   const [scheduleData, setScheduleData] = useState(null);
+  const [playerGameLogs, setPlayerGameLogs] = useState(null);
   const [quickDraw, setQuickDraw] = useState(null);
   const [statpad, setStatpad] = useState(null);
   const [predictionHistory, setPredictionHistory] = useState(null);
@@ -492,8 +544,8 @@ export default function App() {
       if (!response.ok) throw new Error(file + " returned HTTP " + response.status);
       return response.json();
     };
-    const [props, schedule, draw, liveFeed, history] = await Promise.allSettled([
-      read("player-props.json"), read("dfs-projections.json"), read("quickdraw.json"), read("statpad-live.json"), read("prediction-history.json")
+    const [props, schedule, draw, liveFeed, history, gameLogs] = await Promise.allSettled([
+      read("player-props.json"), read("dfs-projections.json"), read("quickdraw.json"), read("statpad-live.json"), read("prediction-history.json"), read("player-game-logs.json")
     ]);
     const errors = [];
     if (props.status === "fulfilled") setPropsData(props.value);
@@ -661,7 +713,7 @@ export default function App() {
       <div className="subpage-topbar"><button className="refresh" onClick={() => setPage("home")}>← MAIN MENU</button>
         {page !== "quickdraw" ? <span className="muted">Daily player projections · NBA and NFL are separate</span> : null}
       </div>
-      {page === "quickdraw" ? null : <DailyProjectionsPage sportKey={pageSportKey} propsData={propsData} events={pageEvents} rosterData={scheduleData?.research?.sports?.[pageSportKey] ?? {}} loading={loading} lastRefresh={lastRefresh} onRefresh={load} />}
+      {page === "quickdraw" ? null : <DailyProjectionsPage sportKey={pageSportKey} propsData={propsData} events={pageEvents} rosterData={scheduleData?.research?.sports?.[pageSportKey] ?? {}} playerGameLogs={playerGameLogs} loading={loading} lastRefresh={lastRefresh} onRefresh={load} />}
     </>}
 
     <div style={{ display: page === "quickdraw" ? "block" : "none" }}><QuickDrawPage data={quickDraw} active={page === "quickdraw"} /></div>
