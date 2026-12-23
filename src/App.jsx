@@ -493,14 +493,12 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
           <span className="state settled">{game.players.length} PLAYERS</span></div>
         {game.players.length ? <div className="projection-players">{game.players.map(player => <section className="projection-player" key={player.id}>
           <div className="projection-player-heading"><b>{player.name}</b><span>{player.team}{player.position ? " · " + player.position : ""}</span></div>
-          {player.statLines?.length ? <div className="projection-markets">{player.statLines.map(line => <div className="projection-market" key={line.key}>
-            <div className="projection-stat-label"><b>{line.label}</b><small>All available historical stat data · {line.sample} games</small></div>
+          {player.statLines?.length ? <div className="projection-markets">{player.statLines.map(line => <div className="projection-market projection-stat-row" key={line.key}>
+            <div className="projection-stat-label" title={line.sample + " historical games"}><b>{line.label}</b></div>
+            <div className="projection-value"><strong>{Number.isFinite(line.projection) ? line.projection.toFixed(1) : "—"}</strong></div>
             <div className="projection-accuracy" title={line.accuracy == null ? "Not enough historical games to validate accuracy" : "Walk-forward historical accuracy across " + line.accuracySample + " tested games"}>
               <span>{line.accuracy == null ? "—" : Math.round(line.accuracy) + "%"}</span><small>Accuracy</small>
             </div>
-            <div className="projection-value"><strong>{Number.isFinite(line.projection) ? line.projection.toFixed(1) : "—"}</strong><small>Projected</small></div>
-            <div className="projection-value"><strong>{Number.isFinite(line.l5) ? line.l5.toFixed(1) : "—"}</strong><small>Last 5 avg</small></div>
-            <div className="projection-trends"><span>L10 <b>{Number.isFinite(line.l10) ? line.l10.toFixed(1) : "—"}</b></span><span>L20 <b>{Number.isFinite(line.l20) ? line.l20.toFixed(1) : "—"}</b></span></div>
           </div>)}</div> : player.props.length ? <div className="projection-markets">{player.props.map(row => {
             const model = row.model ?? {};
             const projection = Number(model.projectedStat);
