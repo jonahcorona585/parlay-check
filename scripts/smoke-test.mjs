@@ -18,7 +18,7 @@ try {
   ]);
 
   for (const required of [
-    "NBA", "NFL", "Quick Draw", "DAILY PLAYER PROJECTIONS", "Current roster players for every scheduled game today", "ROSTER PLAYERS", "WITH PROJECTIONS", "no reliable modeled market is available yet",
+    "NBA", "NFL", "Quick Draw", "DAILY PLAYER PROJECTIONS", "Every current roster player", "All available historical stat data", "Last 5 avg", "Last 10 avg", "Last 20 avg", "ROSTER PLAYERS", "WITH PROJECTIONS",
     "TODAY'S PLAYER RESEARCH", "MAIN MENU", "AI QuickDraw predictions",
     "Last 10 QuickDraw results", "LATEST OFFICIAL DRAW", "NEW NUMBERS"
   ]) {
