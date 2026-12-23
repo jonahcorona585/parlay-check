@@ -682,3 +682,52 @@ body { width:100%; overflow-x:clip; }
   .projection-players { grid-template-columns:1fr !important; }
   .projection-player-heading { flex-direction:row; align-items:baseline; }
 }
+
+
+/* One full-width player card per row, with larger readable stat details. */
+.projection-players {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  gap:12px !important;
+}
+.projection-player {
+  width:100%;
+  box-sizing:border-box;
+  padding:14px 16px !important;
+}
+.projection-player-heading {
+  align-items:center !important;
+  flex-direction:row !important;
+  gap:10px !important;
+  margin-bottom:9px !important;
+}
+.projection-player-heading b { font-size:16px !important; line-height:1.25 !important; }
+.projection-player-heading span { font-size:12px !important; }
+.projection-stat-row.projection-market {
+  grid-template-columns:minmax(0,1fr) auto auto !important;
+  min-height:46px !important;
+  gap:12px !important;
+  padding:8px 4px !important;
+}
+.projection-stat-row .projection-stat-label b { font-size:14px !important; line-height:1.25 !important; }
+.projection-stat-row .projection-value strong { font-size:17px !important; }
+.projection-stat-row .projection-accuracy {
+  min-width:66px !important;
+  height:34px !important;
+  padding:4px 8px !important;
+}
+.projection-stat-row .projection-accuracy span { font-size:13px !important; }
+.projection-stat-row .projection-accuracy small { font-size:9px !important; }
+@media(max-width:520px) {
+  .projection-players { grid-template-columns:minmax(0,1fr) !important; gap:10px !important; }
+  .projection-player { padding:12px !important; }
+  .projection-player-heading { align-items:baseline !important; flex-direction:row !important; }
+  .projection-player-heading b { font-size:15px !important; }
+  .projection-player-heading span { font-size:11px !important; }
+  .projection-stat-row.projection-market { min-height:43px !important; gap:8px !important; }
+  .projection-stat-row .projection-stat-label b { font-size:13px !important; }
+  .projection-stat-row .projection-value strong { font-size:16px !important; }
+  .projection-stat-row .projection-accuracy { min-width:60px !important; height:32px !important; }
+  .projection-stat-row .projection-accuracy span { font-size:12px !important; }
+  .projection-stat-row .projection-accuracy small { font-size:8px !important; }
+}
