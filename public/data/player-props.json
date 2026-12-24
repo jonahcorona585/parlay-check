@@ -1,6 +1,6 @@
 {
   "provider": "ESPN public athlete gamelog",
-  "generatedAt": "2026-12-24T19:38:06.543Z",
+  "generatedAt": "2026-12-24T20:31:08.553Z",
   "maxAgeSeconds": 900,
   "books": [
     "draftkings",
@@ -104015,7 +104015,7 @@
             "opponentSampleSize": 0,
             "opponentMean": null,
             "opponentHitRate": null,
-            "historicalSeasonsChecked": 2,
+            "historicalSeasonsChecked": 3,
             "hit5": {
               "hits": 3,
               "total": 5,
@@ -104035,7 +104035,7 @@
             "price": -128,
             "bookmaker": "Model fair odds",
             "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "method": "ESPN game logs (2/5 historical seasons queried); 45% L5, 25% L10, 15% L20, 15% long-term mean; 10% opponent adjustment when at least four matchup games exist; smoothed recent and historical hit rates; historical calibration sample: 0 settled outcomes",
+            "method": "ESPN game logs (3/5 historical seasons queried); 45% L5, 25% L10, 15% L20, 15% long-term mean; 10% opponent adjustment when at least four matchup games exist; smoothed recent and historical hit rates; historical calibration sample: 0 settled outcomes",
             "playerId": "espn:4431574",
             "gameLogFetchedAt": "2026-12-24T18:35:00.213Z",
             "source": "ESPN public athlete gamelog",
@@ -106442,6 +106442,6 @@
     }
   },
   "modelProvider": "ESPN public athlete gamelog",
-  "modelGeneratedAt": "2026-12-24T19:38:06.543Z",
+  "modelGeneratedAt": "2026-12-24T20:31:08.553Z",
   "estimatedLines": true
 }
