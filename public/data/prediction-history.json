@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-24T03:43:01.666Z",
+  "generatedAt": "2026-12-24T04:45:35.754Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -70394,11 +70394,45 @@
       "recordedAt": "2026-12-24T03:43:01.665Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "basketball_nba:401909101:4397040:player_points:Under:11.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401909101",
+      "player": "Brandon Williams",
+      "playerId": "espn:4397040",
+      "market": "player_points",
+      "side": "Under",
+      "line": 11.5,
+      "team": "Golden State Warriors",
+      "opponentTeam": "Denver Nuggets",
+      "predictedProbability": 0.5694,
+      "commenceTime": "2026-12-26T03:30Z",
+      "recordedAt": "2026-12-24T04:45:35.753Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "basketball_nba:401909097:3064560:player_pra:Under:9",
+      "sportKey": "basketball_nba",
+      "eventId": "401909097",
+      "player": "Luke Kornet",
+      "playerId": "espn:3064560",
+      "market": "player_pra",
+      "side": "Under",
+      "line": 9,
+      "team": "San Antonio Spurs",
+      "opponentTeam": "New York Knicks",
+      "predictedProbability": 0.5562,
+      "commenceTime": "2026-12-25T17:00Z",
+      "recordedAt": "2026-12-24T04:45:35.753Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-24T03:43:01.666Z",
-    "totalPredictions": 4135,
+    "generatedAt": "2026-12-24T04:45:35.754Z",
+    "totalPredictions": 4137,
     "sports": {
       "basketball_nba": {
         "graded": 98,
@@ -70406,7 +70440,7 @@
         "wins": 59,
         "losses": 35,
         "pushes": 4,
-        "pending": 1978,
+        "pending": 1980,
         "accuracy": 0.6277
       },
       "football_nfl": {
