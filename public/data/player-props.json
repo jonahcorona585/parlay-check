@@ -1,6 +1,6 @@
 {
   "provider": "ESPN public athlete gamelog",
-  "generatedAt": "2026-12-24T21:28:54.202Z",
+  "generatedAt": "2026-12-24T22:09:25.834Z",
   "maxAgeSeconds": 900,
   "books": [
     "draftkings",
@@ -103470,6 +103470,70 @@
           }
         },
         {
+          "id": "football_nfl:401873146:4421446:player_rush_yds:Under:3",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873146",
+          "player": "Craig Reynolds",
+          "team": "Tampa Bay Buccaneers",
+          "opponentTeam": "Atlanta Falcons",
+          "market": "player_rush_yds",
+          "period": "FULL",
+          "point": 3,
+          "side": "Under",
+          "price": -129,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5626,
+          "commenceTime": "2026-12-27T18:00Z",
+          "homeTeam": "Atlanta Falcons",
+          "awayTeam": "Tampa Bay Buccaneers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.5626,
+            "projectedStat": 3.16,
+            "sampleSize": 55,
+            "confidence": "medium",
+            "last5": 0.98,
+            "last10": 3.26,
+            "last20": 4.92,
+            "opponentSampleSize": 1,
+            "opponentMean": null,
+            "opponentHitRate": null,
+            "historicalSeasonsChecked": 5,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 19,
+              "rate": 0.6316
+            },
+            "standardDeviation": 15.29,
+            "price": -129,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "method": "ESPN game logs (5/5 historical seasons queried); 45% L5, 25% L10, 15% L20, 15% long-term mean; 10% opponent adjustment when at least four matchup games exist; smoothed recent and historical hit rates; historical calibration sample: 0 settled outcomes",
+            "playerId": "espn:4421446",
+            "gameLogFetchedAt": "2026-12-24T18:35:00.096Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true,
+            "rawProbability": 0.5626,
+            "calibrationSampleSize": 0,
+            "calibratedProbability": 0.5626
+          }
+        },
+        {
           "id": "football_nfl:401873149:2576581:player_rec_yds:Over:0.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -104015,7 +104079,7 @@
             "opponentSampleSize": 0,
             "opponentMean": null,
             "opponentHitRate": null,
-            "historicalSeasonsChecked": 4,
+            "historicalSeasonsChecked": 5,
             "hit5": {
               "hits": 3,
               "total": 5,
@@ -104035,7 +104099,7 @@
             "price": -128,
             "bookmaker": "Model fair odds",
             "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "method": "ESPN game logs (4/5 historical seasons queried); 45% L5, 25% L10, 15% L20, 15% long-term mean; 10% opponent adjustment when at least four matchup games exist; smoothed recent and historical hit rates; historical calibration sample: 0 settled outcomes",
+            "method": "ESPN game logs (5/5 historical seasons queried); 45% L5, 25% L10, 15% L20, 15% long-term mean; 10% opponent adjustment when at least four matchup games exist; smoothed recent and historical hit rates; historical calibration sample: 0 settled outcomes",
             "playerId": "espn:4431574",
             "gameLogFetchedAt": "2026-12-24T18:35:00.213Z",
             "source": "ESPN public athlete gamelog",
@@ -106414,7 +106478,7 @@
           }
         }
       ],
-      "qualifiedProps": 774,
+      "qualifiedProps": 775,
       "estimatedLines": true,
       "historyCoverage": {
         "seasons": [
@@ -106424,11 +106488,11 @@
           2023,
           2022
         ],
-        "playersWithAllFiveSeasons": 495,
+        "playersWithAllFiveSeasons": 500,
         "playersWithAnyHistoricalSeason": 500,
         "selectedPlayers": 500,
-        "completePercent": 99,
-        "backfillStatus": "in-progress"
+        "completePercent": 100,
+        "backfillStatus": "complete"
       },
       "calibration": {
         "graded": 0,
@@ -106436,12 +106500,12 @@
         "wins": 0,
         "losses": 0,
         "pushes": 0,
-        "pending": 2061,
+        "pending": 2062,
         "accuracy": null
       }
     }
   },
   "modelProvider": "ESPN public athlete gamelog",
-  "modelGeneratedAt": "2026-12-24T21:28:54.202Z",
+  "modelGeneratedAt": "2026-12-24T22:09:25.834Z",
   "estimatedLines": true
 }

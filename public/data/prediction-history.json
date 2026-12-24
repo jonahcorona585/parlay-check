@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-24T21:28:53.547Z",
+  "generatedAt": "2026-12-24T22:09:25.419Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -83415,11 +83415,28 @@
       "recordedAt": "2026-12-24T19:38:06.004Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "football_nfl:401873146:4421446:player_rush_yds:Under:3",
+      "sportKey": "football_nfl",
+      "eventId": "401873146",
+      "player": "Craig Reynolds",
+      "playerId": "espn:4421446",
+      "market": "player_rush_yds",
+      "side": "Under",
+      "line": 3,
+      "team": "Tampa Bay Buccaneers",
+      "opponentTeam": "Atlanta Falcons",
+      "predictedProbability": 0.5626,
+      "commenceTime": "2026-12-27T18:00Z",
+      "recordedAt": "2026-12-24T22:09:25.417Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-24T21:28:53.547Z",
-    "totalPredictions": 4854,
+    "generatedAt": "2026-12-24T22:09:25.419Z",
+    "totalPredictions": 4855,
     "sports": {
       "basketball_nba": {
         "graded": 896,
@@ -83436,7 +83453,7 @@
         "wins": 0,
         "losses": 0,
         "pushes": 0,
-        "pending": 2061,
+        "pending": 2062,
         "accuracy": null
       }
     }
