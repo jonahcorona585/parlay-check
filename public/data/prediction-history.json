@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-25T01:56:00.762Z",
+  "generatedAt": "2026-12-25T02:44:13.983Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -84969,11 +84969,45 @@
       "recordedAt": "2026-12-25T01:56:00.760Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "basketball_nba:401909097:3134916:player_points:Over:0.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401909097",
+      "player": "Jordan McLaughlin",
+      "playerId": "espn:3134916",
+      "market": "player_points",
+      "side": "Over",
+      "line": 0.5,
+      "team": "San Antonio Spurs",
+      "opponentTeam": "New York Knicks",
+      "predictedProbability": 0.649,
+      "commenceTime": "2026-12-25T17:00Z",
+      "recordedAt": "2026-12-25T02:44:13.981Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "basketball_nba:401909097:3134916:player_steals:Over:0.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401909097",
+      "player": "Jordan McLaughlin",
+      "playerId": "espn:3134916",
+      "market": "player_steals",
+      "side": "Over",
+      "line": 0.5,
+      "team": "San Antonio Spurs",
+      "opponentTeam": "New York Knicks",
+      "predictedProbability": 0.5622,
+      "commenceTime": "2026-12-25T17:00Z",
+      "recordedAt": "2026-12-25T02:44:13.981Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-25T01:56:00.762Z",
-    "totalPredictions": 4940,
+    "generatedAt": "2026-12-25T02:44:13.983Z",
+    "totalPredictions": 4942,
     "sports": {
       "basketball_nba": {
         "graded": 988,
@@ -84981,7 +85015,7 @@
         "wins": 632,
         "losses": 332,
         "pushes": 24,
-        "pending": 1865,
+        "pending": 1867,
         "accuracy": 0.6556
       },
       "football_nfl": {
