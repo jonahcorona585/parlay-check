@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-25T21:10:18.077Z",
+  "generatedAt": "2026-12-25T22:01:08.652Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -100866,11 +100866,28 @@
       "recordedAt": "2026-12-25T20:29:44.701Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "basketball_nba:401910195:5105553:player_points:Over:0.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401910195",
+      "player": "Julian Phillips",
+      "playerId": "espn:5105553",
+      "market": "player_points",
+      "side": "Over",
+      "line": 0.5,
+      "team": "Houston Rockets",
+      "opponentTeam": "Oklahoma City Thunder",
+      "predictedProbability": 0.6302,
+      "commenceTime": "2026-12-27T20:30Z",
+      "recordedAt": "2026-12-25T22:01:08.650Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-25T21:10:18.077Z",
-    "totalPredictions": 5861,
+    "generatedAt": "2026-12-25T22:01:08.652Z",
+    "totalPredictions": 5862,
     "sports": {
       "basketball_nba": {
         "graded": 1228,
@@ -100878,7 +100895,7 @@
         "wins": 780,
         "losses": 420,
         "pushes": 28,
-        "pending": 2467,
+        "pending": 2468,
         "accuracy": 0.65
       },
       "football_nfl": {
