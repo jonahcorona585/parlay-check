@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-25T03:44:07.673Z",
+  "generatedAt": "2026-12-25T04:48:16.676Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -85763,11 +85763,28 @@
       "recordedAt": "2026-12-25T03:44:07.672Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "football_nfl:401873142:3929914:player_rush_yds:Under:1",
+      "sportKey": "football_nfl",
+      "eventId": "401873142",
+      "player": "Adam Prentice",
+      "playerId": "espn:3929914",
+      "market": "player_rush_yds",
+      "side": "Under",
+      "line": 1,
+      "team": "Denver Broncos",
+      "opponentTeam": "Buffalo Bills",
+      "predictedProbability": 0.5562,
+      "commenceTime": "2026-12-25T21:30Z",
+      "recordedAt": "2026-12-25T04:48:16.675Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-25T03:44:07.673Z",
-    "totalPredictions": 4982,
+    "generatedAt": "2026-12-25T04:48:16.676Z",
+    "totalPredictions": 4983,
     "sports": {
       "basketball_nba": {
         "graded": 1068,
@@ -85784,7 +85801,7 @@
         "wins": 0,
         "losses": 0,
         "pushes": 0,
-        "pending": 2103,
+        "pending": 2104,
         "accuracy": null
       }
     }
