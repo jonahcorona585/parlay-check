@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T20:29:44.715Z",
+  "generatedAt": "2026-12-25T21:10:18.089Z",
   "provider": "ESPN public athlete gamelog API",
   "players": {
     "basketball_nba": {
@@ -299048,6 +299048,7 @@
         "athleteId": "2995706",
         "fetchedAt": "2026-12-25T19:37:57.394Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:16.736Z",
           "2023": "2026-12-25T20:29:43.268Z",
           "2024": "2026-12-25T19:37:57.394Z"
         },
@@ -1927182,6 +1927183,7 @@
         "athleteId": "16002",
         "fetchedAt": "2026-12-25T18:36:33.416Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.768Z",
           "2023": "2026-12-25T20:29:44.342Z",
           "2024": "2026-12-25T19:37:58.592Z",
           "2025": "2026-12-25T18:36:33.416Z"
@@ -1929113,6 +1929115,576 @@
               "receiving": {
                 "rec": 0,
                 "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401492629",
+            "date": "2023-02-05T20:00:00.000+00:00",
+            "opponent": "AFC",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0
+              },
+              "fumbles": {}
+            }
+          },
+          {
+            "eventId": "401438009",
+            "date": "2023-01-29T20:00:00.000+00:00",
+            "opponent": "Philadelphia Eagles",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401438006",
+            "date": "2023-01-22T23:30:00.000+00:00",
+            "opponent": "Dallas Cowboys",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 8,
+                "avg": 8,
+                "td": 0,
+                "lng": 8
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401438000",
+            "date": "2023-01-14T21:30:00.000+00:00",
+            "opponent": "Seattle Seahawks",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 6,
+                "avg": 6,
+                "td": 0,
+                "lng": 6
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437962",
+            "date": "2023-01-08T21:25:00.000+00:00",
+            "opponent": "Arizona Cardinals",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 3,
+                "avg": 3,
+                "td": 0,
+                "lng": 3
+              },
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 26,
+                "avg": 26,
+                "td": 0,
+                "lng": 26
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437943",
+            "date": "2023-01-01T21:05:00.000+00:00",
+            "opponent": "Las Vegas Raiders",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 9,
+                "avg": 9,
+                "td": 0,
+                "lng": 9
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437926",
+            "date": "2022-12-24T21:05:00.000+00:00",
+            "opponent": "Washington Commanders",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437901",
+            "date": "2022-12-16T01:15:00.000+00:00",
+            "opponent": "Seattle Seahawks",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437897",
+            "date": "2022-12-11T21:25:00.000+00:00",
+            "opponent": "Tampa Bay Buccaneers",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 2,
+                "tgts": 2,
+                "yds": 7,
+                "avg": 3.5,
+                "td": 0,
+                "lng": 6
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 1,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437883",
+            "date": "2022-12-04T21:05:00.000+00:00",
+            "opponent": "Miami Dolphins",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 3,
+                "tgts": 3,
+                "yds": 12,
+                "avg": 4,
+                "td": 1,
+                "lng": 5
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437870",
+            "date": "2022-11-27T21:25:00.000+00:00",
+            "opponent": "New Orleans Saints",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 2,
+                "tgts": 2,
+                "yds": 2,
+                "avg": 1,
+                "td": 0,
+                "lng": 2
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401435642",
+            "date": "2022-11-22T01:15:00.000+00:00",
+            "opponent": "Arizona Cardinals",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 4,
+                "avg": 4,
+                "td": 0,
+                "lng": 4
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437842",
+            "date": "2022-11-14T01:20:00.000+00:00",
+            "opponent": "Los Angeles Chargers",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437802",
+            "date": "2022-10-23T20:25:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 3,
+                "tgts": 4,
+                "yds": 34,
+                "avg": 11.3,
+                "td": 0,
+                "lng": 17
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437778",
+            "date": "2022-10-16T17:00:00.000+00:00",
+            "opponent": "Atlanta Falcons",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 4,
+                "tgts": 4,
+                "yds": 33,
+                "avg": 8.3,
+                "td": 0,
+                "lng": 10
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437772",
+            "date": "2022-10-09T20:05:00.000+00:00",
+            "opponent": "Carolina Panthers",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 2,
+                "tgts": 2,
+                "yds": 27,
+                "avg": 13.5,
+                "td": 0,
+                "lng": 18
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437761",
+            "date": "2022-10-04T00:15:00.000+00:00",
+            "opponent": "Los Angeles Rams",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 9,
+                "avg": 9,
+                "td": 0,
+                "lng": 9
+              },
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 35,
+                "avg": 35,
+                "td": 0,
+                "lng": 35
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437746",
+            "date": "2022-09-26T00:20:00.000+00:00",
+            "opponent": "Denver Broncos",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 24,
+                "avg": 24,
+                "td": 0,
+                "lng": 24
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437605",
+            "date": "2022-09-18T20:05:00.000+00:00",
+            "opponent": "Seattle Seahawks",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 2,
+                "yds": 1,
+                "avg": 0.5,
+                "td": 1,
+                "lng": 1
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437647",
+            "date": "2022-09-11T17:00:00.000+00:00",
+            "opponent": "Chicago Bears",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 2,
                 "yds": 0,
                 "avg": 0,
                 "td": 0,
@@ -1933176,6 +1933748,7 @@
         "athleteId": "2531358",
         "fetchedAt": "2026-12-25T18:36:33.350Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.385Z",
           "2023": "2026-12-25T20:29:44.012Z",
           "2024": "2026-12-25T19:37:58.318Z",
           "2025": "2026-12-25T18:36:33.350Z"
@@ -1934998,6 +1935571,557 @@
             "eventId": "401547400",
             "date": "2023-09-10T20:25:00.000+00:00",
             "opponent": "Las Vegas Raiders",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401438005",
+            "date": "2023-01-21T21:30:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437998",
+            "date": "2023-01-15T01:15:00.000+00:00",
+            "opponent": "Los Angeles Chargers",
+            "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437954",
+            "date": "2023-01-08T01:15:00.000+00:00",
+            "opponent": "Tennessee Titans",
+            "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437936",
+            "date": "2023-01-01T18:00:00.000+00:00",
+            "opponent": "Houston Texans",
+            "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437917",
+            "date": "2022-12-23T01:15:00.000+00:00",
+            "opponent": "New York Jets",
+            "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437910",
+            "date": "2022-12-18T18:00:00.000+00:00",
+            "opponent": "Dallas Cowboys",
+            "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437895",
+            "date": "2022-12-11T18:00:00.000+00:00",
+            "opponent": "Tennessee Titans",
+            "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 21,
+                "avg": 21,
+                "td": 0,
+                "lng": 21
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437877",
+            "date": "2022-12-04T18:00:00.000+00:00",
+            "opponent": "Detroit Lions",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437862",
+            "date": "2022-11-27T18:00:00.000+00:00",
+            "opponent": "Baltimore Ravens",
+            "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437835",
+            "date": "2022-11-13T18:00:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437824",
+            "date": "2022-11-06T18:00:00.000+00:00",
+            "opponent": "Las Vegas Raiders",
+            "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 1,
+                "tgts": 2,
+                "yds": 7,
+                "avg": 7,
+                "td": 0,
+                "lng": 7
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401435641",
+            "date": "2022-10-30T13:30:00.000+00:00",
+            "opponent": "Denver Broncos",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": -1,
+                "avg": -1,
+                "td": 0,
+                "lng": -1
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437796",
+            "date": "2022-10-23T17:00:00.000+00:00",
+            "opponent": "New York Giants",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437781",
+            "date": "2022-10-16T17:00:00.000+00:00",
+            "opponent": "Indianapolis Colts",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437765",
+            "date": "2022-10-09T17:00:00.000+00:00",
+            "opponent": "Houston Texans",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 2,
+                "tgts": 2,
+                "yds": 15,
+                "avg": 7.5,
+                "td": 0,
+                "lng": 12
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437756",
+            "date": "2022-10-02T17:00:00.000+00:00",
+            "opponent": "Philadelphia Eagles",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437743",
+            "date": "2022-09-25T20:05:00.000+00:00",
+            "opponent": "Los Angeles Chargers",
+            "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437639",
+            "date": "2022-09-18T17:00:00.000+00:00",
+            "opponent": "Indianapolis Colts",
+            "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437646",
+            "date": "2022-09-11T17:00:00.000+00:00",
+            "opponent": "Washington Commanders",
             "gameResult": "L",
             "categories": {
               "receiving": {
@@ -1956119,6 +1957243,7 @@
         "athleteId": "2975417",
         "fetchedAt": "2026-12-25T18:36:33.414Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.772Z",
           "2023": "2026-12-25T20:29:44.341Z",
           "2024": "2026-12-25T19:37:58.594Z",
           "2025": "2026-12-25T18:36:33.414Z"
@@ -1957922,6 +1959047,549 @@
                 "avg": 0,
                 "td": 0,
                 "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401492629",
+            "date": "2023-02-05T20:00:00.000+00:00",
+            "opponent": "NFC",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0
+              },
+              "fumbles": {}
+            }
+          },
+          {
+            "eventId": "401437999",
+            "date": "2023-01-16T01:15:00.000+00:00",
+            "opponent": "Cincinnati Bengals",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 2,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437951",
+            "date": "2023-01-08T18:00:00.000+00:00",
+            "opponent": "Cincinnati Bengals",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437934",
+            "date": "2023-01-02T01:20:00.000+00:00",
+            "opponent": "Pittsburgh Steelers",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437918",
+            "date": "2022-12-24T18:00:00.000+00:00",
+            "opponent": "Atlanta Falcons",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437903",
+            "date": "2022-12-17T21:40:00.000+00:00",
+            "opponent": "Cleveland Browns",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437894",
+            "date": "2022-12-11T18:00:00.000+00:00",
+            "opponent": "Pittsburgh Steelers",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 2,
+                "avg": 2,
+                "td": 0,
+                "lng": 2
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437875",
+            "date": "2022-12-04T18:00:00.000+00:00",
+            "opponent": "Denver Broncos",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437862",
+            "date": "2022-11-27T18:00:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 2,
+                "tgts": 3,
+                "yds": 14,
+                "avg": 7,
+                "td": 0,
+                "lng": 10
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437846",
+            "date": "2022-11-20T18:00:00.000+00:00",
+            "opponent": "Carolina Panthers",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 4,
+                "avg": 4,
+                "td": 0,
+                "lng": 4
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437831",
+            "date": "2022-11-08T01:15:00.000+00:00",
+            "opponent": "New Orleans Saints",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 2,
+                "avg": 2,
+                "td": 0,
+                "lng": 2
+              },
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 4,
+                "avg": 4,
+                "td": 0,
+                "lng": 4
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437805",
+            "date": "2022-10-28T00:15:00.000+00:00",
+            "opponent": "Tampa Bay Buccaneers",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437792",
+            "date": "2022-10-23T17:00:00.000+00:00",
+            "opponent": "Cleveland Browns",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 2,
+                "tgts": 2,
+                "yds": 20,
+                "avg": 10,
+                "td": 0,
+                "lng": 19
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437784",
+            "date": "2022-10-16T17:00:00.000+00:00",
+            "opponent": "New York Giants",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437775",
+            "date": "2022-10-10T00:20:00.000+00:00",
+            "opponent": "Cincinnati Bengals",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437750",
+            "date": "2022-10-02T17:00:00.000+00:00",
+            "opponent": "Buffalo Bills",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 3,
+                "avg": 3,
+                "td": 0,
+                "lng": 3
+              },
+              "receiving": {
+                "rec": 3,
+                "tgts": 3,
+                "yds": 17,
+                "avg": 5.7,
+                "td": 0,
+                "lng": 7
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437631",
+            "date": "2022-09-25T17:00:00.000+00:00",
+            "opponent": "New England Patriots",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 12,
+                "avg": 12,
+                "td": 0,
+                "lng": 12
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437633",
+            "date": "2022-09-18T17:00:00.000+00:00",
+            "opponent": "Miami Dolphins",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 5,
+                "avg": 5,
+                "td": 0,
+                "lng": 5
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437632",
+            "date": "2022-09-11T17:00:00.000+00:00",
+            "opponent": "New York Jets",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 7,
+                "avg": 7,
+                "td": 0,
+                "lng": 7
               },
               "fumbles": {
                 "fum": 0,
@@ -2013234,6 +2014902,7 @@
         "athleteId": "3116370",
         "fetchedAt": "2026-12-25T18:36:33.375Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.640Z",
           "2023": "2026-12-25T20:29:44.077Z",
           "2024": "2026-12-25T19:37:58.402Z",
           "2025": "2026-12-25T18:36:33.375Z"
@@ -2059000,6 +2060669,7 @@
         "athleteId": "3916414",
         "fetchedAt": "2026-12-25T18:36:33.390Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.741Z",
           "2023": "2026-12-25T20:29:44.146Z",
           "2024": "2026-12-25T19:37:58.487Z",
           "2025": "2026-12-25T18:36:33.390Z"
@@ -2065793,6 +2067463,7 @@
         "athleteId": "3917599",
         "fetchedAt": "2026-12-25T18:36:33.401Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.754Z",
           "2023": "2026-12-25T20:29:44.147Z",
           "2024": "2026-12-25T19:37:58.492Z",
           "2025": "2026-12-25T18:36:33.401Z"
@@ -2065808,6 +2067479,7 @@
         "athleteId": "3917660",
         "fetchedAt": "2026-12-25T18:36:33.417Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.752Z",
           "2023": "2026-12-25T20:29:44.475Z",
           "2024": "2026-12-25T19:37:58.558Z",
           "2025": "2026-12-25T18:36:33.417Z"
@@ -2086851,6 +2088523,7 @@
         "athleteId": "3930270",
         "fetchedAt": "2026-12-25T18:36:33.402Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.762Z",
           "2023": "2026-12-25T20:29:44.151Z",
           "2024": "2026-12-25T19:37:58.493Z",
           "2025": "2026-12-25T18:36:33.401Z"
@@ -2087128,6 +2088801,7 @@
         "athleteId": "4030899",
         "fetchedAt": "2026-12-25T18:36:33.375Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.610Z",
           "2023": "2026-12-25T20:29:44.079Z",
           "2024": "2026-12-25T19:37:58.408Z",
           "2025": "2026-12-25T18:36:33.375Z"
@@ -2092961,6 +2094635,7 @@
         "athleteId": "4034962",
         "fetchedAt": "2026-12-25T18:36:33.374Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.622Z",
           "2023": "2026-12-25T20:29:44.080Z",
           "2024": "2026-12-25T19:37:58.401Z",
           "2025": "2026-12-25T18:36:33.374Z"
@@ -2097275,6 +2098950,7 @@
         "athleteId": "4035662",
         "fetchedAt": "2026-12-25T18:36:33.378Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.612Z",
           "2023": "2026-12-25T20:29:44.080Z",
           "2024": "2026-12-25T19:37:58.407Z",
           "2025": "2026-12-25T18:36:33.378Z"
@@ -2134699,6 +2136375,7 @@
         "games": [],
         "error": "No parsed completed game rows",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.696Z",
           "2023": "2026-12-25T20:29:44.149Z",
           "2024": "2026-12-25T19:37:58.498Z",
           "2025": "2026-12-25T18:36:33.398Z"
@@ -2169105,6 +2170782,7 @@
         "athleteId": "4241410",
         "fetchedAt": "2026-12-25T18:36:33.414Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.771Z",
           "2023": "2026-12-25T20:29:44.336Z",
           "2024": "2026-12-25T19:37:58.589Z",
           "2025": "2026-12-25T18:36:33.414Z"
@@ -2169449,6 +2171127,441 @@
             "date": "2025-10-26T17:00:00.000+00:00",
             "opponent": "Cincinnati Bengals",
             "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437953",
+            "date": "2023-01-08T18:00:00.000+00:00",
+            "opponent": "Houston Texans",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 1,
+                "tgts": 4,
+                "yds": 9,
+                "avg": 9,
+                "td": 0,
+                "lng": 9
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437939",
+            "date": "2023-01-01T18:00:00.000+00:00",
+            "opponent": "New York Giants",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 3,
+                "tgts": 4,
+                "yds": 19,
+                "avg": 6.3,
+                "td": 0,
+                "lng": 11
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437931",
+            "date": "2022-12-27T01:15:00.000+00:00",
+            "opponent": "Los Angeles Chargers",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 3,
+                "tgts": 5,
+                "yds": 43,
+                "avg": 14.3,
+                "td": 0,
+                "lng": 17
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437904",
+            "date": "2022-12-17T18:00:00.000+00:00",
+            "opponent": "Minnesota Vikings",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 36,
+                "avg": 36,
+                "td": 0,
+                "lng": 36
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437886",
+            "date": "2022-12-05T01:20:00.000+00:00",
+            "opponent": "Dallas Cowboys",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 2,
+                "tgts": 4,
+                "yds": 28,
+                "avg": 14,
+                "td": 0,
+                "lng": 27
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437872",
+            "date": "2022-11-29T01:15:00.000+00:00",
+            "opponent": "Pittsburgh Steelers",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 8,
+                "tgts": 9,
+                "yds": 98,
+                "avg": 12.3,
+                "td": 0,
+                "lng": 28
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 1,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437825",
+            "date": "2022-11-06T18:00:00.000+00:00",
+            "opponent": "New England Patriots",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 1,
+                "tgts": 3,
+                "yds": 2,
+                "avg": 2,
+                "td": 0,
+                "lng": 2
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437814",
+            "date": "2022-10-30T20:25:00.000+00:00",
+            "opponent": "Washington Commanders",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437797",
+            "date": "2022-10-23T17:00:00.000+00:00",
+            "opponent": "Tennessee Titans",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 1,
+                "tgts": 2,
+                "yds": 4,
+                "avg": 4,
+                "td": 0,
+                "lng": 4
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437781",
+            "date": "2022-10-16T17:00:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 2,
+                "tgts": 3,
+                "yds": 27,
+                "avg": 13.5,
+                "td": 1,
+                "lng": 17
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437762",
+            "date": "2022-10-07T00:15:00.000+00:00",
+            "opponent": "Denver Broncos",
+            "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 1,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437754",
+            "date": "2022-10-02T17:00:00.000+00:00",
+            "opponent": "Tennessee Titans",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 33,
+                "avg": 33,
+                "td": 0,
+                "lng": 33
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437638",
+            "date": "2022-09-25T17:00:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 2,
+                "tgts": 3,
+                "yds": 13,
+                "avg": 6.5,
+                "td": 2,
+                "lng": 12
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437639",
+            "date": "2022-09-18T17:00:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437637",
+            "date": "2022-09-11T17:00:00.000+00:00",
+            "opponent": "Houston Texans",
+            "gameResult": "T",
             "categories": {
               "receiving": {
                 "rec": 0,
@@ -2183768,6 +2185881,7 @@
         "athleteId": "4241961",
         "fetchedAt": "2026-12-25T18:36:33.397Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.647Z",
           "2023": "2026-12-25T20:29:44.150Z",
           "2024": "2026-12-25T19:37:58.495Z",
           "2025": "2026-12-25T18:36:33.397Z"
@@ -2185693,6 +2187807,499 @@
                 "avg": 9.5,
                 "td": 0,
                 "lng": 11
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437958",
+            "date": "2023-01-08T18:00:00.000+00:00",
+            "opponent": "Cleveland Browns",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 6,
+                "avg": 6,
+                "td": 0,
+                "lng": 6
+              },
+              "receiving": {
+                "rec": 3,
+                "tgts": 4,
+                "yds": 45,
+                "avg": 15,
+                "td": 0,
+                "lng": 27
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437934",
+            "date": "2023-01-02T01:20:00.000+00:00",
+            "opponent": "Baltimore Ravens",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437928",
+            "date": "2022-12-25T01:15:00.000+00:00",
+            "opponent": "Las Vegas Raiders",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 1,
+                "yds": 21,
+                "avg": 21,
+                "td": 0,
+                "lng": 21
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 3,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437907",
+            "date": "2022-12-18T18:00:00.000+00:00",
+            "opponent": "Carolina Panthers",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437894",
+            "date": "2022-12-11T18:00:00.000+00:00",
+            "opponent": "Baltimore Ravens",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 13,
+                "avg": 13,
+                "td": 0,
+                "lng": 13
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437874",
+            "date": "2022-12-04T18:00:00.000+00:00",
+            "opponent": "Atlanta Falcons",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 17,
+                "avg": 17,
+                "td": 1,
+                "lng": 17
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437872",
+            "date": "2022-11-29T01:15:00.000+00:00",
+            "opponent": "Indianapolis Colts",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437856",
+            "date": "2022-11-20T21:25:00.000+00:00",
+            "opponent": "Cincinnati Bengals",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437838",
+            "date": "2022-11-13T18:00:00.000+00:00",
+            "opponent": "New Orleans Saints",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 2,
+                "tgts": 2,
+                "yds": 9,
+                "avg": 4.5,
+                "td": 0,
+                "lng": 8
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437812",
+            "date": "2022-10-30T17:00:00.000+00:00",
+            "opponent": "Philadelphia Eagles",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437803",
+            "date": "2022-10-24T00:20:00.000+00:00",
+            "opponent": "Miami Dolphins",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 1,
+                "tgts": 1,
+                "yds": 6,
+                "avg": 6,
+                "td": 0,
+                "lng": 6
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437785",
+            "date": "2022-10-16T17:00:00.000+00:00",
+            "opponent": "Tampa Bay Buccaneers",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 2,
+                "tgts": 3,
+                "yds": 49,
+                "avg": 24.5,
+                "td": 0,
+                "lng": 45
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437763",
+            "date": "2022-10-09T17:00:00.000+00:00",
+            "opponent": "Buffalo Bills",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 2,
+                "tgts": 2,
+                "yds": 12,
+                "avg": 6,
+                "td": 0,
+                "lng": 7
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437757",
+            "date": "2022-10-02T17:00:00.000+00:00",
+            "opponent": "New York Jets",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437735",
+            "date": "2022-09-23T00:15:00.000+00:00",
+            "opponent": "Cleveland Browns",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437636",
+            "date": "2022-09-18T17:00:00.000+00:00",
+            "opponent": "New England Patriots",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437634",
+            "date": "2022-09-11T17:00:00.000+00:00",
+            "opponent": "Cincinnati Bengals",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
               },
               "fumbles": {
                 "fum": 0,
@@ -2226864,6 +2229471,7 @@
         "athleteId": "4360290",
         "fetchedAt": "2026-12-25T18:36:33.345Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.382Z",
           "2023": "2026-12-25T20:29:44.010Z",
           "2024": "2026-12-25T19:37:58.330Z",
           "2025": "2026-12-25T18:36:33.345Z"
@@ -2245045,6 +2247653,7 @@
         "athleteId": "4360978",
         "fetchedAt": "2026-12-25T18:36:33.351Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.382Z",
           "2023": "2026-12-25T20:29:44.006Z",
           "2024": "2026-12-25T19:37:58.312Z",
           "2025": "2026-12-25T18:36:33.351Z"
@@ -2274556,6 +2277165,7 @@
         "athleteId": "4362018",
         "fetchedAt": "2026-12-25T18:36:33.373Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.446Z",
           "2023": "2026-12-25T20:29:44.008Z",
           "2024": "2026-12-25T19:37:58.314Z",
           "2025": "2026-12-25T18:36:33.373Z"
@@ -2275822,6 +2278432,7 @@
         "athleteId": "4362135",
         "fetchedAt": "2026-12-25T18:36:33.396Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.700Z",
           "2023": "2026-12-25T20:29:44.288Z",
           "2024": "2026-12-25T19:37:58.537Z",
           "2025": "2026-12-25T18:36:33.396Z"
@@ -2287902,6 +2290513,7 @@
         "games": [],
         "error": "No parsed completed game rows",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.430Z",
           "2023": "2026-12-25T20:29:44.327Z",
           "2024": "2026-12-25T19:37:58.554Z"
         },
@@ -2302216,6 +2304828,7 @@
         "athleteId": "4372056",
         "fetchedAt": "2026-12-25T18:36:33.415Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.825Z",
           "2023": "2026-12-25T20:29:44.338Z",
           "2024": "2026-12-25T19:37:58.595Z",
           "2025": "2026-12-25T18:36:33.415Z"
@@ -2317203,6 +2319816,7 @@
         "athleteId": "4373684",
         "fetchedAt": "2026-12-25T18:36:33.399Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.693Z",
           "2023": "2026-12-25T20:29:44.148Z",
           "2024": "2026-12-25T19:37:58.497Z",
           "2025": "2026-12-25T18:36:33.399Z"
@@ -2343182,6 +2345796,7 @@
         "athleteId": "4426376",
         "fetchedAt": "2026-12-25T18:36:33.348Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.504Z",
           "2023": "2026-12-25T20:29:44.011Z",
           "2024": "2026-12-25T19:37:58.333Z",
           "2025": "2026-12-25T18:36:33.348Z"
@@ -2358487,6 +2361102,7 @@
         "athleteId": "4427298",
         "fetchedAt": "2026-12-25T18:36:33.400Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.706Z",
           "2023": "2026-12-25T20:29:44.295Z",
           "2024": "2026-12-25T19:37:58.581Z",
           "2025": "2026-12-25T18:36:33.400Z"
@@ -2366443,6 +2369059,7 @@
         "athleteId": "4428990",
         "fetchedAt": "2026-12-25T18:36:33.377Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.570Z",
           "2023": "2026-12-25T20:29:44.081Z",
           "2024": "2026-12-25T19:37:58.406Z",
           "2025": "2026-12-25T18:36:33.377Z"
@@ -2378850,6 +2381467,7 @@
         "athleteId": "4429251",
         "fetchedAt": "2026-12-25T18:36:33.352Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.446Z",
           "2023": "2026-12-25T20:29:44.073Z",
           "2024": "2026-12-25T19:37:58.334Z",
           "2025": "2026-12-25T18:36:33.352Z"
@@ -2405012,6 +2407630,7 @@
         "athleteId": "4431214",
         "fetchedAt": "2026-12-25T18:36:33.371Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.570Z",
           "2023": "2026-12-25T20:29:44.132Z",
           "2024": "2026-12-25T19:37:58.399Z",
           "2025": "2026-12-25T18:36:33.371Z"
@@ -2429396,9 +2432015,13 @@
         "team": "New England Patriots",
         "position": "OT",
         "athleteId": "4565293",
-        "fetchedAt": "2026-12-21T17:26:21.566Z",
+        "fetchedAt": "2026-12-25T21:10:17.693Z",
         "games": [],
-        "error": "No parsed completed game rows"
+        "error": "No parsed completed game rows",
+        "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.693Z"
+        },
+        "historyFailures": []
       },
       "4566190": {
         "playerName": "Kahlil Benson",
@@ -2437196,6 +2439819,7 @@
         "games": [],
         "error": "No parsed completed game rows",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.563Z",
           "2023": "2026-12-25T20:29:44.078Z",
           "2024": "2026-12-25T19:37:58.404Z",
           "2025": "2026-12-25T18:36:33.378Z"
@@ -2465871,6 +2468495,7 @@
         "athleteId": "4608890",
         "fetchedAt": "2026-12-25T18:36:33.395Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.570Z",
           "2023": "2026-12-25T20:29:44.284Z",
           "2024": "2026-12-25T19:37:58.476Z",
           "2025": "2026-12-25T18:36:33.395Z"
@@ -2479695,6 +2482320,7 @@
         "athleteId": "4685260",
         "fetchedAt": "2026-12-25T18:36:33.347Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.432Z",
           "2023": "2026-12-25T20:29:44.062Z",
           "2024": "2026-12-25T19:37:58.311Z",
           "2025": "2026-12-25T18:36:33.347Z"
@@ -2501719,6 +2504345,7 @@
         "athleteId": "4690923",
         "fetchedAt": "2026-12-25T18:36:33.377Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.574Z",
           "2023": "2026-12-25T20:29:44.075Z",
           "2024": "2026-12-25T19:37:58.409Z",
           "2025": "2026-12-25T18:36:33.377Z"
@@ -2505696,6 +2508323,7 @@
         "athleteId": "4693370",
         "fetchedAt": "2026-12-25T18:36:33.347Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.382Z",
           "2023": "2026-12-25T20:29:44.008Z",
           "2024": "2026-12-25T19:37:58.325Z",
           "2025": "2026-12-25T18:36:33.347Z"
@@ -2522029,6 +2524657,7 @@
         "athleteId": "4808766",
         "fetchedAt": "2026-12-25T18:36:33.346Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.421Z",
           "2023": "2026-12-25T20:29:44.006Z",
           "2024": "2026-12-25T19:37:58.310Z",
           "2025": "2026-12-25T18:36:33.346Z"
@@ -2524443,6 +2527072,7 @@
         "athleteId": "4832793",
         "fetchedAt": "2026-12-25T18:36:33.371Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-25T21:10:17.568Z",
           "2023": "2026-12-25T20:29:44.133Z",
           "2024": "2026-12-25T19:37:58.462Z",
           "2025": "2026-12-25T18:36:33.371Z"
