@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-25T06:53:26.959Z",
+  "generatedAt": "2026-12-25T07:59:26.081Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -100493,11 +100493,45 @@
       "recordedAt": "2026-12-25T05:46:10.146Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "basketball_nba:401910195:4711272:player_assists:Over:1.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401910195",
+      "player": "Reed Sheppard",
+      "playerId": "espn:4711272",
+      "market": "player_assists",
+      "side": "Over",
+      "line": 1.5,
+      "team": "Houston Rockets",
+      "opponentTeam": "Oklahoma City Thunder",
+      "predictedProbability": 0.6265,
+      "commenceTime": "2026-12-27T20:30Z",
+      "recordedAt": "2026-12-25T07:59:26.079Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "basketball_nba:401910195:2990992:player_blocks:Under:0.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401910195",
+      "player": "Marcus Smart",
+      "playerId": "espn:2990992",
+      "market": "player_blocks",
+      "side": "Under",
+      "line": 0.5,
+      "team": "Houston Rockets",
+      "opponentTeam": "Oklahoma City Thunder",
+      "predictedProbability": 0.5879,
+      "commenceTime": "2026-12-27T20:30Z",
+      "recordedAt": "2026-12-25T07:59:26.079Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-25T06:53:26.959Z",
-    "totalPredictions": 5840,
+    "generatedAt": "2026-12-25T07:59:26.081Z",
+    "totalPredictions": 5842,
     "sports": {
       "basketball_nba": {
         "graded": 1212,
@@ -100505,7 +100539,7 @@
         "wins": 772,
         "losses": 412,
         "pushes": 28,
-        "pending": 2469,
+        "pending": 2471,
         "accuracy": 0.652
       },
       "football_nfl": {
