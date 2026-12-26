@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T19:29:46.700Z",
+  "generatedAt": "2026-12-26T20:01:07.908Z",
   "provider": "ESPN public athlete gamelog API",
   "players": {
     "basketball_nba": {
@@ -298144,7 +298144,7 @@
         "team": "Cleveland Cavaliers",
         "position": "F",
         "athleteId": "2995706",
-        "fetchedAt": "2026-12-25T19:37:57.394Z",
+        "fetchedAt": "2026-12-26T20:01:06.921Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:16.736Z",
           "2023": "2026-12-25T20:29:43.268Z",
@@ -2294816,7 +2294816,7 @@
         "team": "New England Patriots",
         "position": "C",
         "athleteId": "4362890",
-        "fetchedAt": "2026-12-25T19:37:58.554Z",
+        "fetchedAt": "2026-12-26T20:01:07.642Z",
         "games": [],
         "error": "No parsed completed game rows",
         "seasonFetchedAt": {
@@ -2373509,6 +2373509,7 @@
         "athleteId": "4429012",
         "fetchedAt": "2026-12-26T19:29:46.412Z",
         "seasonFetchedAt": {
+          "2024": "2026-12-26T20:01:07.633Z",
           "2025": "2026-12-26T19:29:46.412Z"
         },
         "games": [
@@ -2373536,6 +2373537,62 @@
               "fumbles": {
                 "fum": 0,
                 "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401671836",
+            "date": "2025-01-05T01:00:00.000+00:00",
+            "opponent": "Pittsburgh Steelers",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
+          {
+            "eventId": "401671704",
+            "date": "2024-11-03T18:00:00.000+00:00",
+            "opponent": "Las Vegas Raiders",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
               }
             }
           }
