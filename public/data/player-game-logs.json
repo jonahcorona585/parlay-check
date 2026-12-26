@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T18:33:17.222Z",
+  "generatedAt": "2026-12-26T19:29:46.700Z",
   "provider": "ESPN public athlete gamelog API",
   "players": {
     "basketball_nba": {
@@ -8,8 +8,30 @@
         "team": "Philadelphia 76ers",
         "position": "F",
         "athleteId": "1966",
-        "fetchedAt": "2026-12-25T18:36:32.512Z",
+        "fetchedAt": "2026-12-26T19:29:45.702Z",
         "games": [
+          {
+            "eventId": "401909099",
+            "date": "2026-12-25T22:00:00.000+00:00",
+            "opponent": "Los Angeles Lakers",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 32,
+                "fg": 57.1,
+                "3pt": 2,
+                "3p": 66.7,
+                "ft": 85.7,
+                "reb": 12,
+                "ast": 6,
+                "blk": 0,
+                "stl": 1,
+                "pf": 0,
+                "to": 3,
+                "pts": 24
+              }
+            }
+          },
           {
             "eventId": "401910159",
             "date": "2026-12-22T00:00:00.000+00:00",
@@ -44556,8 +44578,30 @@
         "team": "Golden State Warriors",
         "position": "G",
         "athleteId": "3975",
-        "fetchedAt": "2026-12-25T18:36:32.431Z",
+        "fetchedAt": "2026-12-26T19:29:45.627Z",
         "games": [
+          {
+            "eventId": "401909101",
+            "date": "2026-12-26T03:30:00.000+00:00",
+            "opponent": "Denver Nuggets",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 30,
+                "fg": 46.2,
+                "3pt": 4,
+                "3p": 40,
+                "ft": 100,
+                "reb": 3,
+                "ast": 2,
+                "blk": 1,
+                "stl": 0,
+                "pf": 2,
+                "to": 6,
+                "pts": 23
+              }
+            }
+          },
           {
             "eventId": "401910186",
             "date": "2026-12-24T03:30:00.000+00:00",
@@ -70174,7 +70218,7 @@
         "team": "Portland Trail Blazers",
         "position": "G",
         "athleteId": "3995",
-        "fetchedAt": "2026-12-25T18:36:32.592Z",
+        "fetchedAt": "2026-12-26T19:29:45.785Z",
         "games": [
           {
             "eventId": "401910175",
@@ -78288,8 +78332,30 @@
         "team": "Boston Celtics",
         "position": "F",
         "athleteId": "4251",
-        "fetchedAt": "2026-12-25T18:36:32.511Z",
+        "fetchedAt": "2026-12-26T19:29:45.754Z",
         "games": [
+          {
+            "eventId": "401909098",
+            "date": "2026-12-25T19:30:00.000+00:00",
+            "opponent": "Miami Heat",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 25,
+                "fg": 20,
+                "3pt": 2,
+                "3p": 28.6,
+                "ft": 0,
+                "reb": 3,
+                "ast": 2,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 2,
+                "pts": 6
+              }
+            }
+          },
           {
             "eventId": "401910175",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -109860,8 +109926,30 @@
         "team": "Miami Heat",
         "position": "G",
         "athleteId": "6475",
-        "fetchedAt": "2026-12-25T18:36:32.575Z",
+        "fetchedAt": "2026-12-26T19:29:45.770Z",
         "games": [
+          {
+            "eventId": "401909098",
+            "date": "2026-12-25T19:30:00.000+00:00",
+            "opponent": "Boston Celtics",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 19,
+                "fg": 14.3,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 0,
+                "reb": 2,
+                "ast": 2,
+                "blk": 0,
+                "stl": 1,
+                "pf": 0,
+                "to": 3,
+                "pts": 2
+              }
+            }
+          },
           {
             "eventId": "401910177",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -140622,7 +140710,7 @@
         "team": "Washington Wizards",
         "position": "F",
         "athleteId": "6583",
-        "fetchedAt": "2026-12-25T18:36:32.480Z",
+        "fetchedAt": "2026-12-26T19:29:45.675Z",
         "games": [
           {
             "eventId": "401910169",
@@ -204924,8 +205012,30 @@
         "team": "Philadelphia 76ers",
         "position": "G",
         "athleteId": "2581018",
-        "fetchedAt": "2026-12-25T18:36:32.624Z",
+        "fetchedAt": "2026-12-26T19:29:45.821Z",
         "games": [
+          {
+            "eventId": "401909099",
+            "date": "2026-12-25T22:00:00.000+00:00",
+            "opponent": "Los Angeles Lakers",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 17,
+                "fg": 33.3,
+                "3pt": 2,
+                "3p": 33.3,
+                "ft": 0,
+                "reb": 3,
+                "ast": 0,
+                "blk": 0,
+                "stl": 1,
+                "pf": 3,
+                "to": 1,
+                "pts": 6
+              }
+            }
+          },
           {
             "eventId": "401910179",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -219326,7 +219436,7 @@
         "team": "Chicago Bulls",
         "position": "G",
         "athleteId": "2595516",
-        "fetchedAt": "2026-12-25T18:36:32.478Z",
+        "fetchedAt": "2026-12-26T19:29:45.670Z",
         "games": [
           {
             "eventId": "401910177",
@@ -298668,8 +298778,30 @@
         "team": "Minnesota Timberwolves",
         "position": "C",
         "athleteId": "3032976",
-        "fetchedAt": "2026-12-25T18:36:32.547Z",
+        "fetchedAt": "2026-12-26T19:29:45.741Z",
         "games": [
+          {
+            "eventId": "401909100",
+            "date": "2026-12-26T01:00:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 33,
+                "fg": 42.9,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 66.7,
+                "reb": 13,
+                "ast": 5,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 6,
+                "pts": 10
+              }
+            }
+          },
           {
             "eventId": "401910181",
             "date": "2026-12-24T01:00:00.000+00:00",
@@ -336576,8 +336708,30 @@
         "team": "New York Knicks",
         "position": "G",
         "athleteId": "3062679",
-        "fetchedAt": "2026-12-25T18:36:32.589Z",
+        "fetchedAt": "2026-12-26T19:29:45.781Z",
         "games": [
+          {
+            "eventId": "401909097",
+            "date": "2026-12-25T17:00:00.000+00:00",
+            "opponent": "San Antonio Spurs",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 33,
+                "fg": 54.5,
+                "3pt": 3,
+                "3p": 50,
+                "ft": 50,
+                "reb": 10,
+                "ast": 3,
+                "blk": 0,
+                "stl": 1,
+                "pf": 5,
+                "to": 3,
+                "pts": 17
+              }
+            }
+          },
           {
             "eventId": "401910178",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -345350,7 +345504,7 @@
         "team": "LA Clippers",
         "position": "F",
         "athleteId": "3064290",
-        "fetchedAt": "2026-12-25T18:36:32.567Z",
+        "fetchedAt": "2026-12-26T19:29:45.761Z",
         "games": [
           {
             "eventId": "401910186",
@@ -384578,8 +384732,30 @@
         "team": "Boston Celtics",
         "position": "G",
         "athleteId": "3078576",
-        "fetchedAt": "2026-12-25T18:36:32.485Z",
+        "fetchedAt": "2026-12-26T19:29:45.679Z",
         "games": [
+          {
+            "eventId": "401909098",
+            "date": "2026-12-25T19:30:00.000+00:00",
+            "opponent": "Miami Heat",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 23,
+                "fg": 66.7,
+                "3pt": 2,
+                "3p": 50,
+                "ft": 66.7,
+                "reb": 6,
+                "ast": 2,
+                "blk": 1,
+                "stl": 0,
+                "pf": 3,
+                "to": 0,
+                "pts": 20
+              }
+            }
+          },
           {
             "eventId": "401910175",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -482006,8 +482182,30 @@
         "team": "New York Knicks",
         "position": "C",
         "athleteId": "3136195",
-        "fetchedAt": "2026-12-25T18:36:32.462Z",
+        "fetchedAt": "2026-12-26T19:29:45.634Z",
         "games": [
+          {
+            "eventId": "401909097",
+            "date": "2026-12-25T17:00:00.000+00:00",
+            "opponent": "San Antonio Spurs",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 35,
+                "fg": 58.3,
+                "3pt": 1,
+                "3p": 50,
+                "ft": 0,
+                "reb": 11,
+                "ast": 2,
+                "blk": 0,
+                "stl": 2,
+                "pf": 6,
+                "to": 1,
+                "pts": 15
+              }
+            }
+          },
           {
             "eventId": "401910178",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -508695,8 +508893,30 @@
         "team": "Denver Nuggets",
         "position": "F",
         "athleteId": "3138196",
-        "fetchedAt": "2026-12-25T18:36:32.593Z",
+        "fetchedAt": "2026-12-26T19:29:45.793Z",
         "games": [
+          {
+            "eventId": "401909101",
+            "date": "2026-12-26T03:30:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 32,
+                "fg": 54.5,
+                "3pt": 1,
+                "3p": 20,
+                "ft": 100,
+                "reb": 5,
+                "ast": 2,
+                "blk": 1,
+                "stl": 2,
+                "pf": 4,
+                "to": 1,
+                "pts": 15
+              }
+            }
+          },
           {
             "eventId": "401910184",
             "date": "2026-12-24T03:00:00.000+00:00",
@@ -532025,7 +532245,7 @@
         "team": "Indiana Pacers",
         "position": "F",
         "athleteId": "3149673",
-        "fetchedAt": "2026-12-25T18:36:32.492Z",
+        "fetchedAt": "2026-12-26T19:29:45.688Z",
         "games": [
           {
             "eventId": "401910183",
@@ -541437,7 +541657,7 @@
         "team": "Phoenix Suns",
         "position": "F",
         "athleteId": "3155526",
-        "fetchedAt": "2026-12-25T18:36:32.516Z",
+        "fetchedAt": "2026-12-26T19:29:45.709Z",
         "games": [
           {
             "eventId": "401910141",
@@ -573860,7 +574080,7 @@
         "team": "Phoenix Suns",
         "position": "G",
         "athleteId": "3907497",
-        "fetchedAt": "2026-12-25T18:36:32.636Z",
+        "fetchedAt": "2026-12-26T19:29:45.829Z",
         "games": [
           {
             "eventId": "401910183",
@@ -602950,7 +603170,7 @@
         "team": "Detroit Pistons",
         "position": "F",
         "athleteId": "3908845",
-        "fetchedAt": "2026-12-25T18:36:32.599Z",
+        "fetchedAt": "2026-12-26T19:29:45.787Z",
         "games": [
           {
             "eventId": "401910172",
@@ -633133,8 +633353,30 @@
         "team": "Philadelphia 76ers",
         "position": "G",
         "athleteId": "3917376",
-        "fetchedAt": "2026-12-25T18:36:32.586Z",
+        "fetchedAt": "2026-12-26T19:29:45.782Z",
         "games": [
+          {
+            "eventId": "401909099",
+            "date": "2026-12-25T22:00:00.000+00:00",
+            "opponent": "Los Angeles Lakers",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 26,
+                "fg": 36.4,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 80,
+                "reb": 3,
+                "ast": 3,
+                "blk": 0,
+                "stl": 1,
+                "pf": 4,
+                "to": 2,
+                "pts": 12
+              }
+            }
+          },
           {
             "eventId": "401910179",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -682455,8 +682697,30 @@
         "team": "Denver Nuggets",
         "position": "G",
         "athleteId": "3936299",
-        "fetchedAt": "2026-12-25T18:36:32.487Z",
+        "fetchedAt": "2026-12-26T19:29:45.682Z",
         "games": [
+          {
+            "eventId": "401909101",
+            "date": "2026-12-26T03:30:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 37,
+                "fg": 37.5,
+                "3pt": 5,
+                "3p": 35.7,
+                "ft": 80,
+                "reb": 3,
+                "ast": 7,
+                "blk": 1,
+                "stl": 2,
+                "pf": 1,
+                "to": 1,
+                "pts": 27
+              }
+            }
+          },
           {
             "eventId": "401910184",
             "date": "2026-12-24T03:00:00.000+00:00",
@@ -697253,7 +697517,7 @@
         "team": "Indiana Pacers",
         "position": "C",
         "athleteId": "4017837",
-        "fetchedAt": "2026-12-25T18:36:32.560Z",
+        "fetchedAt": "2026-12-26T19:29:45.759Z",
         "games": [
           {
             "eventId": "401910183",
@@ -705983,8 +706247,30 @@
         "team": "Boston Celtics",
         "position": "F",
         "athleteId": "4065648",
-        "fetchedAt": "2026-12-25T18:36:32.434Z",
+        "fetchedAt": "2026-12-26T19:29:45.644Z",
         "games": [
+          {
+            "eventId": "401909098",
+            "date": "2026-12-25T19:30:00.000+00:00",
+            "opponent": "Miami Heat",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 30,
+                "fg": 54.5,
+                "3pt": 5,
+                "3p": 45.5,
+                "ft": 50,
+                "reb": 4,
+                "ast": 9,
+                "blk": 2,
+                "stl": 4,
+                "pf": 0,
+                "to": 3,
+                "pts": 30
+              }
+            }
+          },
           {
             "eventId": "401910175",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -748173,7 +748459,7 @@
         "team": "Charlotte Hornets",
         "position": "F",
         "athleteId": "4066218",
-        "fetchedAt": "2026-12-25T18:36:32.635Z",
+        "fetchedAt": "2026-12-26T19:29:45.831Z",
         "games": [
           {
             "eventId": "401910173",
@@ -762751,8 +763037,30 @@
         "team": "Miami Heat",
         "position": "C",
         "athleteId": "4066261",
-        "fetchedAt": "2026-12-25T18:36:32.517Z",
+        "fetchedAt": "2026-12-26T19:29:45.708Z",
         "games": [
+          {
+            "eventId": "401909098",
+            "date": "2026-12-25T19:30:00.000+00:00",
+            "opponent": "Boston Celtics",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 22,
+                "fg": 30,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 66.7,
+                "reb": 7,
+                "ast": 2,
+                "blk": 0,
+                "stl": 1,
+                "pf": 3,
+                "to": 4,
+                "pts": 10
+              }
+            }
+          },
           {
             "eventId": "401910177",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -797003,7 +797311,7 @@
         "team": "Utah Jazz",
         "position": "F",
         "athleteId": "4066336",
-        "fetchedAt": "2026-12-25T18:36:32.507Z",
+        "fetchedAt": "2026-12-26T19:29:45.700Z",
         "games": [
           {
             "eventId": "401910178",
@@ -841924,7 +842232,7 @@
         "playerName": "Rui Hachimura",
         "team": "Denver Nuggets",
         "athleteId": "4066648",
-        "fetchedAt": "2026-12-25T18:36:32.538Z",
+        "fetchedAt": "2026-12-26T19:29:45.730Z",
         "games": [
           {
             "eventId": "401910184",
@@ -904387,7 +904695,7 @@
         "team": "Washington Wizards",
         "position": "G",
         "athleteId": "4277905",
-        "fetchedAt": "2026-12-25T18:36:32.520Z",
+        "fetchedAt": "2026-12-26T19:29:45.711Z",
         "games": [
           {
             "eventId": "401910174",
@@ -930419,7 +930727,7 @@
         "team": "Atlanta Hawks",
         "position": "G",
         "athleteId": "4278039",
-        "fetchedAt": "2026-12-25T18:36:32.522Z",
+        "fetchedAt": "2026-12-26T19:29:45.713Z",
         "games": [
           {
             "eventId": "401910172",
@@ -939391,7 +939699,7 @@
         "team": "Dallas Mavericks",
         "position": "F",
         "athleteId": "4278049",
-        "fetchedAt": "2026-12-25T18:36:32.540Z",
+        "fetchedAt": "2026-12-26T19:29:45.732Z",
         "games": [
           {
             "eventId": "401910185",
@@ -963931,8 +964239,30 @@
         "team": "Oklahoma City Thunder",
         "position": "G",
         "athleteId": "4278073",
-        "fetchedAt": "2026-12-25T18:36:32.445Z",
+        "fetchedAt": "2026-12-26T19:29:45.653Z",
         "games": [
+          {
+            "eventId": "401909100",
+            "date": "2026-12-26T01:00:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 38,
+                "fg": 65.2,
+                "3pt": 2,
+                "3p": 40,
+                "ft": 100,
+                "reb": 4,
+                "ast": 7,
+                "blk": 3,
+                "stl": 3,
+                "pf": 2,
+                "to": 5,
+                "pts": 38
+              }
+            }
+          },
           {
             "eventId": "401910182",
             "date": "2026-12-24T01:00:00.000+00:00",
@@ -1077494,7 +1077824,7 @@
         "team": "Toronto Raptors",
         "position": "F",
         "athleteId": "4395625",
-        "fetchedAt": "2026-12-25T18:36:32.611Z",
+        "fetchedAt": "2026-12-26T19:29:45.806Z",
         "games": [
           {
             "eventId": "401910180",
@@ -1092204,7 +1092534,7 @@
         "team": "New Orleans Pelicans",
         "position": "F",
         "athleteId": "4395628",
-        "fetchedAt": "2026-12-25T18:36:32.450Z",
+        "fetchedAt": "2026-12-26T19:29:45.636Z",
         "games": [
           {
             "eventId": "401910165",
@@ -1120938,7 +1121268,7 @@
         "team": "Indiana Pacers",
         "position": "G",
         "athleteId": "4395712",
-        "fetchedAt": "2026-12-25T18:36:32.535Z",
+        "fetchedAt": "2026-12-26T19:29:45.739Z",
         "games": [
           {
             "eventId": "401910183",
@@ -1135912,7 +1136242,7 @@
         "team": "Toronto Raptors",
         "position": "G",
         "athleteId": "4395724",
-        "fetchedAt": "2026-12-25T18:36:32.595Z",
+        "fetchedAt": "2026-12-26T19:29:45.789Z",
         "games": [
           {
             "eventId": "401910180",
@@ -1169332,7 +1169662,7 @@
         "team": "Charlotte Hornets",
         "position": "C",
         "athleteId": "4396971",
-        "fetchedAt": "2026-12-25T18:36:32.448Z",
+        "fetchedAt": "2026-12-26T19:29:45.648Z",
         "games": [
           {
             "eventId": "401910173",
@@ -1186198,8 +1186528,30 @@
         "team": "Minnesota Timberwolves",
         "position": "G",
         "athleteId": "4397002",
-        "fetchedAt": "2026-12-25T18:36:32.627Z",
+        "fetchedAt": "2026-12-26T19:29:45.820Z",
         "games": [
+          {
+            "eventId": "401909100",
+            "date": "2026-12-26T01:00:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 35,
+                "fg": 53.8,
+                "3pt": 3,
+                "3p": 75,
+                "ft": 50,
+                "reb": 7,
+                "ast": 4,
+                "blk": 2,
+                "stl": 0,
+                "pf": 3,
+                "to": 4,
+                "pts": 18
+              }
+            }
+          },
           {
             "eventId": "401910181",
             "date": "2026-12-24T01:00:00.000+00:00",
@@ -1244190,7 +1244542,7 @@
         "team": "Brooklyn Nets",
         "position": "F",
         "athleteId": "4397688",
-        "fetchedAt": "2026-12-25T18:36:32.562Z",
+        "fetchedAt": "2026-12-26T19:29:45.756Z",
         "games": [
           {
             "eventId": "401910176",
@@ -1268367,8 +1268719,30 @@
         "team": "Philadelphia 76ers",
         "position": "G",
         "athleteId": "4431678",
-        "fetchedAt": "2026-12-25T18:36:32.541Z",
+        "fetchedAt": "2026-12-26T19:29:45.736Z",
         "games": [
+          {
+            "eventId": "401909099",
+            "date": "2026-12-25T22:00:00.000+00:00",
+            "opponent": "Los Angeles Lakers",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 37,
+                "fg": 47.8,
+                "3pt": 2,
+                "3p": 28.6,
+                "ft": 83.3,
+                "reb": 4,
+                "ast": 4,
+                "blk": 2,
+                "stl": 1,
+                "pf": 1,
+                "to": 1,
+                "pts": 29
+              }
+            }
+          },
           {
             "eventId": "401910179",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -1284441,7 +1284815,7 @@
         "team": "Atlanta Hawks",
         "position": "F",
         "athleteId": "4431680",
-        "fetchedAt": "2026-12-25T18:36:32.453Z",
+        "fetchedAt": "2026-12-26T19:29:45.650Z",
         "games": [
           {
             "eventId": "401910172",
@@ -1296489,7 +1296863,7 @@
         "team": "Chicago Bulls",
         "position": "F",
         "athleteId": "4431687",
-        "fetchedAt": "2026-12-25T18:36:32.613Z",
+        "fetchedAt": "2026-12-26T19:29:45.809Z",
         "games": [
           {
             "eventId": "401910163",
@@ -1314568,8 +1314942,30 @@
         "team": "Denver Nuggets",
         "position": "G",
         "athleteId": "4431767",
-        "fetchedAt": "2026-12-25T18:36:32.619Z",
+        "fetchedAt": "2026-12-26T19:29:45.817Z",
         "games": [
+          {
+            "eventId": "401909101",
+            "date": "2026-12-26T03:30:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 30,
+                "fg": 60,
+                "3pt": 1,
+                "3p": 50,
+                "ft": 0,
+                "reb": 3,
+                "ast": 0,
+                "blk": 0,
+                "stl": 1,
+                "pf": 2,
+                "to": 2,
+                "pts": 13
+              }
+            }
+          },
           {
             "eventId": "401910184",
             "date": "2026-12-24T03:00:00.000+00:00",
@@ -1377935,7 +1378331,7 @@
         "team": "Brooklyn Nets",
         "position": "C",
         "athleteId": "4432194",
-        "fetchedAt": "2026-12-25T18:36:32.543Z",
+        "fetchedAt": "2026-12-26T19:29:45.714Z",
         "games": [
           {
             "eventId": "401910176",
@@ -1415826,8 +1416222,30 @@
         "team": "Minnesota Timberwolves",
         "position": "G",
         "athleteId": "4432816",
-        "fetchedAt": "2026-12-25T18:36:32.509Z",
+        "fetchedAt": "2026-12-26T19:29:45.706Z",
         "games": [
+          {
+            "eventId": "401909100",
+            "date": "2026-12-26T01:00:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 35,
+                "fg": 36.8,
+                "3pt": 3,
+                "3p": 37.5,
+                "ft": 100,
+                "reb": 6,
+                "ast": 4,
+                "blk": 0,
+                "stl": 2,
+                "pf": 1,
+                "to": 3,
+                "pts": 21
+              }
+            }
+          },
           {
             "eventId": "401910181",
             "date": "2026-12-24T01:00:00.000+00:00",
@@ -1485273,8 +1485691,30 @@
         "team": "New York Knicks",
         "position": "G",
         "athleteId": "4433225",
-        "fetchedAt": "2026-12-25T18:36:32.638Z",
+        "fetchedAt": "2026-12-26T19:29:45.832Z",
         "games": [
+          {
+            "eventId": "401909097",
+            "date": "2026-12-25T17:00:00.000+00:00",
+            "opponent": "San Antonio Spurs",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 2,
+                "fg": 0,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 0,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 1,
+                "pts": 0
+              }
+            }
+          },
           {
             "eventId": "401910178",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -1487755,7 +1488195,7 @@
         "team": "Minnesota Timberwolves",
         "position": "F",
         "athleteId": "4433247",
-        "fetchedAt": "2026-12-25T18:36:32.626Z",
+        "fetchedAt": "2026-12-26T19:29:45.811Z",
         "games": [
           {
             "eventId": "401910181",
@@ -1495803,7 +1496243,7 @@
         "team": "Charlotte Hornets",
         "position": "F",
         "athleteId": "4433249",
-        "fetchedAt": "2026-12-25T18:36:32.561Z",
+        "fetchedAt": "2026-12-26T19:29:45.757Z",
         "games": [
           {
             "eventId": "401910159",
@@ -1503935,7 +1504375,7 @@
         "team": "Charlotte Hornets",
         "position": "F",
         "athleteId": "4433287",
-        "fetchedAt": "2026-12-25T18:36:32.482Z",
+        "fetchedAt": "2026-12-26T19:29:45.680Z",
         "games": [
           {
             "eventId": "401910173",
@@ -1514628,7 +1515068,7 @@
         "team": "Utah Jazz",
         "position": "G",
         "athleteId": "4433627",
-        "fetchedAt": "2026-12-25T18:36:32.484Z",
+        "fetchedAt": "2026-12-26T19:29:45.674Z",
         "games": [
           {
             "eventId": "401910178",
@@ -1520516,7 +1520956,7 @@
         "team": "New Orleans Pelicans",
         "position": "G",
         "athleteId": "4437244",
-        "fetchedAt": "2026-12-25T18:36:32.573Z",
+        "fetchedAt": "2026-12-26T19:29:45.764Z",
         "games": [
           {
             "eventId": "401910182",
@@ -1554249,7 +1554689,7 @@
         "team": "Minnesota Timberwolves",
         "position": "G",
         "athleteId": "4592492",
-        "fetchedAt": "2026-12-25T18:36:32.622Z",
+        "fetchedAt": "2026-12-26T19:29:45.818Z",
         "games": [
           {
             "eventId": "401910181",
@@ -1560405,8 +1560845,30 @@
         "team": "Los Angeles Lakers",
         "position": "F",
         "athleteId": "4592691",
-        "fetchedAt": "2026-12-25T18:36:32.596Z",
+        "fetchedAt": "2026-12-26T19:29:45.792Z",
         "games": [
+          {
+            "eventId": "401909099",
+            "date": "2026-12-25T22:00:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 28,
+                "fg": 14.3,
+                "3pt": 1,
+                "3p": 20,
+                "ft": 100,
+                "reb": 5,
+                "ast": 1,
+                "blk": 0,
+                "stl": 2,
+                "pf": 2,
+                "to": 2,
+                "pts": 5
+              }
+            }
+          },
           {
             "eventId": "401910184",
             "date": "2026-12-24T03:00:00.000+00:00",
@@ -1612070,8 +1612532,30 @@
         "team": "Miami Heat",
         "position": "G",
         "athleteId": "4601025",
-        "fetchedAt": "2026-12-25T18:36:32.614Z",
+        "fetchedAt": "2026-12-26T19:29:45.807Z",
         "games": [
+          {
+            "eventId": "401909098",
+            "date": "2026-12-25T19:30:00.000+00:00",
+            "opponent": "Boston Celtics",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 18,
+                "fg": 40,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 1,
+                "stl": 1,
+                "pf": 1,
+                "to": 0,
+                "pts": 4
+              }
+            }
+          },
           {
             "eventId": "401910177",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -1616286,7 +1616770,7 @@
         "team": "Portland Trail Blazers",
         "position": "F",
         "athleteId": "4683021",
-        "fetchedAt": "2026-12-25T18:36:32.460Z",
+        "fetchedAt": "2026-12-26T19:29:45.641Z",
         "games": [
           {
             "eventId": "401910175",
@@ -1662041,7 +1662525,7 @@
         "team": "Detroit Pistons",
         "position": "G",
         "athleteId": "4684742",
-        "fetchedAt": "2026-12-25T18:36:32.490Z",
+        "fetchedAt": "2026-12-26T19:29:45.686Z",
         "games": [
           {
             "eventId": "401910172",
@@ -1695483,7 +1695967,7 @@
         "team": "Orlando Magic",
         "position": "F",
         "athleteId": "4702382",
-        "fetchedAt": "2026-12-25T18:36:32.637Z",
+        "fetchedAt": "2026-12-26T19:29:45.834Z",
         "games": [
           {
             "eventId": "401910173",
@@ -1702773,8 +1703257,30 @@
         "team": "Golden State Warriors",
         "position": "G",
         "athleteId": "4709138",
-        "fetchedAt": "2026-12-25T18:36:32.546Z",
+        "fetchedAt": "2026-12-26T19:29:45.735Z",
         "games": [
+          {
+            "eventId": "401909101",
+            "date": "2026-12-26T03:30:00.000+00:00",
+            "opponent": "Denver Nuggets",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 34,
+                "fg": 45.5,
+                "3pt": 3,
+                "3p": 42.9,
+                "ft": 75,
+                "reb": 5,
+                "ast": 3,
+                "blk": 0,
+                "stl": 2,
+                "pf": 3,
+                "to": 0,
+                "pts": 16
+              }
+            }
+          },
           {
             "eventId": "401910186",
             "date": "2026-12-24T03:30:00.000+00:00",
@@ -1710619,7 +1711125,7 @@
         "team": "Chicago Bulls",
         "position": "F",
         "athleteId": "4711294",
-        "fetchedAt": "2026-12-25T18:36:32.576Z",
+        "fetchedAt": "2026-12-26T19:29:45.763Z",
         "games": [
           {
             "eventId": "401910177",
@@ -1716287,7 +1716793,7 @@
         "team": "Orlando Magic",
         "position": "G",
         "athleteId": "4712849",
-        "fetchedAt": "2026-12-25T18:36:32.590Z",
+        "fetchedAt": "2026-12-26T19:29:45.779Z",
         "games": [
           {
             "eventId": "401910173",
@@ -1727554,8 +1728060,30 @@
         "team": "San Antonio Spurs",
         "position": "G",
         "athleteId": "4845367",
-        "fetchedAt": "2026-12-25T18:36:32.514Z",
+        "fetchedAt": "2026-12-26T19:29:45.718Z",
         "games": [
+          {
+            "eventId": "401909097",
+            "date": "2026-12-25T17:00:00.000+00:00",
+            "opponent": "New York Knicks",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 35,
+                "fg": 12.5,
+                "3pt": 1,
+                "3p": 16.7,
+                "ft": 50,
+                "reb": 3,
+                "ast": 7,
+                "blk": 1,
+                "stl": 2,
+                "pf": 5,
+                "to": 5,
+                "pts": 4
+              }
+            }
+          },
           {
             "eventId": "401910176",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -1739620,7 +1740148,7 @@
         "team": "Atlanta Hawks",
         "position": "G",
         "athleteId": "4869342",
-        "fetchedAt": "2026-12-25T18:36:32.489Z",
+        "fetchedAt": "2026-12-26T19:29:45.677Z",
         "games": [
           {
             "eventId": "401910172",
@@ -1790888,7 +1791416,7 @@
         "team": "Memphis Grizzlies",
         "position": "F",
         "athleteId": "4903027",
-        "fetchedAt": "2026-12-25T18:36:32.496Z",
+        "fetchedAt": "2026-12-26T19:29:45.689Z",
         "games": [
           {
             "eventId": "401910180",
@@ -1804592,8 +1805120,30 @@
         "team": "San Antonio Spurs",
         "position": "G",
         "athleteId": "5037871",
-        "fetchedAt": "2026-12-25T18:36:32.544Z",
+        "fetchedAt": "2026-12-26T19:29:45.738Z",
         "games": [
+          {
+            "eventId": "401909097",
+            "date": "2026-12-25T17:00:00.000+00:00",
+            "opponent": "New York Knicks",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 35,
+                "fg": 15.4,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 0,
+                "reb": 3,
+                "ast": 9,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 3,
+                "pts": 4
+              }
+            }
+          },
           {
             "eventId": "401910176",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -1806344,7 +1806894,7 @@
         "team": "Dallas Mavericks",
         "position": "F",
         "athleteId": "5041939",
-        "fetchedAt": "2026-12-25T18:36:32.455Z",
+        "fetchedAt": "2026-12-26T19:29:45.639Z",
         "games": [
           {
             "eventId": "401910185",
@@ -1820675,7 +1821225,7 @@
         "team": "Toronto Raptors",
         "position": "F",
         "athleteId": "5093267",
-        "fetchedAt": "2026-12-25T18:36:32.537Z",
+        "fetchedAt": "2026-12-26T19:29:45.733Z",
         "games": [
           {
             "eventId": "401910180",
@@ -1829607,8 +1830157,30 @@
         "team": "San Antonio Spurs",
         "position": "F",
         "athleteId": "5104157",
-        "fetchedAt": "2026-12-25T18:36:32.458Z",
+        "fetchedAt": "2026-12-26T19:29:45.646Z",
         "games": [
+          {
+            "eventId": "401909097",
+            "date": "2026-12-25T17:00:00.000+00:00",
+            "opponent": "New York Knicks",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 35,
+                "fg": 41.7,
+                "3pt": 2,
+                "3p": 33.3,
+                "ft": 86.4,
+                "reb": 13,
+                "ast": 0,
+                "blk": 2,
+                "stl": 2,
+                "pf": 4,
+                "to": 4,
+                "pts": 41
+              }
+            }
+          },
           {
             "eventId": "401910176",
             "date": "2026-12-24T00:30:00.000+00:00",
@@ -1840719,7 +1841291,7 @@
         "team": "Portland Trail Blazers",
         "position": "C",
         "athleteId": "5105565",
-        "fetchedAt": "2026-12-25T18:36:32.621Z",
+        "fetchedAt": "2026-12-26T19:29:45.815Z",
         "games": [
           {
             "eventId": "401910175",
@@ -1867571,7 +1868143,7 @@
         "team": "Brooklyn Nets",
         "position": "F",
         "athleteId": "5107173",
-        "fetchedAt": "2026-12-25T18:36:32.616Z",
+        "fetchedAt": "2026-12-26T19:29:45.813Z",
         "games": [
           {
             "eventId": "401910176",
@@ -1868645,7 +1869217,7 @@
         "team": "Detroit Pistons",
         "position": "G",
         "athleteId": "5107199",
-        "fetchedAt": "2026-12-25T18:36:32.564Z",
+        "fetchedAt": "2026-12-26T19:29:45.767Z",
         "games": [
           {
             "eventId": "401910172",
@@ -1881294,7 +1881866,7 @@
         "team": "Washington Wizards",
         "position": "F",
         "athleteId": "5142718",
-        "fetchedAt": "2026-12-25T18:36:32.565Z",
+        "fetchedAt": "2026-12-26T19:29:45.742Z",
         "games": [
           {
             "eventId": "401910174",
@@ -1881994,7 +1882566,7 @@
         "team": "New Orleans Pelicans",
         "position": "G",
         "athleteId": "5144091",
-        "fetchedAt": "2026-12-25T18:36:32.549Z",
+        "fetchedAt": "2026-12-26T19:29:45.743Z",
         "games": [
           {
             "eventId": "401910182",
@@ -1889788,7 +1890360,7 @@
         "team": "Washington Wizards",
         "position": "F",
         "athleteId": "5174563",
-        "fetchedAt": "2026-12-25T18:36:32.598Z",
+        "fetchedAt": "2026-12-26T19:29:45.790Z",
         "games": [
           {
             "eventId": "401910174",
@@ -1893344,8 +1893916,30 @@
         "team": "Oklahoma City Thunder",
         "position": "C",
         "athleteId": "5174983",
-        "fetchedAt": "2026-12-25T18:36:32.519Z",
+        "fetchedAt": "2026-12-26T19:29:45.704Z",
         "games": [
+          {
+            "eventId": "401909100",
+            "date": "2026-12-26T01:00:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 25,
+                "fg": 62.5,
+                "3pt": 0,
+                "3p": 0,
+                "ft": 75,
+                "reb": 10,
+                "ast": 0,
+                "blk": 1,
+                "stl": 1,
+                "pf": 3,
+                "to": 1,
+                "pts": 13
+              }
+            }
+          },
           {
             "eventId": "401910182",
             "date": "2026-12-24T01:00:00.000+00:00",
@@ -1894022,7 +1894616,7 @@
         "team": "Brooklyn Nets",
         "position": "G",
         "athleteId": "5175643",
-        "fetchedAt": "2026-12-25T18:36:32.587Z",
+        "fetchedAt": "2026-12-26T19:29:45.784Z",
         "games": [
           {
             "eventId": "401910176",
@@ -1896742,8 +1897336,30 @@
         "team": "Golden State Warriors",
         "position": "F",
         "athleteId": "5175737",
-        "fetchedAt": "2026-12-25T18:36:32.569Z",
+        "fetchedAt": "2026-12-26T19:29:45.768Z",
         "games": [
+          {
+            "eventId": "401909101",
+            "date": "2026-12-26T03:30:00.000+00:00",
+            "opponent": "Denver Nuggets",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 36,
+                "fg": 54.5,
+                "3pt": 1,
+                "3p": 25,
+                "ft": 50,
+                "reb": 7,
+                "ast": 8,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 2,
+                "pts": 15
+              }
+            }
+          },
           {
             "eventId": "401910186",
             "date": "2026-12-24T03:30:00.000+00:00",
@@ -1923239,7 +1923855,7 @@
         "team": "Kansas City Chiefs",
         "position": "TE",
         "athleteId": "15847",
-        "fetchedAt": "2026-12-25T18:36:33.301Z",
+        "fetchedAt": "2026-12-26T19:29:46.424Z",
         "games": [
           {
             "eventId": "401873139",
@@ -1927911,7 +1928527,7 @@
         "team": "San Francisco 49ers",
         "position": "FB",
         "athleteId": "16002",
-        "fetchedAt": "2026-12-25T18:36:33.416Z",
+        "fetchedAt": "2026-12-26T19:29:46.474Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.768Z",
           "2023": "2026-12-25T20:29:44.342Z",
@@ -1928276,89 +1928892,6 @@
                 "lst": 0,
                 "ff": 0,
                 "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772984",
-            "date": "2026-01-18T01:00:00.000+00:00",
-            "opponent": "Seattle Seahawks",
-            "gameResult": "L",
-            "categories": {
-              "rushing": {
-                "car": 1,
-                "yds": -3,
-                "avg": -3,
-                "td": 0,
-                "lng": -3
-              },
-              "receiving": {
-                "rec": 1,
-                "tgts": 1,
-                "yds": 11,
-                "avg": 11,
-                "td": 0,
-                "lng": 11
-              },
-              "fumbles": {
-                "fum": 1,
-                "lst": 0,
-                "ff": 0,
-                "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772980",
-            "date": "2026-01-11T21:30:00.000+00:00",
-            "opponent": "Philadelphia Eagles",
-            "gameResult": "W",
-            "categories": {
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "receiving": {
-                "rec": 4,
-                "tgts": 4,
-                "yds": 49,
-                "avg": 12.3,
-                "td": 0,
-                "lng": 27
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772961",
-            "date": "2026-01-04T01:00:00.000+00:00",
-            "opponent": "Seattle Seahawks",
-            "gameResult": "L",
-            "categories": {
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "receiving": {
-                "rec": 1,
-                "tgts": 2,
-                "yds": 5,
-                "avg": 5,
-                "td": 0,
-                "lng": 5
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
               }
             }
           },
@@ -1934502,7 +1935035,7 @@
         "team": "New York Giants",
         "position": "TE",
         "athleteId": "2531358",
-        "fetchedAt": "2026-12-25T18:36:33.350Z",
+        "fetchedAt": "2026-12-26T19:29:46.450Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.385Z",
           "2023": "2026-12-25T20:29:44.012Z",
@@ -1934910,33 +1935443,6 @@
                 "lst": 0,
                 "ff": 0,
                 "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772963",
-            "date": "2026-01-04T18:00:00.000+00:00",
-            "opponent": "Dallas Cowboys",
-            "gameResult": "W",
-            "categories": {
-              "receiving": {
-                "rec": 0,
-                "tgts": 1,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
               }
             }
           },
@@ -1945132,7 +1945638,7 @@
         "team": "Carolina Panthers",
         "position": "TE",
         "athleteId": "2576925",
-        "fetchedAt": "2026-12-25T18:36:33.311Z",
+        "fetchedAt": "2026-12-26T19:29:46.434Z",
         "seasonFetchedAt": {
           "2022": "2026-12-22T18:08:21.073Z",
           "2023": "2026-12-22T17:17:37.938Z",
@@ -1958055,7 +1958561,7 @@
         "team": "New York Giants",
         "position": "FB",
         "athleteId": "2975417",
-        "fetchedAt": "2026-12-25T18:36:33.414Z",
+        "fetchedAt": "2026-12-26T19:29:46.472Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.772Z",
           "2023": "2026-12-25T20:29:44.341Z",
@@ -1958459,33 +1958965,6 @@
                 "lst": 0,
                 "ff": 0,
                 "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772960",
-            "date": "2026-01-05T01:20:00.000+00:00",
-            "opponent": "Pittsburgh Steelers",
-            "gameResult": "L",
-            "categories": {
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "receiving": {
-                "rec": 1,
-                "tgts": 1,
-                "yds": 8,
-                "avg": 8,
-                "td": 0,
-                "lng": 8
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
               }
             }
           },
@@ -1969783,7 +1970262,7 @@
         "team": "New England Patriots",
         "position": "WR",
         "athleteId": "2991662",
-        "fetchedAt": "2026-12-25T18:36:33.283Z",
+        "fetchedAt": "2026-12-26T19:29:46.407Z",
         "games": [
           {
             "eventId": "401873139",
@@ -1985371,7 +1985850,7 @@
         "team": "New England Patriots",
         "position": "TE",
         "athleteId": "3046439",
-        "fetchedAt": "2026-12-25T18:36:33.316Z",
+        "fetchedAt": "2026-12-26T19:29:46.426Z",
         "games": [
           {
             "eventId": "401873139",
@@ -2015712,7 +2016191,7 @@
         "team": "Cincinnati Bengals",
         "position": "OT",
         "athleteId": "3116370",
-        "fetchedAt": "2026-12-25T18:36:33.375Z",
+        "fetchedAt": "2026-12-26T19:29:46.475Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.640Z",
           "2023": "2026-12-25T20:29:44.077Z",
@@ -2044930,7 +2045409,7 @@
         "team": "Baltimore Ravens",
         "position": "OT",
         "athleteId": "3701582",
-        "fetchedAt": "2026-12-25T18:36:33.324Z",
+        "fetchedAt": "2026-12-26T19:29:46.438Z",
         "seasonFetchedAt": {
           "2022": "2026-12-22T18:08:21.228Z",
           "2023": "2026-12-22T17:17:37.825Z",
@@ -2063421,7 +2063900,7 @@
         "team": "Jacksonville Jaguars",
         "position": "OT",
         "athleteId": "3916414",
-        "fetchedAt": "2026-12-25T18:36:33.390Z",
+        "fetchedAt": "2026-12-26T19:29:46.459Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.741Z",
           "2023": "2026-12-25T20:29:44.146Z",
@@ -2070250,7 +2070729,7 @@
         "team": "New Orleans Saints",
         "position": "G",
         "athleteId": "3917660",
-        "fetchedAt": "2026-12-25T18:36:33.417Z",
+        "fetchedAt": "2026-12-26T19:29:46.474Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.752Z",
           "2023": "2026-12-25T20:29:44.475Z",
@@ -2082706,7 +2083185,7 @@
         "team": "New Orleans Saints",
         "position": "TE",
         "athleteId": "3929645",
-        "fetchedAt": "2026-12-25T18:36:33.312Z",
+        "fetchedAt": "2026-12-26T19:29:46.426Z",
         "seasonFetchedAt": {
           "2022": "2026-12-22T18:08:21.074Z",
           "2023": "2026-12-22T17:17:37.824Z",
@@ -2091312,7 +2091791,7 @@
         "team": "Minnesota Vikings",
         "position": "C",
         "athleteId": "3930270",
-        "fetchedAt": "2026-12-25T18:36:33.402Z",
+        "fetchedAt": "2026-12-26T19:29:46.473Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.762Z",
           "2023": "2026-12-25T20:29:44.151Z",
@@ -2097425,7 +2097904,7 @@
         "team": "Carolina Panthers",
         "position": "OT",
         "athleteId": "4034962",
-        "fetchedAt": "2026-12-25T18:36:33.374Z",
+        "fetchedAt": "2026-12-26T19:29:46.460Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.622Z",
           "2023": "2026-12-25T20:29:44.080Z",
@@ -2106979,7 +2107458,7 @@
         "team": "New Orleans Saints",
         "position": "TE",
         "athleteId": "4036131",
-        "fetchedAt": "2026-12-25T18:36:33.326Z",
+        "fetchedAt": "2026-12-26T19:29:46.436Z",
         "seasonFetchedAt": {
           "2022": "2026-12-22T18:08:21.079Z",
           "2023": "2026-12-22T17:17:37.827Z",
@@ -2139215,7 +2139694,7 @@
         "team": "Kansas City Chiefs",
         "position": "G",
         "athleteId": "4043039",
-        "fetchedAt": "2026-12-25T18:36:33.398Z",
+        "fetchedAt": "2026-12-26T19:29:46.461Z",
         "games": [],
         "error": "No parsed completed game rows",
         "seasonFetchedAt": {
@@ -2152973,7 +2153452,7 @@
         "team": "Arizona Cardinals",
         "position": "TE",
         "athleteId": "4239944",
-        "fetchedAt": "2026-12-25T18:36:33.325Z",
+        "fetchedAt": "2026-12-26T19:29:46.435Z",
         "seasonFetchedAt": {
           "2022": "2026-12-22T18:08:21.123Z",
           "2023": "2026-12-22T17:17:37.821Z",
@@ -2159283,7 +2159762,7 @@
         "team": "New England Patriots",
         "position": "QB",
         "athleteId": "4240391",
-        "fetchedAt": "2026-12-25T18:36:33.268Z",
+        "fetchedAt": "2026-12-26T19:29:46.406Z",
         "games": [
           {
             "eventId": "401873139",
@@ -2159301,7 +2159780,7 @@
                 "lng": 49,
                 "sack": 4,
                 "rtg": 103.4,
-                "qbr": 82.1
+                "qbr": 82
               },
               "rushing": {
                 "car": 2,
@@ -2159355,7 +2159834,7 @@
                 "lng": 60,
                 "sack": 6,
                 "rtg": 136.2,
-                "qbr": 68.6
+                "qbr": 68.7
               },
               "rushing": {
                 "car": 6,
@@ -2159436,7 +2159915,7 @@
                 "lng": 21,
                 "sack": 0,
                 "rtg": 59,
-                "qbr": 39
+                "qbr": 39.9
               },
               "rushing": {
                 "car": 0,
@@ -2159839,7 +2160318,7 @@
         "team": "Kansas City Chiefs",
         "position": "TE",
         "athleteId": "4240472",
-        "fetchedAt": "2026-12-25T18:36:33.314Z",
+        "fetchedAt": "2026-12-26T19:29:46.422Z",
         "games": [
           {
             "eventId": "401873139",
@@ -2173672,7 +2174151,7 @@
         "team": "New York Jets",
         "position": "TE",
         "athleteId": "4241410",
-        "fetchedAt": "2026-12-25T18:36:33.414Z",
+        "fetchedAt": "2026-12-26T19:29:46.471Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.771Z",
           "2023": "2026-12-25T20:29:44.336Z",
@@ -2188772,7 +2189251,7 @@
         "team": "Las Vegas Raiders",
         "position": "FB",
         "athleteId": "4241961",
-        "fetchedAt": "2026-12-25T18:36:33.397Z",
+        "fetchedAt": "2026-12-26T19:29:46.473Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.647Z",
           "2023": "2026-12-25T20:29:44.150Z",
@@ -2189176,64 +2189655,6 @@
               "fumbles": {
                 "fum": 0,
                 "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772976",
-            "date": "2026-01-13T01:15:00.000+00:00",
-            "opponent": "Houston Texans",
-            "gameResult": "L",
-            "categories": {
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "receiving": {
-                "rec": 0,
-                "tgts": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0,
-                "ff": 0,
-                "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772960",
-            "date": "2026-01-05T01:20:00.000+00:00",
-            "opponent": "Baltimore Ravens",
-            "gameResult": "W",
-            "categories": {
-              "rushing": {
-                "car": 3,
-                "yds": 2,
-                "avg": 0.7,
-                "td": 1,
-                "lng": 1
-              },
-              "receiving": {
-                "rec": 1,
-                "tgts": 1,
-                "yds": 3,
-                "avg": 3,
-                "td": 0,
-                "lng": 3
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0,
-                "ff": 0,
-                "kb": 0
               }
             }
           },
@@ -2210584,7 +2211005,7 @@
         "team": "Jacksonville Jaguars",
         "position": "TE",
         "athleteId": "4244049",
-        "fetchedAt": "2026-12-25T18:36:33.327Z",
+        "fetchedAt": "2026-12-26T19:29:46.448Z",
         "seasonFetchedAt": {
           "2022": "2026-12-22T18:08:21.307Z",
           "2023": "2026-12-22T17:17:37.940Z",
@@ -2232380,7 +2232801,7 @@
         "team": "San Francisco 49ers",
         "position": "TE",
         "athleteId": "4360290",
-        "fetchedAt": "2026-12-25T18:36:33.345Z",
+        "fetchedAt": "2026-12-26T19:29:46.447Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.382Z",
           "2023": "2026-12-25T20:29:44.010Z",
@@ -2232742,35 +2233163,6 @@
             "date": "2026-09-20T20:25:00.000+00:00",
             "opponent": "Miami Dolphins",
             "gameResult": "W",
-            "categories": {
-              "receiving": {
-                "rec": 0,
-                "tgts": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0,
-                "ff": 0,
-                "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772984",
-            "date": "2026-01-18T01:00:00.000+00:00",
-            "opponent": "Seattle Seahawks",
-            "gameResult": "L",
             "categories": {
               "receiving": {
                 "rec": 0,
@@ -2249192,7 +2249584,7 @@
         "team": "Dallas Cowboys",
         "position": "TE",
         "athleteId": "4360967",
-        "fetchedAt": "2026-12-25T18:36:33.298Z",
+        "fetchedAt": "2026-12-26T19:29:46.427Z",
         "seasonFetchedAt": {
           "2022": "2026-12-22T18:08:21.070Z",
           "2023": "2026-12-22T17:17:37.822Z",
@@ -2250553,7 +2250945,7 @@
         "team": "Tennessee Titans",
         "position": "TE",
         "athleteId": "4360978",
-        "fetchedAt": "2026-12-25T18:36:33.351Z",
+        "fetchedAt": "2026-12-26T19:29:46.445Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.382Z",
           "2023": "2026-12-25T20:29:44.006Z",
@@ -2250936,33 +2251328,6 @@
                 "lst": 0,
                 "ff": 0,
                 "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772970",
-            "date": "2026-01-04T18:00:00.000+00:00",
-            "opponent": "Jacksonville Jaguars",
-            "gameResult": "L",
-            "categories": {
-              "receiving": {
-                "rec": 1,
-                "tgts": 3,
-                "yds": 14,
-                "avg": 14,
-                "td": 0,
-                "lng": 14
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
               }
             }
           },
@@ -2255466,7 +2255831,7 @@
         "team": "Minnesota Vikings",
         "position": "TE",
         "athleteId": "4361112",
-        "fetchedAt": "2026-12-25T18:36:33.324Z",
+        "fetchedAt": "2026-12-26T19:29:46.433Z",
         "seasonFetchedAt": {
           "2022": "2026-12-22T13:00:22.130Z",
           "2023": "2026-12-22T12:34:21.538Z",
@@ -2256711,7 +2257076,7 @@
         "team": "Arizona Cardinals",
         "position": "TE",
         "athleteId": "4361307",
-        "fetchedAt": "2026-12-25T18:36:33.302Z",
+        "fetchedAt": "2026-12-26T19:29:46.425Z",
         "seasonFetchedAt": {
           "2022": "2026-12-22T18:08:21.027Z",
           "2023": "2026-12-22T17:17:37.828Z",
@@ -2267969,7 +2268334,7 @@
         "playerName": "Romeo Doubs",
         "team": "New England Patriots",
         "athleteId": "4361432",
-        "fetchedAt": "2026-12-25T18:36:33.296Z",
+        "fetchedAt": "2026-12-26T19:29:46.421Z",
         "games": [
           {
             "eventId": "401873139",
@@ -2281081,7 +2281446,7 @@
         "team": "Cleveland Browns",
         "position": "TE",
         "athleteId": "4362018",
-        "fetchedAt": "2026-12-25T18:36:33.373Z",
+        "fetchedAt": "2026-12-26T19:29:46.446Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.446Z",
           "2023": "2026-12-25T20:29:44.008Z",
@@ -2281483,35 +2281848,6 @@
               "fumbles": {
                 "fum": 0,
                 "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772964",
-            "date": "2026-01-04T18:00:00.000+00:00",
-            "opponent": "Cincinnati Bengals",
-            "gameResult": "W",
-            "categories": {
-              "receiving": {
-                "rec": 0,
-                "tgts": 1,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0,
-                "ff": 0,
-                "kb": 0
               }
             }
           },
@@ -2282366,7 +2282702,7 @@
         "team": "Miami Dolphins",
         "position": "G",
         "athleteId": "4362135",
-        "fetchedAt": "2026-12-25T18:36:33.396Z",
+        "fetchedAt": "2026-12-26T19:29:46.470Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.700Z",
           "2023": "2026-12-25T20:29:44.288Z",
@@ -2308850,7 +2309186,7 @@
         "team": "Pittsburgh Steelers",
         "position": "G",
         "athleteId": "4372056",
-        "fetchedAt": "2026-12-25T18:36:33.415Z",
+        "fetchedAt": "2026-12-26T19:29:46.471Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.825Z",
           "2023": "2026-12-25T20:29:44.338Z",
@@ -2323864,7 +2324200,7 @@
         "team": "Los Angeles Chargers",
         "position": "FB",
         "athleteId": "4373684",
-        "fetchedAt": "2026-12-25T18:36:33.399Z",
+        "fetchedAt": "2026-12-26T19:29:46.470Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.693Z",
           "2023": "2026-12-25T20:29:44.148Z",
@@ -2324137,64 +2324473,6 @@
           {
             "eventId": "401872989",
             "date": "2026-10-11T20:05:00.000+00:00",
-            "opponent": "Denver Broncos",
-            "gameResult": "L",
-            "categories": {
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "receiving": {
-                "rec": 0,
-                "tgts": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0,
-                "ff": 0,
-                "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772978",
-            "date": "2026-01-12T01:15:00.000+00:00",
-            "opponent": "New England Patriots",
-            "gameResult": "L",
-            "categories": {
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "receiving": {
-                "rec": 0,
-                "tgts": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0,
-                "ff": 0,
-                "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772956",
-            "date": "2026-01-04T21:25:00.000+00:00",
             "opponent": "Denver Broncos",
             "gameResult": "L",
             "categories": {
@@ -2334131,7 +2334409,7 @@
         "team": "Dallas Cowboys",
         "position": "FB",
         "athleteId": "4383396",
-        "fetchedAt": "2026-12-25T18:36:33.315Z",
+        "fetchedAt": "2026-12-26T19:29:46.438Z",
         "seasonFetchedAt": {
           "2022": "2026-12-22T18:08:21.121Z",
           "2023": "2026-12-22T17:17:37.941Z",
@@ -2343004,7 +2343282,7 @@
         "team": "Tampa Bay Buccaneers",
         "position": "RB",
         "athleteId": "4421446",
-        "fetchedAt": "2026-12-25T18:36:33.282Z",
+        "fetchedAt": "2026-12-26T19:29:46.405Z",
         "seasonFetchedAt": {
           "2022": "2026-12-24T20:31:05.156Z",
           "2023": "2026-12-24T19:38:02.596Z",
@@ -2359001,7 +2359279,7 @@
         "team": "Dallas Cowboys",
         "position": "C",
         "athleteId": "4426663",
-        "fetchedAt": "2026-12-25T18:36:33.328Z",
+        "fetchedAt": "2026-12-26T19:29:46.437Z",
         "seasonFetchedAt": {
           "2022": "2026-12-24T20:31:08.051Z",
           "2023": "2026-12-24T19:38:05.801Z",
@@ -2361905,7 +2362183,7 @@
         "team": "New England Patriots",
         "position": "WR",
         "athleteId": "4427095",
-        "fetchedAt": "2026-12-25T18:36:33.288Z",
+        "fetchedAt": "2026-12-26T19:29:46.413Z",
         "games": [
           {
             "eventId": "401873139",
@@ -2365220,7 +2365498,7 @@
         "team": "Indianapolis Colts",
         "position": "G",
         "athleteId": "4427298",
-        "fetchedAt": "2026-12-25T18:36:33.400Z",
+        "fetchedAt": "2026-12-26T19:29:46.462Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.706Z",
           "2023": "2026-12-25T20:29:44.295Z",
@@ -2369240,7 +2369518,7 @@
         "team": "Kansas City Chiefs",
         "position": "WR",
         "athleteId": "4428331",
-        "fetchedAt": "2026-12-25T18:36:33.284Z",
+        "fetchedAt": "2026-12-26T19:29:46.411Z",
         "games": [
           {
             "eventId": "401873139",
@@ -2373195,7 +2373473,7 @@
         "team": "Dallas Cowboys",
         "position": "OT",
         "athleteId": "4428990",
-        "fetchedAt": "2026-12-25T18:36:33.377Z",
+        "fetchedAt": "2026-12-26T19:29:46.463Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.570Z",
           "2023": "2026-12-25T20:29:44.081Z",
@@ -2373222,6 +2373500,47 @@
           "2025": "2026-12-22T20:15:47.893Z",
           "2026": "2026-12-22T19:27:10.606Z"
         },
+        "historyFailures": []
+      },
+      "4429012": {
+        "playerName": "Kendall Milton",
+        "team": "Cincinnati Bengals",
+        "position": "RB",
+        "athleteId": "4429012",
+        "fetchedAt": "2026-12-26T19:29:46.412Z",
+        "seasonFetchedAt": {
+          "2025": "2026-12-26T19:29:46.412Z"
+        },
+        "games": [
+          {
+            "eventId": "401772774",
+            "date": "2025-11-16T18:00:00.000+00:00",
+            "opponent": "Pittsburgh Steelers",
+            "gameResult": "L",
+            "categories": {
+              "rushing": {
+                "car": 2,
+                "yds": 2,
+                "avg": 1,
+                "td": 0,
+                "lng": 2
+              },
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          }
+        ],
+        "error": null,
         "historyFailures": []
       },
       "4429013": {
@@ -2385604,7 +2385923,7 @@
         "team": "Tampa Bay Buccaneers",
         "position": "C",
         "athleteId": "4429251",
-        "fetchedAt": "2026-12-25T18:36:33.352Z",
+        "fetchedAt": "2026-12-26T19:29:46.448Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.446Z",
           "2023": "2026-12-25T20:29:44.073Z",
@@ -2409553,7 +2409872,7 @@
         "team": "Indianapolis Colts",
         "position": "C",
         "athleteId": "4430957",
-        "fetchedAt": "2026-12-25T18:36:33.326Z",
+        "fetchedAt": "2026-12-26T19:29:46.437Z",
         "seasonFetchedAt": {
           "2022": "2026-12-22T18:08:21.121Z",
           "2023": "2026-12-22T17:17:37.994Z",
@@ -2411719,7 +2412038,7 @@
         "team": "Arizona Cardinals",
         "position": "G",
         "athleteId": "4431214",
-        "fetchedAt": "2026-12-25T18:36:33.371Z",
+        "fetchedAt": "2026-12-26T19:29:46.461Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.570Z",
           "2023": "2026-12-25T20:29:44.132Z",
@@ -2436189,7 +2436508,7 @@
         "playerName": "Kenneth Walker III",
         "team": "Kansas City Chiefs",
         "athleteId": "4567048",
-        "fetchedAt": "2026-12-25T18:36:33.269Z",
+        "fetchedAt": "2026-12-26T19:29:46.409Z",
         "games": [
           {
             "eventId": "401873139",
@@ -2443975,7 +2444294,7 @@
         "team": "Atlanta Falcons",
         "position": "G",
         "athleteId": "4568510",
-        "fetchedAt": "2026-12-25T18:36:33.378Z",
+        "fetchedAt": "2026-12-26T19:29:46.460Z",
         "games": [],
         "error": "No parsed completed game rows",
         "seasonFetchedAt": {
@@ -2444001,7 +2444320,7 @@
         "team": "New England Patriots",
         "position": "RB",
         "athleteId": "4569173",
-        "fetchedAt": "2026-12-25T18:36:33.274Z",
+        "fetchedAt": "2026-12-26T19:29:46.410Z",
         "games": [
           {
             "eventId": "401873139",
@@ -2472756,7 +2473075,7 @@
         "team": "Detroit Lions",
         "position": "G",
         "athleteId": "4608890",
-        "fetchedAt": "2026-12-25T18:36:33.395Z",
+        "fetchedAt": "2026-12-26T19:29:46.463Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.570Z",
           "2023": "2026-12-25T20:29:44.284Z",
@@ -2480506,7 +2480825,7 @@
         "team": "Kansas City Chiefs",
         "position": "WR",
         "athleteId": "4683062",
-        "fetchedAt": "2026-12-25T18:36:33.300Z",
+        "fetchedAt": "2026-12-26T19:29:46.423Z",
         "games": [
           {
             "eventId": "401873139",
@@ -2486675,7 +2486994,7 @@
         "team": "New Orleans Saints",
         "position": "OT",
         "athleteId": "4685260",
-        "fetchedAt": "2026-12-25T18:36:33.347Z",
+        "fetchedAt": "2026-12-26T19:29:46.446Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.432Z",
           "2023": "2026-12-25T20:29:44.062Z",
@@ -2487090,7 +2487409,7 @@
         "team": "Dallas Cowboys",
         "position": "G",
         "athleteId": "4685263",
-        "fetchedAt": "2026-12-25T18:36:33.326Z",
+        "fetchedAt": "2026-12-26T19:29:46.435Z",
         "seasonFetchedAt": {
           "2022": "2026-12-24T20:31:08.044Z",
           "2023": "2026-12-24T19:38:03.994Z",
@@ -2505302,7 +2505621,7 @@
         "team": "Kansas City Chiefs",
         "position": "WR",
         "athleteId": "4688813",
-        "fetchedAt": "2026-12-25T18:36:33.286Z",
+        "fetchedAt": "2026-12-26T19:29:46.410Z",
         "games": [
           {
             "eventId": "401873139",
@@ -2508785,7 +2509104,7 @@
         "team": "Washington Commanders",
         "position": "TE",
         "athleteId": "4690923",
-        "fetchedAt": "2026-12-25T18:36:33.377Z",
+        "fetchedAt": "2026-12-26T19:29:46.453Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.574Z",
           "2023": "2026-12-25T20:29:44.075Z",
@@ -2509189,33 +2509508,6 @@
                 "lst": 0,
                 "ff": 0,
                 "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772959",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "Philadelphia Eagles",
-            "gameResult": "W",
-            "categories": {
-              "receiving": {
-                "rec": 2,
-                "tgts": 2,
-                "yds": 3,
-                "avg": 1.5,
-                "td": 0,
-                "lng": 2
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
               }
             }
           },
@@ -2512764,7 +2513056,7 @@
         "team": "Pittsburgh Steelers",
         "position": "FB",
         "athleteId": "4693370",
-        "fetchedAt": "2026-12-25T18:36:33.347Z",
+        "fetchedAt": "2026-12-26T19:29:46.449Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.382Z",
           "2023": "2026-12-25T20:29:44.008Z",
@@ -2529133,7 +2529425,7 @@
         "team": "New York Jets",
         "position": "TE",
         "athleteId": "4808766",
-        "fetchedAt": "2026-12-25T18:36:33.346Z",
+        "fetchedAt": "2026-12-26T19:29:46.434Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.421Z",
           "2023": "2026-12-25T20:29:44.006Z",
@@ -2531178,7 +2531470,7 @@
         "team": "New England Patriots",
         "position": "TE",
         "athleteId": "4831959",
-        "fetchedAt": "2026-12-25T18:36:33.311Z",
+        "fetchedAt": "2026-12-26T19:29:46.423Z",
         "games": [
           {
             "eventId": "401873139",
@@ -2531549,7 +2531841,7 @@
         "team": "Baltimore Ravens",
         "position": "G",
         "athleteId": "4832793",
-        "fetchedAt": "2026-12-25T18:36:33.371Z",
+        "fetchedAt": "2026-12-26T19:29:46.462Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.568Z",
           "2023": "2026-12-25T20:29:44.133Z",
@@ -2531939,7 +2532231,7 @@
         "team": "Kansas City Chiefs",
         "position": "RB",
         "athleteId": "4832955",
-        "fetchedAt": "2026-12-25T18:36:33.275Z",
+        "fetchedAt": "2026-12-26T19:29:46.412Z",
         "games": [
           {
             "eventId": "401873139",
@@ -2537537,7 +2537829,7 @@
         "team": "Cleveland Browns",
         "position": "TE",
         "athleteId": "4876006",
-        "fetchedAt": "2026-12-25T18:36:33.324Z",
+        "fetchedAt": "2026-12-26T19:29:46.459Z",
         "seasonFetchedAt": {
           "2022": "2026-12-22T18:08:21.120Z",
           "2023": "2026-12-22T17:17:37.936Z",
@@ -2546398,7 +2546690,7 @@
         "team": "Kansas City Chiefs",
         "position": "WR",
         "athleteId": "4912218",
-        "fetchedAt": "2026-12-25T18:36:33.300Z",
+        "fetchedAt": "2026-12-26T19:29:46.420Z",
         "games": [
           {
             "eventId": "401873139",
@@ -2556929,7 +2557221,7 @@
         "team": "Las Vegas Raiders",
         "position": "TE",
         "athleteId": "5155825",
-        "fetchedAt": "2026-12-25T18:36:33.334Z",
+        "fetchedAt": "2026-12-26T19:29:46.444Z",
         "seasonFetchedAt": {
           "2022": "2026-12-22T18:08:21.306Z",
           "2023": "2026-12-22T17:17:37.936Z",
