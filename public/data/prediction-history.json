@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-26T05:33:36.399Z",
+  "generatedAt": "2026-12-26T06:40:04.886Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -67205,8 +67205,9 @@
       "predictedProbability": 0.6653,
       "commenceTime": "2026-12-25T19:30Z",
       "recordedAt": "2026-12-24T01:38:28.323Z",
-      "result": null,
-      "actual": null
+      "result": "win",
+      "actual": 18,
+      "gradedAt": "2026-12-26T06:40:04.856Z"
     },
     {
       "id": "basketball_nba:401909099:4432446:player_points:Under:7",
@@ -67239,8 +67240,9 @@
       "predictedProbability": 0.6635,
       "commenceTime": "2026-12-25T19:30Z",
       "recordedAt": "2026-12-24T01:38:28.323Z",
-      "result": null,
-      "actual": null
+      "result": "win",
+      "actual": 10,
+      "gradedAt": "2026-12-26T06:40:04.856Z"
     },
     {
       "id": "basketball_nba:401909098:4278076:player_rebounds:Under:5.5",
@@ -69169,8 +69171,9 @@
       "predictedProbability": 0.607,
       "commenceTime": "2026-12-25T19:30Z",
       "recordedAt": "2026-12-24T01:38:28.323Z",
-      "result": null,
-      "actual": null
+      "result": "win",
+      "actual": 2,
+      "gradedAt": "2026-12-26T06:40:04.856Z"
     },
     {
       "id": "basketball_nba:401909098:4431786:player_pra:Under:8.5",
@@ -70903,8 +70906,9 @@
       "predictedProbability": 0.6347,
       "commenceTime": "2026-12-25T19:30Z",
       "recordedAt": "2026-12-24T02:44:33.318Z",
-      "result": null,
-      "actual": null
+      "result": "loss",
+      "actual": 10,
+      "gradedAt": "2026-12-26T06:40:04.856Z"
     },
     {
       "id": "basketball_nba:401909097:4432808:player_pra:Over:4",
@@ -84359,8 +84363,9 @@
       "predictedProbability": 0.6375,
       "commenceTime": "2026-12-25T19:30Z",
       "recordedAt": "2026-12-25T01:56:00.760Z",
-      "result": null,
-      "actual": null
+      "result": "loss",
+      "actual": 10,
+      "gradedAt": "2026-12-26T06:40:04.857Z"
     },
     {
       "id": "basketball_nba:401909098:4066993:player_turnovers:Over:0.5",
@@ -84531,8 +84536,9 @@
       "predictedProbability": 0.6251,
       "commenceTime": "2026-12-25T19:30Z",
       "recordedAt": "2026-12-25T01:56:00.760Z",
-      "result": null,
-      "actual": null
+      "result": "loss",
+      "actual": 18,
+      "gradedAt": "2026-12-26T06:40:04.857Z"
     },
     {
       "id": "basketball_nba:401909101:4997536:player_rebounds:Under:4",
@@ -106173,20 +106179,88 @@
       "recordedAt": "2026-12-26T05:33:36.397Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "basketball_nba:401910208:4683689:player_threes:Under:1.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401910208",
+      "player": "Jordan Walsh",
+      "playerId": "espn:4683689",
+      "market": "player_threes",
+      "side": "Under",
+      "line": 1.5,
+      "team": "Boston Celtics",
+      "opponentTeam": "Cleveland Cavaliers",
+      "predictedProbability": 0.64,
+      "commenceTime": "2026-12-29T01:00Z",
+      "recordedAt": "2026-12-26T06:40:04.885Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "basketball_nba:401910208:4683689:player_points:Under:7.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401910208",
+      "player": "Jordan Walsh",
+      "playerId": "espn:4683689",
+      "market": "player_points",
+      "side": "Under",
+      "line": 7.5,
+      "team": "Boston Celtics",
+      "opponentTeam": "Cleveland Cavaliers",
+      "predictedProbability": 0.6149,
+      "commenceTime": "2026-12-29T01:00Z",
+      "recordedAt": "2026-12-26T06:40:04.885Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "basketball_nba:401910208:4683689:player_points:Over:3",
+      "sportKey": "basketball_nba",
+      "eventId": "401910208",
+      "player": "Jordan Walsh",
+      "playerId": "espn:4683689",
+      "market": "player_points",
+      "side": "Over",
+      "line": 3,
+      "team": "Boston Celtics",
+      "opponentTeam": "Cleveland Cavaliers",
+      "predictedProbability": 0.5896,
+      "commenceTime": "2026-12-29T01:00Z",
+      "recordedAt": "2026-12-26T06:40:04.885Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "basketball_nba:401910195:2990992:player_turnovers:Over:1.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401910195",
+      "player": "Marcus Smart",
+      "playerId": "espn:2990992",
+      "market": "player_turnovers",
+      "side": "Over",
+      "line": 1.5,
+      "team": "Houston Rockets",
+      "opponentTeam": "Oklahoma City Thunder",
+      "predictedProbability": 0.5737,
+      "commenceTime": "2026-12-27T20:30Z",
+      "recordedAt": "2026-12-26T06:40:04.885Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-26T05:33:36.399Z",
-    "totalPredictions": 6167,
+    "generatedAt": "2026-12-26T06:40:04.886Z",
+    "totalPredictions": 6171,
     "sports": {
       "basketball_nba": {
-        "graded": 1333,
-        "settled": 1302,
-        "wins": 845,
-        "losses": 457,
+        "graded": 1339,
+        "settled": 1308,
+        "wins": 848,
+        "losses": 460,
         "pushes": 31,
-        "pending": 2665,
-        "accuracy": 0.649
+        "pending": 2663,
+        "accuracy": 0.6483
       },
       "football_nfl": {
         "graded": 0,
