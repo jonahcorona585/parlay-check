@@ -344,6 +344,10 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
       probabilityBacktestTests:learned.probabilityTests,baselineBrier:learned.baselineBrier,residualBrier:learned.residualBrier,residualWeight:Number(estimate.residualWeight.toFixed(4)),baselineProbability:Number(estimate.baselineProbability.toFixed(4)),
       horizonWeights:learned.weights.map(w=>Number(w.toFixed(4))),
       method:"ESPN game logs ("+historicalSeasonsChecked+"/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect",
+      // Completed pregame stat values only (newest first). These support
+      // descriptive manual line checks, not calibrated probabilities on
+      // alternate market lines.
+      lineCheckValues:values.slice(0,60).filter(Number.isFinite),
       // Compact pregame outcome history enables same-event dependency estimates.
       dependencyOutcomes:playedGames.slice(0,60).flatMap(game=>{
        const actual=statFor(game,sportKey,market,roster.position);
