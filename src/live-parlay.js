@@ -8,6 +8,8 @@ export const LIVE_MAX_AGE_MS=180000;
 const LINE_ORIGIN="Model-estimated live research lines and pregame references; verify the actual current market line";
 const LIVE_LINE_ORIGIN="Model-estimated live research line; actual sportsbook availability not verified";
 const BASELINE_LINE_ORIGIN="Pregame model-estimated reference line; verify the current app line";
+const RECONSTRUCTED="historical-as-of-kickoff";
+const RECONSTRUCTED_LINE_ORIGIN="Historical-as-of-kickoff reconstructed reference; not a saved pregame or sportsbook line";
 const METHOD="Uncalibrated live conditional estimate; actual box score plus remaining-time pregame baseline";
 const COMBO_METHOD="Uncalibrated live conditional estimate; independent leg outcomes assumed";
 const config={basketball_nba:{periodSeconds:720},football_nfl:{periodSeconds:900}};
@@ -196,6 +198,29 @@ function conditionalEstimate({actual,baseline,baselineSd,effective,elapsedSecond
   const probability=clamp(.5+reliability*(raw-.5),.08,.78);
   return {projectedStat,remainingProjection,uncertainty,probability,paceAdjustment};
 }
+// A reconstructed baseline is computed after kickoff from older completed
+// historical games. It is never accepted under the pregame timestamp path.
+export function validateLiveBaseline(row,eventId,commence,observed,now){
+  const model=row?.model??{};
+  const isReconstructed=row?.baselineType===RECONSTRUCTED||model.baselineType===RECONSTRUCTED;
+  if(!isReconstructed){
+    const recorded=ms(row?.baselineRecordedAt);
+    if(!Number.isFinite(recorded)||recorded>=commence||recorded>now)return null;
+    return {baselineType:"recorded-pregame",baselineRecordedAt:iso(recorded)};
+  }
+  if(row.baselineType!==RECONSTRUCTED||model.baselineType!==RECONSTRUCTED||row.baselineRecordedAt!=null)return null;
+  const cutoff=ms(row.historyCutoff),computed=ms(row.computedAt),end=ms(row.historyEndAt);
+  if(!Number.isFinite(cutoff)||cutoff!==commence||ms(model.historyCutoff)!==cutoff||
+     !Number.isFinite(computed)||computed<cutoff||computed>observed||computed>now||ms(model.computedAt)!==computed||
+     !Number.isFinite(end)||end>=cutoff||ms(model.historyEndAt)!==end)return null;
+  const ids=row.historyEventIds,modelIds=model.historyEventIds,sampleSize=number(model.sampleSize);
+  if(!Array.isArray(ids)||!Array.isArray(modelIds)||ids.length!==modelIds.length||
+     !Number.isInteger(sampleSize)||sampleSize<8||ids.length!==sampleSize)return null;
+  const normalized=ids.map(value=>String(value??""));
+  if(normalized.some((value,index)=>!value||value===eventId||value!==String(modelIds[index]??""))||
+     new Set(normalized).size!==normalized.length)return null;
+  return {baselineType:RECONSTRUCTED,baselineRecordedAt:null,historyCutoff:iso(cutoff),computedAt:iso(computed),historyEndAt:iso(end)};
+}
 function noResearch(game,sportKey,reason,extras={}){
   return {...game,sportKey,eligible:false,reason,eligiblePlayers:0,availableCount:0,
     liveCandidates:[],probabilityCombos:[],returnCombos:[],probabilityMethod:COMBO_METHOD,lineOrigin:LINE_ORIGIN,...extras};
@@ -221,10 +246,20 @@ export function buildLiveGameResearch({game,summary,baselineProps=[],sportKey=ga
   if(!players.size)return noResearch({...game,...clock},sportKey,"No valid player box-score rows are reported yet");
   const props=[],seen=new Set();
   const baselineRows=Array.isArray(baselineProps)?baselineProps:[];
-  for(const row of baselineRows){
-    const recorded=ms(row?.baselineRecordedAt),model=row?.model??{};
-    if(!row?.id||!row?.player||String(row.eventId??"")!==id||!Number.isFinite(recorded)||recorded>=commence||recorded>at)continue;
-    if(row.sportKey&&row.sportKey!==sportKey)continue;
+  const verified=baselineRows.flatMap(row=>{
+    if(!row?.id||!row?.player||String(row.eventId??"")!==id||(row.sportKey&&row.sportKey!==sportKey))return [];
+    const provenance=validateLiveBaseline(row,id,commence,input.observed,at);
+    return provenance?[{row,provenance}]:[];
+  });
+  const marketIdentity=row=>[athleteKey(row.model?.playerId??row.playerId??row.espnAthleteId),aliases[row.market]??row.market].join("|");
+  const recordedMarkets=new Set(verified.filter(({row,provenance})=>{
+    const model=row.model??{},sample=number(model.sampleSize),effective=number(model.effectiveSampleSize)??Math.min(sample??0,30);
+    return provenance.baselineType!=="historical-as-of-kickoff"&&sample>=8&&effective>=6&&
+      number(model.projectedStat)>0&&number(model.standardDeviation)>0&&number(row.point)!==null&&direction(model.side??row.side);
+  }).map(({row})=>marketIdentity(row)));
+  for(const {row,provenance} of verified){
+    const model=row.model??{};
+    if(provenance.baselineType===RECONSTRUCTED&&recordedMarkets.has(marketIdentity(row)))continue;
     const playerId=athleteKey(model.playerId??row.playerId??row.espnAthleteId),player=players.get(playerId);
     if(!player)continue;
     const actual=actualLiveStat(player,sportKey,row.market),baseline=number(model.projectedStat),baselineSd=number(model.standardDeviation);
@@ -245,7 +280,7 @@ export function buildLiveGameResearch({game,summary,baselineProps=[],sportKey=ga
         {point:Math.ceil(profile.projectedStat+.80*profile.uncertainty)-.5,side:"Under",lineOrigin:LIVE_LINE_ORIGIN}
       );
     }
-    references.push({point:baselinePoint,side:baselineSide,lineOrigin:BASELINE_LINE_ORIGIN});
+    references.push({point:baselinePoint,side:baselineSide,lineOrigin:provenance.baselineType===RECONSTRUCTED?RECONSTRUCTED_LINE_ORIGIN:BASELINE_LINE_ORIGIN});
     for(const {point,side,lineOrigin} of references){
       // Do not include a reference line already reached in the current box
       // score. This avoids settled outcomes or impossible unders even for
@@ -264,11 +299,11 @@ export function buildLiveGameResearch({game,summary,baselineProps=[],sportKey=ga
         player:row.player,team:row.team??player.team,market,side,point,price,probability,
         bookmaker:"Model fair odds (uncalibrated live)",commenceTime:iso(commence),awayTeam:game.awayTeam,homeTeam:game.homeTeam,
         actualStat:actual,projectedStat,remainingProjection:Number(estimate.remainingProjection.toFixed(2)),
-        baselineRecordedAt:iso(recorded),observedAt:iso(input.observed),estimatedLine:true,lineOrigin,predictionMode:"live-uncalibrated",
+        ...provenance,observedAt:iso(input.observed),estimatedLine:true,lineOrigin,predictionMode:"live-uncalibrated",
         model:{side,probability,price,projectedStat,actualStat:actual,remainingProjection:Number(estimate.remainingProjection.toFixed(2)),
           baselineProjection:baseline,standardDeviation:Number(estimate.uncertainty.toFixed(2)),sampleSize,
           effectiveSampleSize:effective,playerId:"espn:"+playerId,modelVersion:LIVE_MODEL_VERSION,
-          uncalibrated:true,method:METHOD,estimatedLine:true}
+          uncalibrated:true,method:provenance.baselineType===RECONSTRUCTED?METHOD+" reconstructed from completed games before kickoff":METHOD,estimatedLine:true,...provenance}
       });
     }
   }
@@ -282,9 +317,9 @@ export function buildLiveGameResearch({game,summary,baselineProps=[],sportKey=ga
   const labelCombo=combo=>({...combo,predictionMode:"live-uncalibrated",uncalibrated:true,
     predictionMethod:COMBO_METHOD,lineOrigin:LINE_ORIGIN});
   return {...game,...clock,sportKey,eligible:props.length>0,
-    reason:props.length?(variants.eligiblePlayers<10?"Fewer than ten distinct reliable live reference-line candidates":""):baselineRows.length?"No reliable matching live reference-line candidates":"No verified pregame baseline available",
+    reason:props.length?(variants.eligiblePlayers<10?"Fewer than ten distinct reliable live reference-line candidates":""):baselineRows.length?"No reliable matching live reference-line candidates":"No verified pregame or historical-as-of-kickoff baseline available",
     observationAgeMs:Math.max(at-input.observed,at-gameObserved),observedAt:iso(input.observed),
-    availableCount:props.length,eligiblePlayers:variants.eligiblePlayers,liveCandidates:props.sort((a,b)=>b.probability-a.probability),
+    availableCount:props.length,eligiblePlayers:variants.eligiblePlayers,reconstructedEligiblePlayers:new Set(props.filter(row=>row.baselineType===RECONSTRUCTED).map(row=>row.model.playerId)).size,liveCandidates:props.sort((a,b)=>b.probability-a.probability),
     probabilityCombos:variants.probabilityCombos.map(labelCombo),returnCombos:variants.returnCombos.map(labelCombo),
     probabilityMethod:COMBO_METHOD,lineOrigin:LINE_ORIGIN};
 }
