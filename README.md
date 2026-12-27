@@ -1,6 +1,6 @@
 # ParlayIQ
 
-A research-driven NFL/NBA player-prop combo planner. The main builder generates up to five complete ten-leg combos per sport for the current Eastern calendar day, one per scheduled game. It never fills missing legs with fabricated lines or duplicate players.
+A research-driven NFL/NBA player-prop combo planner. The hourly main builder generates up to six ten-leg research combos for every upcoming game on the current Eastern calendar day: three ranked by modeled joint hit probability and three by illustrative return. It never fills missing legs with fabricated lines or duplicate players.
 
 ## Open the app
 
@@ -9,7 +9,7 @@ A research-driven NFL/NBA player-prop combo planner. The main builder generates 
 ## Main builder
 
 - NFL and NBA have separate tabs. A parlay never mixes sports.
-- The daily builder only uses games scheduled for the current Eastern calendar day and ranks complete ten-leg research combos by modeled joint probability. It estimates same-game dependencies only from at least 12 aligned historical player outcomes, shrinks uncertain correlations toward zero, and uses a regularized Gaussian dependence model. Where no usable pair evidence exists, it explicitly reports an independence baseline. The separate reproducible 100-run simulation is illustrative, not a guarantee.
+- The hourly builder uses still-upcoming games scheduled for the current Eastern calendar day. It searches distinct ten-player combinations and publishes both rankings for every game; the same combo may appear in both rankings. The illustrative return is based on model-derived fair odds for a $5 hypothetical stake, not an available sportsbook payout or guarantee. It estimates same-game dependencies only from at least 12 aligned historical player outcomes, shrinks uncertain correlations toward zero, and uses a regularized Gaussian dependence model. Where no usable pair evidence exists, it explicitly reports an independence baseline. The separate reproducible 100-run simulation is illustrative, not a guarantee.
 - A complete game card contains exactly ten distinct prop IDs. Player-name suffix variants such as “Kenneth Walker” and “Kenneth Walker III” are normalized so the same player is not counted twice.
 - If a game does not have ten usable projections, the app reports the actual number available. It never invents legs or pads the card with duplicate selections.
 - ESPN player game logs are backfilled one season at a time across the current season and the prior four seasons. The five-season backfill is incremental; the app exposes per-sport coverage so incomplete historical coverage is never presented as complete.
@@ -23,7 +23,7 @@ A research-driven NFL/NBA player-prop combo planner. The main builder generates 
 
 ### Primary: ESPN public endpoints
 
-ESPN public scoreboard, team-roster and athlete game-log endpoints provide schedules, player identities and recent performance without an API key. GitHub Actions refreshes schedules hourly and rebuilds cached player-history projections at 7 AM and noon Eastern. Current-season logs refresh daily; one historical season per player is backfilled per day and cached for seven days, limiting repeated requests to ESPN's free public endpoints. The app reads the published JSON snapshot rather than calling ESPN separately from every user's browser.
+ESPN public scoreboard, team-roster and athlete game-log endpoints provide schedules, player identities and recent performance without an API key. GitHub Actions refreshes the ESPN schedule, player forecasts, and hourly combo snapshot once per hour (scheduled at minute 05 UTC, subject to GitHub scheduling delays). Player logs are cached; recent completed games and outstanding outcomes can trigger targeted refreshes. Historical backfill remains incremental to limit free-source requests. The app reads the latest hourly-parlays.json snapshot rather than calling ESPN separately from every user's browser. The snapshot carries source timestamps, estimated joint probabilities, 100-run illustrative simulations, and coverage diagnostics. hourly-parlay-history.json records the first ranked probability and return forecast per game for paper-only grading after actual outcomes settle; subsequent hourly revisions do not multiply the learning sample.
 
 ### Optional backup: Statpad
 
@@ -55,6 +55,7 @@ npm install
 npm run dev
 npm run build
 node scripts/parlay-engine-test.mjs
+node scripts/hourly-parlays-test.mjs
 node scripts/smoke-test.mjs
 ```
 

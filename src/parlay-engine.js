@@ -12,7 +12,7 @@ export function normalizePlayerName(value = "") {
 function validProp(prop, now) {
   const start = Date.parse(prop?.commenceTime ?? "");
   const probability = Number(prop?.model?.probability ?? prop?.probability);
-  return Number.isFinite(start) && start > now &&
+  return Number.isFinite(start) && start > now && start<=now+7*86400000 &&
     Number.isFinite(probability) && probability >= 0.5 && probability <= 0.95 &&
     Number.isFinite(Number(prop?.point)) &&
     Number.isFinite(Number(prop?.model?.price ?? prop?.price)) &&
@@ -24,26 +24,37 @@ function validProp(prop, now) {
 const legProbability = leg => Number(leg?.model?.probability ?? leg?.probability);
 const clamp=(p,l,h)=>Math.max(l,Math.min(h,p));
 const outcomeCache=new WeakMap();
+const pairCache=new WeakMap();
 function outcomes(leg){
   if(!outcomeCache.has(leg)){
     const pairs=(leg.model?.dependencyOutcomes??[]).filter(row=>Array.isArray(row)&&row.length===2&&(row[1]===0||row[1]===1));
-    outcomeCache.set(leg,new Map(pairs));
+    outcomeCache.set(leg,new Map(pairs.map(([id,hit],index)=>[String(id),{hit,index}])));
   }
   return outcomeCache.get(leg);
 }
 export function pairDependence(a,b){
+  if(!pairCache.has(a))pairCache.set(a,new WeakMap());
+  if(!pairCache.has(b))pairCache.set(b,new WeakMap());
+  const cached=pairCache.get(a).get(b);
+  if(cached)return cached;
   const first=outcomes(a),second=outcomes(b),pairs=[];
-  for(const [id,x] of first)if(second.has(id))pairs.push([x,second.get(id)]);
+  for(const [id,x] of first)if(second.has(id)){
+    const y=second.get(id);
+    pairs.push([x.hit,y.hit,.98**Math.max(x.index,y.index)]);
+  }
   const n=pairs.length;
-  if(n<12)return {correlation:0,n,usable:false};
-  const mx=pairs.reduce((s,p)=>s+p[0],0)/n,my=pairs.reduce((s,p)=>s+p[1],0)/n;
+  const finish=value=>{pairCache.get(a).set(b,value);pairCache.get(b).set(a,value);return value;};
+  if(n<12)return finish({correlation:0,n,effectiveSampleSize:0,usable:false});
+  const total=pairs.reduce((s,p)=>s+p[2],0),sumSquares=pairs.reduce((s,p)=>s+p[2]*p[2],0);
+  const effective=total*total/sumSquares;
+  const mx=pairs.reduce((s,p)=>s+p[0]*p[2],0)/total,my=pairs.reduce((s,p)=>s+p[1]*p[2],0)/total;
   let cov=0,vx=0,vy=0;
-  for(const [x,y] of pairs){cov+=(x-mx)*(y-my);vx+=(x-mx)**2;vy+=(y-my)**2;}
-  if(vx===0||vy===0)return {correlation:0,n,usable:false};
-  // Binary-outcome correlation is a conservative approximate latent
-  // correlation, not a measured joint betting probability.
-  const correlation=clamp(cov/Math.sqrt(vx*vy)*n/(n+30),-.35,.35);
-  return {correlation,n,usable:true};
+  for(const [x,y,w] of pairs){cov+=w*(x-mx)*(y-my);vx+=w*(x-mx)**2;vy+=w*(y-my)**2;}
+  if(vx<=1e-12||vy<=1e-12||effective<10)return finish({correlation:0,n,effectiveSampleSize:effective,usable:false});
+  // Retain a conservative latent-correlation proxy; matched recent games
+  // count more and effective sample size governs shrinkage.
+  const correlation=clamp(cov/Math.sqrt(vx*vy)*effective/(effective+30),-.35,.35);
+  return finish({correlation,n,effectiveSampleSize:effective,usable:true});
 }
 function dependenceMatrix(legs){
   const n=legs.length,m=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>Number(i===j)));
@@ -75,7 +86,7 @@ function normalQuantile(p){
   for(let i=0;i<25;i++){const mid=(lo+hi)/2;if(normalCDF(mid)<p)lo=mid;else hi=mid;}
   return (lo+hi)/2;
 }
-export const COMBO_MODEL_VERSION="dependency-v2";
+export const COMBO_MODEL_VERSION="dependency-v3";
 export function calibrateComboFromHistory(probability,sport,slips,asOf=Date.now()){
   const p=Number(probability);
   if(!Number.isFinite(p)||p<=0||p>=1)return p;
@@ -102,9 +113,11 @@ const jointCache=new WeakMap();
 export function estimateJointProbability(legs, trials=512){
   if(!legs.length)return {probability:1,dependencyPairs:0,method:"independence baseline"};
   if(trials===512&&jointCache.has(legs))return jointCache.get(legs);
-  const probs=legs.map(legProbability);
+  // Stable order removes Monte Carlo rank changes caused solely by leg display order.
+  const ordered=[...legs].sort((a,b)=>legProbability(a)-legProbability(b)||String(a.id).localeCompare(String(b.id)));
+  const probs=ordered.map(legProbability);
   if(probs.some(p=>!Number.isFinite(p)||p<0||p>1))return {probability:null,dependencyPairs:0,method:"invalid inputs"};
-  const {L,pairs}=dependenceMatrix(legs);
+  const {L,pairs}=dependenceMatrix(ordered);
   let result;
   if(!pairs||probs.some(p=>p===0||p===1)){
     result={probability:probs.reduce((a,b)=>a*b,1),dependencyPairs:0,method:"independence baseline"};
@@ -112,8 +125,8 @@ export function estimateJointProbability(legs, trials=512){
     // Sequential conditional importance sampling (GHK) estimates even rare
     // all-leg outcomes without relying on 100 possibly all-miss trials.
     const thresholds=probs.map(normalQuantile);
-    const rand=seededRandom(legs.map(leg=>leg.id).join("|")+"|joint-v2");
-    let total=0;
+    const rand=seededRandom(ordered.map(leg=>leg.id).join("|")+"|joint-v3");
+    let total=0,squares=0;
     for(let r=0;r<trials;r++){
       const z=[];let weight=1;
       for(let i=0;i<legs.length;i++){
@@ -123,9 +136,10 @@ export function estimateJointProbability(legs, trials=512){
         if(weight===0)break;
         z.push(normalQuantile(rand()*bound));
       }
-      total+=weight;
+      total+=weight;squares+=weight*weight;
     }
-    result={probability:clamp(total/trials,0,Math.min(...probs)),dependencyPairs:pairs,method:"shrunken historical-dependence model"};
+    const mean=total/trials;
+    result={probability:clamp(mean,0,Math.min(...probs)),dependencyPairs:pairs,method:"shrunken historical-dependence model",monteCarloStandardError:Math.sqrt(Math.max(0,squares/trials-mean*mean)/trials)};
   }
   if(trials===512)jointCache.set(legs,result);
   return result;
@@ -141,6 +155,8 @@ export function chooseTenLegs(props, now = Date.now()) {
   const chosen = [];
   const usedPlayers = new Set();
   const usedIds = new Set();
+  const usedAthletes=new Set();
+  const athleteKey=prop=>String(prop.model?.playerId??prop.playerId??"").replace(/^espn:/,"");
 
   // Greedy selection with modest, evidence-based dependency adjustments.
   // Never reward duplicate players, and never fill from an invented market.
@@ -148,16 +164,16 @@ export function chooseTenLegs(props, now = Date.now()) {
     let best=null,bestScore=-Infinity;
     for(const prop of sorted){
       const player=normalizePlayerName(prop.player), id=String(prop.id);
-      if(!player||usedPlayers.has(player)||usedIds.has(id))continue;
+      if(!player||usedPlayers.has(player)||usedIds.has(id)||(athleteKey(prop)&&usedAthletes.has(athleteKey(prop))))continue;
       const p=legProbability(prop);
-      const samples=Number(prop.model?.sampleSize??0);
+      const samples=Number(prop.model?.effectiveSampleSize??prop.model?.sampleSize??0);
       const uncertainty=samples>0?.04/Math.sqrt(samples/6):.04;
       const dependence=chosen.reduce((sum,other)=>sum+pairDependence(prop,other).correlation,0);
       const score=Math.log(Math.max(.01,p-uncertainty))+.18*clamp(dependence,-1,1);
       if(score>bestScore){best=prop;bestScore=score;}
     }
     if(!best)break;
-    chosen.push(best);usedPlayers.add(normalizePlayerName(best.player));usedIds.add(String(best.id));
+    chosen.push(best);usedPlayers.add(normalizePlayerName(best.player));usedIds.add(String(best.id));if(athleteKey(best))usedAthletes.add(athleteKey(best));
   }
   return chosen;
 }
@@ -207,6 +223,95 @@ export function buildGameParlays({ events = [], props = [], sportKey, now = Date
     .sort((a, b) => Date.parse(a.commenceTime) - Date.parse(b.commenceTime));
 }
 
+// Group all aliases of an athlete together. Duplicate IDs are discarded,
+// and either matching normalized name or stable ESPN athlete ID joins a group.
+function distinctPlayerGroups(props,now){
+  const rows=[],ids=new Set();
+  for(const p of props??[]){
+    if(!validProp(p,now)||ids.has(String(p.id)))continue;
+    ids.add(String(p.id));rows.push(p);
+  }
+  const links=rows.map((_,i)=>i),root=i=>{while(links[i]!==i){links[i]=links[links[i]];i=links[i];}return i;};
+  const seen=new Map();
+  rows.forEach((p,i)=>{
+    const athlete=p.model?.playerId??p.playerId;
+    const keys=["name:"+normalizePlayerName(p.player),...(athlete?["athlete:"+String(athlete).replace(/^espn:/,"")]:[])];
+    for(const key of keys){
+      if(seen.has(key))links[root(i)]=root(seen.get(key));else seen.set(key,i);
+    }
+  });
+  const groups=new Map();
+  rows.forEach((p,i)=>{const key=root(i);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);});
+  return [...groups.values()];
+}
+function signature(legs){return legs.map(p=>String(p.id)).sort().join("\\u001f");}
+function rankBeam(groups,kind,limit){
+  const states=Array.from({length:11},()=>[]);
+  states[0]=[{legs:[],score:0,key:""}];
+  const riskAdjusted=p=>{
+    const count=Number(p.model?.effectiveSampleSize??p.model?.sampleSize??0);
+    const penalty=count>0?.04/Math.sqrt(count/6):.04;
+    return Math.log(Math.max(.01,legProbability(p)-penalty));
+  };
+  for(const group of groups){
+    for(let n=10;n>=1;n--){
+      const previous=states[n-1];
+      if(!previous.length)continue;
+      const next=[...states[n]];
+      for(const state of previous)for(const prop of group){
+        const score=kind==="return"?-Math.log(legProbability(prop)):
+          riskAdjusted(prop)+.18*clamp(state.legs.reduce((sum,other)=>sum+pairDependence(prop,other).correlation,0),-1,1);
+        const legs=[...state.legs,prop];
+        next.push({legs,score:state.score+score,key:signature(legs)});
+      }
+      next.sort((a,b)=>b.score-a.score||a.key.localeCompare(b.key));
+      const used=new Set();
+      states[n]=next.filter(x=>{if(used.has(x.key))return false;used.add(x.key);return true;}).slice(0,limit);
+    }
+  }
+  return states[10];
+}
+function describeCombo(legs,stake=5){
+  const joint=estimateJointProbability(legs);
+  // The return is calculated from synthetic fair decimal odds, not from
+  // an available sportsbook's actual ticket or settlement rules.
+  const product=legs.reduce((p,leg)=>p*legProbability(leg),1);
+  return {legs,complete:legs.length===10,probability:joint.probability,
+    modeledReturn:product>0?stake/product:null,paperStake:stake,
+    dependencyPairs:joint.dependencyPairs,predictionMethod:joint.method,
+    monteCarloStandardError:joint.monteCarloStandardError??0};
+}
+export function buildParlayVariants(props,now=Date.now(),stake=5){
+  const groups=distinctPlayerGroups(props,now);
+  if(groups.length<10)return {eligiblePlayers:groups.length,probabilityCombos:[],returnCombos:[]};
+  // Exact top-k dynamic program for additive log fair-return. The joint
+  // probability objective is non-additive, so use a bounded beam and
+  // re-score survivors with the dependence model.
+  const payout=rankBeam(groups,"return",3);
+  const probable=rankBeam(groups,"probability",24);
+  const bySignature=new Map(probable.map(x=>[signature(x.legs),x.legs]));
+  for(const item of payout)bySignature.set(signature(item.legs),item.legs);
+  const candidates=[...bySignature.values()].map(legs=>({legs,
+    estimate:estimateJointProbability(legs,128).probability}));
+  const probabilityCombos=candidates.sort((a,b)=>b.estimate-a.estimate||signature(a.legs).localeCompare(signature(b.legs)))
+    .slice(0,Math.min(8,candidates.length)).map(x=>describeCombo(x.legs,stake))
+    .sort((a,b)=>b.probability-a.probability||signature(a.legs).localeCompare(signature(b.legs))).slice(0,3);
+  const returnCombos=payout.map(x=>describeCombo(x.legs,stake))
+    .sort((a,b)=>b.modeledReturn-a.modeledReturn||signature(a.legs).localeCompare(signature(b.legs)));
+  return {eligiblePlayers:groups.length,probabilityCombos,returnCombos};
+}
+export function buildGameParlayVariants({events=[],props=[],sportKey,now=Date.now()}){
+  const rowsByEvent=new Map();
+  for(const p of props??[]){
+    if(p.sportKey&&p.sportKey!==sportKey)continue;
+    if(!validProp(p,now))continue;
+    const id=String(p.eventId??[p.awayTeam,p.homeTeam,p.commenceTime].join("|"));
+    if(!rowsByEvent.has(id))rowsByEvent.set(id,[]);rowsByEvent.get(id).push(p);
+  }
+  return buildGameParlays({events,props,sportKey,now}).map(game=>({
+    ...game,...buildParlayVariants(rowsByEvent.get(game.id)??[],now)
+  }));
+}
 export function summarizeParlay(legs, stake = 5) {
   const decimal = (price) => Number(price) > 0
     ? 1 + Number(price) / 100
