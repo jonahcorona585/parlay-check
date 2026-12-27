@@ -49,8 +49,8 @@ jobs:
         run: node scripts/eastern-dates-test.mjs
       - name: Test game-by-game parlay engine and hourly slate
         run: node scripts/parlay-engine-test.mjs && node scripts/hourly-parlays-test.mjs && node scripts/live-parlay-test.mjs && node scripts/live-baselines-test.mjs
-      - name: Test QuickDraw multi-window model and walk-forward backtest
-        run: node scripts/quickdraw-model-test.mjs
+      - name: Test QuickDraw held-out model and pre-registered draw ledger
+        run: node scripts/quickdraw-model-test.mjs && node scripts/quickdraw-ledger-test.mjs
       - name: Ensure ESPN data files exist
         run: |
           mkdir -p public/data

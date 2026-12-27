@@ -41,6 +41,7 @@ jobs:
       - run: node --check src/quickdraw-model.js
       - run: node --check scripts/parlay-engine-test.mjs
       - run: node scripts/quickdraw-model-test.mjs
+      - run: node scripts/quickdraw-ledger-test.mjs
       - run: npm test
       - run: node scripts/hourly-parlays-test.mjs
       - run: node scripts/live-parlay-test.mjs
