@@ -312,6 +312,49 @@ export function buildGameParlayVariants({events=[],props=[],sportKey,now=Date.no
     ...game,...buildParlayVariants(rowsByEvent.get(game.id)??[],now)
   }));
 }
+// Manual sportsbook-line comparison uses completed, pregame player stats.
+// A model probability belongs only to its exact modeled line and direction;
+// an observed alternative-line hit rate is descriptive, never calibrated.
+export function compareManualLine(row,line,side){
+  const finiteNumber=value=>{
+    if(typeof value!=="number"&&typeof value!=="string")return null;
+    if(typeof value==="string"&&!value.trim())return null;
+    const number=Number(value);
+    return Number.isFinite(number)?number:null;
+  };
+  const direction=value=>{
+    const normalized=String(value??"").trim().toLowerCase();
+    if(["over","more","higher"].includes(normalized))return "Over";
+    if(["under","less","lower"].includes(normalized))return "Under";
+    return null;
+  };
+  const point=finiteNumber(line),requestedSide=direction(side);
+  const projectedStat=finiteNumber(row?.model?.projectedStat);
+  if(point===null||!requestedSide||!row||typeof row!=="object"){
+    return {valid:false,line:point,side:requestedSide,projectedStat:null,projectedEdge:null,
+      exactModelMatch:false,modelProbability:null,hits:0,settled:0,pushes:0,sampleSize:0,
+      observedRate:null,comparisonMethod:"Invalid or unsupported manual line"};
+  }
+  const currentLine=finiteNumber(row.point);
+  const currentSide=direction(row.model?.side??row.side);
+  const exactModelMatch=currentLine!==null&&Math.abs(currentLine-point)<1e-9&&currentSide===requestedSide;
+  const rawProbability=finiteNumber(row.model?.probability??row.probability);
+  const modelProbability=exactModelMatch&&rawProbability!==null&&rawProbability>=0&&rawProbability<=1?rawProbability:null;
+  const values=(Array.isArray(row.model?.lineCheckValues)?row.model.lineCheckValues:[])
+    .filter(value=>typeof value==="number"&&Number.isFinite(value)).slice(0,60);
+  let hits=0,pushes=0;
+  for(const value of values){
+    if(Math.abs(value-point)<1e-9){pushes++;continue;}
+    if(requestedSide==="Over"?value>point:value<point)hits++;
+  }
+  const sampleSize=values.length,settled=sampleSize-pushes;
+  const projectedEdge=projectedStat===null?null:requestedSide==="Over"?projectedStat-point:point-projectedStat;
+  return {valid:true,line:point,side:requestedSide,projectedStat,projectedEdge,
+    exactModelMatch,modelProbability,hits,settled,pushes,sampleSize,observedRate:settled?hits/settled:null,
+    comparisonMethod:modelProbability!==null?"Probability for exact modeled line; observed historical frequency shown separately":
+      sampleSize?"Descriptive historical frequency only; no alternate-line calibrated probability":
+      "No completed historical sample available; no alternate-line calibrated probability"};
+}
 export function summarizeParlay(legs, stake = 5) {
   const decimal = (price) => Number(price) > 0
     ? 1 + Number(price) / 100

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { buildGameParlays, chooseTenLegs, normalizePlayerName, simulateGameParlay, pairDependence, estimateJointProbability, COMBO_MODEL_VERSION, calibrateComboFromHistory, buildParlayVariants, buildGameParlayVariants } from "../src/parlay-engine.js";
+import { buildGameParlays, chooseTenLegs, normalizePlayerName, simulateGameParlay, pairDependence, estimateJointProbability, COMBO_MODEL_VERSION, calibrateComboFromHistory, buildParlayVariants, buildGameParlayVariants, compareManualLine } from "../src/parlay-engine.js";
 
 const now = Date.parse("2026-12-21T12:00:00Z");
 const props = Array.from({ length: 14 }, (_, index) => ({
@@ -139,3 +139,32 @@ assert.equal(buildParlayVariants(stableAliases,now).eligiblePlayers,10,"stable I
 assert.equal(buildGameParlayVariants({events:[{id:"game-1",commence_time:uniqueProps[0].commenceTime}],props:uniqueProps,sportKey:"basketball_nba",now})[0].probabilityCombos.length,3);
 assert.equal(estimateJointProbability([first,positive]).probability,estimateJointProbability([positive,first]).probability,"joint prediction must be invariant to leg display order");
 console.log("V3 prequential probability, cache refresh, distinct top-three rankings and order invariance tests passed.");
+
+const manualRow={point:10.5,side:"Over",model:{side:"Over",probability:.73,projectedStat:12,lineCheckValues:[15,10,11,10.5,8,12,NaN,Infinity]}};
+const exactLine=compareManualLine(manualRow,"10.5","More");
+assert.equal(exactLine.valid,true);
+assert.equal(exactLine.exactModelMatch,true);
+assert.equal(exactLine.modelProbability,.73);
+assert.equal(exactLine.hits,3);
+assert.equal(exactLine.settled,5);
+assert.equal(exactLine.pushes,1);
+assert.equal(exactLine.sampleSize,6);
+assert.equal(exactLine.observedRate,3/5);
+assert.equal(exactLine.projectedEdge,1.5);
+const alternateLine=compareManualLine(manualRow,12,"Over");
+assert.equal(alternateLine.exactModelMatch,false);
+assert.equal(alternateLine.modelProbability,null);
+assert.equal(alternateLine.hits,1);
+assert.equal(alternateLine.pushes,1);
+assert.equal(alternateLine.settled,5);
+assert.equal(alternateLine.observedRate,.2);
+const otherSide=compareManualLine(manualRow,10.5,"Less");
+assert.equal(otherSide.modelProbability,null,"never infer a calibrated complement for another direction");
+assert.equal(otherSide.projectedEdge,-1.5);
+assert.equal(otherSide.hits,2);
+assert.equal(compareManualLine({point:1,side:"Over",model:{projectedStat:2,lineCheckValues:[1,1]}},1,"Over").observedRate,null);
+assert.equal(compareManualLine(manualRow,"","Over").valid,false);
+assert.equal(compareManualLine(manualRow,10.5,"unknown").valid,false);
+assert.equal(compareManualLine({point:1,side:"Over",model:{projectedStat:null}},2,"Over").projectedEdge,null);
+assert.equal(compareManualLine({point:1,side:"Over",model:{lineCheckValues:Array(100).fill(2)}},1,"Over").sampleSize,60);
+console.log("Manual line comparison tests passed: exact-model probability only, alternate-line observed hits, push exclusions, directional projection edge.");

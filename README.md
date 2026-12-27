@@ -19,6 +19,10 @@ A research-driven NFL/NBA player-prop combo planner. The hourly main builder gen
 - Player projections, estimated prop lines and fair prices are research estimates, not live Polymarket contracts, market prices or execution quotes. Confirm that the exact player market is listed and eligible for a Polymarket Combo before trading.
 - The main builder does not depend on a sportsbook-odds or player-props API. Polymarket contract availability and live Combo pricing are not queried by this research-only build.
 
+## Check an actual line
+
+In the NBA and NFL workspaces, select the game, player, market and side, then enter the line exactly as shown in PrizePicks, DraftKings or Polymarket. The app shows the model's projection, directional difference in stat units, and observed win/push counts across up to 60 completed pregame observations. Model probability is displayed only for the exact published line and side; an alternate-line historical frequency is descriptive rather than a calibrated forecast. Unsupported player markets are not invented. No account connection, live betting execution, or paid odds feed is used.
+
 ## Data feeds
 
 ### Primary: ESPN public endpoints

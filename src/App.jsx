@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ShowdownOptimizer from "./ShowdownOptimizer.jsx";
-import { buildGameParlays, buildGameParlayVariants, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG, COMBO_MODEL_VERSION, calibrateComboFromHistory } from "./parlay-engine.js";
+import { buildGameParlays, buildGameParlayVariants, compareManualLine, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG, COMBO_MODEL_VERSION, calibrateComboFromHistory } from "./parlay-engine.js";
 
 const money = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value) || 0);
 const percent = value => Number.isFinite(Number(value)) ? (Number(value) * 100).toFixed(1) + "%" : "—";
@@ -388,6 +388,64 @@ function matchingHourlySnapshot(snapshot, propsData, localDate, sportKey) {
   return Array.isArray(games)?games.filter(game=>Date.parse(game.commenceTime)>Date.now()):null;
 }
 
+// User-entered market lines are deliberately kept separate from modeled lines.
+function ManualLinePanel({ sportLabel, rows, games }) {
+  const [gameKey,setGameKey]=useState("");
+  const [playerKey,setPlayerKey]=useState("");
+  const [marketKey,setMarketKey]=useState("");
+  const [platform,setPlatform]=useState("");
+  const [side,setSide]=useState("Over");
+  const [actualLine,setActualLine]=useState("");
+  const playerId=row=>String(row.playerId??row.model?.playerId??row.player??row.id??"");
+  const upcoming=games.filter(game=>Number.isFinite(Date.parse(game.start))&&Date.parse(game.start)>Date.now()&&rows.some(row=>String(row.eventId)===String(game.id)));
+  const game=upcoming.find(item=>String(item.id)===gameKey)??upcoming[0];
+  const gameRows=game?rows.filter(row=>String(row.eventId)===String(game.id)):[];
+  const players=[...new Map(gameRows.map(row=>[playerId(row),row.player])).entries()].sort((a,b)=>String(a[1]).localeCompare(String(b[1])));
+  const selectedPlayer=players.some(([id])=>id===playerKey)?playerKey:players[0]?.[0]??"";
+  const playerRows=gameRows.filter(row=>playerId(row)===selectedPlayer);
+  const markets=[...new Set(playerRows.flatMap(row=>row.market?[row.market]:[]))].sort((a,b)=>marketName(a).localeCompare(marketName(b)));
+  const selectedMarket=markets.includes(marketKey)?marketKey:markets[0]??"";
+  const marketRows=playerRows.filter(row=>row.market===selectedMarket);
+  const entered=actualLine.trim()!==""&&Number.isFinite(Number(actualLine))&&Number(actualLine)>=0;
+  const exact=entered?marketRows.find(row=>Number(row.point)===Number(actualLine)&&String(row.side??row.model?.side).toLowerCase()===side.toLowerCase()):null;
+  const representative=exact??marketRows.find(row=>String(row.side??row.model?.side).toLowerCase()===side.toLowerCase())??marketRows[0];
+  const comparison=entered&&representative?compareManualLine(representative,Number(actualLine),side):null;
+  const resultReady=comparison?.valid;
+  const projection=Number.isFinite(comparison?.projectedStat)?comparison.projectedStat:null;
+  const edge=Number.isFinite(comparison?.projectedEdge)?comparison.projectedEdge:null;
+  const signed=value=>value==null?"—":(value>0?"+":"")+value.toFixed(2);
+  const submittedProbability=Number.isFinite(comparison?.modelProbability)?comparison.modelProbability:null;
+  const isExact=Boolean(comparison?.exactModelMatch)&&submittedProbability!=null;
+  const historyRate=Number.isFinite(comparison?.observedRate)?comparison.observedRate:null;
+  const rawSamples=Number(comparison?.sampleSize)||0;
+  const changeGame=event=>{setGameKey(event.target.value);setPlayerKey("");setMarketKey("");setActualLine("");};
+  const changePlayer=event=>{setPlayerKey(event.target.value);setMarketKey("");setActualLine("");};
+  return <section className="iq-line-panel" aria-labelledby="iq-line-heading">
+    <div className="iq-feature-heading"><div><div className="eyebrow">CHECK A PICK · USER-ENTERED MARKET</div><h2 id="iq-line-heading">Check a live line</h2><p>Copy a player-prop line from your app to compare it against the latest ParlayIQ research.</p></div><span className="iq-count-badge">No login</span></div>
+    <div className="iq-line-fields">
+      <label><span>1. App (optional)</span><select value={platform} onChange={event=>setPlatform(event.target.value)}><option value="">Any app / offline</option><option value="PrizePicks">PrizePicks</option><option value="DraftKings">DraftKings</option><option value="Polymarket">Polymarket</option></select></label>
+      <label><span>2. Upcoming {sportLabel} game</span><select value={game?String(game.id):""} onChange={changeGame} disabled={!upcoming.length}>{upcoming.length?upcoming.map(item=><option value={String(item.id)} key={item.id}>{item.away} @ {item.home}</option>):<option value="">No published game data</option>}</select></label>
+      <label><span>3. Player</span><select value={selectedPlayer} onChange={changePlayer} disabled={!players.length}>{players.length?players.map(([id,name])=><option value={id} key={id}>{name}</option>):<option value="">No available players</option>}</select></label>
+      <label><span>4. Prop / market</span><select value={selectedMarket} onChange={event=>{setMarketKey(event.target.value);setActualLine("");}} disabled={!markets.length}>{markets.length?markets.map(market=><option value={market} key={market}>{marketName(market).replace(/\b\w/g,letter=>letter.toUpperCase())}</option>):<option value="">Market unavailable</option>}</select></label>
+      <fieldset className="iq-side-picker"><legend>5. Side</legend><div><button type="button" className={side==="Over"?"selected":""} aria-pressed={side==="Over"} onClick={()=>setSide("Over")}>More / Over</button><button type="button" className={side==="Under"?"selected":""} aria-pressed={side==="Under"} onClick={()=>setSide("Under")}>Less / Under</button></div></fieldset>
+      <label><span>6. Line from your app</span><input type="number" inputMode="decimal" min="0" step="any" value={actualLine} onChange={event=>setActualLine(event.target.value)} placeholder="Enter actual line" disabled={!representative} /></label>
+    </div>
+    <div className="iq-line-result" aria-live="polite">
+      {!representative ? <p>No supported player-market forecast is available for this matchup yet. Unlisted markets cannot be compared.</p> : !entered ? <p>Enter the exact line shown in {platform||"your app"}. The model projection and historical comparison will appear here.</p> : !resultReady ? <p>This line or market is unavailable for comparison. Check the number and select a supported player market.</p> : <>
+        <div className="iq-line-result-head"><div><span className="kicker">{isExact?"EXACT PUBLISHED MODEL MATCH":"ALTERNATE LINE · HISTORICAL RESEARCH"}</span><h3>{representative.player} · {marketName(selectedMarket)} · {side} {Number(actualLine)}</h3></div><span className="state settled">{platform||"MANUAL"}</span></div>
+        <div className="iq-line-metrics">
+          <div><span>Model projection</span><b>{projection==null?"—":projection.toFixed(2)}</b></div>
+          <div><span>Side-adjusted projection margin</span><b>{signed(edge)}</b><small>Stat units, not expected value</small></div>
+          {isExact?<div><span>Model probability</span><b>{percent(submittedProbability)}</b><small>Exact side and line match</small></div>:<div><span>Historical hit rate</span><b>{historyRate==null?"Unavailable":percent(historyRate)}</b><small>Descriptive only; not a forecast</small></div>}
+          <div><span>Historical sample</span><b>{rawSamples?comparison.hits+"/"+comparison.settled:"—"}</b><small>{rawSamples?comparison.pushes+" pushes · "+rawSamples+" observations":"No alternate-line samples available"}</small></div>
+        </div>
+        <p>{isExact?"The probability above applies to the model’s exact published side and line, not a live quote.":"Alternate lines have no calibrated model probability. Historical hit rates exclude pushes and describe the available sample, not future win probability."}</p>
+      </>}
+    </div>
+    <p className="featured-disclaimer">You enter the live line manually. ParlayIQ does not connect to PrizePicks, DraftKings or Polymarket, retrieve live odds or compare payouts. Estimates are research only and may change before game time.</p>
+  </section>;
+}
+
 function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [], rosterData = {}, playerGameLogs = {}, loading, lastRefresh, onRefresh, walletSlips = [] }) {
   const sportLabel = sportKey === "basketball_nba" ? "NBA" : "NFL";
   const rows = propsData?.sports?.[sportKey]?.props ?? [];
@@ -585,6 +643,7 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
       <div><span>Published forecast</span><b className="iq-published"><ForecastTime value={hourlyGames?hourlyParlays.generatedAt:propsData?.modelGeneratedAt??propsData?.generatedAt} /></b></div>
     </div>
     <p className="projection-refresh-note iq-check-note"><span>Forecasts refresh hourly.{Date.now()-Date.parse(propsData?.modelGeneratedAt??propsData?.generatedAt)>2*3600000?" · Source snapshot overdue; treat estimates as stale.":""}</span><span>Browser checks every 5 minutes · Last checked <ForecastTime value={lastRefresh} /></span></p>
+    <ManualLinePanel sportLabel={sportLabel} rows={rows} games={games} />
     <section className="iq-feature-panel" aria-labelledby="iq-combo-heading">
       <div className="iq-feature-heading"><div><div className="eyebrow">PORTFOLIO RESEARCH · {hourlyGames?"HOURLY SNAPSHOT":"LOCAL MODEL FALLBACK"}</div><h2 id="iq-combo-heading">10-leg combinations by game</h2><p>Up to 3 highest-probability and 3 highest model-implied return combos per {sportLabel} matchup.</p></div><span className="iq-count-badge">{researchReady}/{researchGames.length} ready</span></div>
       <div className="iq-game-research-list">{researchGames.length?researchGames.map(game=><GameResearchPanel key={game.id??game.eventId} game={game}/>):<p className="featured-disclaimer">No current game combinations are available yet.</p>}</div>
