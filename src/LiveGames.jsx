@@ -1,4 +1,5 @@
 import React,{useEffect,useMemo,useState} from "react";
+import ParlayAccuracy from "./ParlayAccuracy.jsx";
 import {parseLiveScoreboard,buildLiveGameResearch} from "./live-parlay.js";
 import {simulateGameParlay,isZeroProjectedStat} from "./parlay-engine.js";
 import "./live-styles.css";
@@ -74,7 +75,7 @@ function LiveCombo({game,combo,index,rankType}){
  </details>;
 }
 
-export default function LiveGames({sportKey,propsData,scheduleData}){
+export default function LiveGames({sportKey,propsData,scheduleData,learning}){
  const league=SPORTS[sportKey];
  const [games,setGames]=useState([]);
  const [selectedId,setSelectedId]=useState("");
@@ -205,6 +206,7 @@ export default function LiveGames({sportKey,propsData,scheduleData}){
     <p className="iq-live-subtle">Current player totals are source observations; final totals are estimates. Baselines may come from a recorded pregame forecast or strictly earlier historical games reconstructed as of kickoff. Completed games, unsupported player stats, and unavailable or stale feeds are excluded. Overtime projections are not supported.</p>
    </>}
   </>}
+  <ParlayAccuracy learning={learning} mode="live"/>
   <footer className="iq-live-footer">Source: ESPN public scoreboard and box score · Model: conditional remaining-game estimates · No paid data or betting execution.</footer>
  </section>;
 }

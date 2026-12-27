@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LiveGames from "./LiveGames.jsx";
+import ParlayAccuracy from "./ParlayAccuracy.jsx";
 import QuickDrawLive from "./QuickDrawLive.jsx";
 import ShowdownOptimizer from "./ShowdownOptimizer.jsx";
 import { buildGameParlays, buildGameParlayVariants, compareManualLine, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG, COMBO_MODEL_VERSION, calibrateComboFromHistory, isZeroProjectedStat } from "./parlay-engine.js";
@@ -708,6 +709,7 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
       </div>:<div id="iq-player-content" hidden/>}
       </section>
     </div>:null}
+    <ParlayAccuracy learning={hourlyParlays?.learning?.sports?.[sportKey]} mode="pregame"/>
     <details className="iq-source-details"><summary>Research data &amp; forecast accuracy</summary>
       <p>Browser checks every five minutes · Last checked <ForecastTime value={lastRefresh} />. ESPN public player game logs; estimates are not sportsbook lines.</p>
       {propsData?.sports?.[sportKey]?.calibration?.learning?<p>Model learning: {propsData.sports[sportKey].calibration.learning.sampleSize} unique settled forecasts · Brier score {propsData.sports[sportKey].calibration.learning.forecastBrier==null?"awaiting outcomes":propsData.sports[sportKey].calibration.learning.forecastBrier.toFixed(3)} (lower is better).</p>:null}
@@ -995,7 +997,7 @@ export default function App() {
           <button type="button" aria-pressed={activeMode==="pregame"} className={activeMode==="pregame"?"active":""} onClick={()=>setActiveMode("pregame")}>Pregame</button>
           <button type="button" aria-pressed={activeMode==="live"} className={activeMode==="live"?"active":""} onClick={()=>setActiveMode("live")}><span className="iq-mode-live-dot" aria-hidden="true"/>Live games</button>
         </div>
-        {activeMode==="live"?<LiveGames key={pageSportKey} sportKey={pageSportKey} propsData={propsData} scheduleData={scheduleData}/>:<DailyProjectionsPage key={pageSportKey} sportKey={pageSportKey} propsData={propsData} hourlyParlays={hourlyParlays} events={pageEvents} rosterData={scheduleData?.research?.sports?.[pageSportKey] ?? {}} playerGameLogs={playerGameLogs} walletSlips={wallet.slips} loading={loading} lastRefresh={lastRefresh} onRefresh={load}/>}
+        {activeMode==="live"?<LiveGames key={pageSportKey} sportKey={pageSportKey} propsData={propsData} scheduleData={scheduleData} learning={hourlyParlays?.learning?.sports?.[pageSportKey]}/>:<DailyProjectionsPage key={pageSportKey} sportKey={pageSportKey} propsData={propsData} hourlyParlays={hourlyParlays} events={pageEvents} rosterData={scheduleData?.research?.sports?.[pageSportKey] ?? {}} playerGameLogs={playerGameLogs} walletSlips={wallet.slips} loading={loading} lastRefresh={lastRefresh} onRefresh={load}/>}
       </>}
     </>}
 
