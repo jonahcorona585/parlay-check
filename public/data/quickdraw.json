@@ -5,8 +5,8 @@
   "officialBoardUrl": "https://nylottery.ny.gov/live-drawings/quickdraw/",
   "publicationCadence": "daily",
   "sourceStatus": "delayed-archive",
-  "updatedAt": "2026-12-27T18:26:27.546Z",
-  "checkedAt": "2026-12-27T18:26:27.546Z",
+  "updatedAt": "2026-12-27T18:44:31.373Z",
+  "checkedAt": "2026-12-27T18:44:31.373Z",
   "latestDrawDate": "2026-12-27T08:24:00.000Z",
   "latestDraws": [
     {
@@ -15049,13 +15049,128 @@
         "resultDrawId": null,
         "matchedNumbers": null,
         "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798403280000",
+        "bucket": 1798403280000,
+        "createdAt": "2026-12-27T18:44:31.426Z",
+        "targetTimestamp": "2026-12-27T20:28:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          5,
+          8,
+          18,
+          39,
+          65
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798403520000",
+        "bucket": 1798403520000,
+        "createdAt": "2026-12-27T18:44:31.426Z",
+        "targetTimestamp": "2026-12-27T20:32:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          24,
+          41,
+          43,
+          63,
+          72
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798403760000",
+        "bucket": 1798403760000,
+        "createdAt": "2026-12-27T18:44:31.426Z",
+        "targetTimestamp": "2026-12-27T20:36:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          15,
+          18,
+          21,
+          30,
+          67
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798404000000",
+        "bucket": 1798404000000,
+        "createdAt": "2026-12-27T18:44:31.426Z",
+        "targetTimestamp": "2026-12-27T20:40:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          24,
+          30,
+          46,
+          51,
+          59
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798404240000",
+        "bucket": 1798404240000,
+        "createdAt": "2026-12-27T18:44:31.426Z",
+        "targetTimestamp": "2026-12-27T20:44:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          10,
+          23,
+          38,
+          48,
+          49
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
       }
     ],
-    "generatedAt": "2026-12-27T18:26:27.589Z",
-    "newPredictions": 0,
+    "generatedAt": "2026-12-27T18:44:31.426Z",
+    "newPredictions": 5,
     "settledCount": 0,
     "meanMatches": null,
     "expectedRandomMatches": 1.25,
-    "coverageThrough": "2026-12-27T20:24:00.000Z"
+    "coverageThrough": "2026-12-27T20:44:00.000Z"
   }
 }
