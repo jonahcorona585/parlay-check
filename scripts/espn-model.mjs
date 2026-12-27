@@ -318,6 +318,8 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
    const baseProjection=learned.projection;
    const matchupWeight=opponentMean===null?0:Math.min(.15,opponentValues.length/(opponentValues.length+30));
    const projection=(1-matchupWeight)*baseProjection+matchupWeight*(opponentMean??baseProjection);
+   // A player can still have zero historical outcomes; only suppress forecasts displayed as 0.0.
+   if(!Number.isFinite(projection)||Number(Number(projection.toFixed(2)).toFixed(1))===0)continue;
    for(const candidate of modelLines(values,market==="player_anytime_td")){
     const {side,line}=candidate;
     const estimate=estimatePropProbability(values,learned,projection,line,side,opponentValues);

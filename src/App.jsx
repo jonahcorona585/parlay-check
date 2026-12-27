@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ShowdownOptimizer from "./ShowdownOptimizer.jsx";
-import { buildGameParlays, buildGameParlayVariants, compareManualLine, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG, COMBO_MODEL_VERSION, calibrateComboFromHistory } from "./parlay-engine.js";
+import { buildGameParlays, buildGameParlayVariants, compareManualLine, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG, COMBO_MODEL_VERSION, calibrateComboFromHistory, isZeroProjectedStat } from "./parlay-engine.js";
 
 const money = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value) || 0);
 const percent = value => Number.isFinite(Number(value)) ? (Number(value) * 100).toFixed(1) + "%" : "—";
@@ -254,7 +254,7 @@ function PrizePicksPage({ propsData, events = {} }) {
   const [sport, setSport] = useState("basketball_nba");
   const sportLabel = sport === "basketball_nba" ? "NBA" : "NFL";
   const leagueEvents = resolvePrizePicksEvents(events, sport);
-  const rows = propsData?.sports?.[sport]?.props ?? [];
+  const rows = (propsData?.sports?.[sport]?.props ?? []).filter(row=>!isZeroProjectedStat(row.model?.projectedStat));
   const easternToday = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
   }).format(new Date());
@@ -385,7 +385,10 @@ function matchingHourlySnapshot(snapshot, propsData, localDate, sportKey) {
   const generated=Date.parse(snapshot.generatedAt);
   if(!Number.isFinite(generated)||Date.now()-generated>2*3600000)return null;
   const games=snapshot.sports?.[sportKey]?.games;
-  return Array.isArray(games)?games.filter(game=>Date.parse(game.commenceTime)>Date.now()):null;
+  if(!Array.isArray(games))return null;
+  // Rebuild a full ten-leg ticket rather than hide an invalid leg in an older snapshot.
+  if(games.some(game=>[...(game.probabilityCombos??[]),...(game.returnCombos??[])].some(combo=>combo.legs?.some(leg=>isZeroProjectedStat(leg.model?.projectedStat)))))return null;
+  return games.filter(game=>Date.parse(game.commenceTime)>Date.now());
 }
 
 // User-entered market lines are deliberately kept separate from modeled lines.
@@ -448,7 +451,7 @@ function ManualLinePanel({ sportLabel, rows, games }) {
 
 function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [], rosterData = {}, playerGameLogs = {}, loading, lastRefresh, onRefresh, walletSlips = [] }) {
   const sportLabel = sportKey === "basketball_nba" ? "NBA" : "NFL";
-  const rows = propsData?.sports?.[sportKey]?.props ?? [];
+  const rows = useMemo(()=>(propsData?.sports?.[sportKey]?.props??[]).filter(row=>!isZeroProjectedStat(row.model?.projectedStat)),[propsData,sportKey]);
   const rosters = Array.isArray(rosterData?.rosters) ? rosterData.rosters : [];
   const injuries = Array.isArray(rosterData?.injuries) ? rosterData.injuries : [];
   const normalize = value => String(value ?? "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
@@ -626,7 +629,7 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
     const modelProjection=best.row.model?.projectedStat;
     const archiveProjection=player.statLines?.find(line=>line.key===key)?.projection;
     const projection=Number.isFinite(modelProjection)?modelProjection:archiveProjection;
-    if(!Number.isFinite(projection)||projection<=0)return [];
+    if(!Number.isFinite(projection)||projection<=0||isZeroProjectedStat(projection))return [];
     return [{key,label:marketName(best.row.market),probability:best.probability,projection,targetLine:best.row.point,side:best.row.side??best.row.model?.side,historicalFallback:!Number.isFinite(modelProjection)}];
   }).sort((a,b)=>b.probability-a.probability).slice(0,2);
   const hasQualifyingLine = player => topPlayerLines(player).length>0;

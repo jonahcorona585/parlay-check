@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import { normalizePlayerName } from "../src/parlay-engine.js";
+import { normalizePlayerName, isZeroProjectedStat } from "../src/parlay-engine.js";
 const read=path=>fs.readFile("dist/data/"+path,"utf8").then(JSON.parse);
 const [slate,props,history]=await Promise.all([read("hourly-parlays.json"),read("player-props.json"),read("hourly-parlay-history.json")]);
 assert.equal(slate.status,"fresh");
@@ -12,6 +12,7 @@ const result={};
 for(const sportKey of ["basketball_nba","football_nfl"]){
  const block=slate.sports[sportKey];
  assert.ok(Array.isArray(block.games));
+ assert.ok((props.sports?.[sportKey]?.props??[]).every(row=>!isZeroProjectedStat(row.model?.projectedStat)),"published prop feed must omit zero projections");
  assert.equal(new Set(block.games.map(g=>g.id)).size,block.games.length);
  const counts={games:block.games.length,fullSix:0,incomplete:0,variants:0};
  for(const game of block.games){
@@ -23,7 +24,7 @@ for(const sportKey of ["basketball_nba","football_nfl"]){
     assert.equal(row.legs.length,10);
     assert.equal(new Set(row.legs.map(leg=>String(leg.id))).size,10);
     assert.equal(new Set(row.legs.map(leg=>normalizePlayerName(leg.player))).size,10);
-    assert.ok(row.legs.every(leg=>String(leg.eventId)===String(game.id)&&leg.estimatedLine!==false));
+    assert.ok(row.legs.every(leg=>String(leg.eventId)===String(game.id)&&leg.estimatedLine!==false&&!isZeroProjectedStat(leg.model?.projectedStat)),"no zero-stat legs in published combinations");
     assert.ok(Number.isFinite(row.probability)&&row.probability>=0&&row.probability<=1);
     assert.ok(Number.isFinite(row.modeledReturn)&&row.modeledReturn>0);
     assert.equal(row.simulationRuns,100);

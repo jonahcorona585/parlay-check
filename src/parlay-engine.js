@@ -9,11 +9,18 @@ export function normalizePlayerName(value = "") {
     .replace(/[^a-z0-9]/g, "");
 }
 
+// Hide explicit projections that round to zero in the one-decimal UI.
+export function isZeroProjectedStat(value) {
+  if(value==null||value===""||!Number.isFinite(Number(value)))return false;
+  return Number(Number(value).toFixed(1))===0;
+}
+
 function validProp(prop, now) {
   const start = Date.parse(prop?.commenceTime ?? "");
   const probability = Number(prop?.model?.probability ?? prop?.probability);
   return Number.isFinite(start) && start > now && start<=now+7*86400000 &&
     Number.isFinite(probability) && probability >= 0.5 && probability <= 0.95 &&
+    !isZeroProjectedStat(prop?.model?.projectedStat) &&
     Number.isFinite(Number(prop?.point)) &&
     Number.isFinite(Number(prop?.model?.price ?? prop?.price)) &&
     Boolean(prop?.player) && Boolean(prop?.id);
@@ -330,7 +337,7 @@ export function compareManualLine(row,line,side){
   };
   const point=finiteNumber(line),requestedSide=direction(side);
   const projectedStat=finiteNumber(row?.model?.projectedStat);
-  if(point===null||!requestedSide||!row||typeof row!=="object"){
+  if(point===null||!requestedSide||!row||typeof row!=="object"||isZeroProjectedStat(projectedStat)){
     return {valid:false,line:point,side:requestedSide,projectedStat:null,projectedEdge:null,
       exactModelMatch:false,modelProbability:null,hits:0,settled:0,pushes:0,sampleSize:0,
       observedRate:null,comparisonMethod:"Invalid or unsupported manual line"};
@@ -385,6 +392,7 @@ export function buildPrizePicksEntry(props, sportKey, now = Date.now(), pickCoun
         Number.isFinite(start) && start > now && start <= now + 7 * 86400000 &&
         Number.isFinite(Number(prop?.point)) &&
         Number.isFinite(Number(prop?.model?.projectedStat)) &&
+        !isZeroProjectedStat(prop?.model?.projectedStat) &&
         Number.isFinite(probability) && probability >= 0.55 && probability <= 0.95 &&
         Number(prop?.model?.sampleSize ?? 0) >= 6 &&
         Boolean(prop?.player) && Boolean(prop?.id);
