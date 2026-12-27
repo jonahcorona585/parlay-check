@@ -2,6 +2,7 @@ import React,{useCallback,useEffect,useMemo,useRef,useState} from "react";
 import {makeQuickDrawPrediction,backtestQuickDrawModel,nextQuickDrawTime,settleQuickDrawPredictions} from "./quickdraw-model.js";
 import {fetchQuickDrawArchive} from "./quickdraw-feed.js";
 import {makeProvisionalQuickDrawResult,provisionalQuickDrawMatches} from "./quickdraw-manual-result.js";
+import QuickDrawPersonalWatcher from "./QuickDrawPersonalWatcher.jsx";
 import "./quickdraw-live.css";
 
 const LEDGER_KEY="parlayiq.quickdraw-exact-ledger.v1";
@@ -225,6 +226,16 @@ export default function QuickDrawLive({data,active=false}) {
     setManualNotice("Provisional result saved: "+(match?.hits??0)+"/5 matches. Official archive confirmation is still pending.");
     setManualNumbers("");setManualDraw("");
   };
+  const savePersonalObservation=entry=>{
+    const key=String(Date.parse(entry?.targetTimestamp??"")),prediction=displayLedger.find(row=>String(targetOf(row))===key);
+    if(!prediction||prediction.resultDrawId||entry?.source!=="personal official-board observation"||!provisionalQuickDrawMatches(prediction,entry))return;
+    const saved=readManualResults(),existing=saved[key]??manualResults[key];
+    // Preserve a conflicting prior provisional observation rather than overwrite
+    // it silently. The archive alone can resolve the exact draw.
+    if(existing&&(String(existing.drawNumber)!==String(entry.drawNumber)||existing.numbers?.join(",")!==entry.numbers?.join(",")))return;
+    const next={...saved,...manualResults,[key]:entry},limited=Object.fromEntries(Object.entries(next).sort((a,b)=>Number(b[0])-Number(a[0])).slice(0,200));
+    setManualResults(limited);try{window.localStorage.setItem(MANUAL_KEY,JSON.stringify(limited));}catch{setStorageWarning(true);}
+  };
   useEffect(()=>setNotice(""),[scheduleTarget]);
   const canReplace=Boolean(currentPrediction&&!currentPrediction.resultDrawId&&scheduleTarget>Date.now()&&draws.length>=MODEL_MIN_DRAWS);
   const sourceChecked=directMeta?.checkedAt??data?.checkedAt??data?.updatedAt;
@@ -257,6 +268,7 @@ export default function QuickDrawLive({data,active=false}) {
       {sourceError?<p className="qd-source-warning">Source refresh unavailable; retry later or open the official board.</p>:null}
       {stale&&awaiting>0?<div className="qd-source-warning"><b>{awaiting} past predictions awaiting official publication.</b><br/>The latest verified result is {formatEastern(latest?.timestamp)}. They will update automatically when the archive provides the exact corresponding draws. Check the official board for faster results.</div>:null}
     </section>
+    <QuickDrawPersonalWatcher active={active} predictions={displayLedger} onProvisional={savePersonalObservation}/>
     <section className="qd-learning-card" aria-labelledby="qd-learning-title">
       <div className="qd-card-head"><div><span className="qd-kicker">OUTCOME TRACKING</span><h2 id="qd-learning-title">Model performance</h2></div><span className="qd-pill">Research only</span></div>
       <div className="qd-metrics">
@@ -277,7 +289,7 @@ export default function QuickDrawLive({data,active=false}) {
         const provisional=provisionalQuickDrawMatches(record,manualResults[String(targetOf(record))]);
         const status=record.resultDrawId?(record.matchedNumbers?.length??0)+"/5 verified":provisional?provisional.hits+"/5 provisional":!Number.isFinite(newestTime)||targetOf(record)>newestTime?"Awaiting archive":"Exact draw not published";
         return <article key={record.id}>
-        <div><span className="qd-history-time">{formatEastern(record.targetTimestamp)}</span><b>{record.numbers.map(n=>String(n).padStart(2,"0")).join(" · ")}</b>{record.resultDrawId?<small className="qd-result-match">Matches: {record.matchedNumbers?.length?record.matchedNumbers.join(", "):"None"}</small>:provisional?<small className="qd-result-match">Entered draw #{provisional.drawNumber} · Matches: {provisional.matchedNumbers.length?provisional.matchedNumbers.join(", "):"None"}</small>:null}</div>
+        <div><span className="qd-history-time">{formatEastern(record.targetTimestamp)}</span><b>{record.numbers.map(n=>String(n).padStart(2,"0")).join(" · ")}</b>{record.resultDrawId?<small className="qd-result-match">Matches: {record.matchedNumbers?.length?record.matchedNumbers.join(", "):"None"}</small>:provisional?<small className="qd-result-match">{manualResults[String(targetOf(record))]?.source==="personal official-board observation"?"Observed":"Entered"} draw #{provisional.drawNumber} · Matches: {provisional.matchedNumbers.length?provisional.matchedNumbers.join(", "):"None"}</small>:null}</div>
         <span className={"qd-history-status "+(record.resultDrawId?"qd-history-graded":provisional?"qd-history-provisional":"")}>{status}</span>
       </article>})}</div>:<div className="qd-empty">No eligible pre-draw predictions saved yet.</div>}
     </details>
