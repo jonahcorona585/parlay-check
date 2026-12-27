@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { buildGameParlays, chooseTenLegs, normalizePlayerName, simulateGameParlay, pairDependence, estimateJointProbability, COMBO_MODEL_VERSION, calibrateComboFromHistory } from "../src/parlay-engine.js";
+import { buildGameParlays, chooseTenLegs, normalizePlayerName, simulateGameParlay, pairDependence, estimateJointProbability, COMBO_MODEL_VERSION, calibrateComboFromHistory, buildParlayVariants, buildGameParlayVariants } from "../src/parlay-engine.js";
 
 const now = Date.parse("2026-12-21T12:00:00Z");
 const props = Array.from({ length: 14 }, (_, index) => ({
@@ -61,7 +61,7 @@ assert.equal(simulateGameParlay(games[0], 5).wins, simulated.wins, "simulation m
 assert.equal(simulateGameParlay({ ...games[0], complete: false }, 5).simulatedOdds, null, "incomplete games must not receive simulated odds");
 console.log("Five-run game simulation tests passed.");
 
-import { MODEL_VERSION, adaptiveForecast, weightedHitRate, calibrationRows, calibrateProbability, calibrationMetrics } from "./prediction-learning.mjs";
+import { MODEL_VERSION, adaptiveForecast, weightedHitRate, calibrationRows, calibrateProbability, calibrationMetrics, prequentialProfile, estimatePropProbability, needsCurrentLogRefresh } from "./prediction-learning.mjs";
 const flat=adaptiveForecast(Array(30).fill(12));
 assert.ok(Math.abs(flat.projection-12)<1e-10);
 assert.ok(Math.abs(flat.weights.reduce((a,b)=>a+b,0)-1)<1e-10);
@@ -101,3 +101,41 @@ const learnedCombo=calibrateComboFromHistory(.08,"NBA",paperSample,Date.parse("2
 assert.ok(learnedCombo>=.04&&learnedCombo<.08);
 assert.equal(calibrateComboFromHistory(.08,"NFL",paperSample,Date.parse("2026-12-23T00:00:00Z")),.08);
 console.log("Combo-level paper-outcome calibration tests passed.");
+
+const older=Array.from({length:60},(_,i)=>10+(i*11%17));
+const pre=prequentialProfile(older);
+const changed=prequentialProfile([99,...older]);
+assert.ok(pre.residuals.length>=24&&pre.probabilityTests>=12);
+assert.equal(changed.residuals[1],pre.residuals[0],"a newly observed game cannot alter the prediction of older games");
+assert.ok(changed.residualWeight>=0&&changed.residualWeight<=.55);
+const estimate=estimatePropProbability(older,pre,pre.projection,13.5,"Over");
+assert.ok(estimate.probability>0&&estimate.probability<1&&estimate.effective<older.length);
+const flatProfile=prequentialProfile(Array(20).fill(10));
+assert.ok(Number.isFinite(flatProfile.prequentialMAE));
+assert.ok(estimatePropProbability(Array(20).fill(10),flatProfile,10,10.5,"Under").probability>.55);
+const recentFinal={id:"newgame",home_team:"Boston Celtics",away_team:"X",status:"STATUS_FINAL",commence_time:"2026-12-21T01:00:00Z"};
+const cacheTime=Date.parse("2026-12-21T09:00:00Z"),testTime=Date.parse("2026-12-21T15:00:00Z");
+assert.equal(needsCurrentLogRefresh({fetchedAt:new Date(cacheTime).toISOString(),games:[]},testTime,{events:[recentFinal],team:"Boston Celtics"}),true);
+assert.equal(needsCurrentLogRefresh({fetchedAt:new Date(cacheTime).toISOString(),games:[{eventId:"newgame"}]},testTime,{events:[recentFinal],team:"Boston Celtics"}),false);
+assert.equal(needsCurrentLogRefresh({fetchedAt:new Date(testTime-60*60*1000).toISOString(),games:[]},testTime,{events:[recentFinal],team:"Boston Celtics"}),false,"recent-final cooldown avoids repeated free endpoint pulls");
+assert.equal(needsCurrentLogRefresh({fetchedAt:new Date(cacheTime).toISOString(),games:[]},testTime,{pending:[{eventId:"newgame",commenceTime:recentFinal.commence_time,result:null}]}),true);
+const pVariants=buildParlayVariants(uniqueProps,now);
+assert.equal(pVariants.probabilityCombos.length,3);
+assert.equal(pVariants.returnCombos.length,3);
+for(const variant of [pVariants.probabilityCombos,pVariants.returnCombos]){
+  assert.equal(new Set(variant.map(combo=>combo.legs.map(leg=>leg.id).sort().join("|"))).size,3);
+  assert.ok(variant.every(combo=>combo.legs.length===10&&new Set(combo.legs.map(leg=>normalizePlayerName(leg.player))).size===10));
+}
+for(let i=1;i<3;i++){
+  assert.ok(pVariants.probabilityCombos[i-1].probability>=pVariants.probabilityCombos[i].probability);
+  assert.ok(pVariants.returnCombos[i-1].modeledReturn>=pVariants.returnCombos[i].modeledReturn);
+}
+const lowest=[...uniqueProps].sort((a,b)=>a.model.probability-b.model.probability).slice(0,10);
+assert.ok(Math.abs(pVariants.returnCombos[0].modeledReturn-5/lowest.reduce((p,row)=>p*row.model.probability,1))<1e-9);
+assert.equal(buildParlayVariants(uniqueProps.slice(0,10),now).probabilityCombos.length,1);
+assert.equal(buildParlayVariants(uniqueProps.slice(0,9),now).returnCombos.length,0);
+const stableAliases=[...uniqueProps.slice(0,9),{...uniqueProps[9],model:{...uniqueProps[9].model,playerId:"espn:123"}},{...uniqueProps[10],model:{...uniqueProps[10].model,playerId:"espn:123"}}];
+assert.equal(buildParlayVariants(stableAliases,now).eligiblePlayers,10,"stable IDs must collapse different display names");
+assert.equal(buildGameParlayVariants({events:[{id:"game-1",commence_time:uniqueProps[0].commenceTime}],props:uniqueProps,sportKey:"basketball_nba",now})[0].probabilityCombos.length,3);
+assert.equal(estimateJointProbability([first,positive]).probability,estimateJointProbability([positive,first]).probability,"joint prediction must be invariant to leg display order");
+console.log("V3 prequential probability, cache refresh, distinct top-three rankings and order invariance tests passed.");
