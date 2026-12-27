@@ -30,7 +30,7 @@ async function main(){
       const report=buildLiveGameResearch({game,summary:compact,baselineProps:baselines.sports?.[sportKey]?.events?.[id]?.props??[],sportKey,now:Date.now()});
       if(report.eligible)eligible++;
       if(report.probabilityCombos?.length===3&&report.returnCombos?.length===3)complete++;
-      console.log("Live box score validation:",JSON.stringify({sportKey,id,cors:summary.cors,eligible:report.eligible,eligiblePlayers:report.eligiblePlayers,probabilityCombos:report.probabilityCombos?.length??0,returnCombos:report.returnCombos?.length??0,reason:report.reason??null}));
+      console.log("Live box score validation:",JSON.stringify({sportKey,id,cors:summary.cors,eligible:report.eligible,eligiblePlayers:report.eligiblePlayers,reconstructedEligiblePlayers:report.reconstructedEligiblePlayers,probabilityCombos:report.probabilityCombos?.length??0,returnCombos:report.returnCombos?.length??0,reason:report.reason??null}));
      }catch(error){block.errors.push(id+": "+String(error?.message??error).slice(0,150));}
     }));
    }
