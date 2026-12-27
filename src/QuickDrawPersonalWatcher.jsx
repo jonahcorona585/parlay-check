@@ -1,21 +1,21 @@
 import React,{useEffect,useRef,useState} from "react";
 import {PERSONAL_APP_ORIGIN,PERSONAL_BOARD_ORIGIN,PERSONAL_BOARD_URL,PERSONAL_PROTOCOL,personalWatchBookmarklet,readPersonalWatchMessage,advancePersonalWatch} from "./quickdraw-personal-watch.js";
 
-export default function QuickDrawPersonalWatcher({active,predictions,onProvisional}){
+export default function QuickDrawPersonalWatcher({active,predictions,onProvisional,onObservedNext}){
  const [status,setStatus]=useState("Not connected");
  const [latest,setLatest]=useState(null);
  const [paired,setPaired]=useState(false);
  const [notice,setNotice]=useState("");
  const boardRef=useRef(null),nonceRef=useRef(null),watchRef=useRef(null);
- const dataRef=useRef({active,predictions,onProvisional});
+ const dataRef=useRef({active,predictions,onProvisional,onObservedNext});
  const bookmarkRef=useRef(null);
- dataRef.current={active,predictions,onProvisional};
+ dataRef.current={active,predictions,onProvisional,onObservedNext};
  const bookmark=personalWatchBookmarklet();
  function disconnect(text="Stopped"){
   const board=boardRef.current,nonce=nonceRef.current;
   if(board&&!board.closed&&nonce){try{board.postMessage({protocol:PERSONAL_PROTOCOL,type:"STOP",nonce},PERSONAL_BOARD_ORIGIN)}catch{}}
   boardRef.current=null;nonceRef.current=null;watchRef.current=null;
-  setPaired(false);setStatus(text);
+  dataRef.current.onObservedNext?.(null);setPaired(false);setStatus(text);
  }
  function start(){
   if(!active)return;
@@ -45,13 +45,14 @@ export default function QuickDrawPersonalWatcher({active,predictions,onProvision
    if(msg.type==="OBSERVATION"){
     const {state,entry}=advancePersonalWatch(watchRef.current,msg.observation,dataRef.current.predictions);
     watchRef.current=state;
+    dataRef.current.onObservedNext?.(state.pending??null);
     if(state.latest){setLatest(state.latest);setStatus(state.pending?"Watching draw #"+state.pending.drawId+" for its saved prediction":"Connected · next exact pre-draw match pending");}
     if(entry){dataRef.current.onProvisional?.(entry);setNotice("Observed draw #"+entry.drawNumber+" matched its pre-draw ID and saved time. Local provisional result recorded.");}
    }
   };
   window.addEventListener("message",listen);
   const timer=setInterval(()=>{
-   if(boardRef.current&&boardRef.current.closed){boardRef.current=null;nonceRef.current=null;watchRef.current=null;setPaired(false);setStatus("Board tab closed or browser detached it");}
+   if(boardRef.current&&boardRef.current.closed){boardRef.current=null;nonceRef.current=null;watchRef.current=null;dataRef.current.onObservedNext?.(null);setPaired(false);setStatus("Board tab closed or browser detached it");}
   },5000);
   return()=>{window.removeEventListener("message",listen);clearInterval(timer);const b=boardRef.current,n=nonceRef.current;if(b&&!b.closed&&n){try{b.postMessage({protocol:PERSONAL_PROTOCOL,type:"STOP",nonce:n},PERSONAL_BOARD_ORIGIN)}catch{}}};
  },[]);
