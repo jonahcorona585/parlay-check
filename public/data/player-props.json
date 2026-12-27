@@ -1,6 +1,6 @@
 {
   "provider": "ESPN public athlete gamelog",
-  "generatedAt": "2026-12-27T15:02:35.490Z",
+  "generatedAt": "2026-12-27T15:59:32.256Z",
   "maxAgeSeconds": 900,
   "books": [
     "draftkings",
@@ -151800,11 +151800,11 @@
           2023,
           2022
         ],
-        "playersWithAllFiveSeasons": 499,
+        "playersWithAllFiveSeasons": 500,
         "playersWithAnyHistoricalSeason": 500,
         "selectedPlayers": 500,
-        "completePercent": 99.8,
-        "backfillStatus": "in-progress"
+        "completePercent": 100,
+        "backfillStatus": "complete"
       },
       "calibration": {
         "graded": 110,
@@ -151818,6 +151818,6 @@
     }
   },
   "modelProvider": "ESPN public athlete gamelog",
-  "modelGeneratedAt": "2026-12-27T15:02:35.490Z",
+  "modelGeneratedAt": "2026-12-27T15:59:32.256Z",
   "estimatedLines": true
 }
