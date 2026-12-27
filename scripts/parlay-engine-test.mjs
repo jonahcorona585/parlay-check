@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { buildGameParlays, chooseTenLegs, normalizePlayerName, simulateGameParlay, pairDependence, estimateJointProbability, COMBO_MODEL_VERSION, calibrateComboFromHistory, buildParlayVariants, buildGameParlayVariants, compareManualLine } from "../src/parlay-engine.js";
+import { buildGameParlays, chooseTenLegs, normalizePlayerName, simulateGameParlay, pairDependence, estimateJointProbability, COMBO_MODEL_VERSION, calibrateComboFromHistory, buildParlayVariants, buildGameParlayVariants, compareManualLine, isZeroProjectedStat } from "../src/parlay-engine.js";
 
 const now = Date.parse("2026-12-21T12:00:00Z");
 const props = Array.from({ length: 14 }, (_, index) => ({
@@ -168,3 +168,19 @@ assert.equal(compareManualLine(manualRow,10.5,"unknown").valid,false);
 assert.equal(compareManualLine({point:1,side:"Over",model:{projectedStat:null}},2,"Over").projectedEdge,null);
 assert.equal(compareManualLine({point:1,side:"Over",model:{lineCheckValues:Array(100).fill(2)}},1,"Over").sampleSize,60);
 console.log("Manual line comparison tests passed: exact-model probability only, alternate-line observed hits, push exclusions, directional projection edge.");
+
+assert.equal(isZeroProjectedStat(0),true);
+assert.equal(isZeroProjectedStat(0.01),true);
+assert.equal(isZeroProjectedStat(-0.01),true);
+assert.equal(isZeroProjectedStat(null),false);
+assert.equal(isZeroProjectedStat(.1),false);
+const forbiddenZero={...uniqueProps[0],id:"zero-projection",player:"Zero Player",model:{...uniqueProps[0].model,probability:.94,projectedStat:0}};
+const tinyZero={...forbiddenZero,id:"tiny-zero",player:"Tiny Player",model:{...forbiddenZero.model,projectedStat:.01}};
+const positiveProps=uniqueProps.map(row=>({...row,model:{...row.model,projectedStat:5}}));
+const zeroCandidates=[forbiddenZero,tinyZero,...positiveProps];
+assert.ok(chooseTenLegs(zeroCandidates,now).every(row=>!isZeroProjectedStat(row.model.projectedStat)),"zero-valued props cannot enter ten-leg selection");
+const zeroVariants=buildParlayVariants(zeroCandidates,now);
+assert.ok([...zeroVariants.probabilityCombos,...zeroVariants.returnCombos].every(row=>row.legs.every(leg=>!isZeroProjectedStat(leg.model.projectedStat))));
+assert.equal(compareManualLine({...manualRow,model:{...manualRow.model,projectedStat:0}},10.5,"Over").valid,false);
+assert.equal(compareManualLine({...manualRow,model:{...manualRow.model,lineCheckValues:[0,10,11]}},10.5,"Over").sampleSize,3,"real historical zeros remain in learning and sample counts");
+console.log("Zero-projection exclusion tests passed.");
