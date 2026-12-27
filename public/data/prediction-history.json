@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-27T21:58:01.602Z",
+  "generatedAt": "2026-12-27T22:38:47.258Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -186793,11 +186793,30 @@
       "recordedAt": "2026-12-27T21:35:45.616Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "football_nfl:401873158:4722893:player_rush_attempts:Over:1.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873158",
+      "player": "Jaleel McLaughlin",
+      "playerId": "espn:4722893",
+      "market": "player_rush_attempts",
+      "side": "Over",
+      "line": 1.5,
+      "team": "Los Angeles Chargers",
+      "opponentTeam": "Kansas City Chiefs",
+      "predictedProbability": 0.6248,
+      "rawProbability": 0.6248,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2027-01-03T01:00Z",
+      "recordedAt": "2026-12-27T22:38:47.239Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-27T21:58:01.602Z",
-    "totalPredictions": 10194,
+    "generatedAt": "2026-12-27T22:38:47.258Z",
+    "totalPredictions": 10195,
     "sports": {
       "basketball_nba": {
         "graded": 2060,
@@ -186824,7 +186843,7 @@
         "wins": 145,
         "losses": 57,
         "pushes": 0,
-        "pending": 2119,
+        "pending": 2120,
         "accuracy": 0.7178,
         "learning": {
           "sampleSize": 39,
