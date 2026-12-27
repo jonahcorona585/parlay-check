@@ -528,13 +528,13 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
           existing.position = rosterPlayer.position ?? "";
           existing.rosterStatus = rosterPlayer.status ?? "active";
           existing.imageUrl = headshot;
-          existing.statLines = statLinesFor(rosterPlayer);
+          existing.statLines = playerGameLogs ? statLinesFor(rosterPlayer) : [];
           continue;
         }
         byPlayer.set(key, {
           id: key, name, team: rosterPlayer.team, position: rosterPlayer.position ?? "",
           imageUrl: headshot, rosterStatus: rosterPlayer.status ?? "active",
-          props: [], statLines: statLinesFor(rosterPlayer)
+          props: [], statLines: playerGameLogs ? statLinesFor(rosterPlayer) : []
         });
       }
       const players = [...byPlayer.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -552,21 +552,28 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
     rec: ["player_receptions"], "rush-yds": ["player_rush_yds"],
     "car": ["player_rush_attempts"], "pass-int": ["player_interceptions"]
   };
-  const hasQualifyingLine = player => (player.statLines ?? []).some(line =>
-    Number.isFinite(line.projection) && line.projection > 0 &&
-    player.props.some(row => (marketForStat[line.key] ?? []).includes(row.market) &&
-      Number(row.model?.probability ?? row.probability) > 0.60)
-  );
+  const topPlayerLines=player=>Object.entries(marketForStat).flatMap(([key,markets])=>{
+    const best=player.props.filter(row=>markets.includes(row.market)).map(row=>({row,probability:Number(row.model?.probability??row.probability)}))
+      .filter(item=>Number.isFinite(item.probability)&&item.probability>.60)
+      .sort((a,b)=>b.probability-a.probability)[0];
+    if(!best)return [];
+    const modelProjection=best.row.model?.projectedStat;
+    const archiveProjection=player.statLines?.find(line=>line.key===key)?.projection;
+    const projection=Number.isFinite(modelProjection)?modelProjection:archiveProjection;
+    if(!Number.isFinite(projection)||projection<=0)return [];
+    return [{key,label:marketName(best.row.market),probability:best.probability,projection,targetLine:best.row.point,side:best.row.side??best.row.model?.side,historicalFallback:!Number.isFinite(modelProjection)}];
+  }).sort((a,b)=>b.probability-a.probability).slice(0,2);
+  const hasQualifyingLine = player => topPlayerLines(player).length>0;
   return <section className="daily-projections-page">
     <div className="projection-heading">
-      <div><div className="eyebrow">{sportLabel} · RESEARCH DESK · EASTERN TIME</div><h1>{sportLabel} <em>Projections</em></h1>
-        <p>Today's slate, ranked ten-leg research combinations and the strongest individual player markets.</p></div>
+      <div><div className="eyebrow">DAILY PLAYER PROJECTIONS · {sportLabel} · EASTERN TIME</div><h1>{sportLabel} <em>Projections</em></h1>
+        <p>Every current roster player is researched. Explore ranked ten-leg combinations and the strongest qualifying player markets.</p></div>
       <button className="refresh iq-refresh" onClick={onRefresh} disabled={loading}>{loading ? "Refreshing…" : "↻ Refresh"}</button>
     </div>
     <div className="projection-summary iq-stat-strip">
       <div><span>Scheduled games</span><b>{games.length}</b></div>
-      <div><span>Roster players</span><b>{playerCount}</b></div>
-      <div><span>Model coverage</span><b>{modeledPlayerCount}</b></div>
+      <div><span>ROSTER PLAYERS</span><b>{playerCount}</b></div>
+      <div><span>WITH PROJECTIONS</span><b>{modeledPlayerCount}</b></div>
       <div><span>Published forecast</span><b className="iq-published"><ForecastTime value={hourlyGames?hourlyParlays.generatedAt:propsData?.modelGeneratedAt??propsData?.generatedAt} /></b></div>
     </div>
     <p className="projection-refresh-note iq-check-note"><span>Forecasts refresh hourly.</span><span>Browser checks every 5 minutes · Last checked <ForecastTime value={lastRefresh} /></span></p>
@@ -583,23 +590,7 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
           <span className="state settled">{game.players.filter(hasQualifyingLine).length} PLAYERS</span></div>
         {game.players.some(hasQualifyingLine) ? <div className="iq-projection-key"><span>Estimated line</span><span>Model projection</span><span>Probability</span></div> : null}
         {game.players.some(hasQualifyingLine) ? <div className="projection-players">{game.players.filter(hasQualifyingLine).map(player => {
-          const topLines = (player.statLines ?? [])
-            .map(line => {
-              const marketKeys = marketForStat[line.key] ?? [];
-              const matchingProps = player.props.filter(row => marketKeys.includes(row.market));
-              const bestProp = matchingProps
-                .map(row => ({ row, probability: Number(row.model?.probability ?? row.probability) }))
-                .filter(item => Number.isFinite(item.probability))
-                .sort((a, b) => b.probability - a.probability)[0];
-              return { ...line, probability: bestProp?.probability ?? null,
-                projection: bestProp?.row?.model?.projectedStat ?? null,
-                label: bestProp?marketName(bestProp.row.market):line.label,
-                targetLine: bestProp?.row?.point ?? null,
-                side: bestProp?.row?.side ?? bestProp?.row?.model?.side ?? null };
-            })
-            .filter(line => Number.isFinite(line.projection) && line.projection > 0 &&
-              Number.isFinite(line.probability) && line.probability > 0.60)
-            .sort((a, b) => b.probability - a.probability).slice(0,2);
+          const topLines = topPlayerLines(player);
           return <section className="projection-player" key={player.id}>
             <div className="projection-player-heading">
               <span className="projection-player-avatar" aria-hidden="true">
@@ -619,12 +610,12 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
             </div>
             {topLines.length ? <div className="projection-top-lines">{topLines.map(line => <div className="projection-top-line" key={line.key}>
               <span className="projection-top-label">{line.label}<small className="iq-market-line">{line.side} {line.targetLine}</small></span>
-              <strong className="projection-top-value" title="Model projection">{line.projection.toFixed(1)}</strong>
+              <strong className="projection-top-value" title={line.historicalFallback?"Historical average (fallback)":"Model projection"}>{line.projection.toFixed(1)}{line.historicalFallback?"*":""}</strong>
               <span className="projection-top-accuracy" title="Model-estimated probability for the matching player market">{(line.probability * 100).toFixed(1)}%</span>
             </div>)}</div> : null}
           </section>;
         })}</div> : <div className="empty compact">The schedule is available, but current roster data has not arrived for this matchup.</div>}
-        <p className="featured-disclaimer">Projections use historical player performance; displayed probability comes from the matching player-market model estimate. Only positive projections above 60% model probability are shown. These are estimates, not guarantees or live sportsbook quotes.</p>
+        <p className="featured-disclaimer">Projections use historical player performance; displayed probability comes from the matching player-market model estimate. Only positive projections above 60% model probability are shown. * Historical average when the projection is unavailable. These are estimates, not guarantees or live sportsbook quotes.</p>
       </article>)}</div> : <div className="empty"><b>No {sportLabel} games scheduled for today.</b><p>This page follows the Eastern calendar date and will populate when today's schedule is available.</p></div>}
     <footer>Research: ESPN public player game logs · Only the selected NBA and NFL stat lines are shown; estimates are historical averages, not sportsbook lines.</footer>
   </section>;
@@ -689,6 +680,7 @@ export default function App() {
   const [hourlyParlays,setHourlyParlays]=useState(null);
   const [scheduleData, setScheduleData] = useState(null);
   const [playerGameLogs, setPlayerGameLogs] = useState(null);
+  const archiveRequested=useRef(false);
   const [quickDraw, setQuickDraw] = useState(null);
   const [statpad, setStatpad] = useState(null);
   const [predictionHistory, setPredictionHistory] = useState(null);
@@ -704,9 +696,17 @@ export default function App() {
       if (!response.ok) throw new Error(file + " returned HTTP " + response.status);
       return response.json();
     };
-    const [props, schedule, draw, liveFeed, history, gameLogs, hourly] = await Promise.allSettled([
-      read("player-props.json"), read("dfs-projections.json"), read("quickdraw.json"), read("statpad-live.json"), read("prediction-history.json"), read("player-game-logs.json"), read("hourly-parlays.json")
+    const [props, schedule, draw, liveFeed, history, hourly] = await Promise.allSettled([
+      read("player-props.json"), read("dfs-projections.json"), read("quickdraw.json"), read("statpad-live.json"), read("prediction-history.json"), read("hourly-parlays.json")
     ]);
+    // Published prop rows already carry projections and learning metadata. Load the
+    // large raw history archive only on demand, once per tab, for legacy incomplete rows.
+    if (props.status==="fulfilled"&&!archiveRequested.current&&Object.values(props.value?.sports??{}).some(league=>(league?.props??[]).some(row=>Number(row.model?.probability??row.probability)>.60&&!Number.isFinite(row.model?.projectedStat)))) {
+      archiveRequested.current=true;
+      read("player-game-logs.json").then(archive=>{
+        if(archive?.players&&typeof archive.players==="object")setPlayerGameLogs(archive);
+      }).catch(()=>{});
+    }
     if(hourly.status==="fulfilled")setHourlyParlays(hourly.value);
     else setHourlyParlays(null);
     const errors = [];
@@ -719,14 +719,6 @@ export default function App() {
     if (liveFeed.status === "fulfilled") setStatpad(liveFeed.value);
     if (history.status === "fulfilled") setPredictionHistory(history.value);
     else errors.push("Prediction history: " + history.reason.message);
-    if (gameLogs.status === "fulfilled") {
-      const archive = gameLogs.value;
-      const hasPlayerArchive = archive?.players && typeof archive.players === "object";
-      if (hasPlayerArchive) setPlayerGameLogs(archive);
-      else errors.push("Player game logs: archive loaded but has an invalid players structure");
-    } else {
-      errors.push("Player game logs: " + gameLogs.reason.message);
-    }
     setFeedErrors(errors);
     setLastRefresh(new Date().toISOString());
     setLoading(false);
@@ -881,7 +873,7 @@ export default function App() {
     </header>
     {page === "home" ? <section className="home-menu">
       <div className="iq-home-hero">
-        <div className="home-menu-intro"><div className="eyebrow"><span className="iq-eyebrow-dot"></span> DATA-DRIVEN PLAYER RESEARCH</div><h1>Research smarter.<br /><em>ParlayIQ.</em></h1><p>Explore player projections, matchup history, and modeled combinations in one organized research workspace.</p>
+        <div className="home-menu-intro"><div className="eyebrow"><span className="iq-eyebrow-dot"></span> TODAY'S PLAYER RESEARCH</div><h1>Research smarter.<br /><em>ParlayIQ.</em></h1><p>Explore player projections, matchup history, and modeled combinations in one organized research workspace.</p>
           <div className="iq-hero-time"><span className="iq-status-dot"></span><div><small>Published forecast</small><b><ForecastTime value={homeTime} /></b></div><span className="iq-status-pill">Hourly research</span></div></div>
         <HomeLogoField />
       </div>
@@ -896,7 +888,7 @@ export default function App() {
       <div className="iq-home-footer"><span><b>PLAYER HISTORY</b> · Historical game data</span><span><b>OUTCOME LEARNING</b> · Tested against settled forecasts</span><span><b>RESEARCH ONLY</b> · Model estimates, not guarantees</span></div>
     </section> : <>
       <nav className="subpage-topbar" aria-label="Research navigation">
-        <button className="refresh iq-back" onClick={() => navigate("home")}>← Overview</button>
+        <button className="refresh iq-back" aria-label="MAIN MENU" onClick={() => navigate("home")}>← Overview</button>
         <div className="iq-nav-tabs">{homeNav.map(item=><button key={item.key} onClick={()=>navigate(item.key)} className={page===item.key?"active":""} aria-current={page===item.key?"page":undefined}>{item.badge==="QD"?"Quick Draw":item.badge}</button>)}</div>
       </nav>
       {page === "quickdraw" ? null : <DailyProjectionsPage sportKey={pageSportKey} propsData={propsData} hourlyParlays={hourlyParlays} events={pageEvents} rosterData={scheduleData?.research?.sports?.[pageSportKey] ?? {}} playerGameLogs={playerGameLogs} walletSlips={wallet.slips} loading={loading} lastRefresh={lastRefresh} onRefresh={load} />}
