@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { refreshQuickDrawLedger } from "./quickdraw-ledger.mjs";
+const now=Date.parse("2026-12-27T18:01:00Z");
+const history=[{id:"older",timestamp:"2026-12-27T17:56:00Z",numbers:Array.from({length:20},(_,i)=>i+1)}];
+const first=refreshQuickDrawLedger(history,[],now,16*60000);
+assert.equal(first.newPredictions,4);
+assert.ok(first.predictions.every(p=>p.numbers.length===5&&Date.parse(p.createdAt)<Date.parse(p.targetTimestamp)));
+const target=first.predictions[0],targetMs=Date.parse(target.targetTimestamp);
+const draw={id:"settled",timestamp:target.targetTimestamp,numbers:[...new Set([...target.numbers,...Array.from({length:80},(_,i)=>i+1)])].slice(0,20)};
+const second=refreshQuickDrawLedger([...history,draw],first.predictions,targetMs+1000,16*60000);
+assert.equal(second.settledCount,1);assert.equal(second.meanMatches,5);
+assert.equal(second.predictions.find(p=>p.targetTimestamp===target.targetTimestamp).createdAt,target.createdAt);
+assert.ok(second.predictions.filter(p=>Date.parse(p.createdAt)===targetMs+1000).every(p=>Date.parse(p.targetTimestamp)>targetMs+1000));
+console.log("Quick Draw pre-registered hourly ledger tests passed.");

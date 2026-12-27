@@ -43,7 +43,7 @@ To enable it, create a free Statpad key and add it to GitHub repository Actions 
 
 ## Other pages
 
-- **QuickDraw:** displays the ten latest New York Quick Draw results and refreshes hourly; historical results do not predict future draws.
+- **Quick Draw:** the official NY Open Data archive posts daily, so the app explicitly labels delayed results and links to the actual [official live board](https://nylottery.ny.gov/live-drawings/quickdraw/). The hourly background job pre-registers five research numbers for each upcoming scheduled four-minute drawing for the next two hours, and the open page refreshes the archive approximately once per minute. Predictions are graded only against the exact verified result using the original pre-draw timestamp. A local New Numbers alternate does not alter the published historical record. The model evaluates heuristics on separate past selection and held-out samples against random chance (1.25 expected matches per five-number selection); there is no proven future edge in a random lottery.
 - **DraftKings Showdown:** separate Captain + FLEX optimizer. The Captain salary multiplier and $50,000 cap are validated by the optimizer.
 
 ## Reliability checks

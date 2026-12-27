@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LiveGames from "./LiveGames.jsx";
+import QuickDrawLive from "./QuickDrawLive.jsx";
 import ShowdownOptimizer from "./ShowdownOptimizer.jsx";
 import { buildGameParlays, buildGameParlayVariants, compareManualLine, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG, COMBO_MODEL_VERSION, calibrateComboFromHistory, isZeroProjectedStat } from "./parlay-engine.js";
 
@@ -831,6 +832,7 @@ export default function App() {
   // Poll the published QuickDraw snapshot once a minute so the countdown
   // resets as soon as the hourly workflow actually publishes a new file.
   useEffect(() => {
+    if(page!=="quickdraw")return;
     const base = import.meta.env.BASE_URL || "./";
     const refreshQuickDraw = async () => {
       try {
@@ -842,9 +844,10 @@ export default function App() {
         // until a newer successful data file is published.
       }
     };
+    refreshQuickDraw();
     const timer = setInterval(refreshQuickDraw, 60 * 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [page]);
 
   const resetWallet = () => setWallet(newWallet());
 
@@ -996,7 +999,7 @@ export default function App() {
       </>}
     </>}
 
-    <div style={{ display: page === "quickdraw" ? "block" : "none" }}><QuickDrawPage data={quickDraw} active={page === "quickdraw"} /></div>
+    {page === "quickdraw" ? <QuickDrawLive data={quickDraw} active={true} /> : null}
     {feedErrors.length && page !== "quickdraw" ? <div className="feed-alert"><b>Data feed warning</b><span>{feedErrors.join(" · ")}</span></div> : null}
   </main>;
 }

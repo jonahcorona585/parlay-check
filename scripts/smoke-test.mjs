@@ -51,6 +51,15 @@ try {
     quick.leaders.every(item => Number.isInteger(Number(item.number)) && Number(item.number) >= 1 && Number(item.number) <= 80);
   const validRecentResults = Array.isArray(quick.latestDraws) && quick.latestDraws.length === 10 && quick.latestDraws.every(draw => Array.isArray(draw.numbers) && draw.numbers.length === 20 && draw.numbers.every(number => Number.isInteger(number) && number >= 1 && number <= 80));
   if (!validLeaders && !validRecentResults) fail("Quick Draw needs four valid frequency leaders or ten recent verified results.");
+  const qdPredictions=quick.serverLedger?.predictions;
+  if(!Array.isArray(qdPredictions)||!qdPredictions.length||
+    new Set(qdPredictions.map(row=>row.targetTimestamp)).size!==qdPredictions.length||
+    qdPredictions.some(row=>!Array.isArray(row.numbers)||row.numbers.length!==5||new Set(row.numbers).size!==5||
+      row.numbers.some(n=>!Number.isInteger(n)||n<1||n>80)||!(Date.parse(row.createdAt)<Date.parse(row.targetTimestamp)))) {
+    fail("Quick Draw must publish a unique five-number, pre-draw prediction ledger.");
+  }
+  if(!qdPredictions.some(row=>Date.parse(row.targetTimestamp)>Date.now()))fail("Quick Draw has no pre-registered upcoming prediction.");
+  if(quick.publicationCadence!=="daily"||!String(quick.officialBoardUrl??"").includes("nylottery.ny.gov"))fail("Quick Draw archive cadence/live-board attribution is missing.");
   if (Array.isArray(quick.latestDraws) && quick.latestDraws.length && !validRecentResults) fail("Quick Draw recent-result snapshot contains malformed results.");
   if (quick.windowHours !== 1 || Number(quick.totalDraws) < 1) {
     fail("Quick Draw must contain four leaders ranked from the available draws in the latest one-hour window.");
