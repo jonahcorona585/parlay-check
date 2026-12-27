@@ -31,7 +31,7 @@ function materializeVariant(game,row,category,calibration){
  // per game. Do not extrapolate that calibration to return-ranked tickets.
  const fit=category==="probability"?calibration.apply(rawProbability):{probability:rawProbability,applied:false,sampleSize:0,reason:"Return rankings retain raw model probabilities"};
  const simulated=simulateGameParlay({...game,legs:row.legs,complete:true},100);
- return {...row,legs:row.legs.map(compactLeg),complete:true,rawProbability:round(rawProbability),probability:round(fit.probability),
+ return {...row,legs:row.legs.map(compactLeg),complete:true,rawProbability,probability:fit.probability,
   modeledReturn:round(row.modeledReturn??row.illustrativeReturn,2),
   predictionMethod:(row.predictionMethod??row.probabilityMethod??simulated.probabilityMethod??"model estimate")+(fit.applied?"; chronologically validated combo adjustment":""),
   calibrationApplied:fit.applied,calibrationSampleSize:fit.sampleSize,calibrationReason:fit.reason,

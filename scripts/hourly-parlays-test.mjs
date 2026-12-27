@@ -97,3 +97,12 @@ assert.equal(metrics.pregame.probability.allRanks.sampleSize,3);
 assert.equal(metrics.live.probability.sampleSize,1);
 assert.equal(metrics.liveCalibration.enabled,false);
 console.log("Prospective parlay tests passed: exact final grading, all rank registration, chronological held-out learning gate, rare-event sample protection, and separate live score tracking.");
+
+const tinyGame={...game,probabilityCombos:[v(0,2e-10,100),v(1,1e-10,120)],returnCombos:[]};
+const tinySnapshot=buildHourlySnapshot({...input,variantBuilder:({sportKey,events})=>sportKey==="basketball_nba"&&events.length?[tinyGame]:[]});
+assert.equal(tinySnapshot.sports.basketball_nba.games[0].probabilityCombos[0].probability,2e-10);
+assert.equal(tinySnapshot.ledger[0].rawPredictedProbability,2e-10);
+assert.equal(tinySnapshot.ledger[1].rawPredictedProbability,1e-10);
+const tinySettled=settleHourlyLedger(tinySnapshot.ledger,outcomes,settledAt);
+assert.ok(tinySettled.every(row=>verifiedSettled(row,settledAt)),"tiny nonzero probabilities remain valid registered forecasts");
+console.log("Tiny positive combo probabilities retain full ledger precision.");

@@ -3,7 +3,7 @@ import LiveGames from "./LiveGames.jsx";
 import ParlayAccuracy from "./ParlayAccuracy.jsx";
 import QuickDrawLive from "./QuickDrawLive.jsx";
 import ShowdownOptimizer from "./ShowdownOptimizer.jsx";
-import { buildGameParlays, buildGameParlayVariants, compareManualLine, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG, COMBO_MODEL_VERSION, calibrateComboFromHistory, isZeroProjectedStat } from "./parlay-engine.js";
+import { buildGameParlays, buildGameParlayVariants, compareManualLine, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG, COMBO_MODEL_VERSION, isZeroProjectedStat } from "./parlay-engine.js";
 
 const money = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value) || 0);
 const percent = value => Number.isFinite(Number(value)) ? (Number(value) * 100).toFixed(1) + "%" : "—";
@@ -31,7 +31,6 @@ const readWallet = () => {
   } catch { return newWallet(); }
 };
 const decimalOdds = price => Number(price) > 0 ? 1 + Number(price) / 100 : 1 + 100 / Math.abs(Number(price));
-const calibratedComboProbability = calibrateComboFromHistory;
 
 function HomeLogoField() {
   return <div className="iq-hero-art" aria-hidden="true">
@@ -232,7 +231,7 @@ function LegRow({ leg, index }) {
 function GameBuilder({ game, index, isInWallet, walletSlips, sport }) {
   const simulation = useMemo(() => simulateGameParlay(game, 100), [game]);
   const rawSummary = game.complete ? summarizeParlay(game.legs, AUTO_STAKE) : null;
-  const summary = rawSummary ? { ...rawSummary, probability: calibratedComboProbability(rawSummary.probability, sport, walletSlips) } : null;
+  const summary = rawSummary;
   return <article className="game-card history-game-card">
     <div className="game-head">
       <div><div className="kicker">POLYMARKET RESEARCH COMBO #{index + 1} · {dateTime(game.commenceTime)}</div><h3>{game.awayTeam} <i>@</i> {game.homeTeam}</h3></div>
@@ -733,7 +732,7 @@ function VirtualWalletPage({ wallet, onReset }) {
   return <section className="wallet-page">
     <div className="builder-hero">
       <div className="hero-topline"><span className="hero-dot"></span> SIMULATED CREDITS · NO REAL MONEY</div>
-      <div className="hero-title"><span>VIRTUAL TRACK RECORD</span><h1>Virtual <em>Wallet</em></h1><p>The algorithm automatically stakes $5 virtual credits on every complete daily NFL and NBA parlay it generates—even when you are viewing the other league—and uses settled results to calibrate future estimates.</p></div>
+      <div className="hero-title"><span>VIRTUAL TRACK RECORD</span><h1>Virtual <em>Wallet</em></h1><p>The algorithm automatically stakes $5 virtual credits on every complete daily NFL and NBA parlay it generates—even when you are viewing the other league—and tracks its own virtual results separately from the globally published research model.</p></div>
     </div>
     <div className="wallet-metrics">
       <div className="wallet-balance"><span>AVAILABLE CREDITS</span><strong>{money(wallet.balance)}</strong><small>Starting balance: {money(STARTING_CREDITS)} virtual credits</small></div>
@@ -749,7 +748,7 @@ function VirtualWalletPage({ wallet, onReset }) {
     </div>
     <div className="wallet-learning">
       <b>How the learning loop works</b>
-      <p>Individual player props are graded against ESPN game logs and feed the model’s historical probability calibration. Every settled parlay—including losses—becomes feedback. The model compares predicted combo probabilities with actual all-legs outcomes and adjusts future combo confidence after at least 20 comparable, fully settled ten-leg entries. This is statistical calibration, not automatic retraining of a new AI model. Results are stored in this browser only; they are not uploaded.</p>
+      <p>This local wallet records raw model probabilities and paper results in this browser only. It does not adjust forecast probabilities. The globally published prospective learning model uses separately registered, verified settled game outcomes and requires chronological held-out improvement before applying any statistical adjustment.</p>
     </div>
     <div className="section-heading"><div><div className="eyebrow">PAPER BET HISTORY</div><h2>Your parlays</h2></div><span className="count">{wallet.slips.length} total</span></div>
     {wallet.slips.length ? <div className="cards">{[...wallet.slips].reverse().map(slip => <article className="game-card history-game-card wallet-slip" key={slip.id}>
@@ -894,7 +893,7 @@ export default function App() {
     }).format(start) === easternToday;
   });
   const games = dailyGames.filter(game => game.complete)
-    .sort((a, b) => calibratedComboProbability(summarizeParlay(b.legs, AUTO_STAKE).probability, sport, wallet.slips) - calibratedComboProbability(summarizeParlay(a.legs, AUTO_STAKE).probability, sport, wallet.slips))
+    .sort((a, b) => summarizeParlay(b.legs, AUTO_STAKE).probability - summarizeParlay(a.legs, AUTO_STAKE).probability)
     .slice(0, 5);
 
   // Generate both leagues' daily sets independently so the algorithm can
@@ -912,12 +911,12 @@ export default function App() {
           }).format(start) === easternToday;
       })
       .sort((a, b) =>
-        calibratedComboProbability(summarizeParlay(b.legs, AUTO_STAKE).probability, sportName, wallet.slips) -
-        calibratedComboProbability(summarizeParlay(a.legs, AUTO_STAKE).probability, sportName, wallet.slips)
+        summarizeParlay(b.legs, AUTO_STAKE).probability -
+        summarizeParlay(a.legs, AUTO_STAKE).probability
       )
       .slice(0, 5)
       .map(game => ({ ...game, sportName }));
-  }), [scheduleData, propsData, easternToday, wallet.slips]);
+  }), [scheduleData, propsData, easternToday]);
 
   useEffect(() => {
     if (loading || !allDailyParlays.length) return;
@@ -932,7 +931,7 @@ export default function App() {
         newSlips.push({
           id: key, gameId: game.id, sport: sportName, awayTeam: game.awayTeam, homeTeam: game.homeTeam,
           commenceTime: game.commenceTime, createdAt: new Date().toISOString(), stake: AUTO_STAKE,
-          payout: Number(summary.payout.toFixed(2)), comboModelVersion:COMBO_MODEL_VERSION, rawPredictedProbability:summary.probability, predictedProbability: calibratedComboProbability(summary.probability, sportName, current.slips),
+          payout: Number(summary.payout.toFixed(2)), comboModelVersion:COMBO_MODEL_VERSION, rawPredictedProbability:summary.probability, predictedProbability: summary.probability,
           status: "pending", returned: 0,
           legs: game.legs.map(leg => ({
             id: String(leg.id), player: leg.player, market: leg.market, side: leg.side, point: Number(leg.point),
