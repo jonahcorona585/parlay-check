@@ -19,6 +19,12 @@ A research-driven NFL/NBA player-prop combo planner. The hourly main builder gen
 - Player projections, estimated prop lines and fair prices are research estimates, not live Polymarket contracts, market prices or execution quotes. Confirm that the exact player market is listed and eligible for a Polymarket Combo before trading.
 - The main builder does not depend on a sportsbook-odds or player-props API. Polymarket contract availability and live Combo pricing are not queried by this research-only build.
 
+## Live game research
+
+Select Live within NBA or NFL to choose an in-progress game. The app requests the public ESPN scoreboard and selected game's player box score approximately every minute while the tab is visible. It uses confirmed observed regulation clock and player totals, combined with the most recent strictly pregame projection and uncertainty. Completed, unsupported, stale, missing, and overtime games are excluded. Live research thresholds and fair modeled returns are hypothetical, not available sportsbook lines. Live conditional probabilities are uncalibrated and exclude crossed lines. If a game lacks ten distinct eligible players, no complete live combination is fabricated.
+
+Each hourly build preserves recent verified pregame baselines in live-baselines.json, and publishes a timestamped verification snapshot of active box scores in live-feed-bootstrap.json. The browser may use that snapshot only while the original observation is fresh; it cannot relabel old data as current. The new play clock and live estimates never change the pregame learning ledger.
+
 ## Check an actual line
 
 In the NBA and NFL workspaces, select the game, player, market and side, then enter the line exactly as shown in PrizePicks, DraftKings or Polymarket. The app shows the model's projection, directional difference in stat units, and observed win/push counts across up to 60 completed pregame observations. Model probability is displayed only for the exact published line and side; an alternate-line historical frequency is descriptive rather than a calibrated forecast. Unsupported player markets are not invented. No account connection, live betting execution, or paid odds feed is used.

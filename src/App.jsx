@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import LiveGames from "./LiveGames.jsx";
 import ShowdownOptimizer from "./ShowdownOptimizer.jsx";
 import { buildGameParlays, buildGameParlayVariants, compareManualLine, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG, COMBO_MODEL_VERSION, calibrateComboFromHistory, isZeroProjectedStat } from "./parlay-engine.js";
 
@@ -347,13 +348,12 @@ function ResearchCombo({ game, combo, index, rankType }) {
   const displayProbability=Number.isFinite(probability)?percent(probability):"—";
   return <details className="game-card history-game-card iq-combo-card">
     <summary className="iq-combo-summary">
-      <div className="game-head"><div><div className="kicker">{rankType==="probability"?"PROBABILITY":"RETURN"} {String(index+1).padStart(2,"0")} · 10 LEGS</div><h3>Combination {index+1}</h3></div><span className="state open">PAPER ONLY</span></div>
+      <div className="iq-ticket-meta"><span className="iq-ticket-rank">{String(index+1).padStart(2,"0")}</span><span>10 legs · Paper only</span><span className="iq-ticket-action">View picks <span aria-hidden="true">⌄</span></span></div>
       <div className="game-stats">
-        <div><span>Estimated joint probability</span><b className="iq-joint-score">{displayProbability}</b></div>
-        <div><span>Modeled return · $5 paper</span><b>{Number.isFinite(modeledReturn)?money(modeledReturn):"—"}</b></div>
-        <div><span>{simulationRuns}-run simulation</span><b>{Number.isFinite(simulationWins)?simulationWins+"/"+simulationRuns:"—"}</b></div>
+        <div><span>Model probability</span><b className="iq-joint-score">{displayProbability}</b></div>
+        <div><span>Modeled $5 return</span><b>{Number.isFinite(modeledReturn)?money(modeledReturn):"—"}</b></div>
+        <div><span>Simulation</span><b>{Number.isFinite(simulationWins)?simulationWins+"/"+simulationRuns:"—"}</b></div>
       </div>
-      <span className="iq-expand-label">See all 10 selections <span aria-hidden="true">⌄</span></span>
     </summary>
     <div className="iq-combo-legs">
       <p className="featured-disclaimer">{dependencyPairs?dependencyPairs+" matched historical player-pair signals.":"Insufficient matched-game evidence; independence baseline only."} Model-derived lines and fair-odds returns only; no live sportsbook quotes. Simulated results are noisy; no wager is placed.</p>
@@ -362,21 +362,15 @@ function ResearchCombo({ game, combo, index, rankType }) {
   </details>;
 }
 function GameResearchPanel({ game }) {
-  const probabilityCombos=game.probabilityCombos??game.probabilityVariants??[];
-  const returnCombos=game.returnCombos??game.returnVariants??[];
-  return <details className="iq-game-research">
-    <summary className="iq-game-summary">
-      <div><span className="kicker">GAME · {dateTime(game.commenceTime)}</span><h3>{game.awayTeam} <i>@</i> {game.homeTeam}</h3><small>{probabilityCombos.length} probability-ranked · {returnCombos.length} return-ranked</small></div>
-      <span className="iq-expand-label">View combos <span aria-hidden="true">⌄</span></span>
-    </summary>
-    <div className="iq-ranked-groups">
-      {[{key:"probability",title:"Highest estimated probability",combos:probabilityCombos},{key:"return",title:"Highest modeled return",combos:returnCombos}].map(group=><section className="iq-ranked-group" key={group.key}>
-        <div className="iq-ranked-heading"><h4>{group.title}</h4><span className="iq-count-badge">{group.combos.length}/3</span></div>
-        {group.combos.length?<div className="iq-combo-grid">{group.combos.map((combo,index)=><ResearchCombo game={game} combo={combo} index={index} rankType={group.key} key={group.key+"-"+index}/>)}</div>:<p className="featured-disclaimer">Not enough qualifying research picks to form a complete ten-leg combination for this game.</p>}
-      </section>)}
-      {probabilityCombos.length<3 || returnCombos.length<3 ? <p className="featured-disclaimer">Only available distinct ten-player combinations are shown. Missing or incomplete tickets are never fabricated.</p> : null}
-    </div>
-  </details>;
+  const probabilityCombos=(game.probabilityCombos??game.probabilityVariants??[]).slice(0,3);
+  const returnCombos=(game.returnCombos??game.returnVariants??[]).slice(0,3);
+  return <div className="iq-ranked-groups iq-focused-rankings">
+    {[{key:"probability",title:"Highest probability",description:"Ranked by estimated joint likelihood",combos:probabilityCombos},{key:"return",title:"Highest modeled return",description:"Illustrative $5 paper return, not live odds",combos:returnCombos}].map(group=><section className="iq-ranked-group" key={group.key}>
+      <div className="iq-ranked-heading"><div><h3>{group.title}</h3><small>{group.description}</small></div><span className="iq-count-badge">{group.combos.length}/3</span></div>
+      {group.combos.length?<div className="iq-combo-grid">{group.combos.map((combo,index)=><ResearchCombo game={game} combo={combo} index={index} rankType={group.key} key={group.key+"-"+index}/>)}</div>:<p className="featured-disclaimer">Not enough qualifying picks for a complete ten-leg combination.</p>}
+    </section>)}
+    {probabilityCombos.length<3 || returnCombos.length<3 ? <p className="featured-disclaimer iq-incomplete-note">Only available distinct ten-player combinations are shown. Missing tickets are never fabricated.</p> : null}
+  </div>;
 }
 function matchingHourlySnapshot(snapshot, propsData, localDate, sportKey) {
   if (!snapshot || snapshot.localDate!==localDate || snapshot.status==="error" || snapshot.status==="stale") return null;
@@ -392,7 +386,7 @@ function matchingHourlySnapshot(snapshot, propsData, localDate, sportKey) {
 }
 
 // User-entered market lines are deliberately kept separate from modeled lines.
-function ManualLinePanel({ sportLabel, rows, games }) {
+function ManualLinePanel({ sportLabel, rows, games, locked=false }) {
   const [gameKey,setGameKey]=useState("");
   const [playerKey,setPlayerKey]=useState("");
   const [marketKey,setMarketKey]=useState("");
@@ -423,15 +417,15 @@ function ManualLinePanel({ sportLabel, rows, games }) {
   const rawSamples=Number(comparison?.sampleSize)||0;
   const changeGame=event=>{setGameKey(event.target.value);setPlayerKey("");setMarketKey("");setActualLine("");};
   const changePlayer=event=>{setPlayerKey(event.target.value);setMarketKey("");setActualLine("");};
-  return <section className="iq-line-panel" aria-labelledby="iq-line-heading">
-    <div className="iq-feature-heading"><div><div className="eyebrow">CHECK A PICK · USER-ENTERED MARKET</div><h2 id="iq-line-heading">Check a live line</h2><p>Copy a player-prop line from your app to compare it against the latest ParlayIQ research.</p></div><span className="iq-count-badge">No login</span></div>
+  return <section className={"iq-line-panel"+(locked?" iq-line-embedded":"")} aria-label="Manual line comparison">
+    {!locked?<div className="iq-feature-heading"><div><div className="eyebrow">CHECK A PICK · USER-ENTERED MARKET</div><h2>Check a live line</h2><p>Copy a player-prop line from your app to compare it against the latest ParlayIQ research.</p></div><span className="iq-count-badge">No login</span></div>:<p className="iq-secondary-intro">Copy a current line from your app. No login or live odds feed is required.</p>}
     <div className="iq-line-fields">
-      <label><span>1. App (optional)</span><select value={platform} onChange={event=>setPlatform(event.target.value)}><option value="">Any app / offline</option><option value="PrizePicks">PrizePicks</option><option value="DraftKings">DraftKings</option><option value="Polymarket">Polymarket</option></select></label>
-      <label><span>2. Upcoming {sportLabel} game</span><select value={game?String(game.id):""} onChange={changeGame} disabled={!upcoming.length}>{upcoming.length?upcoming.map(item=><option value={String(item.id)} key={item.id}>{item.away} @ {item.home}</option>):<option value="">No published game data</option>}</select></label>
-      <label><span>3. Player</span><select value={selectedPlayer} onChange={changePlayer} disabled={!players.length}>{players.length?players.map(([id,name])=><option value={id} key={id}>{name}</option>):<option value="">No available players</option>}</select></label>
-      <label><span>4. Prop / market</span><select value={selectedMarket} onChange={event=>{setMarketKey(event.target.value);setActualLine("");}} disabled={!markets.length}>{markets.length?markets.map(market=><option value={market} key={market}>{marketName(market).replace(/\b\w/g,letter=>letter.toUpperCase())}</option>):<option value="">Market unavailable</option>}</select></label>
-      <fieldset className="iq-side-picker"><legend>5. Side</legend><div><button type="button" className={side==="Over"?"selected":""} aria-pressed={side==="Over"} onClick={()=>setSide("Over")}>More / Over</button><button type="button" className={side==="Under"?"selected":""} aria-pressed={side==="Under"} onClick={()=>setSide("Under")}>Less / Under</button></div></fieldset>
-      <label><span>6. Line from your app</span><input type="number" inputMode="decimal" min="0" step="any" value={actualLine} onChange={event=>setActualLine(event.target.value)} placeholder="Enter actual line" disabled={!representative} /></label>
+      {!locked?<label><span>Upcoming {sportLabel} game</span><select value={game?String(game.id):""} onChange={changeGame} disabled={!upcoming.length}>{upcoming.length?upcoming.map(item=><option value={String(item.id)} key={item.id}>{item.away} @ {item.home}</option>):<option value="">No published game data</option>}</select></label>:null}
+      <label><span>Player</span><select value={selectedPlayer} onChange={changePlayer} disabled={!players.length}>{players.length?players.map(([id,name])=><option value={id} key={id}>{name}</option>):<option value="">No available players</option>}</select></label>
+      <label><span>Prop / market</span><select value={selectedMarket} onChange={event=>{setMarketKey(event.target.value);setActualLine("");}} disabled={!markets.length}>{markets.length?markets.map(market=><option value={market} key={market}>{marketName(market).replace(/\b\w/g,letter=>letter.toUpperCase())}</option>):<option value="">Market unavailable</option>}</select></label>
+      <fieldset className="iq-side-picker"><legend>Side</legend><div><button type="button" className={side==="Over"?"selected":""} aria-pressed={side==="Over"} onClick={()=>setSide("Over")}>More / Over</button><button type="button" className={side==="Under"?"selected":""} aria-pressed={side==="Under"} onClick={()=>setSide("Under")}>Less / Under</button></div></fieldset>
+      <label><span>Line from your app</span><input type="number" inputMode="decimal" min="0" step="any" value={actualLine} onChange={event=>setActualLine(event.target.value)} placeholder="Enter actual line" disabled={!representative} /></label>
+      <label><span>App (optional)</span><select value={platform} onChange={event=>setPlatform(event.target.value)}><option value="">Any app / offline</option><option value="PrizePicks">PrizePicks</option><option value="DraftKings">DraftKings</option><option value="Polymarket">Polymarket</option></select></label>
     </div>
     <div className="iq-line-result" aria-live="polite">
       {!representative ? <p>No supported player-market forecast is available for this matchup yet. Unlisted markets cannot be compared.</p> : !entered ? <p>Enter the exact line shown in {platform||"your app"}. The model projection and historical comparison will appear here.</p> : !resultReady ? <p>This line or market is unavailable for comparison. Check the number and select a supported player market.</p> : <>
@@ -451,11 +445,14 @@ function ManualLinePanel({ sportLabel, rows, games }) {
 
 function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [], rosterData = {}, playerGameLogs = {}, loading, lastRefresh, onRefresh, walletSlips = [] }) {
   const sportLabel = sportKey === "basketball_nba" ? "NBA" : "NFL";
+  const [pickedGameId,setPickedGameId]=useState("");
+  const [manualOpen,setManualOpen]=useState(false);
+  const [playersOpen,setPlayersOpen]=useState(false);
   const rows = useMemo(()=>(propsData?.sports?.[sportKey]?.props??[]).filter(row=>!isZeroProjectedStat(row.model?.projectedStat)),[propsData,sportKey]);
-  const rosters = Array.isArray(rosterData?.rosters) ? rosterData.rosters : [];
-  const injuries = Array.isArray(rosterData?.injuries) ? rosterData.injuries : [];
+  const rosters = useMemo(()=>Array.isArray(rosterData?.rosters)?rosterData.rosters:[],[rosterData?.rosters]);
+  const injuries = useMemo(()=>Array.isArray(rosterData?.injuries)?rosterData.injuries:[],[rosterData?.injuries]);
   const normalize = value => String(value ?? "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
-  const unavailable = new Set(injuries.filter(item => /out|injured reserve|\bir\b|suspended|inactive/i.test(String(item.status_code ?? item.status ?? ""))).map(item => normalize(item.player_name ?? item.playerName ?? item.name)));
+  const unavailable = useMemo(()=>new Set(injuries.filter(item => /out|injured reserve|\bir\b|suspended|inactive/i.test(String(item.status_code ?? item.status ?? ""))).map(item => normalize(item.player_name ?? item.playerName ?? item.name))),[injuries]);
 
   const statLinesFor = rosterPlayer => {
     const archivePlayers = playerGameLogs?.players?.[sportKey] ?? {};
@@ -633,31 +630,51 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
     return [{key,label:marketName(best.row.market),probability:best.probability,projection,targetLine:best.row.point,side:best.row.side??best.row.model?.side,historicalFallback:!Number.isFinite(modelProjection)}];
   }).sort((a,b)=>b.probability-a.probability).slice(0,2);
   const hasQualifyingLine = player => topPlayerLines(player).length>0;
-  return <section className="daily-projections-page">
-    <div className="projection-heading">
-      <div><div className="eyebrow">DAILY PLAYER PROJECTIONS · {sportLabel} · EASTERN TIME</div><h1>{sportLabel} <em>Projections</em></h1>
-        <p>Every current roster player is researched. Explore ranked ten-leg combinations and the strongest qualifying player markets.</p></div>
-      <button className="refresh iq-refresh" onClick={onRefresh} disabled={loading}>{loading ? "Refreshing…" : "↻ Refresh"}</button>
+  // Use the schedule even when the latest model cannot construct a complete ticket.
+  const rankedById=new Map(researchGames.filter(game=>Number.isFinite(Date.parse(game.commenceTime))&&Date.parse(game.commenceTime)>Date.now()).map(game=>[String(game.id??game.eventId),game]));
+  const upcomingGames=games.filter(game=>Number.isFinite(Date.parse(game.start))&&Date.parse(game.start)>Date.now());
+  const focusedOptions=upcomingGames.map(game=>({id:String(game.id),start:game.start,away:game.away,home:game.home,roster:game,ranked:rankedById.get(String(game.id))}));
+  const knownIds=new Set(focusedOptions.map(game=>game.id));
+  for(const [id,game] of rankedById)if(!knownIds.has(id))focusedOptions.push({id,start:game.commenceTime,away:game.awayTeam,home:game.homeTeam,roster:null,ranked:game});
+  focusedOptions.sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
+  const ready=game=>Boolean((game?.ranked?.probabilityCombos??game?.ranked?.probabilityVariants??[]).length||(game?.ranked?.returnCombos??game?.ranked?.returnVariants??[]).length);
+  const selectedGame=focusedOptions.find(game=>game.id===pickedGameId)??focusedOptions.find(ready)??focusedOptions[0];
+  const selectedRoster=selectedGame?.roster??(selectedGame?{id:selectedGame.id,start:selectedGame.start,away:selectedGame.away,home:selectedGame.home,players:[]}:null);
+  const selectedRanked=selectedGame?.ranked;
+  const visiblePlayers=selectedRoster?.players??[];
+  const visiblePlayerCount=visiblePlayers.filter(hasQualifyingLine).length;
+  const chooseGame=event=>{setPickedGameId(event.target.value);setManualOpen(false);setPlayersOpen(false);};
+  const publishedTime=hourlyGames?hourlyParlays.generatedAt:propsData?.modelGeneratedAt??propsData?.generatedAt;
+  const snapshotOverdue=Date.now()-Date.parse(propsData?.modelGeneratedAt??propsData?.generatedAt)>2*3600000;
+  return <section className="daily-projections-page iq-game-first">
+    <div className="projection-heading iq-sport-title">
+      <div><div className="eyebrow">DAILY PLAYER PROJECTIONS · EASTERN TIME</div><h1>{sportLabel} <em>Pregame</em></h1><p>Choose a game to see the model’s top six research combinations.</p></div>
+      <button className="refresh iq-refresh" onClick={onRefresh} disabled={loading}>{loading?"Refreshing…":"↻ Refresh"}</button>
     </div>
-    <div className="projection-summary iq-stat-strip">
-      <div><span>Scheduled games</span><b>{games.length}</b></div>
-      <div><span>ROSTER PLAYERS</span><b>{playerCount}</b></div>
-      <div><span>WITH PROJECTIONS</span><b>{modeledPlayerCount}</b></div>
-      <div><span>Published forecast</span><b className="iq-published"><ForecastTime value={hourlyGames?hourlyParlays.generatedAt:propsData?.modelGeneratedAt??propsData?.generatedAt} /></b></div>
-    </div>
-    <p className="projection-refresh-note iq-check-note"><span>Forecasts refresh hourly.{Date.now()-Date.parse(propsData?.modelGeneratedAt??propsData?.generatedAt)>2*3600000?" · Source snapshot overdue; treat estimates as stale.":""}</span><span>Browser checks every 5 minutes · Last checked <ForecastTime value={lastRefresh} /></span></p>
-    <ManualLinePanel sportLabel={sportLabel} rows={rows} games={games} />
-    <section className="iq-feature-panel" aria-labelledby="iq-combo-heading">
-      <div className="iq-feature-heading"><div><div className="eyebrow">PORTFOLIO RESEARCH · {hourlyGames?"HOURLY SNAPSHOT":"LOCAL MODEL FALLBACK"}</div><h2 id="iq-combo-heading">10-leg combinations by game</h2><p>Up to 3 highest-probability and 3 highest model-implied return combos per {sportLabel} matchup.</p></div><span className="iq-count-badge">{researchReady}/{researchGames.length} ready</span></div>
-      <div className="iq-game-research-list">{researchGames.length?researchGames.map(game=><GameResearchPanel key={game.id??game.eventId} game={game}/>):<p className="featured-disclaimer">No current game combinations are available yet.</p>}</div>
-      <p className="featured-disclaimer">Rankings use estimated joint probability and model-implied fair odds, not live sportsbook payouts. A ticket may appear in both rankings. The research model updates from settled, pregame forecasts; historical data does not guarantee future outcomes.</p>
+    <div className="iq-freshness-line"><span className="iq-published-label">{hourlyGames?"Hourly research":"Local model fallback"}</span><span>Updated <ForecastTime value={publishedTime}/></span></div>
+    {snapshotOverdue?<p className="iq-stale-warning">Forecast source is overdue. Treat estimates as stale until a fresh snapshot arrives.</p>:null}
+    <section className="iq-matchup-selector" aria-label="Choose a pregame matchup">
+      <div className="iq-matchup-label"><label htmlFor="iq-pregame-matchup">Today's upcoming games</label><span>{focusedOptions.length} available</span></div>
+      <select id="iq-pregame-matchup" value={selectedGame?.id??""} onChange={chooseGame} disabled={!focusedOptions.length}>
+        {focusedOptions.length?focusedOptions.map(game=><option key={game.id} value={game.id}>{game.away} @ {game.home} · {new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"}).format(new Date(game.start))}</option>):<option value="">{loading?"Loading today's games…":"No upcoming games today"}</option>}
+      </select>
+      {selectedGame?<div className="iq-matchup-meta"><span><ForecastTime value={selectedGame.start}/></span><span>{ready(selectedGame)?"Research available":"Waiting for combinations"}</span></div>:<p className="iq-secondary-intro">Only games that have not started are shown here. Switch to Live for games in progress.</p>}
     </section>
-    {propsData?.sports?.[sportKey]?.calibration?.learning ? <div className="iq-learning"><span className="iq-learning-dot" aria-hidden="true"></span><div><b>Model learning</b><span>{propsData.sports[sportKey].calibration.learning.sampleSize} unique settled forecasts · Brier score: {propsData.sports[sportKey].calibration.learning.forecastBrier==null?"Awaiting outcomes":propsData.sports[sportKey].calibration.learning.forecastBrier.toFixed(3)} <small>(lower is better)</small></span></div></div> : null}
-    <div className="iq-section-heading"><div><span className="eyebrow">INDIVIDUAL PLAYER RESEARCH</span><h2>Today's matchups</h2><p>Up to two qualifying stat lines per player · Above 60% model probability</p></div><span className="iq-count-badge">{games.length} games</span></div>
+    {selectedGame?<section className="iq-feature-panel iq-focus-panel" aria-labelledby="iq-combo-heading">
+      <div className="iq-feature-heading"><div><div className="eyebrow">10-LEG RESEARCH</div><h2 id="iq-combo-heading">Top combinations</h2></div><span className="iq-count-badge">3 + 3</span></div>
+      {selectedRanked?<GameResearchPanel key={selectedGame.id} game={selectedRanked}/>:<p className="empty compact">This game does not have a complete ten-player research combination yet.</p>}
+      <p className="featured-disclaimer">Estimates only. Modeled returns are illustrative, not live sportsbook payouts. A ticket may appear in both rankings. No wager is placed.</p>
+    </section>:null}
+    {selectedGame?<div className="iq-secondary-tools">
+      <section className="iq-secondary-panel"><button type="button" className="iq-secondary-toggle" aria-expanded={manualOpen} aria-controls="iq-manual-content" onClick={()=>setManualOpen(open=>!open)}><span><b>Check a live line</b><small>Compare a line copied from your app</small></span><span aria-hidden="true">{manualOpen?"−":"+"}</span></button>
+        {manualOpen?<div id="iq-manual-content"><ManualLinePanel key={selectedGame.id} sportLabel={sportLabel} rows={rows} games={selectedRoster?[selectedRoster]:[]} locked/></div>:<div id="iq-manual-content" hidden/>}
+      </section>
+      <section className="iq-secondary-panel"><button type="button" className="iq-secondary-toggle" aria-expanded={playersOpen} aria-controls="iq-player-content" onClick={()=>setPlayersOpen(open=>!open)}><span><b>Player projections</b><small>{visiblePlayerCount} qualifying players · Up to two stat lines each</small></span><span aria-hidden="true">{playersOpen?"−":"+"}</span></button>
+      {playersOpen?<div id="iq-player-content" className="iq-player-content">
+        <p className="iq-secondary-intro">Every current roster player is researched. Only positive projections above 60% model probability are shown.</p>
+        <div className="iq-player-counts"><span>ROSTER PLAYERS <b>{visiblePlayers.length}</b></span><span>WITH PROJECTIONS <b>{visiblePlayerCount}</b></span></div>
     {loading && !propsData ? <div className="empty">Loading today's {sportLabel} schedule and player projections…</div> :
-      games.length ? <div className="projection-games">{games.map(game => <article className="projection-game" key={game.id}>
-        <div className="projection-game-heading"><div><div className="kicker">GAME · {dateTime(game.start)}</div><h2>{game.away} <i>@</i> {game.home}</h2></div>
-          <span className="state settled">{game.players.filter(hasQualifyingLine).length} PLAYERS</span></div>
+      selectedRoster ? <div className="projection-games">{[selectedRoster].map(game => <article className="projection-game" key={game.id}>
         {game.players.some(hasQualifyingLine) ? <div className="iq-projection-key"><span>Estimated line</span><span>Model projection</span><span>Probability</span></div> : null}
         {game.players.some(hasQualifyingLine) ? <div className="projection-players">{game.players.filter(hasQualifyingLine).map(player => {
           const topLines = topPlayerLines(player);
@@ -686,8 +703,14 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
           </section>;
         })}</div> : <div className="empty compact">The schedule is available, but current roster data has not arrived for this matchup.</div>}
         <p className="featured-disclaimer">Projections use historical player performance; displayed probability comes from the matching player-market model estimate. Only positive projections above 60% model probability are shown. * Historical average when the projection is unavailable. These are estimates, not guarantees or live sportsbook quotes.</p>
-      </article>)}</div> : <div className="empty"><b>No {sportLabel} games scheduled for today.</b><p>This page follows the Eastern calendar date and will populate when today's schedule is available.</p></div>}
-    <footer>Research: ESPN public player game logs · Only the selected NBA and NFL stat lines are shown; estimates are historical averages, not sportsbook lines.</footer>
+      </article>)}</div> : <div className="empty"><b>No {sportLabel} game selected.</b></div>}
+      </div>:<div id="iq-player-content" hidden/>}
+      </section>
+    </div>:null}
+    <details className="iq-source-details"><summary>Research data &amp; forecast accuracy</summary>
+      <p>Browser checks every five minutes · Last checked <ForecastTime value={lastRefresh} />. ESPN public player game logs; estimates are not sportsbook lines.</p>
+      {propsData?.sports?.[sportKey]?.calibration?.learning?<p>Model learning: {propsData.sports[sportKey].calibration.learning.sampleSize} unique settled forecasts · Brier score {propsData.sports[sportKey].calibration.learning.forecastBrier==null?"awaiting outcomes":propsData.sports[sportKey].calibration.learning.forecastBrier.toFixed(3)} (lower is better).</p>:null}
+    </details>
   </section>;
 }
 
@@ -745,6 +768,7 @@ function VirtualWalletPage({ wallet, onReset }) {
 export default function App() {
   const [sport, setSport] = useState("NFL");
   const [page, setPage] = useState("home");
+  const [sportModes,setSportModes]=useState({nba:"pregame",nfl:"pregame"});
   const [wallet, setWallet] = useState(readWallet);
   const [propsData, setPropsData] = useState(null);
   const [hourlyParlays,setHourlyParlays]=useState(null);
@@ -927,6 +951,8 @@ export default function App() {
   const walletAccuracy = walletSettled.length ? (walletWins / walletSettled.length) * 100 : 0;
 
   const pageSportKey = page === "nba" ? "basketball_nba" : "football_nfl";
+  const activeMode=sportModes[page]??"pregame";
+  const setActiveMode=mode=>setSportModes(current=>({...current,[page]:mode}));
   const pageEvents = scheduleData?.research?.sports?.[pageSportKey]?.events ?? [];
   const publishedSource=propsData?.modelGeneratedAt??propsData?.generatedAt;
   const homeTime=hourlyParlays?.localDate===easternToday&&hourlyParlays?.status!=="stale"&&hourlyParlays?.status!=="error"&&publishedSource&&Date.parse(hourlyParlays.sourceModelGeneratedAt)===Date.parse(publishedSource)?hourlyParlays.generatedAt:publishedSource;
@@ -961,7 +987,13 @@ export default function App() {
         <button className="refresh iq-back" aria-label="MAIN MENU" onClick={() => navigate("home")}>← Overview</button>
         <div className="iq-nav-tabs">{homeNav.map(item=><button key={item.key} onClick={()=>navigate(item.key)} className={page===item.key?"active":""} aria-current={page===item.key?"page":undefined}>{item.badge==="QD"?"Quick Draw":item.badge}</button>)}</div>
       </nav>
-      {page === "quickdraw" ? null : <DailyProjectionsPage sportKey={pageSportKey} propsData={propsData} hourlyParlays={hourlyParlays} events={pageEvents} rosterData={scheduleData?.research?.sports?.[pageSportKey] ?? {}} playerGameLogs={playerGameLogs} walletSlips={wallet.slips} loading={loading} lastRefresh={lastRefresh} onRefresh={load} />}
+      {page === "quickdraw" ? null : <>
+        <div className="iq-sport-mode" role="group" aria-label="Game mode">
+          <button type="button" aria-pressed={activeMode==="pregame"} className={activeMode==="pregame"?"active":""} onClick={()=>setActiveMode("pregame")}>Pregame</button>
+          <button type="button" aria-pressed={activeMode==="live"} className={activeMode==="live"?"active":""} onClick={()=>setActiveMode("live")}><span className="iq-mode-live-dot" aria-hidden="true"/>Live games</button>
+        </div>
+        {activeMode==="live"?<LiveGames key={pageSportKey} sportKey={pageSportKey} propsData={propsData} scheduleData={scheduleData}/>:<DailyProjectionsPage key={pageSportKey} sportKey={pageSportKey} propsData={propsData} hourlyParlays={hourlyParlays} events={pageEvents} rosterData={scheduleData?.research?.sports?.[pageSportKey] ?? {}} playerGameLogs={playerGameLogs} walletSlips={wallet.slips} loading={loading} lastRefresh={lastRefresh} onRefresh={load}/>}
+      </>}
     </>}
 
     <div style={{ display: page === "quickdraw" ? "block" : "none" }}><QuickDrawPage data={quickDraw} active={page === "quickdraw"} /></div>
