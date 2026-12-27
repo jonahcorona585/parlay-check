@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ShowdownOptimizer from "./ShowdownOptimizer.jsx";
-import { buildGameParlays, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG } from "./parlay-engine.js";
+import { buildGameParlays, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG, COMBO_MODEL_VERSION, calibrateComboFromHistory } from "./parlay-engine.js";
 
 const money = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value) || 0);
 const percent = value => Number.isFinite(Number(value)) ? (Number(value) * 100).toFixed(1) + "%" : "—";
@@ -28,16 +28,7 @@ const readWallet = () => {
   } catch { return newWallet(); }
 };
 const decimalOdds = price => Number(price) > 0 ? 1 + Number(price) / 100 : 1 + 100 / Math.abs(Number(price));
-const calibratedComboProbability = (probability, sport, slips) => {
-  const p = Number(probability);
-  const sample = slips.filter(slip => slip.sport === sport && slip.status !== "pending" &&
-    Math.floor(Number(slip.predictedProbability) * 10) === Math.floor(p * 10));
-  if (sample.length < 5) return p;
-  const wins = sample.filter(slip => slip.status === "won").length;
-  const observed = (wins + 2) / (sample.length + 4);
-  const weight = Math.min(.25, sample.length / 80);
-  return Math.max(.001, Math.min(.999, p * (1 - weight) + observed * weight));
-};
+const calibratedComboProbability = calibrateComboFromHistory;
 
 const HOME_TEAM_LOGOS = [
   ...["atl","bos","bkn","cha","chi","cle","dal","den","det","gs","hou","ind","lac","lal","mem","mia","mil","min","no","ny","okc","orl","phi","phx","por","sac","sa","tor","utah","wsh"].map(code => ({ sport:"nba", code, name:code.toUpperCase() })),
@@ -250,9 +241,9 @@ function GameBuilder({ game, index, isInWallet, walletSlips, sport }) {
         <div><span>Combined estimate</span><b>{percent(summary.probability)}</b></div>
         <div><span>Selections</span><b>10 / 10</b></div>
       </div>
-      <div className="game-odds-comparison" aria-label="Simulation and research odds"><div><span>100-RUN SIMULATED ODDS</span><strong>{american(simulation.simulatedOdds)}</strong><small>{simulation.wins}/{simulation.runs} simulated parlays hit · {percent(simulation.simulatedProbability)}</small></div><div><span>RESEARCH-PREDICTED ODDS</span><strong>{american(simulation.researchOdds)}</strong><small>{percent(simulation.researchProbability)} estimated chance · player-history model</small></div></div>\n      <div className="forecast-list">{game.legs.map((leg, index) => <LegRow key={leg.id} leg={leg} index={index} />)}</div>
+      <div className="game-odds-comparison" aria-label="Simulation and research odds"><div><span>100-RUN SIMULATED ODDS</span><strong>{american(simulation.simulatedOdds)}</strong><small>{simulation.wins}/{simulation.runs} simulated parlays hit · {percent(simulation.simulatedProbability)}</small></div><div><span>RESEARCH-PREDICTED ODDS</span><strong>{american(simulation.researchOdds)}</strong><small>{percent(simulation.researchProbability)} estimated chance · {simulation.dependencyPairs ?? 0} historical pair signals</small></div></div>\n      <div className="forecast-list">{game.legs.map((leg, index) => <LegRow key={leg.id} leg={leg} index={index} />)}</div>
       <p className="wallet-inline-note">{isInWallet ? "Automatic $5 paper bet recorded in the Virtual Wallet." : "Automatic $5 paper bet will be placed when this parlay is published."}</p>
-      <p className="featured-disclaimer">Player-stat lines and research odds are model estimates, not live sportsbook quotes. 100-run simulated odds are still experimental and may vary from the research estimate. Virtual credits only; combined research probability assumes independence.</p>
+      <p className="featured-disclaimer">Player-stat lines and research odds are model estimates, not live sportsbook quotes. 100-run simulated odds are still experimental and may vary from the research estimate. Virtual credits only; combined research probability uses matched-game dependency evidence where available; otherwise it assumes independence.</p>
     </> : <div className="empty compact"><b>{game.legs.length} of 10 selections available</b><p>{game.availableCount} qualifying projections found for this matchup. The builder will not invent or duplicate selections. More distinct player history is needed to complete this parlay.</p></div>}
   </article>;
 }
@@ -343,7 +334,18 @@ function PrizePicksPage({ propsData, events = {} }) {
 }
 
 
-function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {}, playerGameLogs = {}, loading, lastRefresh, onRefresh }) {
+function ResearchCombo({ game, walletSlips, sport }) {
+  const summary=useMemo(()=>summarizeParlay(game.legs),[game.legs]);
+  const simulation=useMemo(()=>simulateGameParlay(game,100),[game]);
+  return <article className="game-card history-game-card">
+    <div className="game-head"><div><div className="kicker">10-LEG RESEARCH COMBO</div><h3>{game.awayTeam} <i>@</i> {game.homeTeam}</h3></div><span className="state open">PAPER ONLY</span></div>
+    <div className="game-stats"><div><span>Joint model estimate</span><b>{percent(calibratedComboProbability(summary.probability,sport,walletSlips))}</b></div><div><span>Historical pair signals</span><b>{summary.dependencyPairs}</b></div><div><span>100-run simulation</span><b>{simulation.wins}/100</b></div></div>
+    <p className="featured-disclaimer">{summary.dependencyPairs ? "Estimated using shrunken, matched-game dependencies." : "Insufficient matched-game evidence; independence baseline only."} Model-derived lines, not live market quotes. Simulated results are noisy; no wager is placed.</p>
+    <div className="forecast-list">{game.legs.map((leg,index)=><LegRow key={leg.id} leg={leg} index={index}/>)}</div>
+  </article>;
+}
+
+function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {}, playerGameLogs = {}, loading, lastRefresh, onRefresh, walletSlips = [] }) {
   const sportLabel = sportKey === "basketball_nba" ? "NBA" : "NFL";
   const rows = propsData?.sports?.[sportKey]?.props ?? [];
   const rosters = Array.isArray(rosterData?.rosters) ? rosterData.rosters : [];
@@ -442,6 +444,8 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
   const today = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
   }).format(new Date());
+  const researchGames=useMemo(()=>buildGameParlays({events,props:rows,sportKey}).filter(game=>Number.isFinite(Date.parse(game.commenceTime))&&new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(game.commenceTime))===today),[events,rows,sportKey,today]);
+  const combos=useMemo(()=>researchGames.filter(game=>game.complete).map(game=>({game,probability:calibratedComboProbability(summarizeParlay(game.legs).probability,sportLabel,walletSlips)})).sort((a,b)=>b.probability-a.probability).slice(0,5).map(item=>item.game),[researchGames,sportLabel,walletSlips]);
   const games = useMemo(() => (Array.isArray(events) ? events : [])
     .filter(game => {
       const start = Date.parse(game.commence_time ?? game.commenceTime ?? "");
@@ -504,7 +508,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
     pra: ["player_pra"], td: ["player_anytime_td", "player_pass_tds"],
     "pass-yds": ["player_pass_yds"], "rec-yds": ["player_rec_yds"],
     rec: ["player_receptions"], "rush-yds": ["player_rush_yds"],
-    "def-int": ["player_interceptions"], "pass-int": ["player_interceptions"]
+    "car": ["player_rush_attempts"], "pass-int": ["player_interceptions"]
   };
   const hasQualifyingLine = player => (player.statLines ?? []).some(line =>
     Number.isFinite(line.projection) && line.projection > 0 &&
@@ -524,6 +528,13 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
       <div><span>DATA UPDATED</span><b>{propsData?.generatedAt ? new Date(propsData.generatedAt).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}) : "—"}</b></div>
     </div>
     <p className="projection-refresh-note">Last checked {dateTime(lastRefresh)} · Schedules and projections refresh automatically every five minutes.</p>
+    <details className="projection-game">
+      <summary className="projection-game-heading"><b>10-leg parlay builder · {combos.length} complete game combos</b></summary>
+      {combos.length?combos.map(game=><ResearchCombo key={game.id} game={game} walletSlips={walletSlips} sport={sportLabel}/>):<p className="featured-disclaimer">No complete ten-player research combo is available yet.</p>}
+      {researchGames.filter(game=>!game.complete).map(game=><p className="featured-disclaimer" key={game.id}>{game.awayTeam} @ {game.homeTeam}: {game.legs.length}/10 distinct eligible players.</p>)}
+      <p className="featured-disclaimer">The research model updates from settled, pregame forecasts. Historical data does not guarantee future outcomes.</p>
+    </details>
+    {propsData?.sports?.[sportKey]?.calibration?.learning ? <p className="projection-refresh-note">Verified learning sample: {propsData.sports[sportKey].calibration.learning.sampleSize} unique settled forecasts · Brier score (lower is better): {propsData.sports[sportKey].calibration.learning.forecastBrier==null?"Awaiting outcomes":propsData.sports[sportKey].calibration.learning.forecastBrier.toFixed(3)}</p> : null}
     {loading && !propsData ? <div className="empty">Loading today's {sportLabel} schedule and player projections…</div> :
       games.length ? <div className="projection-games">{games.map(game => <article className="projection-game" key={game.id}>
         <div className="projection-game-heading"><div><div className="kicker">GAME · {dateTime(game.start)}</div><h2>{game.away} <i>@</i> {game.home}</h2></div>
@@ -538,11 +549,14 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
                 .filter(item => Number.isFinite(item.probability))
                 .sort((a, b) => b.probability - a.probability)[0];
               return { ...line, probability: bestProp?.probability ?? null,
+                projection: bestProp?.row?.model?.projectedStat ?? null,
+                label: bestProp?marketName(bestProp.row.market):line.label,
+                targetLine: bestProp?.row?.point ?? null,
                 side: bestProp?.row?.side ?? bestProp?.row?.model?.side ?? null };
             })
             .filter(line => Number.isFinite(line.projection) && line.projection > 0 &&
               Number.isFinite(line.probability) && line.probability > 0.60)
-            .sort((a, b) => b.probability - a.probability);
+            .sort((a, b) => b.probability - a.probability).slice(0,2);
           return <section className="projection-player" key={player.id}>
             <div className="projection-player-heading">
               <span className="projection-player-avatar" aria-hidden="true">
@@ -561,7 +575,7 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
               <b>{player.name}</b>
             </div>
             {topLines.length ? <div className="projection-top-lines">{topLines.map(line => <div className="projection-top-line" key={line.key}>
-              <span className="projection-top-label">{line.label}</span>
+              <span className="projection-top-label">{line.label} · {line.side} {line.targetLine}</span>
               <strong className="projection-top-value">{line.projection.toFixed(1)}</strong>
               <span className="projection-top-accuracy" title="Model-estimated probability for the matching player market">{(line.probability * 100).toFixed(1)}%</span>
             </div>)}</div> : null}
@@ -605,7 +619,7 @@ function VirtualWalletPage({ wallet, onReset }) {
     </div>
     <div className="wallet-learning">
       <b>How the learning loop works</b>
-      <p>Individual player props are graded against ESPN game logs and feed the model’s historical probability calibration. Every settled parlay—including losses—becomes feedback. The model compares predicted combo probabilities with actual all-legs outcomes and adjusts future combo confidence after at least five comparable settled entries. This is statistical calibration, not automatic retraining of a new AI model. Results are stored in this browser only; they are not uploaded.</p>
+      <p>Individual player props are graded against ESPN game logs and feed the model’s historical probability calibration. Every settled parlay—including losses—becomes feedback. The model compares predicted combo probabilities with actual all-legs outcomes and adjusts future combo confidence after at least 20 comparable, fully settled ten-leg entries. This is statistical calibration, not automatic retraining of a new AI model. Results are stored in this browser only; they are not uploaded.</p>
     </div>
     <div className="section-heading"><div><div className="eyebrow">PAPER BET HISTORY</div><h2>Your parlays</h2></div><span className="count">{wallet.slips.length} total</span></div>
     {wallet.slips.length ? <div className="cards">{[...wallet.slips].reverse().map(slip => <article className="game-card history-game-card wallet-slip" key={slip.id}>
@@ -722,7 +736,7 @@ export default function App() {
       });
       if (!changed) return current;
       const balance = Number((current.balance + slips.reduce((sum, slip) => sum + (slip.status === "pending" ? 0 : slip.returned ?? 0), 0) - current.slips.reduce((sum, slip) => sum + (slip.status === "pending" ? 0 : slip.returned ?? 0), 0)).toFixed(2));
-      return { balance, slips };
+      return { ...current, balance, slips };
     });
   }, [predictionHistory]);
 
@@ -781,7 +795,7 @@ export default function App() {
         newSlips.push({
           id: key, gameId: game.id, sport: sportName, awayTeam: game.awayTeam, homeTeam: game.homeTeam,
           commenceTime: game.commenceTime, createdAt: new Date().toISOString(), stake: AUTO_STAKE,
-          payout: Number(summary.payout.toFixed(2)), predictedProbability: calibratedComboProbability(summary.probability, sportName, current.slips),
+          payout: Number(summary.payout.toFixed(2)), comboModelVersion:COMBO_MODEL_VERSION, rawPredictedProbability:summary.probability, predictedProbability: calibratedComboProbability(summary.probability, sportName, current.slips),
           status: "pending", returned: 0,
           legs: game.legs.map(leg => ({
             id: String(leg.id), player: leg.player, market: leg.market, side: leg.side, point: Number(leg.point),
@@ -823,7 +837,7 @@ export default function App() {
       <div className="subpage-topbar"><button className="refresh" onClick={() => setPage("home")}>← MAIN MENU</button>
         {page !== "quickdraw" ? <span className="muted">Daily player projections · NBA and NFL are separate</span> : null}
       </div>
-      {page === "quickdraw" ? null : <DailyProjectionsPage sportKey={pageSportKey} propsData={propsData} events={pageEvents} rosterData={scheduleData?.research?.sports?.[pageSportKey] ?? {}} playerGameLogs={playerGameLogs} loading={loading} lastRefresh={lastRefresh} onRefresh={load} />}
+      {page === "quickdraw" ? null : <DailyProjectionsPage sportKey={pageSportKey} propsData={propsData} events={pageEvents} rosterData={scheduleData?.research?.sports?.[pageSportKey] ?? {}} playerGameLogs={playerGameLogs} walletSlips={wallet.slips} loading={loading} lastRefresh={lastRefresh} onRefresh={load} />}
     </>}
 
     <div style={{ display: page === "quickdraw" ? "block" : "none" }}><QuickDrawPage data={quickDraw} active={page === "quickdraw"} /></div>
