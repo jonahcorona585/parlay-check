@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-27T23:23:23.102Z",
+  "generatedAt": "2026-12-27T23:35:39.846Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -35981,6 +35981,60 @@
       "gradedAt": "2026-12-27T23:23:23.054Z"
     },
     {
+      "id": "basketball_nba:401910193:4896372:player_pra:Under:15.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401910193",
+      "player": "Walter Clayton Jr.",
+      "playerId": "espn:4896372",
+      "market": "player_pra",
+      "side": "Under",
+      "line": 15.5,
+      "team": "Dallas Mavericks",
+      "opponentTeam": "Phoenix Suns",
+      "predictedProbability": 0.639,
+      "commenceTime": "2026-12-27T01:00Z",
+      "recordedAt": "2026-12-24T05:44:14.907Z",
+      "result": "win",
+      "actual": 2,
+      "gradedAt": "2026-12-27T23:35:39.774Z"
+    },
+    {
+      "id": "basketball_nba:401910193:4896372:player_pra:Over:9.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401910193",
+      "player": "Walter Clayton Jr.",
+      "playerId": "espn:4896372",
+      "market": "player_pra",
+      "side": "Over",
+      "line": 9.5,
+      "team": "Dallas Mavericks",
+      "opponentTeam": "Phoenix Suns",
+      "predictedProbability": 0.6253,
+      "commenceTime": "2026-12-27T01:00Z",
+      "recordedAt": "2026-12-24T05:44:14.907Z",
+      "result": "loss",
+      "actual": 2,
+      "gradedAt": "2026-12-27T23:35:39.774Z"
+    },
+    {
+      "id": "basketball_nba:401910193:4896372:player_points:Over:5.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401910193",
+      "player": "Walter Clayton Jr.",
+      "playerId": "espn:4896372",
+      "market": "player_points",
+      "side": "Over",
+      "line": 5.5,
+      "team": "Dallas Mavericks",
+      "opponentTeam": "Phoenix Suns",
+      "predictedProbability": 0.6124,
+      "commenceTime": "2026-12-27T01:00Z",
+      "recordedAt": "2026-12-24T05:44:14.907Z",
+      "result": "loss",
+      "actual": 0,
+      "gradedAt": "2026-12-27T23:35:39.774Z"
+    },
+    {
       "id": "basketball_nba:401910189:4277919:player_blocks:Under:1.5",
       "sportKey": "basketball_nba",
       "eventId": "401910189",
@@ -36502,23 +36556,6 @@
       "team": "Chicago Bulls",
       "opponentTeam": "Detroit Pistons",
       "predictedProbability": 0.6393,
-      "commenceTime": "2026-12-27T01:00Z",
-      "recordedAt": "2026-12-24T05:44:14.907Z",
-      "result": null,
-      "actual": null
-    },
-    {
-      "id": "basketball_nba:401910193:4896372:player_pra:Under:15.5",
-      "sportKey": "basketball_nba",
-      "eventId": "401910193",
-      "player": "Walter Clayton Jr.",
-      "playerId": "espn:4896372",
-      "market": "player_pra",
-      "side": "Under",
-      "line": 15.5,
-      "team": "Dallas Mavericks",
-      "opponentTeam": "Phoenix Suns",
-      "predictedProbability": 0.639,
       "commenceTime": "2026-12-27T01:00Z",
       "recordedAt": "2026-12-24T05:44:14.907Z",
       "result": null,
@@ -37069,23 +37106,6 @@
       "actual": null
     },
     {
-      "id": "basketball_nba:401910193:4896372:player_pra:Over:9.5",
-      "sportKey": "basketball_nba",
-      "eventId": "401910193",
-      "player": "Walter Clayton Jr.",
-      "playerId": "espn:4896372",
-      "market": "player_pra",
-      "side": "Over",
-      "line": 9.5,
-      "team": "Dallas Mavericks",
-      "opponentTeam": "Phoenix Suns",
-      "predictedProbability": 0.6253,
-      "commenceTime": "2026-12-27T01:00Z",
-      "recordedAt": "2026-12-24T05:44:14.907Z",
-      "result": null,
-      "actual": null
-    },
-    {
       "id": "basketball_nba:401910194:4432170:player_points:Under:8",
       "sportKey": "basketball_nba",
       "eventId": "401910194",
@@ -37285,23 +37305,6 @@
       "opponentTeam": "Atlanta Hawks",
       "predictedProbability": 0.6193,
       "commenceTime": "2026-12-26T20:30Z",
-      "recordedAt": "2026-12-24T05:44:14.907Z",
-      "result": null,
-      "actual": null
-    },
-    {
-      "id": "basketball_nba:401910193:4896372:player_points:Over:5.5",
-      "sportKey": "basketball_nba",
-      "eventId": "401910193",
-      "player": "Walter Clayton Jr.",
-      "playerId": "espn:4896372",
-      "market": "player_points",
-      "side": "Over",
-      "line": 5.5,
-      "team": "Dallas Mavericks",
-      "opponentTeam": "Phoenix Suns",
-      "predictedProbability": 0.6124,
-      "commenceTime": "2026-12-27T01:00Z",
       "recordedAt": "2026-12-24T05:44:14.907Z",
       "result": null,
       "actual": null
@@ -43959,8 +43962,9 @@
       "predictedProbability": 0.6442,
       "commenceTime": "2026-12-27T01:00Z",
       "recordedAt": "2026-12-25T03:44:07.672Z",
-      "result": null,
-      "actual": null
+      "result": "win",
+      "actual": 2,
+      "gradedAt": "2026-12-27T23:35:39.775Z"
     },
     {
       "id": "basketball_nba:401910193:4896372:player_threes:Under:1.5",
@@ -43976,8 +43980,9 @@
       "predictedProbability": 0.6217,
       "commenceTime": "2026-12-27T01:00Z",
       "recordedAt": "2026-12-25T03:44:07.672Z",
-      "result": null,
-      "actual": null
+      "result": "win",
+      "actual": 0,
+      "gradedAt": "2026-12-27T23:35:39.775Z"
     },
     {
       "id": "basketball_nba:401910193:4896372:player_steals:Under:0.5",
@@ -43993,8 +43998,9 @@
       "predictedProbability": 0.6118,
       "commenceTime": "2026-12-27T01:00Z",
       "recordedAt": "2026-12-25T03:44:07.672Z",
-      "result": null,
-      "actual": null
+      "result": "win",
+      "actual": 0,
+      "gradedAt": "2026-12-27T23:35:39.775Z"
     },
     {
       "id": "basketball_nba:401910194:5106258:player_assists:Over:0.5",
@@ -187257,19 +187263,38 @@
       "recordedAt": "2026-12-27T23:23:23.083Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "basketball_nba:401910214:4896372:player_pra:Under:13.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401910214",
+      "player": "Walter Clayton Jr.",
+      "playerId": "espn:4896372",
+      "market": "player_pra",
+      "side": "Under",
+      "line": 13.5,
+      "team": "Dallas Mavericks",
+      "opponentTeam": "Miami Heat",
+      "predictedProbability": 0.6361,
+      "rawProbability": 0.6361,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2026-12-30T01:00Z",
+      "recordedAt": "2026-12-27T23:35:39.815Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-27T23:23:23.102Z",
-    "totalPredictions": 10212,
+    "generatedAt": "2026-12-27T23:35:39.846Z",
+    "totalPredictions": 10213,
     "sports": {
       "basketball_nba": {
-        "graded": 2182,
-        "settled": 2134,
-        "wins": 1393,
-        "losses": 741,
+        "graded": 2188,
+        "settled": 2140,
+        "wins": 1397,
+        "losses": 743,
         "pushes": 48,
-        "pending": 5708,
+        "pending": 5703,
         "accuracy": 0.6528,
         "learning": {
           "sampleSize": 32,

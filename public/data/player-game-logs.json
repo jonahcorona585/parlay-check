@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T23:23:23.172Z",
+  "generatedAt": "2026-12-27T23:35:39.885Z",
   "provider": "ESPN public athlete gamelog API",
   "players": {
     "basketball_nba": {
@@ -1796698,8 +1796698,32 @@
         "team": "Dallas Mavericks",
         "position": "G",
         "athleteId": "4896372",
-        "fetchedAt": "2026-12-25T03:44:00.494Z",
+        "fetchedAt": "2026-12-27T23:35:23.685Z",
         "games": [
+          {
+            "eventId": "401910193",
+            "date": "2026-12-27T01:00:00.000+00:00",
+            "opponent": "Phoenix Suns",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 8,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 0
+              }
+            }
+          },
           {
             "eventId": "401910185",
             "date": "2026-12-24T03:00:00.000+00:00",
@@ -1796709,9 +1796733,11 @@
               "december": {
                 "min": 10,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 2,
                 "blk": 0,
@@ -1796730,10 +1796756,12 @@
             "categories": {
               "december": {
                 "min": 17,
-                "fg": 20,
+                "fg": 1,
+                "fgpct": 20,
                 "3pt": 1,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 5,
                 "blk": 0,
@@ -1796752,10 +1796780,12 @@
             "categories": {
               "december": {
                 "min": 19,
-                "fg": 50,
+                "fg": 3,
+                "fgpct": 50,
                 "3pt": 2,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 6,
+                "ftpct": 100,
                 "reb": 0,
                 "ast": 2,
                 "blk": 1,
@@ -1796774,10 +1796804,12 @@
             "categories": {
               "december": {
                 "min": 15,
-                "fg": 50,
+                "fg": 4,
+                "fgpct": 50,
                 "3pt": 3,
-                "3p": 42.9,
+                "3ppct": 42.9,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 4,
                 "blk": 0,
@@ -1796796,10 +1796828,12 @@
             "categories": {
               "december": {
                 "min": 9,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 1,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 0,
                 "ast": 2,
                 "blk": 0,
@@ -1796818,10 +1796852,12 @@
             "categories": {
               "december": {
                 "min": 21,
-                "fg": 57.1,
+                "fg": 4,
+                "fgpct": 57.1,
                 "3pt": 2,
-                "3p": 40,
-                "ft": 100,
+                "3ppct": 40,
+                "ft": 6,
+                "ftpct": 100,
                 "reb": 2,
                 "ast": 1,
                 "blk": 0,
@@ -1796840,10 +1796876,12 @@
             "categories": {
               "december": {
                 "min": 4,
-                "fg": 100,
+                "fg": 3,
+                "fgpct": 100,
                 "3pt": 2,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 1,
@@ -1796863,9 +1796901,11 @@
               "december": {
                 "min": 5,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 1,
                 "blk": 0,
@@ -1796884,10 +1796924,12 @@
             "categories": {
               "december": {
                 "min": 12,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 1,
                 "blk": 0,
@@ -1796906,10 +1796948,12 @@
             "categories": {
               "november": {
                 "min": 18,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 3,
                 "blk": 0,
@@ -1796928,10 +1796972,12 @@
             "categories": {
               "november": {
                 "min": 18,
-                "fg": 44.4,
+                "fg": 4,
+                "fgpct": 44.4,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 3,
                 "blk": 0,
@@ -1796950,10 +1796996,12 @@
             "categories": {
               "november": {
                 "min": 14,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 2,
                 "blk": 0,
@@ -1796972,10 +1797020,12 @@
             "categories": {
               "november": {
                 "min": 21,
-                "fg": 42.9,
+                "fg": 3,
+                "fgpct": 42.9,
                 "3pt": 2,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 1,
+                "ftpct": 100,
                 "reb": 0,
                 "ast": 3,
                 "blk": 0,
@@ -1796994,10 +1797044,12 @@
             "categories": {
               "november": {
                 "min": 25,
-                "fg": 62.5,
+                "fg": 5,
+                "fgpct": 62.5,
                 "3pt": 2,
-                "3p": 66.7,
-                "ft": 66.7,
+                "3ppct": 66.7,
+                "ft": 4,
+                "ftpct": 66.7,
                 "reb": 5,
                 "ast": 1,
                 "blk": 0,
@@ -1797016,10 +1797068,12 @@
             "categories": {
               "november": {
                 "min": 27,
-                "fg": 42.9,
+                "fg": 3,
+                "fgpct": 42.9,
                 "3pt": 2,
-                "3p": 40,
+                "3ppct": 40,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 7,
                 "blk": 0,
@@ -1797038,10 +1797092,12 @@
             "categories": {
               "november": {
                 "min": 23,
-                "fg": 50,
+                "fg": 4,
+                "fgpct": 50,
                 "3pt": 3,
-                "3p": 60,
-                "ft": 100,
+                "3ppct": 60,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 4,
                 "ast": 3,
                 "blk": 0,
@@ -1797060,10 +1797116,12 @@
             "categories": {
               "november": {
                 "min": 13,
-                "fg": 20,
+                "fg": 1,
+                "fgpct": 20,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 2,
                 "blk": 0,
@@ -1797082,10 +1797140,12 @@
             "categories": {
               "november": {
                 "min": 22,
-                "fg": 12.5,
+                "fg": 1,
+                "fgpct": 12.5,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 100,
                 "reb": 1,
                 "ast": 4,
                 "blk": 0,
@@ -1797104,10 +1797164,12 @@
             "categories": {
               "november": {
                 "min": 25,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 1,
-                "3p": 25,
-                "ft": 50,
+                "3ppct": 25,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 6,
                 "ast": 4,
                 "blk": 1,
@@ -1797126,10 +1797188,12 @@
             "categories": {
               "november": {
                 "min": 16,
-                "fg": 66.7,
+                "fg": 2,
+                "fgpct": 66.7,
                 "3pt": 1,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 6,
                 "blk": 0,
@@ -1797148,10 +1797212,12 @@
             "categories": {
               "november": {
                 "min": 23,
-                "fg": 50,
+                "fg": 4,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 20,
-                "ft": 75,
+                "3ppct": 20,
+                "ft": 3,
+                "ftpct": 75,
                 "reb": 4,
                 "ast": 2,
                 "blk": 0,
@@ -1797170,10 +1797236,12 @@
             "categories": {
               "november": {
                 "min": 21,
-                "fg": 33.3,
+                "fg": 3,
+                "fgpct": 33.3,
                 "3pt": 2,
-                "3p": 40,
+                "3ppct": 40,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 5,
                 "blk": 0,
@@ -1797192,10 +1797260,12 @@
             "categories": {
               "november": {
                 "min": 24,
-                "fg": 66.7,
+                "fg": 6,
+                "fgpct": 66.7,
                 "3pt": 4,
-                "3p": 80,
-                "ft": 100,
+                "3ppct": 80,
+                "ft": 4,
+                "ftpct": 100,
                 "reb": 1,
                 "ast": 2,
                 "blk": 0,
@@ -1797214,10 +1797284,12 @@
             "categories": {
               "october": {
                 "min": 9,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 1,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 1,
                 "blk": 0,
@@ -1797237,9 +1797309,11 @@
               "october": {
                 "min": 15,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 5,
                 "blk": 0,
@@ -1797258,10 +1797332,12 @@
             "categories": {
               "october": {
                 "min": 17,
-                "fg": 85.7,
+                "fg": 6,
+                "fgpct": 85.7,
                 "3pt": 2,
-                "3p": 100,
-                "ft": 100,
+                "3ppct": 100,
+                "ft": 1,
+                "ftpct": 100,
                 "reb": 4,
                 "ast": 4,
                 "blk": 1,
@@ -1797280,10 +1797356,12 @@
             "categories": {
               "october": {
                 "min": 15,
-                "fg": 50,
+                "fg": 1,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 5,
                 "blk": 0,
@@ -1797303,9 +1797381,11 @@
               "october": {
                 "min": 1,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -1797324,10 +1797404,12 @@
             "categories": {
               "preseason": {
                 "min": 7,
-                "fg": 50,
+                "fg": 1,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 0,
                 "ast": 4,
                 "blk": 0,
@@ -1797346,10 +1797428,12 @@
             "categories": {
               "preseason": {
                 "min": 15,
-                "fg": 16.7,
+                "fg": 1,
+                "fgpct": 16.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 3,
                 "blk": 0,
@@ -1797368,10 +1797452,12 @@
             "categories": {
               "preseason": {
                 "min": 13,
-                "fg": 37.5,
+                "fg": 3,
+                "fgpct": 37.5,
                 "3pt": 1,
-                "3p": 33.3,
-                "ft": 50,
+                "3ppct": 33.3,
+                "ft": 2,
+                "ftpct": 50,
                 "reb": 4,
                 "ast": 3,
                 "blk": 1,
@@ -1797390,10 +1797476,12 @@
             "categories": {
               "preseason": {
                 "min": 13,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 1,
-                "3p": 25,
-                "ft": 100,
+                "3ppct": 25,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 1,
                 "ast": 2,
                 "blk": 0,
@@ -1884591,7 +1884679,7 @@
         "team": "Boston Celtics",
         "position": "F",
         "athleteId": "5106283",
-        "fetchedAt": "2026-12-24T00:00:42.994Z",
+        "fetchedAt": "2026-12-27T23:35:23.680Z",
         "seasonFetchedAt": {
           "2022": "2026-12-24T00:00:42.994Z",
           "2023": "2026-12-24T04:45:35.122Z",
@@ -1884601,6 +1884689,30 @@
         },
         "games": [
           {
+            "eventId": "401909098",
+            "date": "2026-12-25T19:30:00.000+00:00",
+            "opponent": "Miami Heat",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 7,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 0,
+                "blk": 0,
+                "stl": 2,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
             "eventId": "401910107",
             "date": "2026-12-15T00:30:00.000+00:00",
             "opponent": "Washington Wizards",
@@ -1884608,10 +1884720,12 @@
             "categories": {
               "december": {
                 "min": 6,
-                "fg": 100,
+                "fg": 1,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 1,
                 "blk": 0,
@@ -1884631,9 +1884745,11 @@
               "november": {
                 "min": 2,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -1884652,10 +1884768,12 @@
             "categories": {
               "preseason": {
                 "min": 25,
-                "fg": 50,
+                "fg": 3,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 8,
                 "ast": 4,
                 "blk": 0,
@@ -1884674,10 +1884792,12 @@
             "categories": {
               "preseason": {
                 "min": 5,
-                "fg": 66.7,
+                "fg": 2,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -1884696,10 +1884816,12 @@
             "categories": {
               "preseason": {
                 "min": 7,
-                "fg": 100,
+                "fg": 1,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 2,
                 "blk": 0,
@@ -1884718,10 +1884840,12 @@
             "categories": {
               "preseason": {
                 "min": 28,
-                "fg": 57.1,
+                "fg": 4,
+                "fgpct": 57.1,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 50,
                 "reb": 9,
                 "ast": 4,
                 "blk": 0,

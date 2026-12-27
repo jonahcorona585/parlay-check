@@ -1,6 +1,6 @@
 {
   "provider": "ESPN public athlete gamelog",
-  "generatedAt": "2026-12-27T23:23:23.957Z",
+  "generatedAt": "2026-12-27T23:35:40.392Z",
   "maxAgeSeconds": 900,
   "books": [
     "draftkings",
@@ -56690,6 +56690,389 @@
           }
         },
         {
+          "id": "basketball_nba:401910214:4896372:player_blocks:Under:0.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910214",
+          "player": "Walter Clayton Jr.",
+          "team": "Dallas Mavericks",
+          "opponentTeam": "Miami Heat",
+          "market": "player_blocks",
+          "period": "FULL",
+          "point": 0.5,
+          "side": "Under",
+          "price": -265,
+          "bookmaker": "Model fair odds",
+          "probability": 0.7263,
+          "commenceTime": "2026-12-30T01:00Z",
+          "homeTeam": "Dallas Mavericks",
+          "awayTeam": "Miami Heat",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.7263,
+            "projectedStat": 0.16,
+            "sampleSize": 65,
+            "effectiveSampleSize": 29.56,
+            "confidence": "medium",
+            "last5": 0.18,
+            "last10": 0.19,
+            "last20": 0.15,
+            "opponentSampleSize": 1,
+            "opponentMean": null,
+            "opponentHitRate": null,
+            "historicalSeasonsChecked": 5,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 8,
+              "total": 10,
+              "rate": 0.8
+            },
+            "hit20": {
+              "hits": 17,
+              "total": 20,
+              "rate": 0.85
+            },
+            "standardDeviation": 0.75,
+            "price": -265,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "modelVersion": "walk-forward-v3",
+            "walkForwardTests": 36,
+            "walkForwardMAE": 0.3197118273011228,
+            "probabilityBacktestTests": 56,
+            "baselineBrier": 0.1496708006836335,
+            "residualBrier": 0.1443129313454534,
+            "residualWeight": 0.0737,
+            "baselineProbability": 0.7208,
+            "horizonWeights": [
+              0.4054,
+              0.3992,
+              0.1953
+            ],
+            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; uncalibrated cold start (5 comparable settled forecasts)",
+            "lineCheckValues": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "dependencyOutcomes": [
+              [
+                "401910193",
+                1
+              ],
+              [
+                "401910185",
+                1
+              ],
+              [
+                "401910171",
+                1
+              ],
+              [
+                "401910147",
+                0
+              ],
+              [
+                "401910131",
+                1
+              ],
+              [
+                "401910122",
+                1
+              ],
+              [
+                "401910109",
+                1
+              ],
+              [
+                "401938765",
+                0
+              ],
+              [
+                "401909451",
+                1
+              ],
+              [
+                "401910079",
+                1
+              ],
+              [
+                "401910065",
+                1
+              ],
+              [
+                "401909332",
+                1
+              ],
+              [
+                "401909316",
+                1
+              ],
+              [
+                "401910033",
+                1
+              ],
+              [
+                "401910025",
+                1
+              ],
+              [
+                "401910016",
+                1
+              ],
+              [
+                "401909989",
+                1
+              ],
+              [
+                "401909981",
+                1
+              ],
+              [
+                "401909978",
+                1
+              ],
+              [
+                "401909956",
+                0
+              ],
+              [
+                "401909948",
+                1
+              ],
+              [
+                "401909290",
+                1
+              ],
+              [
+                "401909933",
+                1
+              ],
+              [
+                "401909913",
+                1
+              ],
+              [
+                "401909283",
+                1
+              ],
+              [
+                "401909891",
+                1
+              ],
+              [
+                "401909871",
+                0
+              ],
+              [
+                "401909858",
+                1
+              ],
+              [
+                "401909844",
+                1
+              ],
+              [
+                "401901822",
+                1
+              ],
+              [
+                "401908940",
+                1
+              ],
+              [
+                "401898391",
+                0
+              ],
+              [
+                "401898388",
+                1
+              ],
+              [
+                "401810314",
+                0
+              ],
+              [
+                "401810295",
+                1
+              ],
+              [
+                "401810285",
+                0
+              ],
+              [
+                "401810274",
+                1
+              ],
+              [
+                "401810260",
+                1
+              ],
+              [
+                "401810248",
+                1
+              ],
+              [
+                "401810234",
+                1
+              ],
+              [
+                "401836805",
+                1
+              ],
+              [
+                "401836754",
+                1
+              ],
+              [
+                "401810218",
+                1
+              ],
+              [
+                "401810198",
+                1
+              ],
+              [
+                "401810190",
+                1
+              ],
+              [
+                "401810171",
+                1
+              ],
+              [
+                "401810156",
+                1
+              ],
+              [
+                "401809819",
+                1
+              ],
+              [
+                "401810146",
+                0
+              ],
+              [
+                "401809797",
+                1
+              ],
+              [
+                "401810066",
+                1
+              ],
+              [
+                "401810060",
+                0
+              ],
+              [
+                "401809778",
+                0
+              ],
+              [
+                "401810027",
+                1
+              ],
+              [
+                "401810013",
+                1
+              ],
+              [
+                "401810005",
+                1
+              ],
+              [
+                "401809507",
+                1
+              ],
+              [
+                "401809990",
+                1
+              ],
+              [
+                "401809975",
+                1
+              ],
+              [
+                "401809953",
+                1
+              ]
+            ],
+            "playerId": "espn:4896372",
+            "gameLogFetchedAt": "2026-12-27T23:35:23.685Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true,
+            "rawProbability": 0.7263,
+            "calibrationSampleSize": 5,
+            "calibratedProbability": 0.7263,
+            "calibrationApplied": false
+          }
+        },
+        {
           "id": "basketball_nba:401910214:4431786:player_blocks:Under:0.5",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -66723,389 +67106,6 @@
             "rawProbability": 0.7185,
             "calibrationSampleSize": 5,
             "calibratedProbability": 0.7185,
-            "calibrationApplied": false
-          }
-        },
-        {
-          "id": "basketball_nba:401910214:4896372:player_blocks:Under:0.5",
-          "sportKey": "basketball_nba",
-          "sportLabel": "NBA",
-          "eventId": "401910214",
-          "player": "Walter Clayton Jr.",
-          "team": "Dallas Mavericks",
-          "opponentTeam": "Miami Heat",
-          "market": "player_blocks",
-          "period": "FULL",
-          "point": 0.5,
-          "side": "Under",
-          "price": -255,
-          "bookmaker": "Model fair odds",
-          "probability": 0.7184,
-          "commenceTime": "2026-12-30T01:00Z",
-          "homeTeam": "Dallas Mavericks",
-          "awayTeam": "Miami Heat",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.7184,
-            "projectedStat": 0.19,
-            "sampleSize": 64,
-            "effectiveSampleSize": 29.36,
-            "confidence": "medium",
-            "last5": 0.2,
-            "last10": 0.21,
-            "last20": 0.17,
-            "opponentSampleSize": 1,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 4,
-              "total": 5,
-              "rate": 0.8
-            },
-            "hit10": {
-              "hits": 8,
-              "total": 10,
-              "rate": 0.8
-            },
-            "hit20": {
-              "hits": 17,
-              "total": 20,
-              "rate": 0.85
-            },
-            "standardDeviation": 0.75,
-            "price": -255,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 0.3170826013580662,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.15243825967728278,
-            "residualBrier": 0.14809707966246072,
-            "residualWeight": 0.0597,
-            "baselineProbability": 0.714,
-            "horizonWeights": [
-              0.4058,
-              0.3988,
-              0.1953
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; uncalibrated cold start (5 comparable settled forecasts)",
-            "lineCheckValues": [
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              1,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              2,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "dependencyOutcomes": [
-              [
-                "401910185",
-                1
-              ],
-              [
-                "401910171",
-                1
-              ],
-              [
-                "401910147",
-                0
-              ],
-              [
-                "401910131",
-                1
-              ],
-              [
-                "401910122",
-                1
-              ],
-              [
-                "401910109",
-                1
-              ],
-              [
-                "401938765",
-                0
-              ],
-              [
-                "401909451",
-                1
-              ],
-              [
-                "401910079",
-                1
-              ],
-              [
-                "401910065",
-                1
-              ],
-              [
-                "401909332",
-                1
-              ],
-              [
-                "401909316",
-                1
-              ],
-              [
-                "401910033",
-                1
-              ],
-              [
-                "401910025",
-                1
-              ],
-              [
-                "401910016",
-                1
-              ],
-              [
-                "401909989",
-                1
-              ],
-              [
-                "401909981",
-                1
-              ],
-              [
-                "401909978",
-                1
-              ],
-              [
-                "401909956",
-                0
-              ],
-              [
-                "401909948",
-                1
-              ],
-              [
-                "401909290",
-                1
-              ],
-              [
-                "401909933",
-                1
-              ],
-              [
-                "401909913",
-                1
-              ],
-              [
-                "401909283",
-                1
-              ],
-              [
-                "401909891",
-                1
-              ],
-              [
-                "401909871",
-                0
-              ],
-              [
-                "401909858",
-                1
-              ],
-              [
-                "401909844",
-                1
-              ],
-              [
-                "401901822",
-                1
-              ],
-              [
-                "401908940",
-                1
-              ],
-              [
-                "401898391",
-                0
-              ],
-              [
-                "401898388",
-                1
-              ],
-              [
-                "401810314",
-                0
-              ],
-              [
-                "401810295",
-                1
-              ],
-              [
-                "401810285",
-                0
-              ],
-              [
-                "401810274",
-                1
-              ],
-              [
-                "401810260",
-                1
-              ],
-              [
-                "401810248",
-                1
-              ],
-              [
-                "401810234",
-                1
-              ],
-              [
-                "401836805",
-                1
-              ],
-              [
-                "401836754",
-                1
-              ],
-              [
-                "401810218",
-                1
-              ],
-              [
-                "401810198",
-                1
-              ],
-              [
-                "401810190",
-                1
-              ],
-              [
-                "401810171",
-                1
-              ],
-              [
-                "401810156",
-                1
-              ],
-              [
-                "401809819",
-                1
-              ],
-              [
-                "401810146",
-                0
-              ],
-              [
-                "401809797",
-                1
-              ],
-              [
-                "401810066",
-                1
-              ],
-              [
-                "401810060",
-                0
-              ],
-              [
-                "401809778",
-                0
-              ],
-              [
-                "401810027",
-                1
-              ],
-              [
-                "401810013",
-                1
-              ],
-              [
-                "401810005",
-                1
-              ],
-              [
-                "401809507",
-                1
-              ],
-              [
-                "401809990",
-                1
-              ],
-              [
-                "401809975",
-                1
-              ],
-              [
-                "401809953",
-                1
-              ],
-              [
-                "401809940",
-                1
-              ]
-            ],
-            "playerId": "espn:4896372",
-            "gameLogFetchedAt": "2026-12-25T03:44:00.494Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.7184,
-            "calibrationSampleSize": 5,
-            "calibratedProbability": 0.7184,
             "calibrationApplied": false
           }
         },
@@ -113489,6 +113489,389 @@
             "rawProbability": 0.6898,
             "calibrationSampleSize": 5,
             "calibratedProbability": 0.6898,
+            "calibrationApplied": false
+          }
+        },
+        {
+          "id": "basketball_nba:401910214:4896372:player_rebounds:Under:1.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910214",
+          "player": "Walter Clayton Jr.",
+          "team": "Dallas Mavericks",
+          "opponentTeam": "Miami Heat",
+          "market": "player_rebounds",
+          "period": "FULL",
+          "point": 1.5,
+          "side": "Under",
+          "price": -221,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6889,
+          "commenceTime": "2026-12-30T01:00Z",
+          "homeTeam": "Dallas Mavericks",
+          "awayTeam": "Miami Heat",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6889,
+            "projectedStat": 0.93,
+            "sampleSize": 65,
+            "effectiveSampleSize": 29.56,
+            "confidence": "medium",
+            "last5": 0.36,
+            "last10": 0.51,
+            "last20": 0.93,
+            "opponentSampleSize": 1,
+            "opponentMean": null,
+            "opponentHitRate": null,
+            "historicalSeasonsChecked": 5,
+            "hit5": {
+              "hits": 5,
+              "total": 5,
+              "rate": 1
+            },
+            "hit10": {
+              "hits": 8,
+              "total": 10,
+              "rate": 0.8
+            },
+            "hit20": {
+              "hits": 11,
+              "total": 20,
+              "rate": 0.55
+            },
+            "standardDeviation": 1.77,
+            "price": -221,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "modelVersion": "walk-forward-v3",
+            "walkForwardTests": 36,
+            "walkForwardMAE": 1.329480382138338,
+            "probabilityBacktestTests": 56,
+            "baselineBrier": 0.21561794054717046,
+            "residualBrier": 0.17854858377097432,
+            "residualWeight": 0.5097,
+            "baselineProbability": 0.5809,
+            "horizonWeights": [
+              0.426,
+              0.3807,
+              0.1933
+            ],
+            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; uncalibrated cold start (1 comparable settled forecasts)",
+            "lineCheckValues": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              2,
+              0,
+              0,
+              2,
+              2,
+              0,
+              2,
+              0,
+              5,
+              2,
+              4,
+              2,
+              1,
+              6,
+              4,
+              4,
+              6,
+              1,
+              2,
+              2,
+              4,
+              2,
+              1,
+              0,
+              1,
+              4,
+              1,
+              0,
+              2,
+              1,
+              1,
+              2,
+              0,
+              1,
+              4,
+              2,
+              2,
+              1,
+              3,
+              5,
+              2,
+              1,
+              1,
+              0,
+              0,
+              3,
+              3,
+              0,
+              3,
+              2,
+              0,
+              1,
+              3,
+              5
+            ],
+            "dependencyOutcomes": [
+              [
+                "401910193",
+                1
+              ],
+              [
+                "401910185",
+                1
+              ],
+              [
+                "401910171",
+                1
+              ],
+              [
+                "401910147",
+                1
+              ],
+              [
+                "401910131",
+                1
+              ],
+              [
+                "401910122",
+                1
+              ],
+              [
+                "401910109",
+                0
+              ],
+              [
+                "401938765",
+                1
+              ],
+              [
+                "401909451",
+                1
+              ],
+              [
+                "401910079",
+                0
+              ],
+              [
+                "401910065",
+                0
+              ],
+              [
+                "401909332",
+                1
+              ],
+              [
+                "401909316",
+                0
+              ],
+              [
+                "401910033",
+                1
+              ],
+              [
+                "401910025",
+                0
+              ],
+              [
+                "401910016",
+                0
+              ],
+              [
+                "401909989",
+                0
+              ],
+              [
+                "401909981",
+                0
+              ],
+              [
+                "401909978",
+                1
+              ],
+              [
+                "401909956",
+                0
+              ],
+              [
+                "401909948",
+                0
+              ],
+              [
+                "401909290",
+                0
+              ],
+              [
+                "401909933",
+                0
+              ],
+              [
+                "401909913",
+                1
+              ],
+              [
+                "401909283",
+                0
+              ],
+              [
+                "401909891",
+                0
+              ],
+              [
+                "401909871",
+                0
+              ],
+              [
+                "401909858",
+                0
+              ],
+              [
+                "401909844",
+                1
+              ],
+              [
+                "401901822",
+                1
+              ],
+              [
+                "401908940",
+                1
+              ],
+              [
+                "401898391",
+                0
+              ],
+              [
+                "401898388",
+                1
+              ],
+              [
+                "401810314",
+                1
+              ],
+              [
+                "401810295",
+                0
+              ],
+              [
+                "401810285",
+                1
+              ],
+              [
+                "401810274",
+                1
+              ],
+              [
+                "401810260",
+                0
+              ],
+              [
+                "401810248",
+                1
+              ],
+              [
+                "401810234",
+                1
+              ],
+              [
+                "401836805",
+                0
+              ],
+              [
+                "401836754",
+                0
+              ],
+              [
+                "401810218",
+                0
+              ],
+              [
+                "401810198",
+                1
+              ],
+              [
+                "401810190",
+                0
+              ],
+              [
+                "401810171",
+                0
+              ],
+              [
+                "401810156",
+                0
+              ],
+              [
+                "401809819",
+                1
+              ],
+              [
+                "401810146",
+                1
+              ],
+              [
+                "401809797",
+                1
+              ],
+              [
+                "401810066",
+                1
+              ],
+              [
+                "401810060",
+                0
+              ],
+              [
+                "401809778",
+                0
+              ],
+              [
+                "401810027",
+                1
+              ],
+              [
+                "401810013",
+                0
+              ],
+              [
+                "401810005",
+                0
+              ],
+              [
+                "401809507",
+                1
+              ],
+              [
+                "401809990",
+                1
+              ],
+              [
+                "401809975",
+                0
+              ],
+              [
+                "401809953",
+                0
+              ]
+            ],
+            "playerId": "espn:4896372",
+            "gameLogFetchedAt": "2026-12-27T23:35:23.685Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true,
+            "rawProbability": 0.6889,
+            "calibrationSampleSize": 1,
+            "calibratedProbability": 0.6889,
             "calibrationApplied": false
           }
         },
@@ -242663,389 +243046,6 @@
           }
         },
         {
-          "id": "basketball_nba:401910214:4896372:player_rebounds:Under:1.5",
-          "sportKey": "basketball_nba",
-          "sportLabel": "NBA",
-          "eventId": "401910214",
-          "player": "Walter Clayton Jr.",
-          "team": "Dallas Mavericks",
-          "opponentTeam": "Miami Heat",
-          "market": "player_rebounds",
-          "period": "FULL",
-          "point": 1.5,
-          "side": "Under",
-          "price": -189,
-          "bookmaker": "Model fair odds",
-          "probability": 0.6542,
-          "commenceTime": "2026-12-30T01:00Z",
-          "homeTeam": "Dallas Mavericks",
-          "awayTeam": "Miami Heat",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.6542,
-            "projectedStat": 1.06,
-            "sampleSize": 64,
-            "effectiveSampleSize": 29.36,
-            "confidence": "medium",
-            "last5": 0.4,
-            "last10": 0.68,
-            "last20": 1.09,
-            "opponentSampleSize": 1,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 5,
-              "total": 5,
-              "rate": 1
-            },
-            "hit10": {
-              "hits": 7,
-              "total": 10,
-              "rate": 0.7
-            },
-            "hit20": {
-              "hits": 10,
-              "total": 20,
-              "rate": 0.5
-            },
-            "standardDeviation": 1.77,
-            "price": -189,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 1.3232936986584867,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.212360147113185,
-            "residualBrier": 0.17905076201747008,
-            "residualWeight": 0.458,
-            "baselineProbability": 0.5551,
-            "horizonWeights": [
-              0.4227,
-              0.381,
-              0.1963
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; uncalibrated cold start (1 comparable settled forecasts)",
-            "lineCheckValues": [
-              0,
-              1,
-              0,
-              1,
-              0,
-              2,
-              0,
-              0,
-              2,
-              2,
-              0,
-              2,
-              0,
-              5,
-              2,
-              4,
-              2,
-              1,
-              6,
-              4,
-              4,
-              6,
-              1,
-              2,
-              2,
-              4,
-              2,
-              1,
-              0,
-              1,
-              4,
-              1,
-              0,
-              2,
-              1,
-              1,
-              2,
-              0,
-              1,
-              4,
-              2,
-              2,
-              1,
-              3,
-              5,
-              2,
-              1,
-              1,
-              0,
-              0,
-              3,
-              3,
-              0,
-              3,
-              2,
-              0,
-              1,
-              3,
-              5,
-              6
-            ],
-            "dependencyOutcomes": [
-              [
-                "401910185",
-                1
-              ],
-              [
-                "401910171",
-                1
-              ],
-              [
-                "401910147",
-                1
-              ],
-              [
-                "401910131",
-                1
-              ],
-              [
-                "401910122",
-                1
-              ],
-              [
-                "401910109",
-                0
-              ],
-              [
-                "401938765",
-                1
-              ],
-              [
-                "401909451",
-                1
-              ],
-              [
-                "401910079",
-                0
-              ],
-              [
-                "401910065",
-                0
-              ],
-              [
-                "401909332",
-                1
-              ],
-              [
-                "401909316",
-                0
-              ],
-              [
-                "401910033",
-                1
-              ],
-              [
-                "401910025",
-                0
-              ],
-              [
-                "401910016",
-                0
-              ],
-              [
-                "401909989",
-                0
-              ],
-              [
-                "401909981",
-                0
-              ],
-              [
-                "401909978",
-                1
-              ],
-              [
-                "401909956",
-                0
-              ],
-              [
-                "401909948",
-                0
-              ],
-              [
-                "401909290",
-                0
-              ],
-              [
-                "401909933",
-                0
-              ],
-              [
-                "401909913",
-                1
-              ],
-              [
-                "401909283",
-                0
-              ],
-              [
-                "401909891",
-                0
-              ],
-              [
-                "401909871",
-                0
-              ],
-              [
-                "401909858",
-                0
-              ],
-              [
-                "401909844",
-                1
-              ],
-              [
-                "401901822",
-                1
-              ],
-              [
-                "401908940",
-                1
-              ],
-              [
-                "401898391",
-                0
-              ],
-              [
-                "401898388",
-                1
-              ],
-              [
-                "401810314",
-                1
-              ],
-              [
-                "401810295",
-                0
-              ],
-              [
-                "401810285",
-                1
-              ],
-              [
-                "401810274",
-                1
-              ],
-              [
-                "401810260",
-                0
-              ],
-              [
-                "401810248",
-                1
-              ],
-              [
-                "401810234",
-                1
-              ],
-              [
-                "401836805",
-                0
-              ],
-              [
-                "401836754",
-                0
-              ],
-              [
-                "401810218",
-                0
-              ],
-              [
-                "401810198",
-                1
-              ],
-              [
-                "401810190",
-                0
-              ],
-              [
-                "401810171",
-                0
-              ],
-              [
-                "401810156",
-                0
-              ],
-              [
-                "401809819",
-                1
-              ],
-              [
-                "401810146",
-                1
-              ],
-              [
-                "401809797",
-                1
-              ],
-              [
-                "401810066",
-                1
-              ],
-              [
-                "401810060",
-                0
-              ],
-              [
-                "401809778",
-                0
-              ],
-              [
-                "401810027",
-                1
-              ],
-              [
-                "401810013",
-                0
-              ],
-              [
-                "401810005",
-                0
-              ],
-              [
-                "401809507",
-                1
-              ],
-              [
-                "401809990",
-                1
-              ],
-              [
-                "401809975",
-                0
-              ],
-              [
-                "401809953",
-                0
-              ],
-              [
-                "401809940",
-                0
-              ]
-            ],
-            "playerId": "espn:4896372",
-            "gameLogFetchedAt": "2026-12-25T03:44:00.494Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.6542,
-            "calibrationSampleSize": 1,
-            "calibratedProbability": 0.6542,
-            "calibrationApplied": false
-          }
-        },
-        {
           "id": "basketball_nba:401910218:4066262:player_rebounds:Over:0.5",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -291063,389 +291063,6 @@
           }
         },
         {
-          "id": "basketball_nba:401910214:4896372:player_pra:Under:15.5",
-          "sportKey": "basketball_nba",
-          "sportLabel": "NBA",
-          "eventId": "401910214",
-          "player": "Walter Clayton Jr.",
-          "team": "Dallas Mavericks",
-          "opponentTeam": "Miami Heat",
-          "market": "player_pra",
-          "period": "FULL",
-          "point": 15.5,
-          "side": "Under",
-          "price": -182,
-          "bookmaker": "Model fair odds",
-          "probability": 0.645,
-          "commenceTime": "2026-12-30T01:00Z",
-          "homeTeam": "Dallas Mavericks",
-          "awayTeam": "Miami Heat",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.645,
-            "projectedStat": 10.39,
-            "sampleSize": 64,
-            "effectiveSampleSize": 29.36,
-            "confidence": "medium",
-            "last5": 9.6,
-            "last10": 9.23,
-            "last20": 10.4,
-            "opponentSampleSize": 1,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 3,
-              "total": 5,
-              "rate": 0.6
-            },
-            "hit10": {
-              "hits": 7,
-              "total": 10,
-              "rate": 0.7
-            },
-            "hit20": {
-              "hits": 13,
-              "total": 20,
-              "rate": 0.65
-            },
-            "standardDeviation": 7.24,
-            "price": -182,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 5.795437077661518,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.2258471578858118,
-            "residualBrier": 0.21952478813719378,
-            "residualWeight": 0.0869,
-            "baselineProbability": 0.6373,
-            "horizonWeights": [
-              0.4049,
-              0.3931,
-              0.202
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; uncalibrated cold start (5 comparable settled forecasts)",
-            "lineCheckValues": [
-              2,
-              9,
-              16,
-              16,
-              7,
-              19,
-              8,
-              1,
-              5,
-              7,
-              12,
-              9,
-              12,
-              22,
-              17,
-              20,
-              6,
-              10,
-              16,
-              15,
-              18,
-              19,
-              23,
-              6,
-              7,
-              23,
-              10,
-              1,
-              8,
-              6,
-              16,
-              10,
-              8,
-              24,
-              2,
-              13,
-              12,
-              1,
-              10,
-              8,
-              3,
-              31,
-              16,
-              19,
-              19,
-              15,
-              2,
-              5,
-              5,
-              11,
-              11,
-              9,
-              12,
-              16,
-              8,
-              5,
-              7,
-              11,
-              18,
-              21
-            ],
-            "dependencyOutcomes": [
-              [
-                "401910185",
-                1
-              ],
-              [
-                "401910171",
-                1
-              ],
-              [
-                "401910147",
-                0
-              ],
-              [
-                "401910131",
-                0
-              ],
-              [
-                "401910122",
-                1
-              ],
-              [
-                "401910109",
-                0
-              ],
-              [
-                "401938765",
-                1
-              ],
-              [
-                "401909451",
-                1
-              ],
-              [
-                "401910079",
-                1
-              ],
-              [
-                "401910065",
-                1
-              ],
-              [
-                "401909332",
-                1
-              ],
-              [
-                "401909316",
-                1
-              ],
-              [
-                "401910033",
-                1
-              ],
-              [
-                "401910025",
-                0
-              ],
-              [
-                "401910016",
-                0
-              ],
-              [
-                "401909989",
-                0
-              ],
-              [
-                "401909981",
-                1
-              ],
-              [
-                "401909978",
-                1
-              ],
-              [
-                "401909956",
-                0
-              ],
-              [
-                "401909948",
-                1
-              ],
-              [
-                "401909290",
-                0
-              ],
-              [
-                "401909933",
-                0
-              ],
-              [
-                "401909913",
-                0
-              ],
-              [
-                "401909283",
-                1
-              ],
-              [
-                "401909891",
-                1
-              ],
-              [
-                "401909871",
-                0
-              ],
-              [
-                "401909858",
-                1
-              ],
-              [
-                "401909844",
-                1
-              ],
-              [
-                "401901822",
-                1
-              ],
-              [
-                "401908940",
-                1
-              ],
-              [
-                "401898391",
-                0
-              ],
-              [
-                "401898388",
-                1
-              ],
-              [
-                "401810314",
-                1
-              ],
-              [
-                "401810295",
-                0
-              ],
-              [
-                "401810285",
-                1
-              ],
-              [
-                "401810274",
-                1
-              ],
-              [
-                "401810260",
-                1
-              ],
-              [
-                "401810248",
-                1
-              ],
-              [
-                "401810234",
-                1
-              ],
-              [
-                "401836805",
-                1
-              ],
-              [
-                "401836754",
-                1
-              ],
-              [
-                "401810218",
-                0
-              ],
-              [
-                "401810198",
-                0
-              ],
-              [
-                "401810190",
-                0
-              ],
-              [
-                "401810171",
-                0
-              ],
-              [
-                "401810156",
-                1
-              ],
-              [
-                "401809819",
-                1
-              ],
-              [
-                "401810146",
-                1
-              ],
-              [
-                "401809797",
-                1
-              ],
-              [
-                "401810066",
-                1
-              ],
-              [
-                "401810060",
-                1
-              ],
-              [
-                "401809778",
-                1
-              ],
-              [
-                "401810027",
-                1
-              ],
-              [
-                "401810013",
-                0
-              ],
-              [
-                "401810005",
-                1
-              ],
-              [
-                "401809507",
-                1
-              ],
-              [
-                "401809990",
-                1
-              ],
-              [
-                "401809975",
-                1
-              ],
-              [
-                "401809953",
-                0
-              ],
-              [
-                "401809940",
-                0
-              ]
-            ],
-            "playerId": "espn:4896372",
-            "gameLogFetchedAt": "2026-12-25T03:44:00.494Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.645,
-            "calibrationSampleSize": 5,
-            "calibratedProbability": 0.645,
-            "calibrationApplied": false
-          }
-        },
-        {
           "id": "basketball_nba:401910205:4398390:player_assists:Over:0.5",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -332246,6 +331863,389 @@
             "estimatedLine": true,
             "rawProbability": 0.6361,
             "calibrationSampleSize": 3,
+            "calibratedProbability": 0.6361,
+            "calibrationApplied": false
+          }
+        },
+        {
+          "id": "basketball_nba:401910214:4896372:player_pra:Under:13.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910214",
+          "player": "Walter Clayton Jr.",
+          "team": "Dallas Mavericks",
+          "opponentTeam": "Miami Heat",
+          "market": "player_pra",
+          "period": "FULL",
+          "point": 13.5,
+          "side": "Under",
+          "price": -175,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6361,
+          "commenceTime": "2026-12-30T01:00Z",
+          "homeTeam": "Dallas Mavericks",
+          "awayTeam": "Miami Heat",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.6361,
+            "projectedStat": 9.41,
+            "sampleSize": 65,
+            "effectiveSampleSize": 29.56,
+            "confidence": "medium",
+            "last5": 8.12,
+            "last10": 8.24,
+            "last20": 9.38,
+            "opponentSampleSize": 1,
+            "opponentMean": null,
+            "opponentHitRate": null,
+            "historicalSeasonsChecked": 5,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 13,
+              "total": 20,
+              "rate": 0.65
+            },
+            "standardDeviation": 7.47,
+            "price": -175,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "modelVersion": "walk-forward-v3",
+            "walkForwardTests": 36,
+            "walkForwardMAE": 5.972173529139631,
+            "probabilityBacktestTests": 56,
+            "baselineBrier": 0.22634480486761555,
+            "residualBrier": 0.21858711590762128,
+            "residualWeight": 0.1067,
+            "baselineProbability": 0.6308,
+            "horizonWeights": [
+              0.406,
+              0.3925,
+              0.2015
+            ],
+            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; uncalibrated cold start (5 comparable settled forecasts)",
+            "lineCheckValues": [
+              2,
+              2,
+              9,
+              16,
+              16,
+              7,
+              19,
+              8,
+              1,
+              5,
+              7,
+              12,
+              9,
+              12,
+              22,
+              17,
+              20,
+              6,
+              10,
+              16,
+              15,
+              18,
+              19,
+              23,
+              6,
+              7,
+              23,
+              10,
+              1,
+              8,
+              6,
+              16,
+              10,
+              8,
+              24,
+              2,
+              13,
+              12,
+              1,
+              10,
+              8,
+              3,
+              31,
+              16,
+              19,
+              19,
+              15,
+              2,
+              5,
+              5,
+              11,
+              11,
+              9,
+              12,
+              16,
+              8,
+              5,
+              7,
+              11,
+              18
+            ],
+            "dependencyOutcomes": [
+              [
+                "401910193",
+                1
+              ],
+              [
+                "401910185",
+                1
+              ],
+              [
+                "401910171",
+                1
+              ],
+              [
+                "401910147",
+                0
+              ],
+              [
+                "401910131",
+                0
+              ],
+              [
+                "401910122",
+                1
+              ],
+              [
+                "401910109",
+                0
+              ],
+              [
+                "401938765",
+                1
+              ],
+              [
+                "401909451",
+                1
+              ],
+              [
+                "401910079",
+                1
+              ],
+              [
+                "401910065",
+                1
+              ],
+              [
+                "401909332",
+                1
+              ],
+              [
+                "401909316",
+                1
+              ],
+              [
+                "401910033",
+                1
+              ],
+              [
+                "401910025",
+                0
+              ],
+              [
+                "401910016",
+                0
+              ],
+              [
+                "401909989",
+                0
+              ],
+              [
+                "401909981",
+                1
+              ],
+              [
+                "401909978",
+                1
+              ],
+              [
+                "401909956",
+                0
+              ],
+              [
+                "401909948",
+                0
+              ],
+              [
+                "401909290",
+                0
+              ],
+              [
+                "401909933",
+                0
+              ],
+              [
+                "401909913",
+                0
+              ],
+              [
+                "401909283",
+                1
+              ],
+              [
+                "401909891",
+                1
+              ],
+              [
+                "401909871",
+                0
+              ],
+              [
+                "401909858",
+                1
+              ],
+              [
+                "401909844",
+                1
+              ],
+              [
+                "401901822",
+                1
+              ],
+              [
+                "401908940",
+                1
+              ],
+              [
+                "401898391",
+                0
+              ],
+              [
+                "401898388",
+                1
+              ],
+              [
+                "401810314",
+                1
+              ],
+              [
+                "401810295",
+                0
+              ],
+              [
+                "401810285",
+                1
+              ],
+              [
+                "401810274",
+                1
+              ],
+              [
+                "401810260",
+                1
+              ],
+              [
+                "401810248",
+                1
+              ],
+              [
+                "401810234",
+                1
+              ],
+              [
+                "401836805",
+                1
+              ],
+              [
+                "401836754",
+                1
+              ],
+              [
+                "401810218",
+                0
+              ],
+              [
+                "401810198",
+                0
+              ],
+              [
+                "401810190",
+                0
+              ],
+              [
+                "401810171",
+                0
+              ],
+              [
+                "401810156",
+                0
+              ],
+              [
+                "401809819",
+                1
+              ],
+              [
+                "401810146",
+                1
+              ],
+              [
+                "401809797",
+                1
+              ],
+              [
+                "401810066",
+                1
+              ],
+              [
+                "401810060",
+                1
+              ],
+              [
+                "401809778",
+                1
+              ],
+              [
+                "401810027",
+                1
+              ],
+              [
+                "401810013",
+                0
+              ],
+              [
+                "401810005",
+                1
+              ],
+              [
+                "401809507",
+                1
+              ],
+              [
+                "401809990",
+                1
+              ],
+              [
+                "401809975",
+                1
+              ],
+              [
+                "401809953",
+                0
+              ]
+            ],
+            "playerId": "espn:4896372",
+            "gameLogFetchedAt": "2026-12-27T23:35:23.685Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true,
+            "rawProbability": 0.6361,
+            "calibrationSampleSize": 5,
             "calibratedProbability": 0.6361,
             "calibrationApplied": false
           }
@@ -474230,12 +474230,12 @@
         "backfillStatus": "in-progress"
       },
       "calibration": {
-        "graded": 2182,
-        "settled": 2134,
-        "wins": 1393,
-        "losses": 741,
+        "graded": 2188,
+        "settled": 2140,
+        "wins": 1397,
+        "losses": 743,
         "pushes": 48,
-        "pending": 5708,
+        "pending": 5703,
         "accuracy": 0.6528,
         "learning": {
           "sampleSize": 32,
@@ -577824,6 +577824,6 @@
     }
   },
   "modelProvider": "ESPN public athlete gamelog",
-  "modelGeneratedAt": "2026-12-27T23:23:23.957Z",
+  "modelGeneratedAt": "2026-12-27T23:35:40.392Z",
   "estimatedLines": true
 }
