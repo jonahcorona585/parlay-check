@@ -35,6 +35,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 12
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -47,7 +48,7 @@ jobs:
       - name: Test Eastern-time ESPN schedule dates
         run: node scripts/eastern-dates-test.mjs
       - name: Test game-by-game parlay engine and hourly slate
-        run: node scripts/parlay-engine-test.mjs && node scripts/hourly-parlays-test.mjs
+        run: node scripts/parlay-engine-test.mjs && node scripts/hourly-parlays-test.mjs && node scripts/live-parlay-test.mjs && node scripts/live-baselines-test.mjs
       - name: Test QuickDraw multi-window model and walk-forward backtest
         run: node scripts/quickdraw-model-test.mjs
       - name: Ensure ESPN data files exist
@@ -71,6 +72,11 @@ jobs:
         env:
           ESPN_FORCE_REFRESH: '0'
         run: node scripts/espn-model.mjs
+      - name: Capture trusted pregame baselines for live research
+        run: node scripts/live-baselines.mjs
+      - name: Refresh live game verification snapshot
+        timeout-minutes: 4
+        run: node scripts/live-feed-probe.mjs
       - name: Generate fresh hourly ranked research combinations
         timeout-minutes: 5
         run: node scripts/hourly-parlays.mjs
@@ -113,7 +119,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/quickdraw.json public/data/dfs-projections.json public/data/player-props.json public/data/player-game-logs.json public/data/prediction-history.json public/data/statpad-live.json public/data/hourly-parlays.json public/data/hourly-parlay-history.json
+          git add public/data/quickdraw.json public/data/dfs-projections.json public/data/player-props.json public/data/player-game-logs.json public/data/prediction-history.json public/data/statpad-live.json public/data/hourly-parlays.json public/data/hourly-parlay-history.json public/data/live-baselines.json public/data/live-feed-bootstrap.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish hourly ParlayIQ research and Quick Draw data"
             pushed=false

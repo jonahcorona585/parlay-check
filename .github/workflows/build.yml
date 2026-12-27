@@ -43,6 +43,9 @@ jobs:
       - run: node scripts/quickdraw-model-test.mjs
       - run: npm test
       - run: node scripts/hourly-parlays-test.mjs
+      - run: node scripts/live-parlay-test.mjs
+      - run: node scripts/live-baselines-test.mjs
+      - run: node --check scripts/live-feed-probe.mjs
       - run: node --check scripts/hourly-parlays.mjs
       - run: node --check scripts/verify-hourly-snapshot.mjs
       - run: node --check scripts/smoke-test.mjs
