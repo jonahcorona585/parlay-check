@@ -1,0 +1,28 @@
+name: Verify official Quick Draw public result feed
+on:
+  push:
+    branches: [quickdraw-public-source-verification]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Inspect public result feed without credentials
+        run: |
+          node --input-type=module <<'NODE'
+          const url="https://nylottery.ny.gov/nyl-api/games/quickdraw/draws";
+          const response=await fetch(url,{headers:{Accept:"application/json",Origin:"https://jonahcorona585.github.io"},signal:AbortSignal.timeout(15000)});
+          console.log("HTTP",response.status,"type",response.headers.get("content-type"),"CORS",response.headers.get("access-control-allow-origin"));
+          if(!response.ok)process.exit(1);
+          const result=await response.json();
+          console.log("top keys",Object.keys(result));
+          console.log("data keys",Object.keys(result.data??{}));
+          const rows=result.data?.draws??result.draws??[];
+          console.log("draw count",Array.isArray(rows)?rows.length:"not array");
+          console.log("sample public draw records",JSON.stringify(Array.isArray(rows)?rows.slice(0,4):[]).slice(0,15000));
+          NODE
