@@ -9,13 +9,13 @@ A research-driven NFL/NBA player-prop combo planner. The main builder generates 
 ## Main builder
 
 - NFL and NBA have separate tabs. A parlay never mixes sports.
-- The daily builder only uses games scheduled for the current Eastern calendar day and ranks complete game combos by their modeled combined probability.
+- The daily builder only uses games scheduled for the current Eastern calendar day and ranks complete ten-leg research combos by modeled joint probability. It estimates same-game dependencies only from at least 12 aligned historical player outcomes, shrinks uncertain correlations toward zero, and uses a regularized Gaussian dependence model. Where no usable pair evidence exists, it explicitly reports an independence baseline. The separate reproducible 100-run simulation is illustrative, not a guarantee.
 - A complete game card contains exactly ten distinct prop IDs. Player-name suffix variants such as “Kenneth Walker” and “Kenneth Walker III” are normalized so the same player is not counted twice.
 - If a game does not have ten usable projections, the app reports the actual number available. It never invents legs or pads the card with duplicate selections.
 - ESPN player game logs are backfilled one season at a time across the current season and the prior four seasons. The five-season backfill is incremental; the app exposes per-sport coverage so incomplete historical coverage is never presented as complete.
-- Projections blend recent L5/L10/L20 performance with a longer-term five-season average and empirical hit rates. When at least four matching historical games exist, the model adds a small opponent-specific adjustment.
+- Projections blend short-, mid-, and long-horizon statistics using adaptive weights learned from rolling-origin errors on older games. Recency-weighted hit rates, sample-size shrinkage and a modest opponent adjustment reduce unsupported confidence. The UI shows the actual estimated line, direction, and modeled projection behind its probability.
 - Individual defender assignments, stadium-specific splits and weather/climate adjustments are not yet included; the app does not imply those factors have been researched.
-- The model stores each generated player-prop forecast, grades it against completed ESPN game logs, and gradually recalibrates probability estimates from its own settled-pick results. Calibration is only applied after at least 20 comparable settled outcomes exist for a market/probability band.
+- The versioned prediction ledger stores raw and delivered probabilities before the game begins, grades against completed game logs, and learns only from valid, unique athlete/game/market outcomes. Calibration learns a shrunk residual from at least 20 comparable same-sport, same-market, same-direction outcomes. New-model Brier scores report prediction error prospectively; no historical improvement is claimed until real games settle.
 - Player projections, estimated prop lines and fair prices are research estimates, not live Polymarket contracts, market prices or execution quotes. Confirm that the exact player market is listed and eligible for a Polymarket Combo before trading.
 - The main builder does not depend on a sportsbook-odds or player-props API. Polymarket contract availability and live Combo pricing are not queried by this research-only build.
 
@@ -41,7 +41,7 @@ To enable it, create a free Statpad key and add it to GitHub repository Actions 
 Before deployment, GitHub Actions runs:
 
 1. Syntax checks for the data pipeline and parlay engine.
-2. Deterministic regression tests for ten-leg selection, unique prop IDs, player-name suffix normalization and incomplete-game handling.
+2. Deterministic regression tests for ten-leg selection, unique prop IDs, player-name suffix normalization, incomplete-game handling, rolling forecast behavior, leakage controls, calibration and matched-game dependencies.
 3. A production build.
 4. A production smoke test that imports the same game-parlay engine used by the app and tests the actual published NFL/NBA projection snapshots. It verifies that every game with available candidates builds exactly ten unique legs.
 5. GitHub Pages deployment.
