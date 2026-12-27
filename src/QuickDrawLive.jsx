@@ -1,5 +1,5 @@
 import React,{useCallback,useEffect,useMemo,useRef,useState} from "react";
-import {makeQuickDrawPrediction,backtestQuickDrawModel,nextQuickDrawTime,settleQuickDrawPredictions} from "./quickdraw-model.js";
+import {makeQuickDrawPrediction,backtestQuickDrawModel,nextQuickDrawTime,settleQuickDrawPredictions,verifiedQuickDrawNumber,observedQuickDrawNumber} from "./quickdraw-model.js";
 import {fetchQuickDrawArchive} from "./quickdraw-feed.js";
 import {makeProvisionalQuickDrawResult,provisionalQuickDrawMatches} from "./quickdraw-manual-result.js";
 import QuickDrawPersonalWatcher from "./QuickDrawPersonalWatcher.jsx";
@@ -77,6 +77,7 @@ export default function QuickDrawLive({data,active=false}) {
   const [storageWarning,setStorageWarning]=useState(false);
   const [notice,setNotice]=useState("");
   const [manualResults,setManualResults]=useState(readManualResults);
+  const [observedNext,setObservedNext]=useState(null);
   const [manualTarget,setManualTarget]=useState("");
   const [manualDraw,setManualDraw]=useState("");
   const [manualNumbers,setManualNumbers]=useState("");
@@ -249,7 +250,7 @@ export default function QuickDrawLive({data,active=false}) {
     </header>
     <section className="qd-prediction-card" aria-labelledby="qd-next-title">
       <div className="qd-card-head"><div><span className="qd-kicker">AI QuickDraw predictions</span><h2 id="qd-next-title">Next prediction</h2></div><span className="qd-pill">{paused?"Daily pause":"5 numbers"}</span></div>
-      <div className="qd-timer"><div><span>{paused?"Drawings paused until 4 AM ET":"Estimated next scheduled draw"}</span><strong>{Number.isFinite(scheduleTarget)?countdown:"—"}</strong><small>{formatEastern(scheduleTarget)}</small></div><div className="qd-clock-symbol" aria-hidden="true">◷</div></div>
+      <div className="qd-timer"><div><span>{paused?"Drawings paused until 4 AM ET":"Estimated next scheduled draw"}</span><strong>{Number.isFinite(scheduleTarget)?countdown:"—"}</strong><small>{formatEastern(scheduleTarget)}{observedQuickDrawNumber(currentPrediction,observedNext)?" · Draw #"+observedQuickDrawNumber(currentPrediction,observedNext)+" (observed, provisional)":""}</small></div><div className="qd-clock-symbol" aria-hidden="true">◷</div></div>
       {currentPrediction? <div className="qd-prediction-balls" aria-label="Five saved prediction numbers">{currentPrediction.numbers.map(number=><span key={number}>{String(number).padStart(2,"0")}</span>)}</div>:<div className="qd-empty">Waiting for enough verified draw history to generate five numbers before the next draw.</div>}
       <button type="button" className="qd-new-numbers" disabled={!canReplace} onClick={()=>generate(scheduleTarget,true)}>NEW NUMBERS</button>
       {notice?<p className="qd-selection-notice" role="status">{notice}</p>:null}
@@ -268,7 +269,7 @@ export default function QuickDrawLive({data,active=false}) {
       {sourceError?<p className="qd-source-warning">Source refresh unavailable; retry later or open the official board.</p>:null}
       {stale&&awaiting>0?<div className="qd-source-warning"><b>{awaiting} past predictions awaiting official publication.</b><br/>The latest verified result is {formatEastern(latest?.timestamp)}. They will update automatically when the archive provides the exact corresponding draws. Check the official board for faster results.</div>:null}
     </section>
-    <QuickDrawPersonalWatcher active={active} predictions={displayLedger} onProvisional={savePersonalObservation}/>
+    <QuickDrawPersonalWatcher active={active} predictions={displayLedger} onProvisional={savePersonalObservation} onObservedNext={setObservedNext}/>
     <section className="qd-learning-card" aria-labelledby="qd-learning-title">
       <div className="qd-card-head"><div><span className="qd-kicker">OUTCOME TRACKING</span><h2 id="qd-learning-title">Model performance</h2></div><span className="qd-pill">Research only</span></div>
       <div className="qd-metrics">
@@ -287,9 +288,11 @@ export default function QuickDrawLive({data,active=false}) {
       <summary><span>Prediction history <small>Latest 20 · Exact-draw grading</small></span><span aria-hidden="true">⌄</span></summary>
       {displayLedger.some(record=>targetOf(record)<=clock)?<div className="qd-history-list">{displayLedger.filter(record=>targetOf(record)<=clock).slice(-20).reverse().map(record=>{
         const provisional=provisionalQuickDrawMatches(record,manualResults[String(targetOf(record))]);
+        const official=verifiedQuickDrawNumber(record,draws),observed=observedQuickDrawNumber(record,observedNext);
+        const drawIdentity=record.resultDrawId?(official?"Draw #"+official+" · Verified":"Verified draw · Number unavailable"):provisional?"Draw #"+provisional.drawNumber+" · Provisional":observed?"Draw #"+observed+" · Observed, provisional":"Draw number pending";
         const status=record.resultDrawId?(record.matchedNumbers?.length??0)+"/5 verified":provisional?provisional.hits+"/5 provisional":!Number.isFinite(newestTime)||targetOf(record)>newestTime?"Awaiting archive":"Exact draw not published";
         return <article key={record.id}>
-        <div><span className="qd-history-time">{formatEastern(record.targetTimestamp)}</span><b>{record.numbers.map(n=>String(n).padStart(2,"0")).join(" · ")}</b>{record.resultDrawId?<small className="qd-result-match">Matches: {record.matchedNumbers?.length?record.matchedNumbers.join(", "):"None"}</small>:provisional?<small className="qd-result-match">{manualResults[String(targetOf(record))]?.source==="personal official-board observation"?"Observed":"Entered"} draw #{provisional.drawNumber} · Matches: {provisional.matchedNumbers.length?provisional.matchedNumbers.join(", "):"None"}</small>:null}</div>
+        <div><b className="qd-history-draw">{drawIdentity}</b><span className="qd-history-time">{formatEastern(record.targetTimestamp)}</span><b>{record.numbers.map(n=>String(n).padStart(2,"0")).join(" · ")}</b>{record.resultDrawId?<small className="qd-result-match">Matches: {record.matchedNumbers?.length?record.matchedNumbers.join(", "):"None"}</small>:provisional?<small className="qd-result-match">{manualResults[String(targetOf(record))]?.source==="personal official-board observation"?"Observed on board":"Entered manually"} · Matches: {provisional.matchedNumbers.length?provisional.matchedNumbers.join(", "):"None"}</small>:null}</div>
         <span className={"qd-history-status "+(record.resultDrawId?"qd-history-graded":provisional?"qd-history-provisional":"")}>{status}</span>
       </article>})}</div>:<div className="qd-empty">No eligible pre-draw predictions saved yet.</div>}
     </details>

@@ -99,6 +99,31 @@ export function makeQuickDrawPrediction(history,bucket,previousPredictions=[],op
    researchModel:research.selectedModel,modelEvidence:research.reason,variation:variation||null,resultDrawId:null,matchedNumbers:null};
 }
 export function backtestQuickDrawModel(history){return evaluate(chronological(history,Date.now()+1));}
+
+// Show only a verified archive ID for settled predictions. Older persisted
+// ledger rows use the canonical archive composite ID (ISO timestamp + number).
+const officialNumber=value=>/^\d{1,12}$/.test(String(value??""))&&Number(value)>0?String(value):null;
+export function verifiedQuickDrawNumber(prediction,history=[]){
+ if(!prediction?.resultDrawId||!Array.isArray(prediction.matchedNumbers))return null;
+ const at=timestampMs(prediction.resultDrawAt??prediction.targetTimestamp);
+ const target=timestampMs(prediction.targetTimestamp);
+ if(!Number.isFinite(at)||Number.isFinite(target)&&at!==target)return null;
+ const explicit=officialNumber(prediction.resultDrawNumber);
+ const draw=history.find(d=>String(d.id)===String(prediction.resultDrawId)&&timestampMs(d.timestamp)===at);
+ const archive=officialNumber(draw?.drawNumber);
+ const prefix=new Date(at).toISOString()+"-",id=String(prediction.resultDrawId);
+ const composite=id.startsWith(prefix)?officialNumber(id.slice(prefix.length)):null;
+ const known=[explicit,archive,composite].filter(Boolean);
+ return known.length&&known.every(n=>n===known[0])?known[0]:null;
+}
+export function observedQuickDrawNumber(prediction,pending){
+ const target=timestampMs(prediction?.targetTimestamp),created=timestampMs(prediction?.createdAt);
+ if(!pending||prediction?.resultDrawId||!Number.isFinite(target)||!Number.isFinite(created)||
+  pending.target!==target||!Number.isFinite(pending.observedAt)||created>pending.observedAt||pending.observedAt>=target||
+  !Array.isArray(prediction.numbers)||[...prediction.numbers].sort((a,b)=>a-b).join(",")!==pending.signature)return null;
+ return officialNumber(pending.drawId);
+}
+
 export function settleQuickDrawPredictions(predictions,history,now=Date.now()){
  if(!Array.isArray(predictions))return [];
  const draws=chronological(history,Number(now)+1);
@@ -116,7 +141,7 @@ export function settleQuickDrawPredictions(predictions,history,now=Date.now()){
   if(!draw||created>=draw.timestamp||(targetId!=null&&!idMatch(draw)))return prediction;
   const winnerSet=new Set(draw.numbers);
   changed=true;return {...prediction,resultDrawId:draw.id??(new Date(draw.timestamp).toISOString()+"-"+String(draw.drawNumber??"")),
-    resultDrawAt:new Date(draw.timestamp).toISOString(),matchedNumbers:prediction.numbers.filter(n=>winnerSet.has(n)),settledAt:new Date(now).toISOString()};
+    resultDrawNumber:officialNumber(draw.drawNumber),resultDrawAt:new Date(draw.timestamp).toISOString(),matchedNumbers:prediction.numbers.filter(n=>winnerSet.has(n)),settledAt:new Date(now).toISOString()};
  });
  return changed?next:predictions;
 }
