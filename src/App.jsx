@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ShowdownOptimizer from "./ShowdownOptimizer.jsx";
-import { buildGameParlays, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG, COMBO_MODEL_VERSION, calibrateComboFromHistory } from "./parlay-engine.js";
+import { buildGameParlays, buildGameParlayVariants, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG, COMBO_MODEL_VERSION, calibrateComboFromHistory } from "./parlay-engine.js";
 
 const money = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value) || 0);
 const percent = value => Number.isFinite(Number(value)) ? (Number(value) * 100).toFixed(1) + "%" : "—";
@@ -30,24 +30,25 @@ const readWallet = () => {
 const decimalOdds = price => Number(price) > 0 ? 1 + Number(price) / 100 : 1 + 100 / Math.abs(Number(price));
 const calibratedComboProbability = calibrateComboFromHistory;
 
-const HOME_TEAM_LOGOS = [
-  ...["atl","bos","bkn","cha","chi","cle","dal","den","det","gs","hou","ind","lac","lal","mem","mia","mil","min","no","ny","okc","orl","phi","phx","por","sac","sa","tor","utah","wsh"].map(code => ({ sport:"nba", code, name:code.toUpperCase() })),
-  ...["ari","atl","bal","buf","car","chi","cin","cle","dal","den","det","gb","hou","ind","jax","kc","lv","lac","lar","mia","min","ne","no","nyg","nyj","phi","pit","sf","sea","tb","ten","wsh"].map(code => ({ sport:"nfl", code, name:code.toUpperCase() }))
-];
-
 function HomeLogoField() {
-  return <div className="home-logo-field" aria-hidden="true">
-    {HOME_TEAM_LOGOS.map((team, index) => {
-      const slot = (index * 37 + 11) % 64;
-      const column = slot % 8;
-      const row = Math.floor(slot / 8);
-      const width = 30 + ((index * 7) % 3) * 7;
-      return <img key={team.sport + "-" + team.code} className="home-team-logo"
-        src={"https://a.espncdn.com/i/teamlogos/" + team.sport + "/500/" + team.code + ".png"}
-        alt="" loading="lazy" decoding="async"
-        style={{ left: ((column + .5) / 8 * 100) + "%", top: ((row + .5) / 8 * 100) + "%", width: width + "px", opacity: 0.88, filter: "saturate(2.1) contrast(1.3) drop-shadow(0 2px 7px rgba(0,0,0,.85))" }} />;
-    })}
+  return <div className="iq-hero-art" aria-hidden="true">
+    <svg viewBox="0 0 440 340" fill="none" preserveAspectRatio="xMidYMid meet">
+      <rect x="42" y="32" width="356" height="276" rx="24" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M220 32V308M42 170H398" stroke="currentColor" strokeWidth="1" opacity=".4" />
+      <circle cx="220" cy="170" r="53" stroke="currentColor" strokeWidth="1.2" />
+      <circle cx="220" cy="170" r="108" stroke="currentColor" strokeWidth="1" strokeDasharray="4 9" />
+      <path d="M42 102H105V238H42M398 102H335V238H398" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M64 251L127 221L180 235L231 153L279 176L340 94L376 72" stroke="#8ee2bb" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      {[["64","251"],["127","221"],["180","235"],["231","153"],["279","176"],["340","94"],["376","72"]].map(([x,y])=><circle key={x} cx={x} cy={y} r="4" fill="#b7f4d0" stroke="#101e27" strokeWidth="2" />)}
+      <path d="M90 36V304M150 36V304M290 36V304M350 36V304" stroke="currentColor" strokeWidth="1" strokeDasharray="2 7" opacity=".36" />
+    </svg>
+    <div className="iq-art-label"><span>PLAYER DATA</span><span>MODEL SIGNAL</span></div>
   </div>;
+}
+function ForecastTime({ value }) {
+  const timestamp = Date.parse(value ?? "");
+  const display = Number.isFinite(timestamp) ? new Intl.DateTimeFormat("en-US", { timeZone:"America/New_York", hour:"numeric", minute:"2-digit", month:"short", day:"numeric", timeZoneName:"short" }).format(timestamp) : null;
+  return <time dateTime={display ? new Date(timestamp).toISOString() : undefined}>{display ?? "Awaiting data"}</time>;
 }
 function QuickDrawPage({ data, active = false }) {
   const [clock, setClock] = useState(() => Date.now());
@@ -334,18 +335,60 @@ function PrizePicksPage({ propsData, events = {} }) {
 }
 
 
-function ResearchCombo({ game, walletSlips, sport }) {
-  const summary=useMemo(()=>summarizeParlay(game.legs),[game.legs]);
-  const simulation=useMemo(()=>simulateGameParlay(game,100),[game]);
-  return <article className="game-card history-game-card">
-    <div className="game-head"><div><div className="kicker">10-LEG RESEARCH COMBO</div><h3>{game.awayTeam} <i>@</i> {game.homeTeam}</h3></div><span className="state open">PAPER ONLY</span></div>
-    <div className="game-stats"><div><span>Joint model estimate</span><b>{percent(calibratedComboProbability(summary.probability,sport,walletSlips))}</b></div><div><span>Historical pair signals</span><b>{summary.dependencyPairs}</b></div><div><span>100-run simulation</span><b>{simulation.wins}/100</b></div></div>
-    <p className="featured-disclaimer">{summary.dependencyPairs ? "Estimated using shrunken, matched-game dependencies." : "Insufficient matched-game evidence; independence baseline only."} Model-derived lines, not live market quotes. Simulated results are noisy; no wager is placed.</p>
-    <div className="forecast-list">{game.legs.map((leg,index)=><LegRow key={leg.id} leg={leg} index={index}/>)}</div>
-  </article>;
+function ResearchCombo({ game, combo, index, rankType }) {
+  const supplied=Number.isFinite(combo.probability);
+  const fallbackSummary=useMemo(()=>supplied?null:summarizeParlay(combo.legs),[supplied,combo.legs]);
+  const probability=supplied?combo.probability:fallbackSummary?.probability;
+  const dependencyPairs=combo.dependencyPairs??fallbackSummary?.dependencyPairs??0;
+  const simulation=useMemo(()=>Number.isFinite(combo.simulationWins)?null:simulateGameParlay({...game,...combo},100),[game,combo]);
+  const simulationWins=combo.simulationWins??simulation?.wins;
+  const simulationRuns=combo.simulationRuns??simulation?.runs??100;
+  const modeledReturn=combo.modeledReturn??combo.illustrativeReturn??fallbackSummary?.payout;
+  const displayProbability=Number.isFinite(probability)?percent(probability):"—";
+  return <details className="game-card history-game-card iq-combo-card">
+    <summary className="iq-combo-summary">
+      <div className="game-head"><div><div className="kicker">{rankType==="probability"?"PROBABILITY":"RETURN"} {String(index+1).padStart(2,"0")} · 10 LEGS</div><h3>Combination {index+1}</h3></div><span className="state open">PAPER ONLY</span></div>
+      <div className="game-stats">
+        <div><span>Estimated joint probability</span><b className="iq-joint-score">{displayProbability}</b></div>
+        <div><span>Modeled return · $5 paper</span><b>{Number.isFinite(modeledReturn)?money(modeledReturn):"—"}</b></div>
+        <div><span>{simulationRuns}-run simulation</span><b>{Number.isFinite(simulationWins)?simulationWins+"/"+simulationRuns:"—"}</b></div>
+      </div>
+      <span className="iq-expand-label">See all 10 selections <span aria-hidden="true">⌄</span></span>
+    </summary>
+    <div className="iq-combo-legs">
+      <p className="featured-disclaimer">{dependencyPairs?dependencyPairs+" matched historical player-pair signals.":"Insufficient matched-game evidence; independence baseline only."} Model-derived lines and fair-odds returns only; no live sportsbook quotes. Simulated results are noisy; no wager is placed.</p>
+      <div className="forecast-list">{combo.legs.map((leg,index)=><LegRow key={leg.id} leg={leg} index={index}/>)}</div>
+    </div>
+  </details>;
+}
+function GameResearchPanel({ game }) {
+  const probabilityCombos=game.probabilityCombos??game.probabilityVariants??[];
+  const returnCombos=game.returnCombos??game.returnVariants??[];
+  return <details className="iq-game-research">
+    <summary className="iq-game-summary">
+      <div><span className="kicker">GAME · {dateTime(game.commenceTime)}</span><h3>{game.awayTeam} <i>@</i> {game.homeTeam}</h3><small>{probabilityCombos.length} probability-ranked · {returnCombos.length} return-ranked</small></div>
+      <span className="iq-expand-label">View combos <span aria-hidden="true">⌄</span></span>
+    </summary>
+    <div className="iq-ranked-groups">
+      {[{key:"probability",title:"Highest estimated probability",combos:probabilityCombos},{key:"return",title:"Highest modeled return",combos:returnCombos}].map(group=><section className="iq-ranked-group" key={group.key}>
+        <div className="iq-ranked-heading"><h4>{group.title}</h4><span className="iq-count-badge">{group.combos.length}/3</span></div>
+        {group.combos.length?<div className="iq-combo-grid">{group.combos.map((combo,index)=><ResearchCombo game={game} combo={combo} index={index} rankType={group.key} key={group.key+"-"+index}/>)}</div>:<p className="featured-disclaimer">Not enough qualifying research picks to form a complete ten-leg combination for this game.</p>}
+      </section>)}
+      {probabilityCombos.length<3 || returnCombos.length<3 ? <p className="featured-disclaimer">Only available distinct ten-player combinations are shown. Missing or incomplete tickets are never fabricated.</p> : null}
+    </div>
+  </details>;
+}
+function matchingHourlySnapshot(snapshot, propsData, localDate, sportKey) {
+  if (!snapshot || snapshot.localDate!==localDate || snapshot.status==="error" || snapshot.status==="stale") return null;
+  const source=propsData?.modelGeneratedAt??propsData?.generatedAt;
+  if (!source || !snapshot.sourceModelGeneratedAt || Date.parse(source)!==Date.parse(snapshot.sourceModelGeneratedAt)) return null;
+  const generated=Date.parse(snapshot.generatedAt);
+  if(!Number.isFinite(generated)||Date.now()-generated>2*3600000)return null;
+  const games=snapshot.sports?.[sportKey]?.games;
+  return Array.isArray(games)?games.filter(game=>Date.parse(game.commenceTime)>Date.now()):null;
 }
 
-function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {}, playerGameLogs = {}, loading, lastRefresh, onRefresh, walletSlips = [] }) {
+function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [], rosterData = {}, playerGameLogs = {}, loading, lastRefresh, onRefresh, walletSlips = [] }) {
   const sportLabel = sportKey === "basketball_nba" ? "NBA" : "NFL";
   const rows = propsData?.sports?.[sportKey]?.props ?? [];
   const rosters = Array.isArray(rosterData?.rosters) ? rosterData.rosters : [];
@@ -444,8 +487,15 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
   const today = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
   }).format(new Date());
-  const researchGames=useMemo(()=>buildGameParlays({events,props:rows,sportKey}).filter(game=>Number.isFinite(Date.parse(game.commenceTime))&&new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(game.commenceTime))===today),[events,rows,sportKey,today]);
-  const combos=useMemo(()=>researchGames.filter(game=>game.complete).map(game=>({game,probability:calibratedComboProbability(summarizeParlay(game.legs).probability,sportLabel,walletSlips)})).sort((a,b)=>b.probability-a.probability).slice(0,5).map(item=>item.game),[researchGames,sportLabel,walletSlips]);
+  const hourlyGames=matchingHourlySnapshot(hourlyParlays,propsData,today,sportKey);
+  const researchGames=useMemo(()=>{
+    if(hourlyGames)return hourlyGames;
+    const fmt=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"});
+    const todaysEvents=events.filter(event=>{const t=Date.parse(event.commence_time??event.commenceTime);return Number.isFinite(t)&&t>Date.now()&&fmt.format(new Date(t))===today&&!/FINAL|CANCEL|POSTPONED/i.test(String(event.status??""));});
+    const ids=new Set(todaysEvents.map(event=>String(event.id??event.espnId)));
+    return buildGameParlayVariants({events:todaysEvents,props:rows.filter(row=>ids.has(String(row.eventId))),sportKey});
+  },[hourlyGames,events,rows,sportKey,today]);
+  const researchReady=researchGames.filter(game=>(game.probabilityCombos??game.probabilityVariants??[]).length || (game.returnCombos??game.returnVariants??[]).length).length;
   const games = useMemo(() => (Array.isArray(events) ? events : [])
     .filter(game => {
       const start = Date.parse(game.commence_time ?? game.commenceTime ?? "");
@@ -486,13 +536,13 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
           existing.position = rosterPlayer.position ?? "";
           existing.rosterStatus = rosterPlayer.status ?? "active";
           existing.imageUrl = headshot;
-          existing.statLines = statLinesFor(rosterPlayer);
+          existing.statLines = playerGameLogs ? statLinesFor(rosterPlayer) : [];
           continue;
         }
         byPlayer.set(key, {
           id: key, name, team: rosterPlayer.team, position: rosterPlayer.position ?? "",
           imageUrl: headshot, rosterStatus: rosterPlayer.status ?? "active",
-          props: [], statLines: statLinesFor(rosterPlayer)
+          props: [], statLines: playerGameLogs ? statLinesFor(rosterPlayer) : []
         });
       }
       const players = [...byPlayer.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -510,53 +560,45 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
     rec: ["player_receptions"], "rush-yds": ["player_rush_yds"],
     "car": ["player_rush_attempts"], "pass-int": ["player_interceptions"]
   };
-  const hasQualifyingLine = player => (player.statLines ?? []).some(line =>
-    Number.isFinite(line.projection) && line.projection > 0 &&
-    player.props.some(row => (marketForStat[line.key] ?? []).includes(row.market) &&
-      Number(row.model?.probability ?? row.probability) > 0.60)
-  );
+  const topPlayerLines=player=>Object.entries(marketForStat).flatMap(([key,markets])=>{
+    const best=player.props.filter(row=>markets.includes(row.market)).map(row=>({row,probability:Number(row.model?.probability??row.probability)}))
+      .filter(item=>Number.isFinite(item.probability)&&item.probability>.60)
+      .sort((a,b)=>b.probability-a.probability)[0];
+    if(!best)return [];
+    const modelProjection=best.row.model?.projectedStat;
+    const archiveProjection=player.statLines?.find(line=>line.key===key)?.projection;
+    const projection=Number.isFinite(modelProjection)?modelProjection:archiveProjection;
+    if(!Number.isFinite(projection)||projection<=0)return [];
+    return [{key,label:marketName(best.row.market),probability:best.probability,projection,targetLine:best.row.point,side:best.row.side??best.row.model?.side,historicalFallback:!Number.isFinite(modelProjection)}];
+  }).sort((a,b)=>b.probability-a.probability).slice(0,2);
+  const hasQualifyingLine = player => topPlayerLines(player).length>0;
   return <section className="daily-projections-page">
     <div className="projection-heading">
-      <div><div className="eyebrow">DAILY PLAYER PROJECTIONS · EASTERN TIME</div><h1>{sportLabel} <em>Projections</em></h1>
-        <p>Every current roster player, with only the selected core stat lines and model-based historical estimates.</p></div>
-      <button className="refresh" onClick={onRefresh} disabled={loading}>{loading ? "Refreshing…" : "Refresh"}</button>
+      <div><div className="eyebrow">DAILY PLAYER PROJECTIONS · {sportLabel} · EASTERN TIME</div><h1>{sportLabel} <em>Projections</em></h1>
+        <p>Every current roster player is researched. Explore ranked ten-leg combinations and the strongest qualifying player markets.</p></div>
+      <button className="refresh iq-refresh" onClick={onRefresh} disabled={loading}>{loading ? "Refreshing…" : "↻ Refresh"}</button>
     </div>
-    <div className="projection-summary">
-      <div><span>GAMES TODAY</span><b>{games.length}</b></div>
+    <div className="projection-summary iq-stat-strip">
+      <div><span>Scheduled games</span><b>{games.length}</b></div>
       <div><span>ROSTER PLAYERS</span><b>{playerCount}</b></div>
       <div><span>WITH PROJECTIONS</span><b>{modeledPlayerCount}</b></div>
-      <div><span>DATA UPDATED</span><b>{propsData?.generatedAt ? new Date(propsData.generatedAt).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}) : "—"}</b></div>
+      <div><span>Published forecast</span><b className="iq-published"><ForecastTime value={hourlyGames?hourlyParlays.generatedAt:propsData?.modelGeneratedAt??propsData?.generatedAt} /></b></div>
     </div>
-    <p className="projection-refresh-note">Last checked {dateTime(lastRefresh)} · Schedules and projections refresh automatically every five minutes.</p>
-    <details className="projection-game">
-      <summary className="projection-game-heading"><b>10-leg parlay builder · {combos.length} complete game combos</b></summary>
-      {combos.length?combos.map(game=><ResearchCombo key={game.id} game={game} walletSlips={walletSlips} sport={sportLabel}/>):<p className="featured-disclaimer">No complete ten-player research combo is available yet.</p>}
-      {researchGames.filter(game=>!game.complete).map(game=><p className="featured-disclaimer" key={game.id}>{game.awayTeam} @ {game.homeTeam}: {game.legs.length}/10 distinct eligible players.</p>)}
-      <p className="featured-disclaimer">The research model updates from settled, pregame forecasts. Historical data does not guarantee future outcomes.</p>
-    </details>
-    {propsData?.sports?.[sportKey]?.calibration?.learning ? <p className="projection-refresh-note">Verified learning sample: {propsData.sports[sportKey].calibration.learning.sampleSize} unique settled forecasts · Brier score (lower is better): {propsData.sports[sportKey].calibration.learning.forecastBrier==null?"Awaiting outcomes":propsData.sports[sportKey].calibration.learning.forecastBrier.toFixed(3)}</p> : null}
+    <p className="projection-refresh-note iq-check-note"><span>Forecasts refresh hourly.{Date.now()-Date.parse(propsData?.modelGeneratedAt??propsData?.generatedAt)>2*3600000?" · Source snapshot overdue; treat estimates as stale.":""}</span><span>Browser checks every 5 minutes · Last checked <ForecastTime value={lastRefresh} /></span></p>
+    <section className="iq-feature-panel" aria-labelledby="iq-combo-heading">
+      <div className="iq-feature-heading"><div><div className="eyebrow">PORTFOLIO RESEARCH · {hourlyGames?"HOURLY SNAPSHOT":"LOCAL MODEL FALLBACK"}</div><h2 id="iq-combo-heading">10-leg combinations by game</h2><p>Up to 3 highest-probability and 3 highest model-implied return combos per {sportLabel} matchup.</p></div><span className="iq-count-badge">{researchReady}/{researchGames.length} ready</span></div>
+      <div className="iq-game-research-list">{researchGames.length?researchGames.map(game=><GameResearchPanel key={game.id??game.eventId} game={game}/>):<p className="featured-disclaimer">No current game combinations are available yet.</p>}</div>
+      <p className="featured-disclaimer">Rankings use estimated joint probability and model-implied fair odds, not live sportsbook payouts. A ticket may appear in both rankings. The research model updates from settled, pregame forecasts; historical data does not guarantee future outcomes.</p>
+    </section>
+    {propsData?.sports?.[sportKey]?.calibration?.learning ? <div className="iq-learning"><span className="iq-learning-dot" aria-hidden="true"></span><div><b>Model learning</b><span>{propsData.sports[sportKey].calibration.learning.sampleSize} unique settled forecasts · Brier score: {propsData.sports[sportKey].calibration.learning.forecastBrier==null?"Awaiting outcomes":propsData.sports[sportKey].calibration.learning.forecastBrier.toFixed(3)} <small>(lower is better)</small></span></div></div> : null}
+    <div className="iq-section-heading"><div><span className="eyebrow">INDIVIDUAL PLAYER RESEARCH</span><h2>Today's matchups</h2><p>Up to two qualifying stat lines per player · Above 60% model probability</p></div><span className="iq-count-badge">{games.length} games</span></div>
     {loading && !propsData ? <div className="empty">Loading today's {sportLabel} schedule and player projections…</div> :
       games.length ? <div className="projection-games">{games.map(game => <article className="projection-game" key={game.id}>
         <div className="projection-game-heading"><div><div className="kicker">GAME · {dateTime(game.start)}</div><h2>{game.away} <i>@</i> {game.home}</h2></div>
           <span className="state settled">{game.players.filter(hasQualifyingLine).length} PLAYERS</span></div>
+        {game.players.some(hasQualifyingLine) ? <div className="iq-projection-key"><span>Estimated line</span><span>Model projection</span><span>Probability</span></div> : null}
         {game.players.some(hasQualifyingLine) ? <div className="projection-players">{game.players.filter(hasQualifyingLine).map(player => {
-          const topLines = (player.statLines ?? [])
-            .map(line => {
-              const marketKeys = marketForStat[line.key] ?? [];
-              const matchingProps = player.props.filter(row => marketKeys.includes(row.market));
-              const bestProp = matchingProps
-                .map(row => ({ row, probability: Number(row.model?.probability ?? row.probability) }))
-                .filter(item => Number.isFinite(item.probability))
-                .sort((a, b) => b.probability - a.probability)[0];
-              return { ...line, probability: bestProp?.probability ?? null,
-                projection: bestProp?.row?.model?.projectedStat ?? null,
-                label: bestProp?marketName(bestProp.row.market):line.label,
-                targetLine: bestProp?.row?.point ?? null,
-                side: bestProp?.row?.side ?? bestProp?.row?.model?.side ?? null };
-            })
-            .filter(line => Number.isFinite(line.projection) && line.projection > 0 &&
-              Number.isFinite(line.probability) && line.probability > 0.60)
-            .sort((a, b) => b.probability - a.probability).slice(0,2);
+          const topLines = topPlayerLines(player);
           return <section className="projection-player" key={player.id}>
             <div className="projection-player-heading">
               <span className="projection-player-avatar" aria-hidden="true">
@@ -575,13 +617,13 @@ function DailyProjectionsPage({ sportKey, propsData, events = [], rosterData = {
               <b>{player.name}</b>
             </div>
             {topLines.length ? <div className="projection-top-lines">{topLines.map(line => <div className="projection-top-line" key={line.key}>
-              <span className="projection-top-label">{line.label} · {line.side} {line.targetLine}</span>
-              <strong className="projection-top-value">{line.projection.toFixed(1)}</strong>
+              <span className="projection-top-label">{line.label}<small className="iq-market-line">{line.side} {line.targetLine}</small></span>
+              <strong className="projection-top-value" title={line.historicalFallback?"Historical average (fallback)":"Model projection"}>{line.projection.toFixed(1)}{line.historicalFallback?"*":""}</strong>
               <span className="projection-top-accuracy" title="Model-estimated probability for the matching player market">{(line.probability * 100).toFixed(1)}%</span>
             </div>)}</div> : null}
           </section>;
         })}</div> : <div className="empty compact">The schedule is available, but current roster data has not arrived for this matchup.</div>}
-        <p className="featured-disclaimer">Projections use historical player performance; displayed probability comes from the matching player-market model estimate. Only positive projections above 60% model probability are shown. These are estimates, not guarantees or live sportsbook quotes.</p>
+        <p className="featured-disclaimer">Projections use historical player performance; displayed probability comes from the matching player-market model estimate. Only positive projections above 60% model probability are shown. * Historical average when the projection is unavailable. These are estimates, not guarantees or live sportsbook quotes.</p>
       </article>)}</div> : <div className="empty"><b>No {sportLabel} games scheduled for today.</b><p>This page follows the Eastern calendar date and will populate when today's schedule is available.</p></div>}
     <footer>Research: ESPN public player game logs · Only the selected NBA and NFL stat lines are shown; estimates are historical averages, not sportsbook lines.</footer>
   </section>;
@@ -643,8 +685,10 @@ export default function App() {
   const [page, setPage] = useState("home");
   const [wallet, setWallet] = useState(readWallet);
   const [propsData, setPropsData] = useState(null);
+  const [hourlyParlays,setHourlyParlays]=useState(null);
   const [scheduleData, setScheduleData] = useState(null);
   const [playerGameLogs, setPlayerGameLogs] = useState(null);
+  const archiveRequested=useRef(false);
   const [quickDraw, setQuickDraw] = useState(null);
   const [statpad, setStatpad] = useState(null);
   const [predictionHistory, setPredictionHistory] = useState(null);
@@ -660,9 +704,19 @@ export default function App() {
       if (!response.ok) throw new Error(file + " returned HTTP " + response.status);
       return response.json();
     };
-    const [props, schedule, draw, liveFeed, history, gameLogs] = await Promise.allSettled([
-      read("player-props.json"), read("dfs-projections.json"), read("quickdraw.json"), read("statpad-live.json"), read("prediction-history.json"), read("player-game-logs.json")
+    const [props, schedule, draw, liveFeed, history, hourly] = await Promise.allSettled([
+      read("player-props.json"), read("dfs-projections.json"), read("quickdraw.json"), read("statpad-live.json"), read("prediction-history.json"), read("hourly-parlays.json")
     ]);
+    // Published prop rows already carry projections and learning metadata. Load the
+    // large raw history archive only on demand, once per tab, for legacy incomplete rows.
+    if (props.status==="fulfilled"&&!archiveRequested.current&&Object.values(props.value?.sports??{}).some(league=>(league?.props??[]).some(row=>Number(row.model?.probability??row.probability)>.60&&!Number.isFinite(row.model?.projectedStat)))) {
+      archiveRequested.current=true;
+      read("player-game-logs.json").then(archive=>{
+        if(archive?.players&&typeof archive.players==="object")setPlayerGameLogs(archive);
+      }).catch(()=>{});
+    }
+    if(hourly.status==="fulfilled")setHourlyParlays(hourly.value);
+    else setHourlyParlays(null);
     const errors = [];
     if (props.status === "fulfilled") setPropsData(props.value);
     else errors.push("Player projections: " + props.reason.message);
@@ -673,14 +727,6 @@ export default function App() {
     if (liveFeed.status === "fulfilled") setStatpad(liveFeed.value);
     if (history.status === "fulfilled") setPredictionHistory(history.value);
     else errors.push("Prediction history: " + history.reason.message);
-    if (gameLogs.status === "fulfilled") {
-      const archive = gameLogs.value;
-      const hasPlayerArchive = archive?.players && typeof archive.players === "object";
-      if (hasPlayerArchive) setPlayerGameLogs(archive);
-      else errors.push("Player game logs: archive loaded but has an invalid players structure");
-    } else {
-      errors.push("Player game logs: " + gameLogs.reason.message);
-    }
     setFeedErrors(errors);
     setLastRefresh(new Date().toISOString());
     setLoading(false);
@@ -820,24 +866,40 @@ export default function App() {
 
   const pageSportKey = page === "nba" ? "basketball_nba" : "football_nfl";
   const pageEvents = scheduleData?.research?.sports?.[pageSportKey]?.events ?? [];
-  return <main className="app-shell">
+  const publishedSource=propsData?.modelGeneratedAt??propsData?.generatedAt;
+  const homeTime=hourlyParlays?.localDate===easternToday&&hourlyParlays?.status!=="stale"&&hourlyParlays?.status!=="error"&&publishedSource&&Date.parse(hourlyParlays.sourceModelGeneratedAt)===Date.parse(publishedSource)?hourlyParlays.generatedAt:publishedSource;
+  const homeNav=[
+    {key:"nba",badge:"NBA",label:"Basketball",detail:"Player projections & ten-leg combos",className:"iq-nba"},
+    {key:"nfl",badge:"NFL",label:"Football",detail:"Player projections & ten-leg combos",className:"iq-nfl"},
+    {key:"quickdraw",badge:"QD",label:"Quick Draw",detail:"Official results, number forecasts & history",className:"iq-qd"}
+  ];
+  const navigate = target => { setPage(target); window.scrollTo({ top:0, behavior:"auto" }); };
+  return <main className="app-shell parlayiq-v3">
     <header className="header">
-      <a className="wordmark" href="./" onClick={event => { event.preventDefault(); setPage("home"); }}><span className="logo-mark">P</span><span>PARLAY<span>IQ</span><small>PLAYER HISTORY RESEARCH</small></span></a>
-      <div className="header-right"><span className="live-indicator"></span><b>RESEARCH MODE</b><span className="header-divider">·</span><span>DAILY PLAYER PROJECTIONS</span></div>
+      <a className="wordmark" href="./" onClick={event => { event.preventDefault(); navigate("home"); }}><span className="logo-mark" aria-hidden="true">P<span>·</span></span><span>PARLAY<span>IQ</span><small>SPORTS INTELLIGENCE</small></span></a>
+      <div className="header-right"><span className="live-indicator" aria-hidden="true"></span><b>RESEARCH MODE</b><span className="header-divider">·</span><span>NO REAL WAGERS</span></div>
     </header>
-
-    {page === "home" ? <><HomeLogoField /><section className="home-menu">
-      <div className="home-menu-intro"><div className="eyebrow">TODAY'S PLAYER RESEARCH</div><h1>PARLAY<em>IQ</em></h1><p>Choose a league to view every game and available player projection for today, or open Quick Draw.</p></div>
+    {page === "home" ? <section className="home-menu">
+      <div className="iq-home-hero">
+        <div className="home-menu-intro"><div className="eyebrow"><span className="iq-eyebrow-dot"></span> TODAY'S PLAYER RESEARCH</div><h1>Research smarter.<br /><em>ParlayIQ.</em></h1><p>Explore player projections, matchup history, and modeled combinations in one organized research workspace.</p>
+          <div className="iq-hero-time"><span className="iq-status-dot"></span><div><small>Published forecast</small><b><ForecastTime value={homeTime} /></b></div><span className="iq-status-pill">Hourly research</span></div></div>
+        <HomeLogoField />
+      </div>
+      <div className="iq-section-heading"><div><span className="eyebrow">RESEARCH WORKSPACES</span><h2>Choose your sport</h2></div><span className="iq-count-badge">3 workspaces</span></div>
       <div className="home-menu-buttons">
-        <button className="home-menu-button" style={{ background:"linear-gradient(112deg,#0b6b3a 0%,#16834a 45%,#c52e43 100%)", border:"2px solid #f1c76b", boxShadow:"0 0 0 2px rgba(255,255,255,.12),0 8px 28px rgba(0,0,0,.42)" }} onClick={() => setPage("nba")}><span className="home-menu-icon">NBA</span><span><b>NBA</b><small>Today's games · All available player projections</small></span><span className="home-menu-arrow">↗</span></button>
-        <button className="home-menu-button" style={{ background:"linear-gradient(112deg,#174c91 0%,#3977bd 48%,#b72e45 100%)", border:"2px solid #d9e9ff", boxShadow:"0 0 0 2px rgba(255,255,255,.12),0 8px 28px rgba(0,0,0,.42)" }} onClick={() => setPage("nfl")}><span className="home-menu-icon">NFL</span><span><b>NFL</b><small>Today's games · All available player projections</small></span><span className="home-menu-arrow">↗</span></button>
-        <button className="home-menu-button quickdraw-home-button" style={{ background:"linear-gradient(112deg,#171b54 0%,#49317d 55%,#b77b26 100%)", border:"2px solid #ffd978", boxShadow:"0 0 0 2px rgba(255,255,255,.12),0 8px 28px rgba(0,0,0,.42)" }} onClick={() => setPage("quickdraw")}><span className="home-menu-icon">QD</span><span><b>Quick Draw</b><small>Official results, AI forecasts and prediction history</small></span><span className="home-menu-arrow">↗</span></button>
+        {homeNav.map(item=><button key={item.key} className={"home-menu-button " + item.className} onClick={() => navigate(item.key)}>
+          <span className="home-menu-icon">{item.badge}</span>
+          <span className="iq-nav-body"><b>{item.label}</b><small>{item.detail}</small></span>
+          <span className="home-menu-arrow" aria-hidden="true">↗</span>
+        </button>)}
       </div>
-    </section></> : <>
-      <div className="subpage-topbar"><button className="refresh" onClick={() => setPage("home")}>← MAIN MENU</button>
-        {page !== "quickdraw" ? <span className="muted">Daily player projections · NBA and NFL are separate</span> : null}
-      </div>
-      {page === "quickdraw" ? null : <DailyProjectionsPage sportKey={pageSportKey} propsData={propsData} events={pageEvents} rosterData={scheduleData?.research?.sports?.[pageSportKey] ?? {}} playerGameLogs={playerGameLogs} walletSlips={wallet.slips} loading={loading} lastRefresh={lastRefresh} onRefresh={load} />}
+      <div className="iq-home-footer"><span><b>PLAYER HISTORY</b> · Historical game data</span><span><b>OUTCOME LEARNING</b> · Tested against settled forecasts</span><span><b>RESEARCH ONLY</b> · Model estimates, not guarantees</span></div>
+    </section> : <>
+      <nav className="subpage-topbar" aria-label="Research navigation">
+        <button className="refresh iq-back" aria-label="MAIN MENU" onClick={() => navigate("home")}>← Overview</button>
+        <div className="iq-nav-tabs">{homeNav.map(item=><button key={item.key} onClick={()=>navigate(item.key)} className={page===item.key?"active":""} aria-current={page===item.key?"page":undefined}>{item.badge==="QD"?"Quick Draw":item.badge}</button>)}</div>
+      </nav>
+      {page === "quickdraw" ? null : <DailyProjectionsPage sportKey={pageSportKey} propsData={propsData} hourlyParlays={hourlyParlays} events={pageEvents} rosterData={scheduleData?.research?.sports?.[pageSportKey] ?? {}} playerGameLogs={playerGameLogs} walletSlips={wallet.slips} loading={loading} lastRefresh={lastRefresh} onRefresh={load} />}
     </>}
 
     <div style={{ display: page === "quickdraw" ? "block" : "none" }}><QuickDrawPage data={quickDraw} active={page === "quickdraw"} /></div>

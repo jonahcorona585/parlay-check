@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import { buildHourlySnapshot, settleHourlyLedger } from "./hourly-parlays.mjs";
+const now=Date.parse("2026-12-27T17:05:00Z");
+const event={id:"game-a",home_team:"Home",away_team:"Away",commence_time:"2026-12-27T20:00:00Z"};
+const legs=Array.from({length:12},(_,i)=>({id:"leg-"+i,eventId:"game-a",player:"Player "+i,market:"points",side:"Over",point:8.5,price:-110,probability:.6,commenceTime:event.commence_time,estimatedLine:true,model:{probability:.6,price:-110,sampleSize:20,dependencyOutcomes:[["old",1]]}}));
+const v=(offset,p,ret)=>({legs:legs.slice(offset,offset+10),complete:true,probability:p,modeledReturn:ret,predictionMethod:"independence baseline",dependencyPairs:0});
+const game={id:event.id,homeTeam:event.home_team,awayTeam:event.away_team,commenceTime:event.commence_time,availableCount:12,complete:true,
+ probabilityCombos:[v(0,.025,100),v(1,.020,120),v(2,.015,150),v(0,.025,100)],
+ returnCombos:[v(2,.015,150),v(1,.020,120),v(0,.025,100)]};
+const variantBuilder=({sportKey,events})=>sportKey==="basketball_nba"&&events.length?[game]:[];
+const propsData={modelGeneratedAt:new Date(now).toISOString(),sports:{basketball_nba:{props:legs}}};
+const scheduleData={research:{sports:{basketball_nba:{events:[event,{...event,id:"future",commence_time:"2026-12-28T22:00Z"}]}}}};
+const input={propsData,scheduleData,predictionHistory:{predictions:[]},now,variantBuilder};
+const first=buildHourlySnapshot(input);
+assert.equal(first.status,"fresh");
+assert.equal(first.sports.basketball_nba.games.length,1);
+const saved=first.sports.basketball_nba.games[0];
+assert.equal(saved.probabilityCombos.length,3);
+assert.equal(saved.returnCombos.length,3);
+assert.equal(saved.probabilityCombos[0].probability,.025);
+assert.equal(saved.returnCombos[0].modeledReturn,150);
+assert.ok(saved.probabilityCombos.every(v=>v.simulationRuns===100&&v.legs.length===10&&!v.legs[0].model.dependencyOutcomes));
+assert.equal(first.ledger.length,2);
+const rerun=buildHourlySnapshot({...input,now:now+3600000,previous:first});
+assert.equal(rerun.ledger.length,2,"hourly refresh cannot create multiple learning records for the same game/ranking");
+assert.equal(rerun.ledger[0].createdAt,first.ledger[0].createdAt);
+const stale=buildHourlySnapshot({...input,now:now+3*3600000,previous:rerun});
+assert.equal(stale.status,"stale");
+assert.equal(stale.sports.basketball_nba.games.length,0);
+const settledAt=Date.parse("2026-12-27T23:00:00Z");
+const outcomes={predictions:legs.map(leg=>({id:leg.id,commenceTime:event.commence_time,recordedAt:new Date(now).toISOString(),gradedAt:new Date(settledAt).toISOString(),result:leg.id==="leg-0"?"loss":"win",actual:10}))};
+const graded=settleHourlyLedger(first.ledger,outcomes,settledAt);
+assert.equal(graded.find(s=>s.category==="probability").status,"lost");
+assert.equal(graded.find(s=>s.category==="return").status,"won");
+const afterStart={predictions:outcomes.predictions.map(row=>({...row,recordedAt:"2026-12-27T20:01:00Z"}))};
+assert.ok(settleHourlyLedger(first.ledger,afterStart,settledAt).every(s=>s.status==="pending"));
+console.log("Hourly parlay snapshot tests passed: verified fresh slate, three distinct variants per ranking, immutable ledger, no lookahead grading, stale handling.");

@@ -1,8 +1,8 @@
-name: Autonomous betting cycle and deploy
+name: Hourly ParlayIQ research and deploy
 on:
   schedule:
-    # Refresh player projections and parlay inputs every 30 minutes; Quick Draw archive is also checked each cycle.
-    - cron: "*/30 * * * *"
+    # Publish new pregame player and six-combo snapshots once per hour.
+    - cron: "5 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -46,8 +46,8 @@ jobs:
         run: node --check scripts/eastern-dates.mjs && node --check scripts/eastern-dates-test.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/espn-model.mjs && node --check scripts/quickdraw.mjs && node --check scripts/quickdraw-model-test.mjs && node --check src/quickdraw-model.js && node --check scripts/statpad-refresh.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlay-engine-test.mjs && node --check src/parlay-engine.js
       - name: Test Eastern-time ESPN schedule dates
         run: node scripts/eastern-dates-test.mjs
-      - name: Test simplified game-by-game parlay engine
-        run: node scripts/parlay-engine-test.mjs
+      - name: Test game-by-game parlay engine and hourly slate
+        run: node scripts/parlay-engine-test.mjs && node scripts/hourly-parlays-test.mjs
       - name: Test QuickDraw multi-window model and walk-forward backtest
         run: node scripts/quickdraw-model-test.mjs
       - name: Ensure ESPN data files exist
@@ -71,6 +71,9 @@ jobs:
         env:
           ESPN_FORCE_REFRESH: '0'
         run: node scripts/espn-model.mjs
+      - name: Generate fresh hourly ranked research combinations
+        timeout-minutes: 5
+        run: node scripts/hourly-parlays.mjs
       - name: Refresh Quick Draw historical archive and latest ten results
         timeout-minutes: 2
         run: node scripts/quickdraw.mjs
@@ -110,9 +113,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/quickdraw.json public/data/dfs-projections.json public/data/player-props.json public/data/player-game-logs.json public/data/prediction-history.json public/data/statpad-live.json
+          git add public/data/quickdraw.json public/data/dfs-projections.json public/data/player-props.json public/data/player-game-logs.json public/data/prediction-history.json public/data/statpad-live.json public/data/hourly-parlays.json public/data/hourly-parlay-history.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update autonomous paper picks and Quick Draw frequency data"
+            git commit -m "Publish hourly ParlayIQ research and Quick Draw data"
             pushed=false
             for attempt in 1 2 3 4 5; do
               git pull --rebase origin main
@@ -133,7 +136,7 @@ jobs:
       - name: Verify production app and published data
         env:
           REQUIRE_FULL_SLATE: ${{ github.event_name != 'schedule' }}
-        run: node scripts/smoke-test.mjs
+        run: node scripts/smoke-test.mjs && node scripts/verify-hourly-snapshot.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:

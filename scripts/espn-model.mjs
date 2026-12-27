@@ -1,5 +1,5 @@
 import fs from "node:fs/promises";
-import { MODEL_VERSION, adaptiveForecast, weightedHitRate, calibrationRows, calibrateProbability, calibrationMetrics } from "./prediction-learning.mjs";
+import { MODEL_VERSION, prequentialProfile, estimatePropProbability, modelLines, needsCurrentLogRefresh, calibrationRows, calibrateProbability, calibrationMetrics } from "./prediction-learning.mjs";
 
 // One-time validation path refreshes cached athlete logs to verify the split passing/rushing/receiving parser against live ESPN data.
 const PROP_FILE="public/data/player-props.json";
@@ -12,6 +12,8 @@ const CONCURRENCY=10;
 const FORCE_REFRESH=process.env.ESPN_FORCE_REFRESH==="1";
 const now=()=>new Date().toISOString();
 const norm=value=>String(value??"").replace(/\s*\([A-Z]{2,3}\)\s*$/,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+// Percent labels must not overwrite a raw count (e.g. CMP and CMP%).
+const statLabel=value=>String(value??"").includes("%")?norm(value)+"pct":norm(value);
 const sportConfig={
  basketball_nba:{sport:"basketball",league:"nba"},
  football_nfl:{sport:"football",league:"nfl"}
@@ -57,7 +59,7 @@ function parseGameLog(payload){
       const values={};
       payload.labels.slice(offset,offset+count).forEach((label,index)=>{
        const value=numberFromStat(row.stats[offset+index]);
-       if(value!==null)values[norm(label)]=value;
+       if(value!==null)values[statLabel(label)]=value;
       });
       const key=norm(group.name??group.displayName);
       game.categories[key]={...(game.categories[key]??{}),...values};
@@ -68,7 +70,7 @@ function parseGameLog(payload){
      const values={};
      labels.forEach((label,index)=>{
       const value=numberFromStat(row.stats[index]);
-      if(value!==null)values[norm(label)]=value;
+      if(value!==null)values[statLabel(label)]=value;
      });
      game.categories[fallbackName]={...(game.categories[fallbackName]??{}),...values};
     }
@@ -107,7 +109,12 @@ function statFor(game,sportKey,marketRaw,position=""){
  const get=(obj,...keys)=>{for(const key of keys){const value=obj[norm(key)];if(Number.isFinite(value))return value;}return null;};
  if(market==="player_pass_yds")return get(passing,"YDS","PASS YDS","PASSING YARDS");
  if(market==="player_pass_tds")return get(passing,"TD","TDS","PASS TD");
- if(market==="player_pass_completions"){const direct=get(passing,"COMP","COMPLETIONS","C/ATT");if(direct!==null)return direct;const cmp=get(passing,"CMP"),attempts=get(passing,"ATT","ATTEMPTS");return cmp!==null&&attempts!==null&&cmp>1&&cmp<=100?Math.round(attempts*cmp/100):cmp;}
+ if(market==="player_pass_completions"){
+  // CMP is a count, never treat it as a percentage. Reject impossible
+  // legacy cached values instead of converting a potentially overwritten field.
+  const direct=get(passing,"COMP","COMPLETIONS","C/ATT","CMP"),attempts=get(passing,"ATT","ATTEMPTS");
+  return Number.isInteger(direct)&&direct>=0&&direct<=(attempts??80)?direct:null;
+ }
  if(market==="player_rush_yds")return get(rushing,"YDS","RUSH YDS","RUSHING YARDS");
  if(market==="player_rush_attempts")return get(rushing,"CAR","ATT","RUSHING ATTEMPTS");
  if(market==="player_rec_yds")return get(receiving,"YDS","REC YDS","RECEIVING YARDS");
@@ -179,12 +186,6 @@ function modelProjection(games,sportKey,market,line,position){
  return {side,probability:Number(probability.toFixed(4)),projectedStat:Number(projection.toFixed(2)),sampleSize:values.length,last5:Number(last5.toFixed(2)),last10:Number(last10.toFixed(2)),last20:Number(last20.toFixed(2)),hit5:recentHitRecord(values.slice(0,5),line,side),hit10:recentHitRecord(values.slice(0,10),line,side),hit20:recentHitRecord(values.slice(0,20),line,side),standardDeviation:Number(sd.toFixed(2)),method:"ESPN recent game log weighted mean + empirical frequency + normal approximation",updatedAt:now()};
 }
 
-function quantile(values,q){
- const sorted=[...values].sort((a,b)=>a-b);
- if(!sorted.length)return null;
- const index=(sorted.length-1)*q,lo=Math.floor(index),hi=Math.ceil(index);
- return sorted[lo]+(sorted[hi]-sorted[lo])*(index-lo);
-}
 function fairAmericanOdds(probability){
  const p=Math.min(.95,Math.max(.05,probability));
  return Math.round(p>=.5?-100*p/(1-p):100*(1-p)/p);
@@ -194,10 +195,11 @@ const PROP_MARKETS={
  football_nfl:["player_pass_yds","player_pass_tds","player_pass_completions","player_rush_yds","player_rec_yds","player_receptions","player_anytime_td","player_interceptions","player_rush_attempts"]
 };
 function recordPredictionCandidates(history,source){
- const known=new Set((history.predictions??[]).map(item=>String(item.id)));
+ const forecastKey=(id,version)=>String(id)+"|"+String(version??"legacy");
+ const known=new Set((history.predictions??[]).map(item=>forecastKey(item.id,item.modelVersion)));
  for(const sportKey of Object.keys(sportConfig)){
   for(const prop of source.sports?.[sportKey]?.props??[]){
-   if(!prop?.id||known.has(String(prop.id)))continue;
+   if(!prop?.id||known.has(forecastKey(prop.id,prop.model?.modelVersion)))continue;
    const probability=Number(prop.model?.probability??prop.probability);
    const line=Number(prop.point);
    const recordedAt=source.modelGeneratedAt??source.generatedAt;
@@ -211,7 +213,7 @@ function recordPredictionCandidates(history,source){
     modelVersion:prop.model?.modelVersion??"legacy",commenceTime:prop.commenceTime,
     recordedAt,result:null,actual:null
    });
-   known.add(String(prop.id));
+   known.add(forecastKey(prop.id,prop.model?.modelVersion));
   }
  }
 }
@@ -261,7 +263,7 @@ function summarizePredictionHistory(history){
   const pushes=all.filter(item=>item.result==="push").length;
   const settled=wins+losses;
   const pending=all.filter(item=>!item.result).length;
-  sports[sportKey]={graded:wins+losses+pushes,settled,wins,losses,pushes,pending,accuracy:settled?Number((wins/settled).toFixed(4)):null,learning:calibrationMetrics(calibrationRows(all,Date.now()))};
+  sports[sportKey]={graded:wins+losses+pushes,settled,wins,losses,pushes,pending,accuracy:settled?Number((wins/settled).toFixed(4)):null,learning:calibrationMetrics(calibrationRows(all,Date.now())),previousModelLearning:calibrationMetrics(calibrationRows(all,Date.now(),"walk-forward-v2"))};
  }
  return {generatedAt:now(),totalPredictions:(history.predictions??[]).length,sports};
 }
@@ -284,9 +286,11 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
   if(!rosterEvents.length||!roster.espn_athlete_id)continue;
   const saved=bucket[String(roster.espn_athlete_id)];
   const games=(saved?.games??[]).filter(game=>Number.isFinite(Date.parse(game.date))&&Date.parse(game.date)<nowMs).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+  const playedGames=sportKey==="basketball_nba"?games.filter(game=>{const stats=Object.assign({},...Object.values(game.categories??{}));const minutes=stats.min??stats.minutes;return minutes==null||minutes>0;}):games;
   const historicalSeasonsChecked=Object.keys(saved?.seasonFetchedAt??{}).length;
-  if(games.length<6)continue;
+  if(playedGames.length<6)continue;
   const position=String(roster.position??"").toUpperCase();
+  const profileCache=new Map();
   // A team can play more than once in the seven-day window. Generate a fresh
   // set of event-specific props for every scheduled matchup instead of
   // overwriting earlier events in a single team->event map.
@@ -295,43 +299,29 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
    const isHome=norm(event.home_team)===norm(roster.team);
    const opponentTeam=isHome?event.away_team:event.home_team;
    const opponentAbbr=isHome?event.away_abbr:event.home_abbr;
-   const opponentGames=games.filter(game=>{
+   const opponentGames=playedGames.filter(game=>{
     const logged=norm(game.opponent),full=norm(opponentTeam),abbr=norm(opponentAbbr);
     return Boolean(logged)&&((full.length>=4&&(logged===full||logged.includes(full)||full.includes(logged)))||(abbr.length>=2&&logged===abbr));
    });
    for(const market of PROP_MARKETS[sportKey]){
    if(sportKey==="football_nfl"&&((market.startsWith("player_pass_")||market==="player_interceptions")&&position!=="QB"||(market==="player_rec_yds"||market==="player_receptions")&&!["WR","TE","RB","FB"].includes(position)||(["player_rush_yds","player_rush_attempts"].includes(market))&&!["RB","QB","WR","FB"].includes(position)))continue;
-   const values=games.map(g=>statFor(g,sportKey,market,roster.position)).filter(Number.isFinite);
-   if(values.length<6)continue;
+   if(!profileCache.has(market)){
+    const values=playedGames.map(g=>statFor(g,sportKey,market,roster.position)).filter(Number.isFinite);
+    const learned=prequentialProfile(values,market==="player_anytime_td");
+    profileCache.set(market,{values,learned});
+   }
+   const {values,learned}=profileCache.get(market);
+   if(!learned||values.length<6)continue;
    const recent5=weightedMean(values.slice(0,5)),recent10=weightedMean(values.slice(0,10)),recent20=weightedMean(values.slice(0,20));
-   if(recent5===null||recent10===null||recent20===null)continue;
-   const longTermMean=values.reduce((sum,value)=>sum+value,0)/values.length;
    const opponentValues=opponentGames.map(game=>statFor(game,sportKey,market,roster.position)).filter(Number.isFinite);
    const opponentMean=opponentValues.length>=4?weightedMean(opponentValues.slice(0,10)):null;
-   const learned=adaptiveForecast(values);
-   if(!learned)continue;
    const baseProjection=learned.projection;
    const matchupWeight=opponentMean===null?0:Math.min(.15,opponentValues.length/(opponentValues.length+30));
    const projection=(1-matchupWeight)*baseProjection+matchupWeight*(opponentMean??baseProjection);
-   const variance=values.reduce((sum,v)=>sum+(v-projection)**2,0)/Math.max(1,values.length-1);
-   const sd=Math.max(.75,Math.sqrt(variance));
-   const lineValues=values.slice(0,20);
-   const lines=market==="player_anytime_td"?[{side:"Over",line:.5}]:[
-    {side:"Over",line:Math.max(.5,Math.floor(quantile(lineValues,.35))+.5)},
-    {side:"Under",line:Math.max(.5,Math.ceil(quantile(lineValues,.65))-.5)}
-   ];
-   for(const candidate of lines){
+   for(const candidate of modelLines(values,market==="player_anytime_td")){
     const {side,line}=candidate;
-    const recentValues=values.slice(0,20);
-    const recentRate=weightedHitRate(recentValues,line,side,.94).rate;
-    const historicalRate=weightedHitRate(values,line,side,.98).rate;
-    const opponentHitRate=opponentValues.length>=4?weightedHitRate(opponentValues,line,side,.97).rate:null;
-    const empirical=opponentHitRate===null ? .70*recentRate+.30*historicalRate : .60*recentRate+.25*historicalRate+.15*opponentHitRate;
-    const predictiveSd=Math.max(sd, (learned.mae??0)*1.25);
-    const z=side==="Over"?(projection-line)/predictiveSd:(line-projection)/predictiveSd;
-    const distribution=1/(1+Math.exp(-1.7*z));
-    const reliability=Math.min(1,values.length/(values.length+10));
-    const probability=Math.min(.92,Math.max(.01,.5+reliability*(.75*empirical+.25*distribution-.5)));
+    const estimate=estimatePropProbability(values,learned,projection,line,side,opponentValues);
+    const {probability,sd,opponentHitRate}=estimate;
     if(probability<.55)continue;
     const fairPrice=fairAmericanOdds(probability);
     const sideValues=values;
@@ -345,16 +335,17 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
      maxAgeSeconds:null,estimatedLine:true,
      model:{
       side,probability:Number(probability.toFixed(4)),projectedStat:Number(projection.toFixed(2)),
-      sampleSize:values.length,confidence:values.length>=15?"medium":"low",last5:Number(recent5.toFixed(2)),last10:Number(recent10.toFixed(2)),last20:Number(recent20.toFixed(2)),
+      sampleSize:values.length,effectiveSampleSize:Number(estimate.effective.toFixed(2)),confidence:estimate.effective>=12?"medium":"low",last5:Number(recent5.toFixed(2)),last10:Number(recent10.toFixed(2)),last20:Number(recent20.toFixed(2)),
       opponentSampleSize:opponentValues.length,opponentMean:opponentMean===null?null:Number(opponentMean.toFixed(2)),opponentHitRate:opponentHitRate===null?null:Number(opponentHitRate.toFixed(4)),historicalSeasonsChecked,
       hit5:recentHitRecord(sideValues.slice(0,5),line,side),hit10:recentHitRecord(sideValues.slice(0,10),line,side),hit20:recentHitRecord(sideValues.slice(0,20),line,side),
       standardDeviation:Number(sd.toFixed(2)),price:fairPrice,bookmaker:"Model fair odds",
       priceSource:"Model-derived fair odds; not a DraftKings quote",
-      modelVersion:MODEL_VERSION,walkForwardTests:learned.tests,walkForwardMAE:learned.mae,
+      modelVersion:MODEL_VERSION,walkForwardTests:learned.residuals.length,walkForwardMAE:learned.prequentialMAE,
+      probabilityBacktestTests:learned.probabilityTests,baselineBrier:learned.baselineBrier,residualBrier:learned.residualBrier,residualWeight:Number(estimate.residualWeight.toFixed(4)),baselineProbability:Number(estimate.baselineProbability.toFixed(4)),
       horizonWeights:learned.weights.map(w=>Number(w.toFixed(4))),
-      method:"ESPN game logs ("+historicalSeasonsChecked+"/5 historical seasons queried); walk-forward weighted short/mid/long horizon forecasts; shrinkage-adjusted matchup effect; recency-weighted empirical probabilities",
+      method:"ESPN game logs ("+historicalSeasonsChecked+"/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect",
       // Compact pregame outcome history enables same-event dependency estimates.
-      dependencyOutcomes:games.slice(0,60).flatMap(game=>{
+      dependencyOutcomes:playedGames.slice(0,60).flatMap(game=>{
        const actual=statFor(game,sportKey,market,roster.position);
        return game.eventId&&Number.isFinite(actual)&&actual!==line?[[String(game.eventId),side==="Over"?Number(actual>line):Number(actual<line)]]:[];
       }),
@@ -420,9 +411,18 @@ async function main(){
   const bucket=cache.players[sportKey]??(cache.players[sportKey]={});
   const cfg=sportConfig[sportKey];
   let fetched=0,failed=0;
+  const refreshEvents=dfs.research?.sports?.[sportKey]?.events??[];
+  const pendingByAthlete=new Map();
+  for(const row of predictionHistory.predictions??[]){
+   if(row.sportKey!==sportKey||row.result||!row.playerId)continue;
+   const athlete=String(row.playerId).replace(/^espn:/,"");
+   if(!pendingByAthlete.has(athlete))pendingByAthlete.set(athlete,[]);
+   pendingByAthlete.get(athlete).push(row);
+  }
+  const currentRefresh=(saved,roster)=>needsCurrentLogRefresh(saved,Date.now(),{force:FORCE_REFRESH,events:refreshEvents,pending:pendingByAthlete.get(String(roster.espn_athlete_id))??[],team:roster.team,ttlMs:CACHE_TTL_MS});
   const pending=selected.filter(({roster})=>{
    const saved=bucket[String(roster.espn_athlete_id)]??{};
-   const currentStale=FORCE_REFRESH||!saved.fetchedAt||Date.now()-Date.parse(saved.fetchedAt)>=CACHE_TTL_MS;
+   const currentStale=currentRefresh(saved,roster);
    const seasonSlot=Math.floor(Date.now()/3600000)%5;
    const historySeason=new Date().getFullYear()-seasonSlot;
    const seasonFetchedAt={...(saved.seasonFetchedAt??{})};
@@ -436,7 +436,7 @@ async function main(){
     const saved=bucket[id]??{};
     let mergedGames=Array.isArray(saved.games)?saved.games:[];
     let latestPayload=null;
-    const currentStale=FORCE_REFRESH||!saved.fetchedAt||Date.now()-Date.parse(saved.fetchedAt)>=CACHE_TTL_MS;
+    const currentStale=currentRefresh(saved,roster);
     const seasonSlot=Math.floor(Date.now()/3600000)%5;
     const historySeason=new Date().getFullYear()-seasonSlot;
     const seasonFetchedAt=saved.seasonFetchedAt??{};
