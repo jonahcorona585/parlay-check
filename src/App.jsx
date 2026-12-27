@@ -111,7 +111,7 @@ function QuickDrawPage({ data, active = false }) {
     return () => clearInterval(timer);
   }, []);
 
-  const latestDraws = (data?.latestDraws ?? []).slice(0, 10);
+  const latestDraws = (data?.latestDraws ?? []).slice(0, 20);
   const modelBacktest = useMemo(() => backtestQuickDrawModel(data?.modelDraws ?? latestDraws), [data?.modelDraws, latestDraws.length]);
   const latestDraw = latestDraws[0] ?? null;
   const currentPrediction = predictions[predictions.length - 1] ?? null;
@@ -123,7 +123,7 @@ function QuickDrawPage({ data, active = false }) {
   const totalPicks = graded.length * 5;
 
   return <section className="research-schedule quickdraw-page">
-    <div className="section-heading"><div><div className="eyebrow">QUICKDRAW · OFFICIAL RESULTS + NUMBER RESEARCH</div><h2>QuickDraw</h2><p>In-app results board, published draw history, and five-number statistical forecasts.</p></div><span className="count">{latestDraws.length}/10 recent draws</span></div>
+    <div className="section-heading"><div><div className="eyebrow">QUICKDRAW · OFFICIAL RESULTS + NUMBER RESEARCH</div><h2>QuickDraw</h2><p>In-app results board, published draw history, and five-number statistical forecasts.</p></div><span className="count">{latestDraws.length}/20 recent draws</span></div>
     <div className="quickdraw-live-panel">
       <div className="quickdraw-live-heading"><div><span className="live-indicator"></span><b>LATEST OFFICIAL DRAW</b></div><a href="https://nylottery.ny.gov/live-drawings/quickdraw/" target="_blank" rel="noreferrer">Open official live board ↗</a></div>
       {latestDraw ? <>
@@ -149,13 +149,13 @@ function QuickDrawPage({ data, active = false }) {
       </div>
       <p className="featured-disclaimer">Walk-forward test: {modelBacktest.evaluatedDraws} past draws · random expectation {modelBacktest.randomExpectedHits.toFixed(2)} hits per five picks · model average {modelBacktest.averageHits.toFixed(2)} ({modelBacktest.delta >= 0 ? "+" : ""}{modelBacktest.delta.toFixed(2)} versus chance in this sample). This retrospective score is not evidence of a future edge. QuickDraw is random; no strategy can reliably predict its results.</p>
       <div className="quickdraw-history-list">
-        {predictions.slice(-5).reverse().map(item => <article key={item.id}>
+        {predictions.slice(-20).reverse().map(item => <article key={item.id}>
           <div><b>{item.numbers.map(number => String(number).padStart(2, "0")).join(" · ")}</b><small>{dateTime(item.createdAt)}</small></div>
-          <span className={item.resultDrawId ? "state settled" : "state pending"}>{item.resultDrawId ? item.matchedNumbers.length + "/5 hits" : "AWAITING DRAW"}</span>
+          <span className={item.resultDrawId ? "state settled" : "state pending"}>{item.resultDrawId ? "Draw #" + ( (data?.modelDraws ?? data?.latestDraws ?? []).find(draw => String(draw.id) === String(item.resultDrawId))?.drawNumber ?? item.resultDrawId ) + " · " + item.matchedNumbers.length + "/5 hits" : "AWAITING DRAW"}</span>
         </article>)}
       </div>
     </div>
-    <div className="section-heading"><div><div className="eyebrow">VERIFIED HISTORICAL RESULTS</div><h2>Last 10 QuickDraw results</h2><p>Newest first · 20 winning numbers per draw</p></div></div>
+    <div className="section-heading"><div><div className="eyebrow">VERIFIED HISTORICAL RESULTS</div><h2>Last 20 QuickDraw results</h2><p>Newest first · 20 winning numbers per draw</p></div></div>
     {latestDraws.length ? <div className="quickdraw-results-grid">{latestDraws.map((draw, index) => <article className="quickdraw-result-card" key={draw.id ?? draw.timestamp}>
       <div className="game-head"><div><div className="kicker">{index === 0 ? "MOST RECENT DRAW" : "DRAW " + (index + 1)}</div><h3>{draw.drawNumber ? "Draw #" + draw.drawNumber : "QuickDraw result"}</h3></div><span className="state settled">{dateTime(draw.timestamp)}</span></div>
       <div className="quickdraw-result-balls">{(draw.numbers ?? []).map((number, numberIndex) => <span key={String(number) + "-" + numberIndex}>{String(number).padStart(2, "0")}</span>)}</div>
