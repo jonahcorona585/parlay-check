@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { pathToFileURL } from "node:url";
 import { MODEL_VERSION, prequentialProfile, estimatePropProbability, modelLines, needsCurrentLogRefresh, calibrationRows, calibrateProbability, calibrationMetrics } from "./prediction-learning.mjs";
 
 // One-time validation path refreshes cached athlete logs to verify the split passing/rushing/receiving parser against live ESPN data.
@@ -83,7 +84,7 @@ function category(game,name){
  const target=norm(name);
  return Object.entries(game.categories??{}).find(([key])=>key===target||key.startsWith(target))?.[1]??{};
 }
-function statFor(game,sportKey,marketRaw,position=""){
+export function statFor(game,sportKey,marketRaw,position="",strictCombined=false){
  const market=marketAliases[marketRaw]??marketRaw;
  if(sportKey==="basketball_nba"){
   const s=Object.assign({},...Object.values(game.categories??{}));
@@ -121,7 +122,7 @@ function statFor(game,sportKey,marketRaw,position=""){
  if(market==="player_receptions")return get(receiving,"REC","RECEPTIONS");
  if(market==="player_anytime_td"){
   const r=get(rushing,"TD","TDS"),c=get(receiving,"TD","TDS");
-  return r===null&&c===null?null:(r??0)+(c??0);
+  return strictCombined&&(r===null||c===null)?null:r===null&&c===null?null:(r??0)+(c??0);
  }
  if(market==="player_interceptions")return get(passing,"INT","INTS","INTERCEPTIONS");
  if(market==="player_longest_rec")return get(receiving,"LONG","LNG","LONG REC","LONGEST","LONGEST RECEPTION");
@@ -190,7 +191,7 @@ function fairAmericanOdds(probability){
  const p=Math.min(.95,Math.max(.05,probability));
  return Math.round(p>=.5?-100*p/(1-p):100*(1-p)/p);
 }
-const PROP_MARKETS={
+export const PROP_MARKETS={
  basketball_nba:["player_points","player_rebounds","player_assists","player_threes","player_pra","player_turnovers","player_steals","player_blocks"],
  football_nfl:["player_pass_yds","player_pass_tds","player_pass_completions","player_rush_yds","player_rec_yds","player_receptions","player_anytime_td","player_interceptions","player_rush_attempts"]
 };
@@ -539,4 +540,4 @@ async function main(){
  await fs.writeFile(DFS_FILE,JSON.stringify(dfs,null,2)+"\n");
  console.log(JSON.stringify({modelProvider:propsData.modelProvider,modelGeneratedAt:propsData.modelGeneratedAt,sports:modelSummary},null,2));
 }
-main().catch(error=>{console.error("ESPN player model failed:",error);process.exit(1);});
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(error=>{console.error("ESPN player model failed:",error);process.exitCode=1;});

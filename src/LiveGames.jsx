@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useState} from "react";
 import {parseLiveScoreboard,buildLiveGameResearch} from "./live-parlay.js";
-import {simulateGameParlay} from "./parlay-engine.js";
+import {simulateGameParlay,isZeroProjectedStat} from "./parlay-engine.js";
 import "./live-styles.css";
 
 const SPORTS={football_nfl:"football/nfl",basketball_nba:"basketball/nba"};
@@ -32,7 +32,10 @@ function baselineFor(game,baselines,propsData,sportKey){
  const start=Date.parse(game.commenceTime);
  if(!Number.isFinite(start))return [];
  const entry=baselines?.sports?.[sportKey]?.events?.[String(game.id??game.eventId)];
- if(entry&&Date.parse(entry.recordedAt)<start&&Array.isArray(entry.props))return entry.props;
+ if(entry&&Date.parse(entry.commenceTime)===start&&Array.isArray(entry.props))return entry.props.filter(row=>{
+   const recorded=Date.parse(row.baselineRecordedAt??entry.recordedAt);
+   return row.baselineType==="historical-as-of-kickoff"?Date.parse(row.historyCutoff)===start: Number.isFinite(recorded)&&recorded<start;
+ });
  // During the first rollout or before the next published baseline update,
  // a current actual pregame snapshot can still be used if its own timestamp
  // proves it was generated before the selected game started.
@@ -59,8 +62,8 @@ function LiveCombo({game,combo,index,rankType}){
     const actual=leg.actualStat??leg.model?.actualStat, projected=leg.projectedStat??leg.model?.projectedStat,
       remaining=leg.remainingProjection??leg.model?.remainingProjection;
     return <div className="iq-live-leg" key={leg.id??i}>
-     <div className="iq-live-leg-name"><b>{leg.player}</b><span>{leg.team??""} · {marketName(leg.market)}</span></div>
-     <div className="iq-live-leg-market"><strong>{leg.side} {leg.point}</strong><small>{String(leg.lineOrigin??leg.model?.lineOrigin??"").toLowerCase().includes("pregame")?"Pregame reference":"Estimated live line"}</small></div>
+     <div className="iq-live-leg-name"><b>{leg.player}</b><span>{leg.team??""} · {marketName(leg.market)}{leg.baselineType==="historical-as-of-kickoff"?" · Pre-kickoff history":""}</span></div>
+     <div className="iq-live-leg-market"><strong>{leg.side} {leg.point}</strong><small>{String(leg.lineOrigin??leg.model?.lineOrigin??"").toLowerCase().includes("reconstructed reference")?"Historical reference":String(leg.lineOrigin??leg.model?.lineOrigin??"").toLowerCase().includes("pregame reference")?"Pregame reference":"Estimated live line"}</small></div>
      <div><b>{number(actual)}</b><small>Current</small></div>
      <div><b>{number(projected)}</b><small>Projected final</small></div>
      <div><b>{number(remaining)}</b><small>Expected rest</small></div>
@@ -175,6 +178,16 @@ export default function LiveGames({sportKey,propsData,scheduleData}){
   catch{return {eligible:false,reason:"The live box score format could not be validated.",eligiblePlayers:0,probabilityCombos:[],returnCombos:[]};}
  },[game,fresh,currentSummary,summaryError,baseline,sportKey,clockNow]);
  const probabilityCombos=report?.probabilityCombos??[],returnCombos=report?.returnCombos??[];
+ const candidateRows=useMemo(()=>{
+  const used=new Map();
+  return (report?.liveCandidates??[]).filter(row=>{
+    const projected=row.projectedStat??row.model?.projectedStat;
+    if(!Number.isFinite(projected)||isZeroProjectedStat(projected))return false;
+    const key=String(row.model?.playerId??row.player),count=used.get(key)??0;
+    if(count>=2)return false;
+    used.set(key,count+1);return true;
+  }).slice(0,50);
+ },[report]);
  return <section className="iq-live-page">
   <header className="iq-live-head"><div><span className="iq-live-kicker">LIVE · {sportKey==="football_nfl"?"NFL":"NBA"} RESEARCH</span><h2>In-game combinations</h2><p>Current score, game clock and completed player stats update approximately every minute while this tab is open.</p></div>
    <button className="iq-live-refresh" type="button" onClick={()=>{setLoading(true);setRefreshKey(n=>n+1);}}>↻ Refresh</button>
@@ -188,7 +201,8 @@ export default function LiveGames({sportKey,propsData,scheduleData}){
     {[{type:"probability",title:"Highest estimated probability",rows:probabilityCombos},{type:"return",title:"Highest illustrative return",rows:returnCombos}].map(group=><section className="iq-live-ranked" key={group.type}><header><h3>{group.title}</h3><span>{group.rows.length}/3</span></header>
       {group.rows.length?<div>{group.rows.map((combo,i)=><LiveCombo key={combo.legs.map(l=>l.id).join("|")} combo={combo} game={game} index={i} rankType={group.type}/>)}</div>:<div className="iq-live-empty">Not enough distinct verified in-game players for ten legs. No selections are fabricated.</div>}
     </section>)}
-    <p className="iq-live-subtle">Current player totals are source observations, forecast final totals are estimates. Completed games, unsupported player stats, and unavailable or stale feeds are excluded. Overtime projections are not supported.</p>
+    {candidateRows.length?<details className="iq-live-combo" open={!probabilityCombos.length&&!returnCombos.length?true:undefined}><summary><b>Individual live player research · {candidateRows.length} lines</b><span className="iq-live-combo-caption">Review current and projected final stats even before a full ten-leg combination is available.</span></summary><div className="iq-live-combo-body"><div className="iq-live-legs">{candidateRows.map(leg=><div className="iq-live-leg" key={leg.id}><div className="iq-live-leg-name"><b>{leg.player}</b><span>{leg.team??""} · {marketName(leg.market)}</span></div><div className="iq-live-leg-market"><strong>{leg.side} {leg.point}</strong><small>{String(leg.lineOrigin??"").toLowerCase().includes("reference")?"Reference line":"Estimated live line"}</small></div><div><b>{number(leg.actualStat??leg.model?.actualStat)}</b><small>Current</small></div><div><b>{number(leg.projectedStat??leg.model?.projectedStat)}</b><small>Projected final</small></div><div><b>{number(leg.remainingProjection??leg.model?.remainingProjection)}</b><small>Expected rest</small></div><div><b>{percent(leg.model?.probability??leg.probability)}</b><small>Live estimate</small></div></div>)}</div></div></details>:null}
+    <p className="iq-live-subtle">Current player totals are source observations; final totals are estimates. Baselines may come from a recorded pregame forecast or strictly earlier historical games reconstructed as of kickoff. Completed games, unsupported player stats, and unavailable or stale feeds are excluded. Overtime projections are not supported.</p>
    </>}
   </>}
   <footer className="iq-live-footer">Source: ESPN public scoreboard and box score · Model: conditional remaining-game estimates · No paid data or betting execution.</footer>

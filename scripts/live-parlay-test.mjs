@@ -106,3 +106,30 @@ assert.ok(footballResearch.liveCandidates.every(row=>row.actualStat>=20&&row.poi
 const unsupportedMaximum=buildLiveGameResearch({game:footballGame,summary:footballSummary,baselineProps:[{...footballBaselines[0],market:"player_longest_rec"}],now});
 assert.equal(unsupportedMaximum.liveCandidates.length,0);
 console.log("Live research tests passed: scoreboard status/clock/freshness, player-category and explicit-zero parsing, verified pregame baselines, live line generation, ten distinct players and uncalibrated joint estimates.");
+
+const historyEventIds=Array.from({length:20},(_,i)=>"old-"+i);
+const lineage={baselineType:"historical-as-of-kickoff",historyCutoff:new Date(Date.parse(commenceTime)).toISOString(),
+ computedAt:new Date(now-1000).toISOString(),historyEndAt:new Date(Date.parse(commenceTime)-86400000).toISOString(),historyEventIds};
+const reconstructed=baselineProps.map(row=>({...row,baselineRecordedAt:null,...lineage,model:{...row.model,sampleSize:20,...lineage}}));
+const onlyReconstructed=buildLiveGameResearch({game,summary,baselineProps:reconstructed,now});
+assert.equal(onlyReconstructed.eligiblePlayers,12);
+assert.equal(onlyReconstructed.reconstructedEligiblePlayers,12);
+assert.equal(onlyReconstructed.probabilityCombos.length,3);
+assert.ok(onlyReconstructed.liveCandidates.every(p=>p.baselineRecordedAt===null&&p.baselineType==="historical-as-of-kickoff"&&p.historyCutoff===lineage.historyCutoff));
+const combined=buildLiveGameResearch({game,summary,baselineProps:[...reconstructed,baselineProps[0]],now});
+assert.equal(combined.eligiblePlayers,12);
+assert.equal(combined.reconstructedEligiblePlayers,11);
+assert.ok(combined.liveCandidates.filter(p=>p.player===baselineProps[0].player).every(p=>p.baselineType==="recorded-pregame"));
+function invalidLineage(overrides){
+ const row={...reconstructed[0],...overrides,model:{...reconstructed[0].model,...overrides}};
+ return buildLiveGameResearch({game,summary,baselineProps:[row],now}).liveCandidates.length;
+}
+assert.equal(invalidLineage({historyEventIds:["game-live",...historyEventIds.slice(1)]}),0,"target event must not leak into the history");
+assert.equal(invalidLineage({historyEventIds:[historyEventIds[0],...historyEventIds.slice(0,19)]}),0,"duplicate sample IDs not accepted");
+assert.equal(invalidLineage({historyCutoff:new Date(Date.parse(commenceTime)+1).toISOString()}),0);
+assert.equal(invalidLineage({computedAt:new Date(now+1).toISOString()}),0);
+assert.equal(invalidLineage({historyEndAt:commenceTime}),0);
+assert.equal(invalidLineage({baselineRecordedAt:baselineRecordedAt}),0,"reconstruction may not claim a pregame timestamp");
+const mismatch={...reconstructed[0],model:{...reconstructed[0].model,computedAt:stamp}};
+assert.equal(buildLiveGameResearch({game,summary,baselineProps:[mismatch],now}).liveCandidates.length,0,"both lineage copies must agree");
+console.log("Live historical-baseline coverage and leakage guard tests passed.");
