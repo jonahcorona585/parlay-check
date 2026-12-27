@@ -43,6 +43,8 @@ jobs:
       - run: node scripts/quickdraw-model-test.mjs
       - run: node scripts/quickdraw-ledger-test.mjs
       - run: node scripts/quickdraw-manual-result-test.mjs
+      - run: node scripts/quickdraw-personal-watch-test.mjs
+      - run: node scripts/quickdraw-personal-watch-bundle-test.mjs
       - run: npm test
       - run: node scripts/hourly-parlays-test.mjs
       - run: node scripts/live-parlay-test.mjs
