@@ -1,9 +1,11 @@
 import React,{useCallback,useEffect,useMemo,useRef,useState} from "react";
 import {makeQuickDrawPrediction,backtestQuickDrawModel,nextQuickDrawTime,settleQuickDrawPredictions} from "./quickdraw-model.js";
 import {fetchQuickDrawArchive} from "./quickdraw-feed.js";
+import {makeProvisionalQuickDrawResult,provisionalQuickDrawMatches} from "./quickdraw-manual-result.js";
 import "./quickdraw-live.css";
 
 const LEDGER_KEY="parlayiq.quickdraw-exact-ledger.v1";
+const MANUAL_KEY="parlayiq.quickdraw-provisional-results.v1";
 const LIMIT=500;
 const MODEL_MIN_DRAWS=10;
 const BOARD_URL="https://nylottery.ny.gov/live-drawings/quickdraw/";
@@ -32,6 +34,7 @@ function trimLedger(records) {
   }
   return [...byTarget.values()].sort((a,b)=>targetOf(a)-targetOf(b)).slice(-LIMIT);
 }
+function readManualResults(){try{const saved=JSON.parse(window.localStorage.getItem(MANUAL_KEY)||"{}");return saved&&typeof saved==="object"&&!Array.isArray(saved)?saved:{}}catch{return {}}}
 function readLedger() {
   try{return trimLedger(JSON.parse(window.localStorage.getItem(LEDGER_KEY)||"[]"))}catch{return []}
 }
@@ -72,7 +75,13 @@ export default function QuickDrawLive({data,active=false}) {
   const [feedError,setFeedError]=useState("");
   const [storageWarning,setStorageWarning]=useState(false);
   const [notice,setNotice]=useState("");
+  const [manualResults,setManualResults]=useState(readManualResults);
+  const [manualTarget,setManualTarget]=useState("");
+  const [manualDraw,setManualDraw]=useState("");
+  const [manualNumbers,setManualNumbers]=useState("");
+  const [manualNotice,setManualNotice]=useState("");
   const pollRef=useRef(null);
+  const lastDirectObservedDraw=useRef(0);
   const draws=useMemo(()=>verifiedDrawsFrom([data?.latestDraws,data?.modelDraws,directDraws]),[data?.latestDraws,data?.modelDraws,directDraws]);
   const latest=draws[0]??null;
   const newestTime=Date.parse(latest?.timestamp??"");
@@ -102,7 +111,7 @@ export default function QuickDrawLive({data,active=false}) {
     if(!active)return;
     let disposed=false,timer=null,controller=null,requestTimeout=null;
     const schedule=()=>{if(!disposed){clearTimeout(timer);timer=setTimeout(poll,60000)}};
-    async function poll(){
+    async function poll(full=false){
       if(disposed||document.hidden){schedule();return}
       if(controller)return;
       clearTimeout(timer);
@@ -110,7 +119,14 @@ export default function QuickDrawLive({data,active=false}) {
       requestTimeout=setTimeout(()=>controller?.abort(),15000);
       setPolling(true);
       try{
-        const result=await fetchQuickDrawArchive({signal:controller.signal,limit:80});
+        let result=await fetchQuickDrawArchive({signal:controller.signal,limit:full===true?500:80});
+        const prior=lastDirectObservedDraw.current,newest=Date.parse(result?.latestDrawDate??"");
+        // Daily publication may deliver hundreds of records at once. Catch
+        // up the whole available batch once rather than grade only its last 80.
+        if(full!==true&&Number.isFinite(newest)&&newest>prior&&newest-prior>80*240000){
+          result=await fetchQuickDrawArchive({signal:controller.signal,limit:500});
+        }
+        if(Number.isFinite(newest))lastDirectObservedDraw.current=Math.max(prior,newest);
         if(disposed)return;
         const verified=verifiedDrawsFrom([result?.modelDraws,result?.latestDraws]);
         if(!verified.length)throw Error("No valid official archive results returned.");
@@ -126,7 +142,7 @@ export default function QuickDrawLive({data,active=false}) {
     pollRef.current=poll;
     const visibility=()=>{if(!document.hidden){setClock(Date.now());poll()}};
     document.addEventListener("visibilitychange",visibility);
-    poll();
+    poll(true);
     return()=>{disposed=true;pollRef.current=null;clearTimeout(timer);clearTimeout(requestTimeout);controller?.abort();document.removeEventListener("visibilitychange",visibility);setPolling(false)};
   },[active]);
 
@@ -188,7 +204,27 @@ export default function QuickDrawLive({data,active=false}) {
 
   const settled=displayLedger.filter(record=>record.resultDrawId&&Array.isArray(record.matchedNumbers));
   const totalHits=settled.reduce((sum,record)=>sum+record.matchedNumbers.length,0);
-  const awaiting=displayLedger.filter(record=>!record.resultDrawId&&targetOf(record)<=clock).length;
+  const pending=displayLedger.filter(record=>!record.resultDrawId&&targetOf(record)<=clock).slice().reverse();
+  const awaiting=pending.length;
+  const selectedManual=manualTarget?pending.find(record=>String(targetOf(record))===manualTarget):pending[0];
+  const newestPending=pending[0]?String(targetOf(pending[0])):"";
+  useEffect(()=>{
+    if(!selectedManual||!manualTarget){
+      if(manualTarget!==newestPending)setManualTarget(newestPending);
+      if(manualTarget&&!selectedManual){setManualDraw("");setManualNumbers("");setManualNotice("That prediction is no longer pending; choose another past draw.");}
+    }
+  },[manualTarget,selectedManual?.targetTimestamp,newestPending]);
+  const checkManual=event=>{
+    event.preventDefault();
+    const entry=makeProvisionalQuickDrawResult({prediction:selectedManual,drawNumber:manualDraw,winningNumbers:manualNumbers,now:Date.now()});
+    if(!entry){setManualNotice("Enter the exact official draw number and all 20 distinct winning numbers for this past prediction.");return;}
+    const key=String(Date.parse(entry.targetTimestamp)),next={...readManualResults(),...manualResults,[key]:entry};
+    const limited=Object.fromEntries(Object.entries(next).sort((a,b)=>Number(b[0])-Number(a[0])).slice(0,200));
+    setManualResults(limited);try{window.localStorage.setItem(MANUAL_KEY,JSON.stringify(limited));}catch{setStorageWarning(true);}
+    const match=provisionalQuickDrawMatches(selectedManual,entry);
+    setManualNotice("Provisional result saved: "+(match?.hits??0)+"/5 matches. Official archive confirmation is still pending.");
+    setManualNumbers("");setManualDraw("");
+  };
   useEffect(()=>setNotice(""),[scheduleTarget]);
   const canReplace=Boolean(currentPrediction&&!currentPrediction.resultDrawId&&scheduleTarget>Date.now()&&draws.length>=MODEL_MIN_DRAWS);
   const sourceChecked=directMeta?.checkedAt??data?.checkedAt??data?.updatedAt;
@@ -216,9 +252,10 @@ export default function QuickDrawLive({data,active=false}) {
         <div className="qd-board-top"><span>DRAW {latest.drawNumber?"#"+latest.drawNumber:"RESULT"}</span><span>{formatEastern(latest.timestamp)}</span></div>
         <div className="qd-result-balls" aria-label="Latest twenty verified winning numbers">{latest.numbers.map(number=><span key={number}>{String(number).padStart(2,"0")}</span>)}</div>
       </div>:<div className="qd-empty">No verified winning numbers available yet. Use the official live board to watch the current drawing.</div>}
-      <div className="qd-source-line"><span><a href={ARCHIVE_URL} target="_blank" rel="noreferrer">NY State Open Data</a> · Official archive posted daily</span><button type="button" className="qd-refresh" onClick={()=>pollRef.current?.()} disabled={polling||!active}>{polling?"Checking…":"↻ Check results"}</button></div>
+      <div className="qd-source-line"><span><a href={ARCHIVE_URL} target="_blank" rel="noreferrer">NY State Open Data</a> · Official archive posted daily</span><button type="button" className="qd-refresh" onClick={()=>pollRef.current?.(true)} disabled={polling||!active}>{polling?"Checking…":"↻ Check results"}</button></div>
       <p className="qd-note">Last source check: {formatEastern(sourceChecked)}. {stale?"The published results are delayed; they are not the current live draw.":"Latest available published result; archive publication may still lag the official board."} {sourceError?"A refresh could not complete; retaining verified records.":""}</p>
       {sourceError?<p className="qd-source-warning">Source refresh unavailable; retry later or open the official board.</p>:null}
+      {stale&&awaiting>0?<div className="qd-source-warning"><b>{awaiting} past predictions awaiting official publication.</b><br/>The latest verified result is {formatEastern(latest?.timestamp)}. They will update automatically when the archive provides the exact corresponding draws. Check the official board for faster results.</div>:null}
     </section>
     <section className="qd-learning-card" aria-labelledby="qd-learning-title">
       <div className="qd-card-head"><div><span className="qd-kicker">OUTCOME TRACKING</span><h2 id="qd-learning-title">Model performance</h2></div><span className="qd-pill">Research only</span></div>
@@ -231,16 +268,30 @@ export default function QuickDrawLive({data,active=false}) {
       <div className="qd-backtest"><div><b>Walk-forward validation</b><span>{backtest?.evaluatedDraws??0} held-out historical draws</span></div><strong>{backtest?.evaluatedDraws?Number(backtest.averageHits).toFixed(2):"—"}/5</strong></div>
       {backtest?.selectedModel?<div className="qd-strategy"><b>Adaptive selection: {backtest.selectedModel==="uniform"?"Uniform chance baseline":String(backtest.selectedModel).replaceAll("_"," ").replaceAll("-"," ")}</b><span>{backtest.reason??"Candidate strategies are tested on past draws before being selected."}</span>{Number.isFinite(backtest.candidateAverageHits)&&Number.isFinite(backtest.randomBaselineAverageHits)?<span>Candidate {backtest.candidateAverageHits.toFixed(2)} · baseline {backtest.randomBaselineAverageHits.toFixed(2)} average matches in validation.</span>:null}</div>:null}
       <p className="qd-note">Random chance averages {Number(backtest?.randomExpectedHits??1.25).toFixed(2)} matches per five picks. {backtest?.evaluatedDraws?"The model averaged "+Number(backtest.averageHits).toFixed(2)+" in its historical validation sample. ":""}Quick Draw outcomes are random; historical patterns cannot establish a reliable future advantage.</p>
-      <p className="qd-note">Predictions are saved in this browser when the page is open; a sleeping or closed browser may miss draws. Missing predictions and unverified results are never backfilled or graded.</p>
+      <p className="qd-note">The server pre-registers scheduled predictions even when this browser is closed. All official results are graded after the archive publishes the exact draw. Pending results are not losses, and provisional checks never enter verified performance statistics.</p>
       {storageWarning?<p className="qd-source-warning">Browser storage is unavailable. This session's prediction history may be lost when you close the page.</p>:null}
     </section>
     <details className="qd-history-panel">
       <summary><span>Prediction history <small>Latest 20 · Exact-draw grading</small></span><span aria-hidden="true">⌄</span></summary>
-      {displayLedger.some(record=>targetOf(record)<=clock)?<div className="qd-history-list">{displayLedger.filter(record=>targetOf(record)<=clock).slice(-20).reverse().map(record=><article key={record.id}>
-        <div><span className="qd-history-time">{formatEastern(record.targetTimestamp)}</span><b>{record.numbers.map(n=>String(n).padStart(2,"0")).join(" · ")}</b></div>
-        <span className={"qd-history-status "+(record.resultDrawId?"qd-history-graded":"")}>{record.resultDrawId?(record.matchedNumbers?.length??0)+"/5 hits":targetOf(record)>clock?"Future draw":"Awaiting exact result"}</span>
-      </article>)}</div>:<div className="qd-empty">No eligible pre-draw predictions saved yet.</div>}
+      {displayLedger.some(record=>targetOf(record)<=clock)?<div className="qd-history-list">{displayLedger.filter(record=>targetOf(record)<=clock).slice(-20).reverse().map(record=>{
+        const provisional=provisionalQuickDrawMatches(record,manualResults[String(targetOf(record))]);
+        const status=record.resultDrawId?(record.matchedNumbers?.length??0)+"/5 verified":provisional?provisional.hits+"/5 provisional":!Number.isFinite(newestTime)||targetOf(record)>newestTime?"Awaiting archive":"Exact draw not published";
+        return <article key={record.id}>
+        <div><span className="qd-history-time">{formatEastern(record.targetTimestamp)}</span><b>{record.numbers.map(n=>String(n).padStart(2,"0")).join(" · ")}</b>{record.resultDrawId?<small className="qd-result-match">Matches: {record.matchedNumbers?.length?record.matchedNumbers.join(", "):"None"}</small>:provisional?<small className="qd-result-match">Entered draw #{provisional.drawNumber} · Matches: {provisional.matchedNumbers.length?provisional.matchedNumbers.join(", "):"None"}</small>:null}</div>
+        <span className={"qd-history-status "+(record.resultDrawId?"qd-history-graded":provisional?"qd-history-provisional":"")}>{status}</span>
+      </article>})}</div>:<div className="qd-empty">No eligible pre-draw predictions saved yet.</div>}
     </details>
+    {awaiting>0?<details className="qd-history-panel qd-manual-panel">
+      <summary><span>Check a result before archive update <small>Optional, from the official live board</small></span><span aria-hidden="true">⌄</span></summary>
+      <p className="qd-note"><a href={BOARD_URL} target="_blank" rel="noreferrer">Open the official live board ↗</a> and enter the draw number and 20 winning numbers for the exact past draw. The app checks your saved picks immediately and labels the result provisional until the official archive confirms it.</p>
+      <form className="qd-manual-form" onSubmit={checkManual}>
+        <label>Prediction to check<select value={selectedManual?String(targetOf(selectedManual)):""} onChange={e=>{setManualTarget(e.target.value);setManualDraw("");setManualNumbers("");setManualNotice("");}}>{pending.slice(0,50).map(record=><option key={record.id} value={String(targetOf(record))}>{formatEastern(record.targetTimestamp)} · {record.numbers.join(", ")}</option>)}</select></label>
+        <label>Official draw number<input type="text" inputMode="numeric" value={manualDraw} onChange={e=>setManualDraw(e.target.value)} placeholder="Draw number" maxLength={12}/></label>
+        <label>20 winning numbers<textarea rows={3} value={manualNumbers} onChange={e=>setManualNumbers(e.target.value)} placeholder="01 02 … 80 (20 winning numbers only)"/></label>
+        <button type="submit" className="qd-refresh">Check saved prediction</button>
+        {manualNotice?<p className="qd-source-warning" role="status">{manualNotice}</p>:null}
+      </form>
+    </details>:null}
     <details className="qd-history-panel">
       <summary><span>Last 10 QuickDraw results <small>Verified records · newest first</small></span><span aria-hidden="true">⌄</span></summary>
       {draws.length?<div className="qd-draw-history">{draws.slice(0,10).map(draw=><article key={draw.id}><div><b>Draw {draw.drawNumber?"#"+draw.drawNumber:"result"}</b><small>{formatEastern(draw.timestamp)}{gradeByDraw.has(draw.id)?" · "+gradeByDraw.get(draw.id).matchedNumbers.length+"/5 prediction hits":""}</small></div><div className="qd-mini-balls">{draw.numbers.map(number=><span key={number}>{String(number).padStart(2,"0")}</span>)}</div></article>)}</div>:<div className="qd-empty">Waiting for published official results.</div>}
