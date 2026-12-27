@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-27T19:18:28.620Z",
+  "generatedAt": "2026-12-27T19:37:38.507Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -28099,40 +28099,6 @@
       "result": "win",
       "actual": 1,
       "gradedAt": "2026-12-25T05:46:10.113Z"
-    },
-    {
-      "id": "basketball_nba:401909101:3135046:player_points:Over:0.5",
-      "sportKey": "basketball_nba",
-      "eventId": "401909101",
-      "player": "Tyus Jones",
-      "playerId": "espn:3135046",
-      "market": "player_points",
-      "side": "Over",
-      "line": 0.5,
-      "team": "Denver Nuggets",
-      "opponentTeam": "Golden State Warriors",
-      "predictedProbability": 0.5796,
-      "commenceTime": "2026-12-26T03:30Z",
-      "recordedAt": "2026-12-24T01:38:28.323Z",
-      "result": null,
-      "actual": null
-    },
-    {
-      "id": "basketball_nba:401910185:4279318:player_points:Over:2",
-      "sportKey": "basketball_nba",
-      "eventId": "401910185",
-      "player": "Daeqwon Plowden",
-      "playerId": "espn:4279318",
-      "market": "player_points",
-      "side": "Over",
-      "line": 2,
-      "team": "Sacramento Kings",
-      "opponentTeam": "Dallas Mavericks",
-      "predictedProbability": 0.5793,
-      "commenceTime": "2026-12-24T03:00Z",
-      "recordedAt": "2026-12-24T01:38:28.323Z",
-      "result": null,
-      "actual": null
     },
     {
       "id": "basketball_nba:401909098:4702745:player_points:Under:1.5",
@@ -186283,10 +186249,48 @@
       "recordedAt": "2026-12-27T17:59:33.743Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "football_nfl:401873158:4722893:player_receptions:Under:0.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873158",
+      "player": "Jaleel McLaughlin",
+      "playerId": "espn:4722893",
+      "market": "player_receptions",
+      "side": "Under",
+      "line": 0.5,
+      "team": "Los Angeles Chargers",
+      "opponentTeam": "Kansas City Chiefs",
+      "predictedProbability": 0.5846,
+      "rawProbability": 0.5846,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2027-01-03T01:00Z",
+      "recordedAt": "2026-12-27T19:37:38.486Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "football_nfl:401873158:4722893:player_rec_yds:Under:0.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873158",
+      "player": "Jaleel McLaughlin",
+      "playerId": "espn:4722893",
+      "market": "player_rec_yds",
+      "side": "Under",
+      "line": 0.5,
+      "team": "Los Angeles Chargers",
+      "opponentTeam": "Kansas City Chiefs",
+      "predictedProbability": 0.5708,
+      "rawProbability": 0.5708,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2027-01-03T01:00Z",
+      "recordedAt": "2026-12-27T19:37:38.486Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-27T19:18:28.620Z",
+    "generatedAt": "2026-12-27T19:37:38.507Z",
     "totalPredictions": 10173,
     "sports": {
       "basketball_nba": {
@@ -186295,7 +186299,7 @@
         "wins": 1320,
         "losses": 694,
         "pushes": 46,
-        "pending": 5824,
+        "pending": 5822,
         "accuracy": 0.6554,
         "learning": {
           "sampleSize": 0,
@@ -186314,7 +186318,7 @@
         "wins": 74,
         "losses": 39,
         "pushes": 0,
-        "pending": 2176,
+        "pending": 2178,
         "accuracy": 0.6549,
         "learning": {
           "sampleSize": 0,
