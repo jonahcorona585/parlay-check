@@ -12,7 +12,7 @@ export function parsePersonalBoardText(navText,resultText,nextText,observedAt=Da
    !/\bLATEST\s+DRAW\b/i.test(navText)||!Number.isFinite(observedAt))return null;
  const last=navText.match(/\bDraw\s+#\s*(\d{1,12})\b/i);
  const date=navText.match(/\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)\s+(\d{1,2}\/\d{1,2}\/\d{2,4})\b/i);
- const upcoming=nextText.match(/(?:^|\n)\s*#(\d{1,12})\s*\n\s*(\d{1,2}):(\d{2})\b/);
+ const upcoming=nextText.match(/(?:^|\s|Drawing)\s*#(\d{1,12})\s+(\d{1,2}):(\d{2})\b/);
  const winners=resultText.match(/\bWinning numbers:\s*([\d,\s]+)\./i);
  if(!last||!date||!upcoming||!winners)return null;
  const numbers=winners[1].split(",").map(v=>v.trim());

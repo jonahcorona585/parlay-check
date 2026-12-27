@@ -2,10 +2,13 @@ import React,{useCallback,useEffect,useMemo,useRef,useState} from "react";
 import {makeQuickDrawPrediction,backtestQuickDrawModel,nextQuickDrawTime,settleQuickDrawPredictions,verifiedQuickDrawNumber,observedQuickDrawNumber} from "./quickdraw-model.js";
 import {fetchQuickDrawArchive} from "./quickdraw-feed.js";
 import {makeProvisionalQuickDrawResult,provisionalQuickDrawMatches} from "./quickdraw-manual-result.js";
+import {observeLiveLedger,verifyLiveLedger,normalizeLiveLedger} from "./quickdraw-live-ledger.js";
 import QuickDrawPersonalWatcher from "./QuickDrawPersonalWatcher.jsx";
 import "./quickdraw-live.css";
 
 const LEDGER_KEY="parlayiq.quickdraw-exact-ledger.v1";
+const LIVE_KEY="parlayiq.quickdraw-live-id-ledger.v1";
+const restoreLive=()=>{try{return normalizeLiveLedger(JSON.parse(localStorage.getItem(LIVE_KEY)||"[]"))}catch{return []}};
 const MANUAL_KEY="parlayiq.quickdraw-provisional-results.v1";
 const LIMIT=500;
 const MODEL_MIN_DRAWS=10;
@@ -68,6 +71,8 @@ const targetPred=(ledger,target)=>ledger.find(record=>targetOf(record)===target)
 
 export default function QuickDrawLive({data,active=false}) {
   const [clock,setClock]=useState(()=>Date.now());
+  const [liveLedger,setLiveLedger]=useState(restoreLive);
+  const liveRef=useRef(liveLedger);
   const [ledger,setLedger]=useState(readLedger);
   const ledgerRef=useRef(ledger);
   const [directDraws,setDirectDraws]=useState([]);
@@ -96,6 +101,18 @@ export default function QuickDrawLive({data,active=false}) {
     return trimLedger([...combined.values()]);
   },[verifiedServerRecords,ledger]);
   const currentPrediction=targetPred(displayLedger,scheduleTarget);
+  const recordLive=useCallback(obs=>{
+    const next=observeLiveLedger(liveRef.current,obs,displayLedger);
+    liveRef.current=next;setLiveLedger(next);
+    try{localStorage.setItem(LIVE_KEY,JSON.stringify(next))}catch{}
+  },[displayLedger]);
+  useEffect(()=>{
+    const next=verifyLiveLedger(liveRef.current,draws);
+    if(JSON.stringify(next)!==JSON.stringify(liveRef.current)){liveRef.current=next;setLiveLedger(next);try{localStorage.setItem(LIVE_KEY,JSON.stringify(next))}catch{}}
+  },[draws]);
+  const boardGraded=liveLedger.filter(r=>Array.isArray(r.matchedNumbers));
+  const boardHits=boardGraded.reduce((n,r)=>n+r.matchedNumbers.length,0);
+
   const paused=inPause(clock);
   const stale=!latest||clock-newestTime>8*60*1000;
   const countdownMs=Math.max(0,scheduleTarget-clock);
@@ -269,7 +286,7 @@ export default function QuickDrawLive({data,active=false}) {
       {sourceError?<p className="qd-source-warning">Source refresh unavailable; retry later or open the official board.</p>:null}
       {stale&&awaiting>0?<div className="qd-source-warning"><b>{awaiting} past predictions awaiting official publication.</b><br/>The latest verified result is {formatEastern(latest?.timestamp)}. They will update automatically when the archive provides the exact corresponding draws. Check the official board for faster results.</div>:null}
     </section>
-    <QuickDrawPersonalWatcher active={active} predictions={displayLedger} onProvisional={savePersonalObservation} onObservedNext={setObservedNext}/>
+    <QuickDrawPersonalWatcher active={active} predictions={displayLedger} onProvisional={savePersonalObservation} onObservedNext={setObservedNext} onObservation={recordLive} stale={stale}/>
     <section className="qd-learning-card" aria-labelledby="qd-learning-title">
       <div className="qd-card-head"><div><span className="qd-kicker">OUTCOME TRACKING</span><h2 id="qd-learning-title">Model performance</h2></div><span className="qd-pill">Research only</span></div>
       <div className="qd-metrics">
@@ -285,7 +302,10 @@ export default function QuickDrawLive({data,active=false}) {
       {storageWarning?<p className="qd-source-warning">Browser storage is unavailable. This session's prediction history may be lost when you close the page.</p>:null}
     </section>
     <details className="qd-history-panel">
-      <summary><span>Prediction history <small>Latest 20 · Exact-draw grading</small></span><span aria-hidden="true">⌄</span></summary>
+      <summary><span>Prediction history <small>Latest 20 · Live viewer and exact-draw grading</small></span><span aria-hidden="true">⌄</span></summary>
+      <div className="qd-note"><b>Live-viewer accuracy · {boardGraded.length} checked · {boardGraded.length?(boardHits/boardGraded.length).toFixed(2):"—"}/5 average matches</b><p>While the viewer is connected, the app saves the displayed five picks before the next observed draw, ties them to that actual draw number, and checks them automatically when that exact result arrives. These local records stay provisional until the official archive confirms that same ID. Missed results are not losses.</p></div>
+      {liveLedger.length?<div className="qd-history-list">{liveLedger.slice(-20).reverse().map(r=><article key={"live-"+r.drawNumber}><div><b className="qd-history-draw">Draw #{r.drawNumber} · {r.verified?"Archive confirmed":r.status==="provisional"?"Live viewer":"Saved before draw"}</b><span className="qd-history-time">{formatEastern(r.expectedAt)} (board estimate)</span><b>{r.numbers.map(n=>String(n).padStart(2,"0")).join(" · ")}</b>{r.resultNumbers?<small className="qd-result-match">Matches: {r.matchedNumbers?.length?r.matchedNumbers.join(", "):"None"}</small>:null}{r.boardConflict?<small>Archive corrected a live observation.</small>:null}</div><span className={"qd-history-status "+(r.verified?"qd-history-graded":r.status==="provisional"?"qd-history-provisional":"")}>{Array.isArray(r.matchedNumbers)?r.matchedNumbers.length+"/5 "+(r.verified?"verified":"provisional"):"Awaiting exact result"}</span></article>)}</div>:<div className="qd-empty">Connect the live-board viewer above to start exact draw-number accuracy tracking.</div>}
+      <h3>Scheduled prediction history</h3>
       {displayLedger.some(record=>targetOf(record)<=clock)?<div className="qd-history-list">{displayLedger.filter(record=>targetOf(record)<=clock).slice(-20).reverse().map(record=>{
         const provisional=provisionalQuickDrawMatches(record,manualResults[String(targetOf(record))]);
         const official=verifiedQuickDrawNumber(record,draws),observed=observedQuickDrawNumber(record,observedNext);

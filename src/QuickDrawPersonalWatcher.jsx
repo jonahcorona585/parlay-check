@@ -1,15 +1,15 @@
 import React,{useEffect,useRef,useState} from "react";
 import {PERSONAL_APP_ORIGIN,PERSONAL_BOARD_ORIGIN,PERSONAL_BOARD_URL,PERSONAL_PROTOCOL,personalWatchBookmarklet,readPersonalWatchMessage,advancePersonalWatch} from "./quickdraw-personal-watch.js";
 
-export default function QuickDrawPersonalWatcher({active,predictions,onProvisional,onObservedNext}){
+export default function QuickDrawPersonalWatcher({active,predictions,onProvisional,onObservedNext,onObservation,stale}){
  const [status,setStatus]=useState("Not connected");
  const [latest,setLatest]=useState(null);
  const [paired,setPaired]=useState(false);
  const [notice,setNotice]=useState("");
  const boardRef=useRef(null),nonceRef=useRef(null),watchRef=useRef(null);
- const dataRef=useRef({active,predictions,onProvisional,onObservedNext});
+ const dataRef=useRef({active,predictions,onProvisional,onObservedNext,onObservation});
  const bookmarkRef=useRef(null);
- dataRef.current={active,predictions,onProvisional,onObservedNext};
+ dataRef.current={active,predictions,onProvisional,onObservedNext,onObservation};
  const bookmark=personalWatchBookmarklet();
  function disconnect(text="Stopped"){
   const board=boardRef.current,nonce=nonceRef.current;
@@ -45,6 +45,7 @@ export default function QuickDrawPersonalWatcher({active,predictions,onProvision
    if(msg.type==="OBSERVATION"){
     const {state,entry}=advancePersonalWatch(watchRef.current,msg.observation,dataRef.current.predictions);
     watchRef.current=state;
+    if(state.latest?.observedAt===msg.observation.observedAt)dataRef.current.onObservation?.(msg.observation);
     dataRef.current.onObservedNext?.(state.pending??null);
     if(state.latest){setLatest(state.latest);setStatus(state.pending?"Watching draw #"+state.pending.drawId+" for its saved prediction":"Connected · next exact pre-draw match pending");}
     if(entry){dataRef.current.onProvisional?.(entry);setNotice("Observed draw #"+entry.drawNumber+" matched its pre-draw ID and saved time. Local provisional result recorded.");}
@@ -52,13 +53,14 @@ export default function QuickDrawPersonalWatcher({active,predictions,onProvision
   };
   window.addEventListener("message",listen);
   const timer=setInterval(()=>{
+   if(watchRef.current?.latest&&Date.now()-watchRef.current.latest.observedAt>20000)setStatus("Waiting for fresh board data · last result retained");
    if(boardRef.current&&boardRef.current.closed){boardRef.current=null;nonceRef.current=null;watchRef.current=null;dataRef.current.onObservedNext?.(null);setPaired(false);setStatus("Board tab closed or browser detached it");}
   },5000);
   return()=>{window.removeEventListener("message",listen);clearInterval(timer);const b=boardRef.current,n=nonceRef.current;if(b&&!b.closed&&n){try{b.postMessage({protocol:PERSONAL_PROTOCOL,type:"STOP",nonce:n},PERSONAL_BOARD_ORIGIN)}catch{}}};
  },[]);
  useEffect(()=>{if(!active&&boardRef.current)disconnect("Stopped · Quick Draw page closed");},[active]);
- return <details className="qd-history-panel qd-personal-watch">
-  <summary><span>Personal live-board watcher <small>Optional · desktop Chrome recommended</small></span><span aria-hidden="true">⌄</span></summary>
+ return <details className="qd-history-panel qd-personal-watch" open={stale&&!paired?true:undefined}>
+  <summary><span>Live-board accuracy viewer <small>{paired?"Connected · recording exact draw IDs":"Not connected · connect for immediate accuracy"}</small></span><span aria-hidden="true">⌄</span></summary>
   <p className="qd-note">Use the official website in a second browser tab. This optional personal watcher reads only the displayed draw number, countdown and 20 winning numbers, with no extra requests to the Lottery. It stores provisional matches on this browser only; nothing is uploaded or used to train the model. Keep both tabs open; this is not an always-on server agent.</p>
   <ol className="qd-note"><li>Copy the bookmark URL and create a new browser bookmark named ParlayIQ Personal Watcher. Paste the copied URL as its address.</li><li>Click Start personal watcher below to open the official board in a paired tab.</li><li>On that board, run the saved bookmark. The official board updates normally and your local provisional matches appear here for exact observed draw IDs.</li></ol>
   <div className="qd-manual-form">
@@ -68,7 +70,7 @@ export default function QuickDrawPersonalWatcher({active,predictions,onProvision
    <button type="button" className="qd-refresh" onClick={()=>disconnect()} disabled={!boardRef.current&&!paired}>Stop watcher</button>
   </div>
   <p className="qd-note" role="status"><b>Status:</b> {status}</p>
-  {latest?<div className="qd-native-board"><div className="qd-board-top"><span>OBSERVED DRAW #{latest.latestId}</span><span>PERSONAL · PROVISIONAL</span></div><div className="qd-result-balls" aria-label="Twenty locally observed provisional winning numbers">{latest.numbers.map(n=><span key={n}>{String(n).padStart(2,"0")}</span>)}</div></div>:null}
+  {latest?<div className="qd-native-board"><div className="qd-board-top"><span>OBSERVED DRAW #{latest.latestId}</span><span>PERSONAL · PROVISIONAL</span></div><div className="qd-result-balls" aria-label="Twenty locally observed provisional winning numbers">{latest.numbers.map(n=><span key={n}>{String(n).padStart(2,"0")}</span>)}</div><p className="qd-note">Next draw #{latest.nextId} · last received {new Date(latest.observedAt).toLocaleTimeString()}</p></div>:null}
   {notice?<p className="qd-source-warning" role="status">{notice}</p>:null}
   <p className="qd-note">The board displays an ID and countdown, not a certified timestamp. The watcher records a match only if it saw that exact next ID before the saved scheduled time and that same ID as the latest result afterward. Skipped, missed, conflicting or delayed observations stay pending. Official archive confirmation remains the sole source of verified performance. Some browsers (including mobile app webviews) may prevent paired tabs or bookmarklets; the manual check remains available.</p>
  </details>;

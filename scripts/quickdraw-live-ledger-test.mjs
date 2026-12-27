@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import {observeLiveLedger,verifyLiveLedger} from "../src/quickdraw-live-ledger.js";
+import {parsePersonalBoardText} from "../src/quickdraw-personal-watch.js";
+let now=Date.parse("2026-12-27T23:20:30Z");
+const wins=[15,56,19,11,32,39,71,4,51,42,33,47,9,73,27,20,1,80,26,28];
+const obs=parsePersonalBoardText("Draw navigation and status\nLATEST DRAW\nDraw # 3046058\nSun 12/27/26","Quick Draw results summary\nWinning numbers: "+wins.join(", ")+". Multiplier: 1.","Next drawing\nNext Drawing#3046059 01:36",now);
+assert.equal(obs.nextId,"3046059");
+const pick={id:"schedule-pick",createdAt:new Date(now-1000).toISOString(),targetTimestamp:new Date(now+210000).toISOString(),numbers:[1,2,3,4,5]};
+let ledger=observeLiveLedger([],obs,[pick],now);assert.equal(ledger.length,1);assert.equal(ledger[0].drawNumber,"3046059");assert.equal(ledger[0].status,"pending");
+ledger=observeLiveLedger(ledger,{...obs,observedAt:now+1000},[{...pick,numbers:[10,12,13,14,15]}],now+1000);assert.deepEqual(ledger[0].numbers,pick.numbers);
+const outcome={...obs,latestId:"3046059",nextId:"3046060",numbers:[1,2,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22],observedAt:now+100000,countdownSeconds:220};
+ledger=observeLiveLedger(ledger,outcome,[],outcome.observedAt);assert.deepEqual(ledger[0].matchedNumbers,[1,2,4]);assert.equal(ledger[0].status,"provisional");
+ledger=verifyLiveLedger(ledger,[{drawNumber:"3046059",timestamp:new Date(now+96000).toISOString(),numbers:outcome.numbers}],now+110000);assert.equal(ledger[0].verified,true);
+assert.equal(observeLiveLedger([],outcome,[],outcome.observedAt).length,0);
+console.log("Live-viewer exact draw ID history passed, including schedule drift, no retrospective picks, no changed snapshot, immediate matches, archive confirmation.");
