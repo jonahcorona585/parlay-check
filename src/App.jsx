@@ -1,3 +1,4 @@
+import ResearchLobby from "./ResearchLobby.jsx";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LiveGames from "./LiveGames.jsx";
 import ParlayAccuracy from "./ParlayAccuracy.jsx";
@@ -971,22 +972,7 @@ export default function App() {
       <a className="wordmark" href="./" onClick={event => { event.preventDefault(); navigate("home"); }}><span className="logo-mark" aria-hidden="true">P<span>·</span></span><span>PARLAY<span>IQ</span><small>SPORTS INTELLIGENCE</small></span></a>
       <div className="header-right"><span className="live-indicator" aria-hidden="true"></span><b>RESEARCH MODE</b><span className="header-divider">·</span><span>NO REAL WAGERS</span></div>
     </header>
-    {page === "home" ? <section className="home-menu">
-      <div className="iq-home-hero">
-        <div className="home-menu-intro"><div className="eyebrow"><span className="iq-eyebrow-dot"></span> TODAY'S PLAYER RESEARCH</div><h1>Research smarter.<br /><em>ParlayIQ.</em></h1><p>Explore player projections, matchup history, and modeled combinations in one organized research workspace.</p>
-          <div className="iq-hero-time"><span className="iq-status-dot"></span><div><small>Published forecast</small><b><ForecastTime value={homeTime} /></b></div><span className="iq-status-pill">Hourly research</span></div></div>
-        <HomeLogoField />
-      </div>
-      <div className="iq-section-heading"><div><span className="eyebrow">RESEARCH WORKSPACES</span><h2>Choose your sport</h2></div><span className="iq-count-badge">3 workspaces</span></div>
-      <div className="home-menu-buttons">
-        {homeNav.map(item=><button key={item.key} className={"home-menu-button " + item.className} onClick={() => navigate(item.key)}>
-          <span className="home-menu-icon">{item.badge}</span>
-          <span className="iq-nav-body"><b>{item.label}</b><small>{item.detail}</small></span>
-          <span className="home-menu-arrow" aria-hidden="true">↗</span>
-        </button>)}
-      </div>
-      <div className="iq-home-footer"><span><b>PLAYER HISTORY</b> · Historical game data</span><span><b>OUTCOME LEARNING</b> · Tested against settled forecasts</span><span><b>RESEARCH ONLY</b> · Model estimates, not guarantees</span></div>
-    </section> : <>
+    {page === "home" ? <ResearchLobby items={homeNav} onNavigate={navigate} forecast={<ForecastTime value={homeTime}/>}/> : <>
       <nav className="subpage-topbar" aria-label="Research navigation">
         <button className="refresh iq-back" aria-label="MAIN MENU" onClick={() => navigate("home")}>← Overview</button>
         <div className="iq-nav-tabs">{homeNav.map(item=><button key={item.key} onClick={()=>navigate(item.key)} className={page===item.key?"active":""} aria-current={page===item.key?"page":undefined}>{item.badge==="QD"?"Quick Draw":item.badge}</button>)}</div>
