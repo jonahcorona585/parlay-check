@@ -1,0 +1,16 @@
+:root{color-scheme:dark}
+body{background:#0c151b;color:#eef2eb;font-family:Manrope,system-ui,sans-serif}
+.app-shell{max-width:1440px;padding:20px clamp(14px,3.5vw,54px) 48px}
+.header{padding:0 0 14px;border-color:#314048}
+.wordmark{font-size:17px;letter-spacing:.08em}.logo-mark{border-radius:7px;background:#22382f;color:#c5e6ad;border-color:#50654f}
+.wordmark>span:last-child>span,.eyebrow,.kicker{color:#badca3}
+.header-right{font-size:10px}
+.subpage-topbar{position:sticky;top:0;z-index:4;background:#0c151bf5;border-bottom:1px solid #31434a;padding:10px 0}
+.iq-nav-tabs{overflow-x:auto;scrollbar-width:thin}
+.iq-nav-tabs button{white-space:nowrap}
+.game-card,.featured-parlay,.quick-panel,.metric,.wallet-balance,.showdown-game-card{border-radius:8px;border-color:#34454b}
+.game-card.is-live{background:#17392d;color:#eaf5e7;border-color:#528568;box-shadow:none}
+.game-card.is-live .kicker,.game-card.is-live .game-head h3,.game-card.is-live .forecast-main>b,.game-card.is-live .forecast-number,.game-card.is-live .forecast-number span,.game-card.is-live .game-stats b,.game-card.is-live .forecast-side strong{color:#dcf2d5}
+.game-card.is-live .game-stats span,.game-card.is-live .forecast-main small,.game-card.is-live .forecast-side small{color:#aac5b5}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #c2e6a8;outline-offset:3px}
+@media(max-width:620px){.app-shell{padding:13px 12px 30px}.header-right{font-size:8px}.header-divider,.header-right>span:last-child{display:none}}

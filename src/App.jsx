@@ -964,9 +964,12 @@ export default function App() {
   const homeNav=[
     {key:"nba",badge:"NBA",label:"Basketball",detail:"Player projections & ten-leg combos",className:"iq-nba"},
     {key:"nfl",badge:"NFL",label:"Football",detail:"Player projections & ten-leg combos",className:"iq-nfl"},
-    {key:"quickdraw",badge:"QD",label:"Quick Draw",detail:"Official results, number forecasts & history",className:"iq-qd"}
+    {key:"quickdraw",badge:"QD",label:"Quick Draw",detail:"Official results, number forecasts & history",className:"iq-qd"},
+    {key:"prizepicks",badge:"PP",label:"PrizePicks"},
+    {key:"showdown",badge:"DK",label:"Showdown"},
+    {key:"wallet",badge:"PW",label:"Paper wallet"}
   ];
-  const navigate = target => { setPage(target); window.scrollTo({ top:0, behavior:"auto" }); };
+  const navigate = target => { if(target==="nba"||target==="nfl")setSport(target.toUpperCase()); setPage(target); window.scrollTo({ top:0, behavior:"auto" }); };
   return <main className="app-shell parlayiq-v3">
     <header className="header">
       <a className="wordmark" href="./" onClick={event => { event.preventDefault(); navigate("home"); }}><span className="logo-mark" aria-hidden="true">P<span>·</span></span><span>PARLAY<span>IQ</span><small>SPORTS INTELLIGENCE</small></span></a>
@@ -975,18 +978,22 @@ export default function App() {
     {page === "home" ? <ResearchLobby items={homeNav} onNavigate={navigate} forecast={<ForecastTime value={homeTime}/>}/> : <>
       <nav className="subpage-topbar" aria-label="Research navigation">
         <button className="refresh iq-back" aria-label="MAIN MENU" onClick={() => navigate("home")}>← Overview</button>
-        <div className="iq-nav-tabs">{homeNav.map(item=><button key={item.key} onClick={()=>navigate(item.key)} className={page===item.key?"active":""} aria-current={page===item.key?"page":undefined}>{item.badge==="QD"?"Quick Draw":item.badge}</button>)}</div>
+        <div className="iq-nav-tabs">{homeNav.map(item=><button key={item.key} onClick={()=>navigate(item.key)} className={page===item.key?"active":""} aria-current={page===item.key?"page":undefined}>{item.badge==="QD"?"Quick Draw":item.label}</button>)}</div>
       </nav>
-      {page === "quickdraw" ? null : <>
+      {["nba","nfl"].includes(page) ? <>
         <div className="iq-sport-mode" role="group" aria-label="Game mode">
           <button type="button" aria-pressed={activeMode==="pregame"} className={activeMode==="pregame"?"active":""} onClick={()=>setActiveMode("pregame")}>Pregame</button>
           <button type="button" aria-pressed={activeMode==="live"} className={activeMode==="live"?"active":""} onClick={()=>setActiveMode("live")}><span className="iq-mode-live-dot" aria-hidden="true"/>Live games</button>
         </div>
         {activeMode==="live"?<LiveGames key={pageSportKey} sportKey={pageSportKey} propsData={propsData} scheduleData={scheduleData} learning={hourlyParlays?.learning?.sports?.[pageSportKey]}/>:<DailyProjectionsPage key={pageSportKey} sportKey={pageSportKey} propsData={propsData} hourlyParlays={hourlyParlays} events={pageEvents} rosterData={scheduleData?.research?.sports?.[pageSportKey] ?? {}} playerGameLogs={playerGameLogs} walletSlips={wallet.slips} loading={loading} lastRefresh={lastRefresh} onRefresh={load}/>}
-      </>}
+      </> : null}
     </>}
 
+    {page==="prizepicks" && <PrizePicksPage propsData={propsData} events={scheduleData?.research?.sports ?? {}}/>}
+    {page==="showdown" && <ShowdownOptimizer/>}
+    {page==="wallet" && <VirtualWalletPage wallet={wallet} onReset={()=>{if(window.confirm("Clear this browser’s paper wallet history?"))resetWallet();}}/>}
     {page === "quickdraw" ? <QuickDrawLive data={quickDraw} active={true} /> : null}
     {feedErrors.length && page !== "quickdraw" ? <div className="feed-alert"><b>Data feed warning</b><span>{feedErrors.join(" · ")}</span></div> : null}
   </main>;
 }
+
