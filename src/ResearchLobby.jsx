@@ -1,37 +1,47 @@
-import React, {useState} from "react";
-import {ArrowUpRight, Activity, CircleDot, ClipboardList, Wallet, Trophy, Layers} from "lucide-react";
+import React from "react";
+import { Activity, CircleDot, Layers, Trophy, Wallet, ArrowUpRight, RotateCw } from "lucide-react";
 import "./research-lobby.css";
 
-const icons={nba:Activity,nfl:CircleDot,quickdraw:CircleDot,prizepicks:Layers,showdown:Trophy,wallet:Wallet};
+const icons={quickdraw:CircleDot,prizepicks:Layers,showdown:Trophy,wallet:Wallet};
+const easternTime=value=>value?new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"}).format(new Date(value))+" ET":"Time not published";
+const easternStamp=value=>value?new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(value))+" ET":"Waiting for data";
 
-export default function ResearchLobby({items,onNavigate,forecast}) {
- const [sport,setSport]=useState("nba");
- const descriptions={prizepicks:"Six selections per game",showdown:"Captain and FLEX salary optimizer",wallet:"Simulated results and six-month goal"};
- const workspaces=items.map(item=>({...item,detail:item.detail||descriptions[item.key]}));
- return <section className="research-lobby" aria-label="ParlayIQ research overview">
-  <div className="iq-cinema">
-   <div className="iq-cinema-copy">
-    <div className="iq-overline"><i/> PARLAYIQ · RESEARCH TERMINAL</div>
-    <h1>Game day<br/><em>in focus.</em></h1>
-    <p>Explore player history, matchup projections and ranked combinations in one research workspace.</p>
-    <div className="iq-hero-actions">
-     <div className="iq-sport-switch" role="group" aria-label="Choose sport">
-      {["nba","nfl"].map(s=><button key={s} aria-pressed={sport===s} className={sport===s?"active":""} onClick={()=>setSport(s)}>{s.toUpperCase()}</button>)}
-     </div>
-     <button className="iq-launch" onClick={()=>onNavigate(sport)}>Open research <ArrowUpRight size={17}/></button>
-    </div>
-   </div>
-   <div className="iq-cinema-caption"><span>FIELD STUDY · 01</span><span>MODEL RESEARCH / NO REAL WAGERS</span></div>
+function SportSlate({sport,data,onNavigate}) {
+ const isNBA=sport==="NBA";
+ const Icon=isNBA?Activity:CircleDot;
+ const items=data?.games??[];
+ const total=data?.total??items.length;
+ return <article className={"slate-card "+(isNBA?"nba":"nfl")}>
+  <div className="slate-top"><span className="sport-mark"><Icon size={20}/></span><span className="slate-name">{sport}</span><span className="slate-count">{total} {total===1?"game":"games"}</span></div>
+  <div className="slate-games">
+   {items.length?items.slice(0,3).map(game=><div className="slate-game" key={game.id}>
+    <div><strong>{game.awayTeam} <i>@</i> {game.homeTeam}</strong><small>{easternTime(game.commenceTime)}</small></div>
+    <span className={game.legs?.length===10?"leg-ready":"leg-wait"}>{game.legs?.length===10?"10 picks":"No complete set"}</span>
+   </div>):<div className="slate-empty">No upcoming games in today’s published slate.</div>}
   </div>
-  <div className="iq-feed-strip"><span><i/> Published forecast</span><b>{forecast}</b><small>Estimated lines · Verify against the actual board</small></div>
-  <div className="iq-work-head"><div><div className="iq-overline">RESEARCH WORKSPACES</div><h2>Choose your desk</h2></div><span>06 tools</span></div>
-  <div className="iq-work-grid">{workspaces.map(item=>{
-   const Icon=icons[item.key]||ClipboardList;
-   return <button key={item.key} className="iq-work-card" onClick={()=>onNavigate(item.key)}>
-    <span className="iq-work-icon"><Icon size={21} strokeWidth={1.6}/></span>
-    <span><b>{item.label}</b><small>{item.detail}</small></span><ArrowUpRight className="iq-work-arrow" size={18}/>
+  <button className="slate-open" onClick={()=>onNavigate(sport.toLowerCase())}>Open {sport} projections <ArrowUpRight size={16}/></button>
+ </article>;
+}
+
+export default function ResearchLobby({items,onNavigate,forecast,sports=[],checkedAt,refreshing=false,onRefresh}) {
+ const secondary=items.filter(item=>!["nba","nfl"].includes(item.key));
+ return <section className="research-lobby" aria-label="ParlayIQ sports dashboard">
+  <div className="overview-heading">
+   <div><div className="overview-kicker">PARLAYIQ</div><h1>Today’s board</h1></div>
+   <div className="overview-status"><span className="status-dot"/><span><b>Projection data</b><small>{forecast}</small></span><button type="button" onClick={onRefresh} disabled={refreshing} aria-label="Refresh sports data"><RotateCw size={15} className={refreshing?"refreshing":""}/>{refreshing?"Updating":"Refresh"}</button></div>
+  </div>
+  <div className="slate-grid">
+   <SportSlate sport="NBA" data={sports.find(row=>row.sport==="NBA")} onNavigate={onNavigate}/>
+   <SportSlate sport="NFL" data={sports.find(row=>row.sport==="NFL")} onNavigate={onNavigate}/>
+  </div>
+  <div className="overview-foot"><span>Schedules and player history refresh automatically.</span><span>Last checked {easternStamp(checkedAt)}</span></div>
+  <div className="tools-heading"><h2>Other tools</h2><span>Research and tracking</span></div>
+  <div className="tools-grid">{secondary.map(item=>{
+   const Icon=icons[item.key]||Layers;
+   return <button key={item.key} className="tool-card" onClick={()=>onNavigate(item.key)}>
+    <span className="tool-icon"><Icon size={18}/></span><b>{item.label}</b><ArrowUpRight size={15} className="tool-arrow"/>
    </button>;
   })}</div>
-  <details className="iq-method"><summary>Research methodology and limits</summary><p>Rankings use historical player outcomes and estimated lines. Correlation, incomplete data and late lineup changes can affect results. Paper results are hypothetical and no real wagers are placed.</p></details>
+  <div className="simulation-note"><span>Paper simulation only</span><p>Projection lines are estimates from player history, not live sportsbook quotes. No real wagers are placed.</p></div>
  </section>;
 }

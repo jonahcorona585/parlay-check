@@ -822,6 +822,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    document.body.classList.toggle("parlay-home", page === "home");
+    return () => document.body.classList.remove("parlay-home");
+  }, [page]);
+
+  useEffect(() => {
     try { localStorage.setItem(WALLET_KEY, JSON.stringify(wallet)); } catch { /* Browser storage may be disabled. */ }
   }, [wallet]);
 
@@ -962,20 +967,35 @@ export default function App() {
   const publishedSource=propsData?.modelGeneratedAt??propsData?.generatedAt;
   const homeTime=hourlyParlays?.localDate===easternToday&&hourlyParlays?.status!=="stale"&&hourlyParlays?.status!=="error"&&publishedSource&&Date.parse(hourlyParlays.sourceModelGeneratedAt)===Date.parse(publishedSource)?hourlyParlays.generatedAt:publishedSource;
   const homeNav=[
-    {key:"nba",badge:"NBA",label:"Basketball",detail:"Player projections & ten-leg combos",className:"iq-nba"},
-    {key:"nfl",badge:"NFL",label:"Football",detail:"Player projections & ten-leg combos",className:"iq-nfl"},
-    {key:"quickdraw",badge:"QD",label:"Quick Draw",detail:"Official results, number forecasts & history",className:"iq-qd"},
+    {key:"nba",badge:"NBA",label:"NBA"},
+    {key:"nfl",badge:"NFL",label:"NFL"},
+    {key:"quickdraw",badge:"QD",label:"Quick Draw"},
     {key:"prizepicks",badge:"PP",label:"PrizePicks Builder"},
     {key:"showdown",badge:"DK",label:"DraftKings Showdown"},
     {key:"wallet",badge:"PW",label:"Paper wallet"}
   ];
+  const homeSports=["NBA","NFL"].map(sportName=>{
+    const sportKey=SPORT_CONFIG[sportName].key;
+    const rows=scheduleData?.research?.sports?.[sportKey]?.events??[];
+    const todays=rows.filter(event=>{
+      const start=new Date(event.commence_time??event.commenceTime??"");
+      if(!Number.isFinite(start.getTime()))return false;
+      const day=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(start);
+      return day===easternToday&&!/FINAL|CANCEL|POSTPONED/i.test(String(event.status??""));
+    }).sort((a,b)=>Date.parse(a.commence_time??a.commenceTime)-Date.parse(b.commence_time??b.commenceTime));
+    const sets=allDailyParlays.filter(game=>game.sportName===sportName);
+    return {sport:sportName,total:todays.length,games:todays.slice(0,3).map(event=>{
+      const set=sets.find(game=>String(game.id)===String(event.id));
+      return {id:event.id,awayTeam:event.away_team??event.awayTeam??"Away",homeTeam:event.home_team??event.homeTeam??"Home",commenceTime:event.commence_time??event.commenceTime,legs:set?.legs};
+    })};
+  });
   const navigate = target => { if(target==="nba"||target==="nfl")setSport(target.toUpperCase()); setPage(target); window.scrollTo({ top:0, behavior:"auto" }); };
   return <main className="app-shell parlayiq-v3">
     <header className="header">
       <a className="wordmark" href="./" onClick={event => { event.preventDefault(); navigate("home"); }}><span className="logo-mark" aria-hidden="true">P<span>·</span></span><span>PARLAY<span>IQ</span><small>SPORTS INTELLIGENCE</small></span></a>
       <div className="header-right"><span className="live-indicator" aria-hidden="true"></span><b>RESEARCH MODE</b><span className="header-divider">·</span><span>NO REAL WAGERS</span></div>
     </header>
-    {page === "home" ? <ResearchLobby items={homeNav} onNavigate={navigate} forecast={<ForecastTime value={homeTime}/>}/> : <>
+    {page === "home" ? <ResearchLobby items={homeNav} onNavigate={navigate} sports={homeSports} forecast={<ForecastTime value={homeTime}/>} checkedAt={lastRefresh} refreshing={loading} onRefresh={load}/> : <>
       <nav className="subpage-topbar" aria-label="Research navigation">
         <button className="refresh iq-back" aria-label="MAIN MENU" onClick={() => navigate("home")}>← Overview</button>
         <div className="iq-nav-tabs">{homeNav.map(item=><button key={item.key} onClick={()=>navigate(item.key)} className={page===item.key?"active":""} aria-current={page===item.key?"page":undefined}>{item.badge==="QD"?"Quick Draw":item.label}</button>)}</div>
