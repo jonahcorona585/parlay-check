@@ -981,7 +981,7 @@ export default function App() {
       const start=new Date(event.commence_time??event.commenceTime??"");
       if(!Number.isFinite(start.getTime()))return false;
       const day=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(start);
-      return day===easternToday&&!/FINAL|CANCEL|POSTPONED/i.test(String(event.status??""));
+      return day===easternToday&&start.getTime()>Date.now()&&!/FINAL|CANCEL|POSTPONED/i.test(String(event.status??""));
     }).sort((a,b)=>Date.parse(a.commence_time??a.commenceTime)-Date.parse(b.commence_time??b.commenceTime));
     const sets=allDailyParlays.filter(game=>game.sportName===sportName);
     return {sport:sportName,total:todays.length,games:todays.slice(0,3).map(event=>{
