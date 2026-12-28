@@ -987,8 +987,8 @@ export default function App() {
   const navigate = target => { if(target==="nba"||target==="nfl")setSport(target.toUpperCase()); setPage(target); window.scrollTo({ top:0, behavior:"auto" }); };
   return <main className="app-shell parlayiq-v3">
     <header className="header">
-      <a className="wordmark" href="./" onClick={event => { event.preventDefault(); navigate("home"); }}><span className="logo-mark" aria-hidden="true">P<span>·</span></span><span>PARLAY<span>IQ</span><small>SPORTS INTELLIGENCE</small></span></a>
-      <div className="header-right"><span className="live-indicator" aria-hidden="true"></span><b>RESEARCH MODE</b><span className="header-divider">·</span><span>NO REAL WAGERS</span></div>
+      <a className="wordmark" href="./" onClick={event => { event.preventDefault(); navigate("home"); }}><span className="logo-mark" aria-hidden="true">P<span>·</span></span><span>PARLAY<span>IQ</span><small>NBA · NFL</small></span></a>
+      <div className="header-right"><span className="live-indicator" aria-hidden="true"></span><b>PAPER MODE · NO REAL WAGERS</b></div>
     </header>
     {page === "home" ? <ResearchLobby items={homeNav} onNavigate={navigate} sports={homeSports} forecast={<ForecastTime value={homeTime}/>} checkedAt={lastRefresh} refreshing={loading} onRefresh={load}/> : <>
       <nav className="subpage-topbar" aria-label="Research navigation">
