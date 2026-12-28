@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-28T17:49:52.816Z",
+  "generatedAt": "2026-12-28T18:51:54.874Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -223307,11 +223307,49 @@
       "recordedAt": "2026-12-28T15:52:01.529Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "football_nfl:401873166:2972515:player_pass_completions:Under:14.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873166",
+      "player": "Cooper Rush",
+      "playerId": "espn:2972515",
+      "market": "player_pass_completions",
+      "side": "Under",
+      "line": 14.5,
+      "team": "Pittsburgh Steelers",
+      "opponentTeam": "Tennessee Titans",
+      "predictedProbability": 0.6283,
+      "rawProbability": 0.6283,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2027-01-03T18:00Z",
+      "recordedAt": "2026-12-28T18:51:54.837Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "football_nfl:401873162:4362523:player_rec_yds:Under:6.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873162",
+      "player": "Will Mallory",
+      "playerId": "espn:4362523",
+      "market": "player_rec_yds",
+      "side": "Under",
+      "line": 6.5,
+      "team": "Indianapolis Colts",
+      "opponentTeam": "Cleveland Browns",
+      "predictedProbability": 0.5668,
+      "rawProbability": 0.5542,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2027-01-03T18:00Z",
+      "recordedAt": "2026-12-28T18:51:54.837Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-28T17:49:52.816Z",
-    "totalPredictions": 11972,
+    "generatedAt": "2026-12-28T18:51:54.874Z",
+    "totalPredictions": 11974,
     "sports": {
       "basketball_nba": {
         "graded": 3761,
@@ -223338,7 +223376,7 @@
         "wins": 912,
         "losses": 321,
         "pushes": 0,
-        "pending": 1992,
+        "pending": 1994,
         "accuracy": 0.7397,
         "learning": {
           "sampleSize": 526,
