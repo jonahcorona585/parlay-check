@@ -965,8 +965,8 @@ export default function App() {
     {key:"nba",badge:"NBA",label:"Basketball",detail:"Player projections & ten-leg combos",className:"iq-nba"},
     {key:"nfl",badge:"NFL",label:"Football",detail:"Player projections & ten-leg combos",className:"iq-nfl"},
     {key:"quickdraw",badge:"QD",label:"Quick Draw",detail:"Official results, number forecasts & history",className:"iq-qd"},
-    {key:"prizepicks",badge:"PP",label:"PrizePicks"},
-    {key:"showdown",badge:"DK",label:"Showdown"},
+    {key:"prizepicks",badge:"PP",label:"PrizePicks Builder"},
+    {key:"showdown",badge:"DK",label:"DraftKings Showdown"},
     {key:"wallet",badge:"PW",label:"Paper wallet"}
   ];
   const navigate = target => { if(target==="nba"||target==="nfl")setSport(target.toUpperCase()); setPage(target); window.scrollTo({ top:0, behavior:"auto" }); };
