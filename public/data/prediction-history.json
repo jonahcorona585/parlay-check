@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-28T14:08:19.867Z",
+  "generatedAt": "2026-12-28T15:52:01.568Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -223269,11 +223269,49 @@
       "recordedAt": "2026-12-28T11:51:00.767Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "football_nfl:401873166:4694237:player_rec_yds:Over:6.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873166",
+      "player": "Max Hurleman",
+      "playerId": "espn:4694237",
+      "market": "player_rec_yds",
+      "side": "Over",
+      "line": 6.5,
+      "team": "Pittsburgh Steelers",
+      "opponentTeam": "Tennessee Titans",
+      "predictedProbability": 0.5813,
+      "rawProbability": 0.5658,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2027-01-03T18:00Z",
+      "recordedAt": "2026-12-28T15:52:01.529Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "football_nfl:401873166:4694237:player_receptions:Over:0.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873166",
+      "player": "Max Hurleman",
+      "playerId": "espn:4694237",
+      "market": "player_receptions",
+      "side": "Over",
+      "line": 0.5,
+      "team": "Pittsburgh Steelers",
+      "opponentTeam": "Tennessee Titans",
+      "predictedProbability": 0.5727,
+      "rawProbability": 0.5636,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2027-01-03T18:00Z",
+      "recordedAt": "2026-12-28T15:52:01.529Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-28T14:08:19.867Z",
-    "totalPredictions": 11970,
+    "generatedAt": "2026-12-28T15:52:01.568Z",
+    "totalPredictions": 11972,
     "sports": {
       "basketball_nba": {
         "graded": 3761,
@@ -223300,7 +223338,7 @@
         "wins": 912,
         "losses": 321,
         "pushes": 0,
-        "pending": 1990,
+        "pending": 1992,
         "accuracy": 0.7397,
         "learning": {
           "sampleSize": 526,
