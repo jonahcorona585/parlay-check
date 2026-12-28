@@ -19,15 +19,15 @@ try {
 
   for (const required of [
     "NBA", "NFL", "Quick Draw", "DAILY PLAYER PROJECTIONS", "Every current roster player", "projection-top-line", "projection-player-photo", "projection-top-accuracy", "ROSTER PLAYERS", "WITH PROJECTIONS",
-    "PARLAYIQ RESEARCH DESK", "MAIN MENU", "AI QuickDraw predictions", "Check a live line", "Alternate lines have no calibrated model probability", "In-game combinations", "Live feed unavailable",
+    "PARLAYIQ · RESEARCH TERMINAL", "MAIN MENU", "AI QuickDraw predictions", "Check a live line", "Alternate lines have no calibrated model probability", "In-game combinations", "Live feed unavailable",
     "Last 10 QuickDraw results", "LATEST OFFICIAL DRAW", "NEW NUMBERS"
   ]) {
     if (!bundle.includes(required)) fail("Production bundle is missing: " + required);
   }
-  if (bundle.includes("DraftKings Showdown") || bundle.includes("PrizePicks Builder")) {
-    fail("Legacy secondary betting pages remain in the rebuilt app navigation.");
+  if (!bundle.includes("DraftKings Showdown") || !bundle.includes("PrizePicks Builder") || !bundle.includes("Paper wallet")) {
+    fail("Research workspace navigation is missing.");
   }
-  if (!styles.includes(".lobby-desks") || !styles.includes(".projection-players") || !styles.includes(".projection-top-line") || !styles.includes(".quickdraw-native-board")) {
+  if (!styles.includes(".iq-work-grid") || !styles.includes(".projection-players") || !styles.includes(".projection-top-line") || !styles.includes(".quickdraw-native-board")) {
     fail("Research lobby, player projection, or preserved QuickDraw styles are missing.");
   }
   if (bundle.includes("ledger.json") || bundle.includes("ledger?.bets")) {
@@ -183,3 +183,4 @@ try {
   console.error("PRODUCTION SMOKE TEST FAILED:", error.message);
   process.exitCode = 1;
 }
+
