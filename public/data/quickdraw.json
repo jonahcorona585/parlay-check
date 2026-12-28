@@ -5,8 +5,8 @@
   "officialBoardUrl": "https://nylottery.ny.gov/live-drawings/quickdraw/",
   "publicationCadence": "daily",
   "sourceStatus": "delayed-archive",
-  "updatedAt": "2026-12-28T02:13:47.761Z",
-  "checkedAt": "2026-12-28T02:13:47.761Z",
+  "updatedAt": "2026-12-28T02:22:50.257Z",
+  "checkedAt": "2026-12-28T02:22:50.257Z",
   "latestDrawDate": "2026-12-27T08:24:00.000Z",
   "latestDraws": [
     {
@@ -17740,13 +17740,59 @@
         "resultDrawId": null,
         "matchedNumbers": null,
         "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798431360000",
+        "bucket": 1798431360000,
+        "createdAt": "2026-12-28T02:22:50.295Z",
+        "targetTimestamp": "2026-12-28T04:16:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          11,
+          14,
+          28,
+          51,
+          77
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798431600000",
+        "bucket": 1798431600000,
+        "createdAt": "2026-12-28T02:22:50.295Z",
+        "targetTimestamp": "2026-12-28T04:20:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          6,
+          9,
+          27,
+          64,
+          80
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
       }
     ],
-    "generatedAt": "2026-12-28T02:13:47.819Z",
-    "newPredictions": 1,
+    "generatedAt": "2026-12-28T02:22:50.295Z",
+    "newPredictions": 2,
     "settledCount": 0,
     "meanMatches": null,
     "expectedRandomMatches": 1.25,
-    "coverageThrough": "2026-12-28T04:12:00.000Z"
+    "coverageThrough": "2026-12-28T04:20:00.000Z"
   }
 }
