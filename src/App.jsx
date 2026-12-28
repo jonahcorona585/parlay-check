@@ -32,6 +32,7 @@ const readWallet = () => {
   } catch { return newWallet(); }
 };
 const decimalOdds = price => Number(price) > 0 ? 1 + Number(price) / 100 : 1 + 100 / Math.abs(Number(price));
+const sportDataFor = (sportKey,data) => data?.sports?.[sportKey]?.props ?? [];
 
 function HomeLogoField() {
   return <div className="iq-hero-art" aria-hidden="true">
@@ -977,17 +978,11 @@ export default function App() {
   const homeSports=["NBA","NFL"].map(sportName=>{
     const sportKey=SPORT_CONFIG[sportName].key;
     const rows=scheduleData?.research?.sports?.[sportKey]?.events??[];
-    const todays=rows.filter(event=>{
-      const start=new Date(event.commence_time??event.commenceTime??"");
-      if(!Number.isFinite(start.getTime()))return false;
-      const day=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(start);
-      return day===easternToday&&start.getTime()>Date.now()&&!/FINAL|CANCEL|POSTPONED/i.test(String(event.status??""));
-    }).sort((a,b)=>Date.parse(a.commence_time??a.commenceTime)-Date.parse(b.commence_time??b.commenceTime));
-    const sets=allDailyParlays.filter(game=>game.sportName===sportName);
-    return {sport:sportName,total:todays.length,games:todays.slice(0,3).map(event=>{
-      const set=sets.find(game=>String(game.id)===String(event.id));
-      return {id:event.id,awayTeam:event.away_team??event.awayTeam??"Away",homeTeam:event.home_team??event.homeTeam??"Home",commenceTime:event.commence_time??event.commenceTime,legs:set?.legs};
-    })};
+    const props=sportDataFor(sportKey,propsData);
+    const upcoming=buildGameParlays({events:rows,props,sportKey,now:Date.now()});
+    const todays=upcoming.filter(game=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(game.commenceTime))===easternToday);
+    const selected=todays.length?todays:upcoming;
+    return {sport:sportName,total:selected.length,scope:todays.length?"Today":"Next up",games:selected.slice(0,3).map(game=>({id:game.id,awayTeam:game.awayTeam,homeTeam:game.homeTeam,commenceTime:game.commenceTime,legs:game.legs,availableCount:game.availableCount}))};
   });
   const navigate = target => { if(target==="nba"||target==="nfl")setSport(target.toUpperCase()); setPage(target); window.scrollTo({ top:0, behavior:"auto" }); };
   return <main className="app-shell parlayiq-v3">

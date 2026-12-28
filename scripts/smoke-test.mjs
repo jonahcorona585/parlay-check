@@ -86,12 +86,12 @@ try {
       const day = new Intl.DateTimeFormat("en-CA", {
         timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
       }).format(start);
-      return day === easternDay && !/FINAL|CANCEL|POSTPONED/i.test(String(event.status ?? ""));
+      return start.getTime()>Date.now()&&start.getTime()<=Date.now()+7*86400000&&!/FINAL|CANCEL|POSTPONED/i.test(String(event.status ?? ""));
     });
     tonightSummary[sportKey] = tonight.length;
   }
   if (!Object.values(tonightSummary).some(count => count > 0)) {
-    fail("The published ESPN schedule contains no remaining games for the current Eastern calendar day.");
+    fail("The published ESPN schedule contains no upcoming games in the next seven days.");
   }
 
   const summary = {};

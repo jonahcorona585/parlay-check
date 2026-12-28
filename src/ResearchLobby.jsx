@@ -3,7 +3,7 @@ import { Activity, CircleDot, Layers, Trophy, Wallet, ArrowUpRight, RotateCw } f
 import "./research-lobby.css";
 
 const icons={quickdraw:CircleDot,prizepicks:Layers,showdown:Trophy,wallet:Wallet};
-const easternTime=value=>value?new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"}).format(new Date(value))+" ET":"Time not published";
+const easternTime=value=>value?new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(value))+" ET":"Time not published";
 const easternStamp=value=>value?new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(value))+" ET":"Waiting for data";
 
 function SportSlate({sport,data,onNavigate}) {
@@ -12,11 +12,11 @@ function SportSlate({sport,data,onNavigate}) {
  const items=data?.games??[];
  const total=data?.total??items.length;
  return <article className={"slate-card "+(isNBA?"nba":"nfl")}>
-  <div className="slate-top"><span className="sport-mark"><Icon size={20}/></span><span className="slate-name">{sport}</span><span className="slate-count">{total} {total===1?"game":"games"}</span></div>
+  <div className="slate-top"><span className="sport-mark"><Icon size={20}/></span><span className="slate-name">{sport}</span><span className="slate-count">{data?.scope??"Upcoming"} · {total} {total===1?"game":"games"}</span></div>
   <div className="slate-games">
    {items.length?items.slice(0,3).map(game=><div className="slate-game" key={game.id}>
     <div><strong>{game.awayTeam} <i>@</i> {game.homeTeam}</strong><small>{easternTime(game.commenceTime)}</small></div>
-    <span className={game.legs?.length===10?"leg-ready":"leg-wait"}>{game.legs?.length===10?"10 picks":"No complete set"}</span>
+    <span className={game.legs?.length===10?"leg-ready":"leg-wait"}>{game.legs?.length===10?"10 picks":(game.legs?.length??0)+"/10 picks"}</span>
    </div>):<div className="slate-empty">No upcoming games in today’s published slate.</div>}
   </div>
   <button className="slate-open" onClick={()=>onNavigate(sport.toLowerCase())}>Open {sport} projections <ArrowUpRight size={16}/></button>
