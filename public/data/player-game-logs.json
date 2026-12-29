@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T11:46:56.733Z",
+  "generatedAt": "2026-12-29T12:56:13.887Z",
   "provider": "ESPN public athlete gamelog API",
   "players": {
     "basketball_nba": {
@@ -2555448,7 +2555448,7 @@
         "team": "Detroit Lions",
         "position": "RB",
         "athleteId": "4361529",
-        "fetchedAt": "2026-12-28T11:50:56.833Z",
+        "fetchedAt": "2026-12-29T12:56:10.255Z",
         "games": [
           {
             "eventId": "401873117",
@@ -2805406,7 +2805406,7 @@
         "team": "New York Giants",
         "position": "RB",
         "athleteId": "4431562",
-        "fetchedAt": "2026-12-28T11:50:56.848Z",
+        "fetchedAt": "2026-12-29T12:56:10.256Z",
         "games": [
           {
             "eventId": "401873095",
@@ -2993648,8 +2993648,37 @@
         "team": "Detroit Lions",
         "position": "RB",
         "athleteId": "4912274",
-        "fetchedAt": "2026-12-28T11:50:56.852Z",
+        "fetchedAt": "2026-12-29T12:56:10.258Z",
         "games": [
+          {
+            "eventId": "401873155",
+            "date": "2026-12-29T01:15:00.000+00:00",
+            "opponent": "New York Giants",
+            "gameResult": "W",
+            "categories": {
+              "rushing": {
+                "car": 3,
+                "yds": 10,
+                "avg": 3.3,
+                "td": 0,
+                "lng": 5
+              },
+              "receiving": {
+                "rec": 3,
+                "tgts": 4,
+                "yds": 17,
+                "avg": 5.7,
+                "td": 0,
+                "lng": 9
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
           {
             "eventId": "401873117",
             "date": "2026-12-13T18:00:00.000+00:00",
