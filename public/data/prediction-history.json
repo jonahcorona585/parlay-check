@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-29T08:57:18.375Z",
+  "generatedAt": "2026-12-29T09:53:56.381Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -243591,11 +243591,30 @@
       "recordedAt": "2026-12-29T08:57:18.346Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "football_nfl:401873169:4036335:player_receptions:Over:0.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873169",
+      "player": "Cedrick Wilson Jr.",
+      "playerId": "espn:4036335",
+      "market": "player_receptions",
+      "side": "Over",
+      "line": 0.5,
+      "team": "Detroit Lions",
+      "opponentTeam": "Chicago Bears",
+      "predictedProbability": 0.5586,
+      "rawProbability": 0.5617,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2027-01-03T21:25Z",
+      "recordedAt": "2026-12-29T09:53:56.343Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-29T08:57:18.375Z",
-    "totalPredictions": 13002,
+    "generatedAt": "2026-12-29T09:53:56.381Z",
+    "totalPredictions": 13003,
     "sports": {
       "basketball_nba": {
         "graded": 4343,
@@ -243622,7 +243641,7 @@
         "wins": 1001,
         "losses": 364,
         "pushes": 0,
-        "pending": 2000,
+        "pending": 2001,
         "accuracy": 0.7333,
         "learning": {
           "sampleSize": 588,
