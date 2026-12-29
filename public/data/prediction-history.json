@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-29T18:53:47.414Z",
+  "generatedAt": "2026-12-29T19:53:01.632Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -99663,6 +99663,46 @@
       "gradedAt": "2026-12-29T16:51:21.988Z"
     },
     {
+      "id": "football_nfl:401873152:4360978:player_receptions:Under:0.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873152",
+      "player": "David Martin-Robinson",
+      "playerId": "espn:4360978",
+      "market": "player_receptions",
+      "side": "Under",
+      "line": 0.5,
+      "team": "Tennessee Titans",
+      "opponentTeam": "Las Vegas Raiders",
+      "predictedProbability": 0.7491,
+      "rawProbability": 0.7491,
+      "modelVersion": "walk-forward-v2",
+      "commenceTime": "2026-12-27T21:05Z",
+      "recordedAt": "2026-12-27T17:11:25.917Z",
+      "result": "win",
+      "actual": 0,
+      "gradedAt": "2026-12-29T19:53:01.479Z"
+    },
+    {
+      "id": "football_nfl:401873152:4360978:player_rec_yds:Under:0.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873152",
+      "player": "David Martin-Robinson",
+      "playerId": "espn:4360978",
+      "market": "player_rec_yds",
+      "side": "Under",
+      "line": 0.5,
+      "team": "Tennessee Titans",
+      "opponentTeam": "Las Vegas Raiders",
+      "predictedProbability": 0.7102,
+      "rawProbability": 0.7102,
+      "modelVersion": "walk-forward-v2",
+      "commenceTime": "2026-12-27T21:05Z",
+      "recordedAt": "2026-12-27T17:11:25.917Z",
+      "result": "win",
+      "actual": 0,
+      "gradedAt": "2026-12-29T19:53:01.479Z"
+    },
+    {
       "id": "basketball_nba:401910213:4017837:player_threes:Under:0.5",
       "sportKey": "basketball_nba",
       "eventId": "401910213",
@@ -116896,25 +116936,6 @@
       "actual": null
     },
     {
-      "id": "football_nfl:401873152:4360978:player_receptions:Under:0.5",
-      "sportKey": "football_nfl",
-      "eventId": "401873152",
-      "player": "David Martin-Robinson",
-      "playerId": "espn:4360978",
-      "market": "player_receptions",
-      "side": "Under",
-      "line": 0.5,
-      "team": "Tennessee Titans",
-      "opponentTeam": "Las Vegas Raiders",
-      "predictedProbability": 0.7491,
-      "rawProbability": 0.7491,
-      "modelVersion": "walk-forward-v2",
-      "commenceTime": "2026-12-27T21:05Z",
-      "recordedAt": "2026-12-27T17:11:25.917Z",
-      "result": null,
-      "actual": null
-    },
-    {
       "id": "football_nfl:401873153:16002:player_rush_yds:Under:0.5",
       "sportKey": "football_nfl",
       "eventId": "401873153",
@@ -117423,25 +117444,6 @@
       "rawProbability": 0.7118,
       "modelVersion": "walk-forward-v2",
       "commenceTime": "2027-01-02T21:30Z",
-      "recordedAt": "2026-12-27T17:11:25.917Z",
-      "result": null,
-      "actual": null
-    },
-    {
-      "id": "football_nfl:401873152:4360978:player_rec_yds:Under:0.5",
-      "sportKey": "football_nfl",
-      "eventId": "401873152",
-      "player": "David Martin-Robinson",
-      "playerId": "espn:4360978",
-      "market": "player_rec_yds",
-      "side": "Under",
-      "line": 0.5,
-      "team": "Tennessee Titans",
-      "opponentTeam": "Las Vegas Raiders",
-      "predictedProbability": 0.7102,
-      "rawProbability": 0.7102,
-      "modelVersion": "walk-forward-v2",
-      "commenceTime": "2026-12-27T21:05Z",
       "recordedAt": "2026-12-27T17:11:25.917Z",
       "result": null,
       "actual": null
@@ -158519,6 +158521,46 @@
       "gradedAt": "2026-12-29T16:51:21.990Z"
     },
     {
+      "id": "football_nfl:401873152:4360978:player_receptions:Under:0.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873152",
+      "player": "David Martin-Robinson",
+      "playerId": "espn:4360978",
+      "market": "player_receptions",
+      "side": "Under",
+      "line": 0.5,
+      "team": "Tennessee Titans",
+      "opponentTeam": "Las Vegas Raiders",
+      "predictedProbability": 0.792,
+      "rawProbability": 0.792,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2026-12-27T21:05Z",
+      "recordedAt": "2026-12-27T17:43:00.620Z",
+      "result": "win",
+      "actual": 0,
+      "gradedAt": "2026-12-29T19:53:01.481Z"
+    },
+    {
+      "id": "football_nfl:401873152:4360978:player_rec_yds:Under:0.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873152",
+      "player": "David Martin-Robinson",
+      "playerId": "espn:4360978",
+      "market": "player_rec_yds",
+      "side": "Under",
+      "line": 0.5,
+      "team": "Tennessee Titans",
+      "opponentTeam": "Las Vegas Raiders",
+      "predictedProbability": 0.7147,
+      "rawProbability": 0.7147,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2026-12-27T21:05Z",
+      "recordedAt": "2026-12-27T17:43:00.620Z",
+      "result": "win",
+      "actual": 0,
+      "gradedAt": "2026-12-29T19:53:01.482Z"
+    },
+    {
       "id": "basketball_nba:401910214:4701208:player_threes:Under:0.5",
       "sportKey": "basketball_nba",
       "eventId": "401910214",
@@ -179552,25 +179594,6 @@
       "actual": null
     },
     {
-      "id": "football_nfl:401873152:4360978:player_receptions:Under:0.5",
-      "sportKey": "football_nfl",
-      "eventId": "401873152",
-      "player": "David Martin-Robinson",
-      "playerId": "espn:4360978",
-      "market": "player_receptions",
-      "side": "Under",
-      "line": 0.5,
-      "team": "Tennessee Titans",
-      "opponentTeam": "Las Vegas Raiders",
-      "predictedProbability": 0.792,
-      "rawProbability": 0.792,
-      "modelVersion": "walk-forward-v3",
-      "commenceTime": "2026-12-27T21:05Z",
-      "recordedAt": "2026-12-27T17:43:00.620Z",
-      "result": null,
-      "actual": null
-    },
-    {
       "id": "football_nfl:401873155:2531358:player_receptions:Under:0.5",
       "sportKey": "football_nfl",
       "eventId": "401873155",
@@ -180590,25 +180613,6 @@
       "opponentTeam": "Las Vegas Raiders",
       "predictedProbability": 0.7194,
       "rawProbability": 0.7194,
-      "modelVersion": "walk-forward-v3",
-      "commenceTime": "2026-12-27T21:05Z",
-      "recordedAt": "2026-12-27T17:43:00.620Z",
-      "result": null,
-      "actual": null
-    },
-    {
-      "id": "football_nfl:401873152:4360978:player_rec_yds:Under:0.5",
-      "sportKey": "football_nfl",
-      "eventId": "401873152",
-      "player": "David Martin-Robinson",
-      "playerId": "espn:4360978",
-      "market": "player_rec_yds",
-      "side": "Under",
-      "line": 0.5,
-      "team": "Tennessee Titans",
-      "opponentTeam": "Las Vegas Raiders",
-      "predictedProbability": 0.7147,
-      "rawProbability": 0.7147,
       "modelVersion": "walk-forward-v3",
       "commenceTime": "2026-12-27T21:05Z",
       "recordedAt": "2026-12-27T17:43:00.620Z",
@@ -244960,7 +244964,7 @@
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-29T18:53:47.414Z",
+    "generatedAt": "2026-12-29T19:53:01.632Z",
     "totalPredictions": 13068,
     "sports": {
       "basketball_nba": {
@@ -244983,22 +244987,22 @@
         }
       },
       "football_nfl": {
-        "graded": 1365,
-        "settled": 1365,
-        "wins": 1001,
+        "graded": 1369,
+        "settled": 1369,
+        "wins": 1005,
         "losses": 364,
         "pushes": 0,
-        "pending": 2033,
-        "accuracy": 0.7333,
+        "pending": 2029,
+        "accuracy": 0.7341,
         "learning": {
-          "sampleSize": 588,
-          "rawBrier": 0.18169633610544214,
-          "forecastBrier": 0.18196400712585026
+          "sampleSize": 590,
+          "rawBrier": 0.18129170461016944,
+          "forecastBrier": 0.18155846827118635
         },
         "previousModelLearning": {
-          "sampleSize": 524,
-          "rawBrier": 0.18175810559160296,
-          "forecastBrier": 0.18175810559160296
+          "sampleSize": 526,
+          "rawBrier": 0.18134635395437254,
+          "forecastBrier": 0.18134635395437254
         }
       }
     }
