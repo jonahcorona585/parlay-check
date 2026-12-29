@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-29T22:38:26.977Z",
+  "generatedAt": "2026-12-29T23:38:54.492Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -251250,11 +251250,30 @@
       "recordedAt": "2026-12-29T22:38:26.931Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "football_nfl:401873160:4889929:player_pass_completions:Over:1.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873160",
+      "player": "Quinn Ewers",
+      "playerId": "espn:4889929",
+      "market": "player_pass_completions",
+      "side": "Over",
+      "line": 1.5,
+      "team": "Jacksonville Jaguars",
+      "opponentTeam": "Washington Commanders",
+      "predictedProbability": 0.5504,
+      "rawProbability": 0.5504,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2027-01-02T21:30Z",
+      "recordedAt": "2026-12-29T23:38:54.462Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-29T22:38:26.977Z",
-    "totalPredictions": 13399,
+    "generatedAt": "2026-12-29T23:38:54.492Z",
+    "totalPredictions": 13400,
     "sports": {
       "basketball_nba": {
         "graded": 4455,
@@ -251281,7 +251300,7 @@
         "wins": 1005,
         "losses": 364,
         "pushes": 0,
-        "pending": 2285,
+        "pending": 2286,
         "accuracy": 0.7341,
         "learning": {
           "sampleSize": 590,
