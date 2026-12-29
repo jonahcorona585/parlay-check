@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T15:51:28.805Z",
+  "generatedAt": "2026-12-29T16:51:22.174Z",
   "provider": "ESPN public athlete gamelog API",
   "players": {
     "basketball_nba": {
@@ -487610,7 +487610,7 @@
         "team": "Charlotte Hornets",
         "position": "G",
         "athleteId": "3135045",
-        "fetchedAt": "2026-12-28T15:51:39.006Z",
+        "fetchedAt": "2026-12-29T16:51:01.485Z",
         "games": [
           {
             "eventId": "401910197",
@@ -942924,8 +942924,32 @@
         "team": "Denver Nuggets",
         "position": "F",
         "athleteId": "4277848",
-        "fetchedAt": "2026-12-28T03:58:04.820Z",
+        "fetchedAt": "2026-12-29T16:51:01.490Z",
         "games": [
+          {
+            "eventId": "401910210",
+            "date": "2026-12-29T03:30:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 18,
+                "fg": 3,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 6,
+                "ast": 1,
+                "blk": 3,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 8
+              }
+            }
+          },
           {
             "eventId": "401910203",
             "date": "2026-12-28T01:00:00.000+00:00",
@@ -2092727,7 +2092751,7 @@
         "team": "Washington Commanders",
         "position": "WR",
         "athleteId": "2976212",
-        "fetchedAt": "2026-12-28T15:51:55.027Z",
+        "fetchedAt": "2026-12-29T16:51:15.814Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:22.007Z",
           "2023": "2026-12-29T14:52:55.192Z",
@@ -2176598,7 +2176622,7 @@
         "team": "Cincinnati Bengals",
         "position": "TE",
         "athleteId": "3116164",
-        "fetchedAt": "2026-12-28T15:51:55.074Z",
+        "fetchedAt": "2026-12-29T16:51:15.949Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:23.899Z",
           "2023": "2026-12-29T14:52:56.854Z",
@@ -2222184,7 +2222208,7 @@
         "team": "Cincinnati Bengals",
         "position": "TE",
         "athleteId": "3127310",
-        "fetchedAt": "2026-12-28T15:51:55.092Z",
+        "fetchedAt": "2026-12-29T16:51:15.959Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:24.646Z",
           "2023": "2026-12-29T14:52:57.469Z",
@@ -2229870,7 +2229894,7 @@
         "team": "New York Jets",
         "position": "WR",
         "athleteId": "3134353",
-        "fetchedAt": "2026-12-28T15:51:55.066Z",
+        "fetchedAt": "2026-12-29T16:51:15.943Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:23.858Z",
           "2023": "2026-12-29T14:52:56.797Z",
@@ -2319486,7 +2319510,7 @@
         "team": "Washington Commanders",
         "position": "WR",
         "athleteId": "3930066",
-        "fetchedAt": "2026-12-28T15:51:55.049Z",
+        "fetchedAt": "2026-12-29T16:51:15.925Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:22.974Z",
           "2023": "2026-12-29T14:52:56.258Z",
@@ -2406143,7 +2406167,7 @@
         "team": "New York Giants",
         "position": "WR",
         "athleteId": "4040655",
-        "fetchedAt": "2026-12-28T15:51:55.028Z",
+        "fetchedAt": "2026-12-29T16:51:15.839Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:22.933Z",
           "2023": "2026-12-29T14:52:56.125Z",
@@ -2674516,7 +2674540,7 @@
         "team": "Cincinnati Bengals",
         "position": "WR",
         "athleteId": "4368003",
-        "fetchedAt": "2026-12-28T15:51:55.041Z",
+        "fetchedAt": "2026-12-29T16:51:15.835Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:22.751Z",
           "2023": "2026-12-29T14:52:55.783Z",
@@ -2713274,7 +2713298,7 @@
         "team": "Detroit Lions",
         "position": "WR",
         "athleteId": "4374302",
-        "fetchedAt": "2026-12-28T15:51:55.021Z",
+        "fetchedAt": "2026-12-29T16:51:15.802Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:20.565Z",
           "2023": "2026-12-29T14:52:53.292Z",
@@ -2713283,6 +2713307,33 @@
           "2026": "2026-12-22T19:27:10.609Z"
         },
         "games": [
+          {
+            "eventId": "401873155",
+            "date": "2026-12-29T01:15:00.000+00:00",
+            "opponent": "New York Giants",
+            "gameResult": "W",
+            "categories": {
+              "receiving": {
+                "rec": 5,
+                "tgts": 9,
+                "yds": 104,
+                "avg": 20.8,
+                "td": 0,
+                "lng": 30
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0
+              }
+            }
+          },
           {
             "eventId": "401873138",
             "date": "2026-12-21T01:20:00.000+00:00",
@@ -2730062,7 +2730113,7 @@
         "team": "Cincinnati Bengals",
         "position": "WR",
         "athleteId": "4384852",
-        "fetchedAt": "2026-12-28T15:51:55.052Z",
+        "fetchedAt": "2026-12-29T16:51:15.928Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:22.972Z",
           "2023": "2026-12-29T14:52:56.204Z",
@@ -2887324,7 +2887375,7 @@
         "team": "Las Vegas Raiders",
         "position": "WR",
         "athleteId": "4432775",
-        "fetchedAt": "2026-12-28T15:51:55.048Z",
+        "fetchedAt": "2026-12-29T16:51:15.842Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:22.823Z",
           "2023": "2026-12-29T14:52:55.989Z",
@@ -2899548,7 +2899599,7 @@
         "team": "Washington Commanders",
         "position": "WR",
         "athleteId": "4567156",
-        "fetchedAt": "2026-12-28T15:51:55.045Z",
+        "fetchedAt": "2026-12-29T16:51:15.837Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:22.649Z",
           "2023": "2026-12-29T14:52:55.865Z",
@@ -2931193,7 +2931244,7 @@
         "team": "San Francisco 49ers",
         "position": "WR",
         "athleteId": "4575665",
-        "fetchedAt": "2026-12-28T15:51:55.093Z",
+        "fetchedAt": "2026-12-29T16:51:15.961Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:24.342Z",
           "2023": "2026-12-29T14:52:57.389Z",
@@ -2947734,7 +2947785,7 @@
         "team": "Washington Commanders",
         "position": "WR",
         "athleteId": "4602667",
-        "fetchedAt": "2026-12-28T15:51:55.040Z",
+        "fetchedAt": "2026-12-29T16:51:15.942Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:23.676Z",
           "2023": "2026-12-29T14:52:56.626Z",
@@ -3002760,7 +3002811,7 @@
         "team": "Cincinnati Bengals",
         "position": "WR",
         "athleteId": "4690070",
-        "fetchedAt": "2026-12-28T15:51:55.067Z",
+        "fetchedAt": "2026-12-29T16:51:15.944Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:23.672Z",
           "2023": "2026-12-29T14:52:56.542Z",
@@ -3008645,7 +3008696,7 @@
         "team": "Washington Commanders",
         "position": "WR",
         "athleteId": "4692796",
-        "fetchedAt": "2026-12-28T15:51:55.084Z",
+        "fetchedAt": "2026-12-29T16:51:15.943Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:24.041Z",
           "2023": "2026-12-29T14:52:57.170Z",
@@ -3011025,7 +3011076,7 @@
         "team": "Pittsburgh Steelers",
         "position": "WR",
         "athleteId": "4694237",
-        "fetchedAt": "2026-12-28T15:51:55.065Z",
+        "fetchedAt": "2026-12-29T16:51:15.941Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:23.477Z",
           "2023": "2026-12-29T14:52:56.495Z",
@@ -3034671,7 +3034722,7 @@
         "team": "Cleveland Browns",
         "position": "WR",
         "athleteId": "4808839",
-        "fetchedAt": "2026-12-28T15:51:55.072Z",
+        "fetchedAt": "2026-12-29T16:51:15.948Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:23.962Z",
           "2023": "2026-12-29T14:52:56.909Z",
@@ -3046643,7 +3046694,7 @@
         "team": "Carolina Panthers",
         "position": "WR",
         "athleteId": "4876995",
-        "fetchedAt": "2026-12-28T15:51:55.039Z",
+        "fetchedAt": "2026-12-29T16:51:15.936Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:23.606Z",
           "2023": "2026-12-29T14:52:56.615Z",
@@ -3048963,7 +3049014,7 @@
         "team": "New Orleans Saints",
         "position": "WR",
         "athleteId": "4879276",
-        "fetchedAt": "2026-12-28T15:51:55.069Z",
+        "fetchedAt": "2026-12-29T16:51:15.947Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:23.773Z",
           "2023": "2026-12-29T14:52:56.793Z",
@@ -3049694,7 +3049745,7 @@
         "team": "Miami Dolphins",
         "position": "TE",
         "athleteId": "4880236",
-        "fetchedAt": "2026-12-28T15:51:55.090Z",
+        "fetchedAt": "2026-12-29T16:51:15.962Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:24.340Z",
           "2023": "2026-12-29T14:52:57.330Z",
@@ -3059090,7 +3059141,7 @@
         "team": "Miami Dolphins",
         "position": "TE",
         "athleteId": "4912052",
-        "fetchedAt": "2026-12-28T15:51:55.085Z",
+        "fetchedAt": "2026-12-29T16:51:15.957Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:24.643Z",
           "2023": "2026-12-29T14:52:57.524Z",
@@ -3063168,7 +3063219,7 @@
         "team": "Pittsburgh Steelers",
         "position": "WR",
         "athleteId": "5081338",
-        "fetchedAt": "2026-12-28T15:51:55.087Z",
+        "fetchedAt": "2026-12-29T16:51:15.946Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:24.041Z",
           "2023": "2026-12-29T14:52:57.152Z",
@@ -3064694,7 +3064745,7 @@
         "team": "Washington Commanders",
         "position": "WR",
         "athleteId": "5081432",
-        "fetchedAt": "2026-12-28T15:51:55.016Z",
+        "fetchedAt": "2026-12-29T16:51:15.801Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:21.253Z",
           "2023": "2026-12-29T14:52:54.276Z",
@@ -3070012,7 +3070063,7 @@
         "team": "Cincinnati Bengals",
         "position": "TE",
         "athleteId": "5085189",
-        "fetchedAt": "2026-12-28T15:51:55.088Z",
+        "fetchedAt": "2026-12-29T16:51:15.960Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:24.084Z",
           "2023": "2026-12-29T14:52:57.205Z",
@@ -3072211,7 +3072262,7 @@
         "team": "Cincinnati Bengals",
         "position": "WR",
         "athleteId": "5092508",
-        "fetchedAt": "2026-12-28T15:51:55.026Z",
+        "fetchedAt": "2026-12-29T16:51:15.811Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:22.008Z",
           "2023": "2026-12-29T14:52:55.240Z",
