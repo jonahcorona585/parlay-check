@@ -1,6 +1,6 @@
 {
   "provider": "ESPN public athlete gamelog",
-  "generatedAt": "2026-12-29T10:53:25.194Z",
+  "generatedAt": "2026-12-29T11:46:57.164Z",
   "maxAgeSeconds": 900,
   "books": [
     "draftkings",
@@ -116510,7 +116510,7 @@
               ]
             ],
             "playerId": "espn:3975",
-            "gameLogFetchedAt": "2026-12-29T07:19:32.675Z",
+            "gameLogFetchedAt": "2026-12-29T11:46:42.243Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6859,
@@ -373599,7 +373599,7 @@
               ]
             ],
             "playerId": "espn:3975",
-            "gameLogFetchedAt": "2026-12-29T07:19:32.675Z",
+            "gameLogFetchedAt": "2026-12-29T11:46:42.243Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6195,
@@ -473533,7 +473533,7 @@
               ]
             ],
             "playerId": "espn:3975",
-            "gameLogFetchedAt": "2026-12-29T07:19:32.675Z",
+            "gameLogFetchedAt": "2026-12-29T11:46:42.243Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6446,
@@ -730410,7 +730410,7 @@
             "opponentSampleSize": 1,
             "opponentMean": null,
             "opponentHitRate": null,
-            "historicalSeasonsChecked": 4,
+            "historicalSeasonsChecked": 5,
             "hit5": {
               "hits": 4,
               "total": 5,
@@ -730443,7 +730443,7 @@
               0.3996,
               0.1941
             ],
-            "method": "ESPN game logs (4/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (77 comparable settled forecasts)",
+            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (77 comparable settled forecasts)",
             "lineCheckValues": [
               22,
               0,
@@ -895493,7 +895493,7 @@
             "opponentSampleSize": 1,
             "opponentMean": null,
             "opponentHitRate": null,
-            "historicalSeasonsChecked": 4,
+            "historicalSeasonsChecked": 5,
             "hit5": {
               "hits": 3,
               "total": 5,
@@ -895526,7 +895526,7 @@
               0.3996,
               0.1941
             ],
-            "method": "ESPN game logs (4/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (69 comparable settled forecasts)",
+            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (69 comparable settled forecasts)",
             "lineCheckValues": [
               22,
               0,
@@ -903648,7 +903648,7 @@
             "opponentSampleSize": 1,
             "opponentMean": null,
             "opponentHitRate": null,
-            "historicalSeasonsChecked": 4,
+            "historicalSeasonsChecked": 5,
             "hit5": {
               "hits": 3,
               "total": 5,
@@ -903681,7 +903681,7 @@
               0.4011,
               0.2033
             ],
-            "method": "ESPN game logs (4/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (29 comparable settled forecasts)",
+            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (29 comparable settled forecasts)",
             "lineCheckValues": [
               2,
               0,
@@ -908373,11 +908373,11 @@
           2023,
           2022
         ],
-        "playersWithAllFiveSeasons": 496,
+        "playersWithAllFiveSeasons": 500,
         "playersWithAnyHistoricalSeason": 500,
         "selectedPlayers": 500,
-        "completePercent": 99.2,
-        "backfillStatus": "in-progress"
+        "completePercent": 100,
+        "backfillStatus": "complete"
       },
       "calibration": {
         "graded": 1365,
@@ -908401,6 +908401,6 @@
     }
   },
   "modelProvider": "ESPN public athlete gamelog",
-  "modelGeneratedAt": "2026-12-29T10:53:25.194Z",
+  "modelGeneratedAt": "2026-12-29T11:46:57.164Z",
   "estimatedLines": true
 }
