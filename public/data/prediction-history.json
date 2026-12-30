@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-30T18:51:51.136Z",
+  "generatedAt": "2026-12-30T19:52:21.822Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -267384,11 +267384,49 @@
       "recordedAt": "2026-12-30T18:51:51.106Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "basketball_nba:401910240:4684793:player_rebounds:Over:1.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401910240",
+      "player": "Kyle Filipowski",
+      "playerId": "espn:4684793",
+      "market": "player_rebounds",
+      "side": "Over",
+      "line": 1.5,
+      "team": "Utah Jazz",
+      "opponentTeam": "Boston Celtics",
+      "predictedProbability": 0.6831,
+      "rawProbability": 0.6481,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2027-01-02T02:30Z",
+      "recordedAt": "2026-12-30T19:52:21.793Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "football_nfl:401873166:3039707:player_pass_completions:Under:5.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873166",
+      "player": "Mitchell Trubisky",
+      "playerId": "espn:3039707",
+      "market": "player_pass_completions",
+      "side": "Under",
+      "line": 5.5,
+      "team": "Tennessee Titans",
+      "opponentTeam": "Pittsburgh Steelers",
+      "predictedProbability": 0.7083,
+      "rawProbability": 0.7083,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2027-01-03T18:00Z",
+      "recordedAt": "2026-12-30T19:52:21.793Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-30T18:51:51.136Z",
-    "totalPredictions": 14167,
+    "generatedAt": "2026-12-30T19:52:21.822Z",
+    "totalPredictions": 14169,
     "sports": {
       "basketball_nba": {
         "graded": 5997,
@@ -267396,7 +267434,7 @@
         "wins": 3968,
         "losses": 1950,
         "pushes": 79,
-        "pending": 4503,
+        "pending": 4504,
         "accuracy": 0.6705,
         "learning": {
           "sampleSize": 1359,
@@ -267415,7 +267453,7 @@
         "wins": 1005,
         "losses": 364,
         "pushes": 0,
-        "pending": 2298,
+        "pending": 2299,
         "accuracy": 0.7341,
         "learning": {
           "sampleSize": 590,
