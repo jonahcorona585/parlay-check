@@ -1,6 +1,6 @@
 {
   "provider": "ESPN public athlete gamelog",
-  "generatedAt": "2026-12-30T22:43:25.454Z",
+  "generatedAt": "2026-12-30T23:39:13.033Z",
   "maxAgeSeconds": 900,
   "books": [
     "draftkings",
@@ -62267,7 +62267,7 @@
               ]
             ],
             "playerId": "espn:4397449",
-            "gameLogFetchedAt": "2026-12-29T23:38:38.930Z",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.273Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.7246,
@@ -62535,7 +62535,7 @@
               ]
             ],
             "playerId": "espn:4397449",
-            "gameLogFetchedAt": "2026-12-29T23:38:38.930Z",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.273Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.7246,
@@ -157220,7 +157220,7 @@
               ]
             ],
             "playerId": "espn:4397449",
-            "gameLogFetchedAt": "2026-12-29T23:38:38.930Z",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.273Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6863,
@@ -157488,7 +157488,7 @@
               ]
             ],
             "playerId": "espn:4397449",
-            "gameLogFetchedAt": "2026-12-29T23:38:38.930Z",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.273Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6863,
@@ -229924,7 +229924,7 @@
               ]
             ],
             "playerId": "espn:3908845",
-            "gameLogFetchedAt": "2026-12-29T23:38:38.944Z",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.286Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6252,
@@ -240018,7 +240018,7 @@
               ]
             ],
             "playerId": "espn:3908845",
-            "gameLogFetchedAt": "2026-12-29T23:38:38.944Z",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.286Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6399,
@@ -254470,389 +254470,6 @@
           }
         },
         {
-          "id": "basketball_nba:401910225:3213:player_points:Over:2.5",
-          "sportKey": "basketball_nba",
-          "sportLabel": "NBA",
-          "eventId": "401910225",
-          "player": "Al Horford",
-          "team": "Golden State Warriors",
-          "opponentTeam": "Houston Rockets",
-          "market": "player_points",
-          "period": "FULL",
-          "point": 2.5,
-          "side": "Over",
-          "price": -224,
-          "bookmaker": "Model fair odds",
-          "probability": 0.6911,
-          "commenceTime": "2026-12-31T03:00Z",
-          "homeTeam": "Golden State Warriors",
-          "awayTeam": "Houston Rockets",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Over",
-            "probability": 0.6911,
-            "projectedStat": 5.37,
-            "sampleSize": 421,
-            "effectiveSampleSize": 42.14,
-            "confidence": "medium",
-            "last5": 5.17,
-            "last10": 4.86,
-            "last20": 4.49,
-            "opponentSampleSize": 7,
-            "opponentMean": 8.04,
-            "opponentHitRate": 0.6278,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 3,
-              "total": 5,
-              "rate": 0.6
-            },
-            "hit10": {
-              "hits": 6,
-              "total": 10,
-              "rate": 0.6
-            },
-            "hit20": {
-              "hits": 11,
-              "total": 20,
-              "rate": 0.55
-            },
-            "standardDeviation": 4.88,
-            "price": -224,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 3.9072195754329133,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.2441087717013139,
-            "residualBrier": 0.2458324963994739,
-            "residualWeight": 0,
-            "baselineProbability": 0.6358,
-            "horizonWeights": [
-              0.414,
-              0.4126,
-              0.1734
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (154 comparable settled forecasts)",
-            "lineCheckValues": [
-              3,
-              12,
-              0,
-              2,
-              9,
-              5,
-              0,
-              5,
-              12,
-              0,
-              5,
-              2,
-              6,
-              2,
-              7,
-              3,
-              0,
-              0,
-              2,
-              5,
-              2,
-              8,
-              9,
-              3,
-              4,
-              11,
-              3,
-              0,
-              15,
-              4,
-              3,
-              9,
-              14,
-              5,
-              10,
-              3,
-              13,
-              4,
-              17,
-              17,
-              8,
-              10,
-              22,
-              5,
-              6,
-              16,
-              4,
-              13,
-              10,
-              13,
-              9,
-              10,
-              3,
-              10,
-              11,
-              5,
-              6,
-              5,
-              9,
-              8
-            ],
-            "dependencyOutcomes": [
-              [
-                "401910204",
-                1
-              ],
-              [
-                "401909101",
-                1
-              ],
-              [
-                "401910186",
-                0
-              ],
-              [
-                "401910157",
-                0
-              ],
-              [
-                "401910139",
-                1
-              ],
-              [
-                "401910120",
-                1
-              ],
-              [
-                "401910110",
-                0
-              ],
-              [
-                "401910093",
-                1
-              ],
-              [
-                "401937114",
-                1
-              ],
-              [
-                "401937106",
-                0
-              ],
-              [
-                "401910075",
-                1
-              ],
-              [
-                "401910059",
-                0
-              ],
-              [
-                "401909336",
-                1
-              ],
-              [
-                "401909324",
-                0
-              ],
-              [
-                "401910035",
-                1
-              ],
-              [
-                "401910019",
-                1
-              ],
-              [
-                "401910000",
-                0
-              ],
-              [
-                "401909302",
-                0
-              ],
-              [
-                "401909974",
-                0
-              ],
-              [
-                "401909959",
-                1
-              ],
-              [
-                "401909942",
-                0
-              ],
-              [
-                "401909937",
-                1
-              ],
-              [
-                "401909905",
-                1
-              ],
-              [
-                "401909285",
-                1
-              ],
-              [
-                "401909888",
-                1
-              ],
-              [
-                "401909876",
-                1
-              ],
-              [
-                "401909850",
-                1
-              ],
-              [
-                "401909092",
-                0
-              ],
-              [
-                "401898409",
-                1
-              ],
-              [
-                "401898399",
-                1
-              ],
-              [
-                "401918010",
-                1
-              ],
-              [
-                "401866759",
-                1
-              ],
-              [
-                "401866756",
-                1
-              ],
-              [
-                "401811054",
-                1
-              ],
-              [
-                "401811039",
-                1
-              ],
-              [
-                "401810821",
-                1
-              ],
-              [
-                "401810798",
-                1
-              ],
-              [
-                "401810775",
-                1
-              ],
-              [
-                "401810757",
-                1
-              ],
-              [
-                "401810737",
-                1
-              ],
-              [
-                "401810721",
-                1
-              ],
-              [
-                "401810699",
-                1
-              ],
-              [
-                "401810675",
-                1
-              ],
-              [
-                "401810654",
-                1
-              ],
-              [
-                "401810643",
-                1
-              ],
-              [
-                "401810623",
-                1
-              ],
-              [
-                "401810608",
-                1
-              ],
-              [
-                "401810594",
-                1
-              ],
-              [
-                "401810579",
-                1
-              ],
-              [
-                "401810551",
-                1
-              ],
-              [
-                "401810533",
-                1
-              ],
-              [
-                "401857824",
-                1
-              ],
-              [
-                "401810485",
-                1
-              ],
-              [
-                "401810467",
-                1
-              ],
-              [
-                "401810454",
-                1
-              ],
-              [
-                "401810439",
-                1
-              ],
-              [
-                "401810425",
-                1
-              ],
-              [
-                "401810411",
-                1
-              ],
-              [
-                "401810394",
-                1
-              ],
-              [
-                "401810381",
-                1
-              ]
-            ],
-            "playerId": "espn:3213",
-            "gameLogFetchedAt": "2026-12-30T18:51:38.762Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.6358,
-            "calibrationSampleSize": 154,
-            "calibratedProbability": 0.6911,
-            "calibrationApplied": true
-          }
-        },
-        {
           "id": "basketball_nba:401910227:4431680:player_points:Under:17.5",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -267488,7 +267105,7 @@
               ]
             ],
             "playerId": "espn:3908845",
-            "gameLogFetchedAt": "2026-12-29T23:38:38.944Z",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.286Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6275,
@@ -277214,7 +276831,7 @@
               ]
             ],
             "playerId": "espn:4397449",
-            "gameLogFetchedAt": "2026-12-29T23:38:38.930Z",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.273Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6295,
@@ -277482,7 +277099,7 @@
               ]
             ],
             "playerId": "espn:4397449",
-            "gameLogFetchedAt": "2026-12-29T23:38:38.930Z",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.273Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6295,
@@ -284382,6 +283999,389 @@
             "rawProbability": 0.6212,
             "calibrationSampleSize": 59,
             "calibratedProbability": 0.6806,
+            "calibrationApplied": true
+          }
+        },
+        {
+          "id": "basketball_nba:401910225:3213:player_points:Over:2.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910225",
+          "player": "Al Horford",
+          "team": "Golden State Warriors",
+          "opponentTeam": "Houston Rockets",
+          "market": "player_points",
+          "period": "FULL",
+          "point": 2.5,
+          "side": "Over",
+          "price": -213,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6805,
+          "commenceTime": "2026-12-31T03:00Z",
+          "homeTeam": "Golden State Warriors",
+          "awayTeam": "Houston Rockets",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6805,
+            "projectedStat": 5.08,
+            "sampleSize": 390,
+            "effectiveSampleSize": 42.13,
+            "confidence": "medium",
+            "last5": 5.17,
+            "last10": 4.86,
+            "last20": 4.49,
+            "opponentSampleSize": 6,
+            "opponentMean": 6.27,
+            "opponentHitRate": 0.5907,
+            "historicalSeasonsChecked": 5,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 11,
+              "total": 20,
+              "rate": 0.55
+            },
+            "standardDeviation": 4.45,
+            "price": -213,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "modelVersion": "walk-forward-v3",
+            "walkForwardTests": 36,
+            "walkForwardMAE": 3.561280609266586,
+            "probabilityBacktestTests": 56,
+            "baselineBrier": 0.2518833910472072,
+            "residualBrier": 0.2586323748398483,
+            "residualWeight": 0,
+            "baselineProbability": 0.6269,
+            "horizonWeights": [
+              0.4059,
+              0.4086,
+              0.1854
+            ],
+            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (152 comparable settled forecasts)",
+            "lineCheckValues": [
+              3,
+              12,
+              0,
+              2,
+              9,
+              5,
+              0,
+              5,
+              12,
+              0,
+              5,
+              2,
+              6,
+              2,
+              7,
+              3,
+              0,
+              0,
+              2,
+              5,
+              2,
+              8,
+              9,
+              3,
+              4,
+              11,
+              3,
+              0,
+              15,
+              4,
+              3,
+              8,
+              7,
+              14,
+              3,
+              7,
+              9,
+              6,
+              0,
+              9,
+              12,
+              0,
+              4,
+              3,
+              2,
+              13,
+              5,
+              10,
+              8,
+              0,
+              3,
+              10,
+              12,
+              5,
+              15,
+              4,
+              7,
+              9,
+              6,
+              6
+            ],
+            "dependencyOutcomes": [
+              [
+                "401910204",
+                1
+              ],
+              [
+                "401909101",
+                1
+              ],
+              [
+                "401910186",
+                0
+              ],
+              [
+                "401910157",
+                0
+              ],
+              [
+                "401910139",
+                1
+              ],
+              [
+                "401910120",
+                1
+              ],
+              [
+                "401910110",
+                0
+              ],
+              [
+                "401910093",
+                1
+              ],
+              [
+                "401937114",
+                1
+              ],
+              [
+                "401937106",
+                0
+              ],
+              [
+                "401910075",
+                1
+              ],
+              [
+                "401910059",
+                0
+              ],
+              [
+                "401909336",
+                1
+              ],
+              [
+                "401909324",
+                0
+              ],
+              [
+                "401910035",
+                1
+              ],
+              [
+                "401910019",
+                1
+              ],
+              [
+                "401910000",
+                0
+              ],
+              [
+                "401909302",
+                0
+              ],
+              [
+                "401909974",
+                0
+              ],
+              [
+                "401909959",
+                1
+              ],
+              [
+                "401909942",
+                0
+              ],
+              [
+                "401909937",
+                1
+              ],
+              [
+                "401909905",
+                1
+              ],
+              [
+                "401909285",
+                1
+              ],
+              [
+                "401909888",
+                1
+              ],
+              [
+                "401909876",
+                1
+              ],
+              [
+                "401909850",
+                1
+              ],
+              [
+                "401909092",
+                0
+              ],
+              [
+                "401898409",
+                1
+              ],
+              [
+                "401898399",
+                1
+              ],
+              [
+                "401918010",
+                1
+              ],
+              [
+                "401810317",
+                1
+              ],
+              [
+                "401810296",
+                1
+              ],
+              [
+                "401809240",
+                1
+              ],
+              [
+                "401810188",
+                1
+              ],
+              [
+                "401809798",
+                1
+              ],
+              [
+                "401810104",
+                1
+              ],
+              [
+                "401810092",
+                1
+              ],
+              [
+                "401809789",
+                0
+              ],
+              [
+                "401810075",
+                1
+              ],
+              [
+                "401810051",
+                1
+              ],
+              [
+                "401810036",
+                0
+              ],
+              [
+                "401809999",
+                1
+              ],
+              [
+                "401809994",
+                1
+              ],
+              [
+                "401809982",
+                0
+              ],
+              [
+                "401809237",
+                1
+              ],
+              [
+                "401809244",
+                1
+              ],
+              [
+                "401812737",
+                1
+              ],
+              [
+                "401812720",
+                1
+              ],
+              [
+                "401812689",
+                0
+              ],
+              [
+                "401812677",
+                1
+              ],
+              [
+                "401769751",
+                1
+              ],
+              [
+                "401769750",
+                1
+              ],
+              [
+                "401769749",
+                1
+              ],
+              [
+                "401769748",
+                1
+              ],
+              [
+                "401769747",
+                1
+              ],
+              [
+                "401769746",
+                1
+              ],
+              [
+                "401768032",
+                1
+              ],
+              [
+                "401768031",
+                1
+              ],
+              [
+                "401768030",
+                1
+              ]
+            ],
+            "playerId": "espn:3213",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.282Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true,
+            "rawProbability": 0.6269,
+            "calibrationSampleSize": 152,
+            "calibratedProbability": 0.6805,
             "calibrationApplied": true
           }
         },
@@ -293624,6 +293624,389 @@
           }
         },
         {
+          "id": "basketball_nba:401910225:3213:player_rebounds:Over:2.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910225",
+          "player": "Al Horford",
+          "team": "Golden State Warriors",
+          "opponentTeam": "Houston Rockets",
+          "market": "player_rebounds",
+          "period": "FULL",
+          "point": 2.5,
+          "side": "Over",
+          "price": -211,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6782,
+          "commenceTime": "2026-12-31T03:00Z",
+          "homeTeam": "Golden State Warriors",
+          "awayTeam": "Houston Rockets",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6782,
+            "projectedStat": 3.83,
+            "sampleSize": 390,
+            "effectiveSampleSize": 42.13,
+            "confidence": "medium",
+            "last5": 3.72,
+            "last10": 3.08,
+            "last20": 3.41,
+            "opponentSampleSize": 6,
+            "opponentMean": 5.42,
+            "opponentHitRate": 0.692,
+            "historicalSeasonsChecked": 5,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 6,
+              "total": 10,
+              "rate": 0.6
+            },
+            "hit20": {
+              "hits": 12,
+              "total": 20,
+              "rate": 0.6
+            },
+            "standardDeviation": 2.25,
+            "price": -211,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "modelVersion": "walk-forward-v3",
+            "walkForwardTests": 36,
+            "walkForwardMAE": 1.797826197896733,
+            "probabilityBacktestTests": 56,
+            "baselineBrier": 0.24743847838244007,
+            "residualBrier": 0.25180532371479053,
+            "residualWeight": 0,
+            "baselineProbability": 0.6447,
+            "horizonWeights": [
+              0.4017,
+              0.4092,
+              0.1891
+            ],
+            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (71 comparable settled forecasts)",
+            "lineCheckValues": [
+              2,
+              7,
+              1,
+              3,
+              6,
+              0,
+              0,
+              4,
+              4,
+              3,
+              5,
+              7,
+              9,
+              2,
+              3,
+              2,
+              5,
+              3,
+              1,
+              2,
+              5,
+              5,
+              5,
+              2,
+              5,
+              3,
+              5,
+              4,
+              2,
+              5,
+              3,
+              2,
+              7,
+              4,
+              6,
+              6,
+              6,
+              2,
+              3,
+              3,
+              4,
+              7,
+              6,
+              2,
+              4,
+              3,
+              5,
+              0,
+              4,
+              2,
+              4,
+              2,
+              5,
+              5,
+              9,
+              4,
+              7,
+              6,
+              6,
+              7
+            ],
+            "dependencyOutcomes": [
+              [
+                "401910204",
+                0
+              ],
+              [
+                "401909101",
+                1
+              ],
+              [
+                "401910186",
+                0
+              ],
+              [
+                "401910157",
+                1
+              ],
+              [
+                "401910139",
+                1
+              ],
+              [
+                "401910120",
+                0
+              ],
+              [
+                "401910110",
+                0
+              ],
+              [
+                "401910093",
+                1
+              ],
+              [
+                "401937114",
+                1
+              ],
+              [
+                "401937106",
+                1
+              ],
+              [
+                "401910075",
+                1
+              ],
+              [
+                "401910059",
+                1
+              ],
+              [
+                "401909336",
+                1
+              ],
+              [
+                "401909324",
+                0
+              ],
+              [
+                "401910035",
+                1
+              ],
+              [
+                "401910019",
+                0
+              ],
+              [
+                "401910000",
+                1
+              ],
+              [
+                "401909302",
+                1
+              ],
+              [
+                "401909974",
+                0
+              ],
+              [
+                "401909959",
+                0
+              ],
+              [
+                "401909942",
+                1
+              ],
+              [
+                "401909937",
+                1
+              ],
+              [
+                "401909905",
+                1
+              ],
+              [
+                "401909285",
+                0
+              ],
+              [
+                "401909888",
+                1
+              ],
+              [
+                "401909876",
+                1
+              ],
+              [
+                "401909850",
+                1
+              ],
+              [
+                "401909092",
+                1
+              ],
+              [
+                "401898409",
+                0
+              ],
+              [
+                "401898399",
+                1
+              ],
+              [
+                "401918010",
+                1
+              ],
+              [
+                "401810317",
+                0
+              ],
+              [
+                "401810296",
+                1
+              ],
+              [
+                "401809240",
+                1
+              ],
+              [
+                "401810188",
+                1
+              ],
+              [
+                "401809798",
+                1
+              ],
+              [
+                "401810104",
+                1
+              ],
+              [
+                "401810092",
+                0
+              ],
+              [
+                "401809789",
+                1
+              ],
+              [
+                "401810075",
+                1
+              ],
+              [
+                "401810051",
+                1
+              ],
+              [
+                "401810036",
+                1
+              ],
+              [
+                "401809999",
+                1
+              ],
+              [
+                "401809994",
+                0
+              ],
+              [
+                "401809982",
+                1
+              ],
+              [
+                "401809237",
+                1
+              ],
+              [
+                "401809244",
+                1
+              ],
+              [
+                "401812737",
+                0
+              ],
+              [
+                "401812720",
+                1
+              ],
+              [
+                "401812689",
+                0
+              ],
+              [
+                "401812677",
+                1
+              ],
+              [
+                "401769751",
+                0
+              ],
+              [
+                "401769750",
+                1
+              ],
+              [
+                "401769749",
+                1
+              ],
+              [
+                "401769748",
+                1
+              ],
+              [
+                "401769747",
+                1
+              ],
+              [
+                "401769746",
+                1
+              ],
+              [
+                "401768032",
+                1
+              ],
+              [
+                "401768031",
+                1
+              ],
+              [
+                "401768030",
+                1
+              ]
+            ],
+            "playerId": "espn:3213",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.282Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true,
+            "rawProbability": 0.6447,
+            "calibrationSampleSize": 71,
+            "calibratedProbability": 0.6782,
+            "calibrationApplied": true
+          }
+        },
+        {
           "id": "basketball_nba:401910233:4684208:player_rebounds:Over:0.5",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -299477,7 +299860,7 @@
               ]
             ],
             "playerId": "espn:3908845",
-            "gameLogFetchedAt": "2026-12-29T23:38:38.944Z",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.286Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.665,
@@ -306648,389 +307031,6 @@
             "rawProbability": 0.6765,
             "calibrationSampleSize": 150,
             "calibratedProbability": 0.6744,
-            "calibrationApplied": true
-          }
-        },
-        {
-          "id": "basketball_nba:401910225:3213:player_rebounds:Over:2.5",
-          "sportKey": "basketball_nba",
-          "sportLabel": "NBA",
-          "eventId": "401910225",
-          "player": "Al Horford",
-          "team": "Golden State Warriors",
-          "opponentTeam": "Houston Rockets",
-          "market": "player_rebounds",
-          "period": "FULL",
-          "point": 2.5,
-          "side": "Over",
-          "price": -207,
-          "bookmaker": "Model fair odds",
-          "probability": 0.6743,
-          "commenceTime": "2026-12-31T03:00Z",
-          "homeTeam": "Golden State Warriors",
-          "awayTeam": "Houston Rockets",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Over",
-            "probability": 0.6743,
-            "projectedStat": 3.82,
-            "sampleSize": 421,
-            "effectiveSampleSize": 42.14,
-            "confidence": "medium",
-            "last5": 3.72,
-            "last10": 3.08,
-            "last20": 3.41,
-            "opponentSampleSize": 7,
-            "opponentMean": 5.44,
-            "opponentHitRate": 0.7185,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 3,
-              "total": 5,
-              "rate": 0.6
-            },
-            "hit10": {
-              "hits": 6,
-              "total": 10,
-              "rate": 0.6
-            },
-            "hit20": {
-              "hits": 12,
-              "total": 20,
-              "rate": 0.6
-            },
-            "standardDeviation": 2.36,
-            "price": -207,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 1.891044975068155,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.25077489296312433,
-            "residualBrier": 0.2574399574969665,
-            "residualWeight": 0,
-            "baselineProbability": 0.642,
-            "horizonWeights": [
-              0.4007,
-              0.4118,
-              0.1875
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (70 comparable settled forecasts)",
-            "lineCheckValues": [
-              2,
-              7,
-              1,
-              3,
-              6,
-              0,
-              0,
-              4,
-              4,
-              3,
-              5,
-              7,
-              9,
-              2,
-              3,
-              2,
-              5,
-              3,
-              1,
-              2,
-              5,
-              5,
-              5,
-              2,
-              5,
-              3,
-              5,
-              4,
-              2,
-              5,
-              3,
-              5,
-              3,
-              4,
-              0,
-              1,
-              9,
-              5,
-              6,
-              6,
-              5,
-              7,
-              1,
-              8,
-              4,
-              9,
-              4,
-              4,
-              0,
-              7,
-              5,
-              5,
-              8,
-              8,
-              2,
-              5,
-              2,
-              8,
-              5,
-              10
-            ],
-            "dependencyOutcomes": [
-              [
-                "401910204",
-                0
-              ],
-              [
-                "401909101",
-                1
-              ],
-              [
-                "401910186",
-                0
-              ],
-              [
-                "401910157",
-                1
-              ],
-              [
-                "401910139",
-                1
-              ],
-              [
-                "401910120",
-                0
-              ],
-              [
-                "401910110",
-                0
-              ],
-              [
-                "401910093",
-                1
-              ],
-              [
-                "401937114",
-                1
-              ],
-              [
-                "401937106",
-                1
-              ],
-              [
-                "401910075",
-                1
-              ],
-              [
-                "401910059",
-                1
-              ],
-              [
-                "401909336",
-                1
-              ],
-              [
-                "401909324",
-                0
-              ],
-              [
-                "401910035",
-                1
-              ],
-              [
-                "401910019",
-                0
-              ],
-              [
-                "401910000",
-                1
-              ],
-              [
-                "401909302",
-                1
-              ],
-              [
-                "401909974",
-                0
-              ],
-              [
-                "401909959",
-                0
-              ],
-              [
-                "401909942",
-                1
-              ],
-              [
-                "401909937",
-                1
-              ],
-              [
-                "401909905",
-                1
-              ],
-              [
-                "401909285",
-                0
-              ],
-              [
-                "401909888",
-                1
-              ],
-              [
-                "401909876",
-                1
-              ],
-              [
-                "401909850",
-                1
-              ],
-              [
-                "401909092",
-                1
-              ],
-              [
-                "401898409",
-                0
-              ],
-              [
-                "401898399",
-                1
-              ],
-              [
-                "401918010",
-                1
-              ],
-              [
-                "401866759",
-                1
-              ],
-              [
-                "401866756",
-                1
-              ],
-              [
-                "401811054",
-                1
-              ],
-              [
-                "401811039",
-                0
-              ],
-              [
-                "401810821",
-                0
-              ],
-              [
-                "401810798",
-                1
-              ],
-              [
-                "401810775",
-                1
-              ],
-              [
-                "401810757",
-                1
-              ],
-              [
-                "401810737",
-                1
-              ],
-              [
-                "401810721",
-                1
-              ],
-              [
-                "401810699",
-                1
-              ],
-              [
-                "401810675",
-                0
-              ],
-              [
-                "401810654",
-                1
-              ],
-              [
-                "401810643",
-                1
-              ],
-              [
-                "401810623",
-                1
-              ],
-              [
-                "401810608",
-                1
-              ],
-              [
-                "401810594",
-                1
-              ],
-              [
-                "401810579",
-                0
-              ],
-              [
-                "401810551",
-                1
-              ],
-              [
-                "401810533",
-                1
-              ],
-              [
-                "401857824",
-                1
-              ],
-              [
-                "401810485",
-                1
-              ],
-              [
-                "401810467",
-                1
-              ],
-              [
-                "401810454",
-                0
-              ],
-              [
-                "401810439",
-                1
-              ],
-              [
-                "401810425",
-                0
-              ],
-              [
-                "401810411",
-                1
-              ],
-              [
-                "401810394",
-                1
-              ],
-              [
-                "401810381",
-                1
-              ]
-            ],
-            "playerId": "espn:3213",
-            "gameLogFetchedAt": "2026-12-30T18:51:38.762Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.642,
-            "calibrationSampleSize": 70,
-            "calibratedProbability": 0.6743,
             "calibrationApplied": true
           }
         },
@@ -332525,7 +332525,7 @@
               ]
             ],
             "playerId": "espn:3908845",
-            "gameLogFetchedAt": "2026-12-29T23:38:38.944Z",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.286Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6364,
@@ -341355,7 +341355,7 @@
               ]
             ],
             "playerId": "espn:3908845",
-            "gameLogFetchedAt": "2026-12-29T23:38:38.944Z",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.286Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6565,
@@ -471055,6 +471055,389 @@
           }
         },
         {
+          "id": "basketball_nba:401910225:3213:player_pra:Over:6.5",
+          "sportKey": "basketball_nba",
+          "sportLabel": "NBA",
+          "eventId": "401910225",
+          "player": "Al Horford",
+          "team": "Golden State Warriors",
+          "opponentTeam": "Houston Rockets",
+          "market": "player_pra",
+          "period": "FULL",
+          "point": 6.5,
+          "side": "Over",
+          "price": -164,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6217,
+          "commenceTime": "2026-12-31T03:00Z",
+          "homeTeam": "Golden State Warriors",
+          "awayTeam": "Houston Rockets",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6217,
+            "projectedStat": 10.7,
+            "sampleSize": 390,
+            "effectiveSampleSize": 42.13,
+            "confidence": "medium",
+            "last5": 10.39,
+            "last10": 9.38,
+            "last20": 9.59,
+            "opponentSampleSize": 6,
+            "opponentMean": 14.25,
+            "opponentHitRate": 0.7997,
+            "historicalSeasonsChecked": 5,
+            "hit5": {
+              "hits": 2,
+              "total": 5,
+              "rate": 0.4
+            },
+            "hit10": {
+              "hits": 4,
+              "total": 10,
+              "rate": 0.4
+            },
+            "hit20": {
+              "hits": 11,
+              "total": 20,
+              "rate": 0.55
+            },
+            "standardDeviation": 6.07,
+            "price": -164,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "modelVersion": "walk-forward-v3",
+            "walkForwardTests": 36,
+            "walkForwardMAE": 4.858675520643357,
+            "probabilityBacktestTests": 56,
+            "baselineBrier": 0.24860770658514247,
+            "residualBrier": 0.24628226249270124,
+            "residualWeight": 0.032,
+            "baselineProbability": 0.6341,
+            "horizonWeights": [
+              0.402,
+              0.4122,
+              0.1857
+            ],
+            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (148 comparable settled forecasts)",
+            "lineCheckValues": [
+              6,
+              21,
+              1,
+              6,
+              19,
+              6,
+              0,
+              11,
+              20,
+              3,
+              13,
+              10,
+              19,
+              6,
+              12,
+              7,
+              5,
+              4,
+              7,
+              13,
+              11,
+              14,
+              16,
+              5,
+              11,
+              14,
+              8,
+              6,
+              18,
+              12,
+              7,
+              10,
+              14,
+              20,
+              13,
+              16,
+              16,
+              14,
+              3,
+              15,
+              17,
+              9,
+              11,
+              7,
+              6,
+              18,
+              11,
+              12,
+              13,
+              4,
+              10,
+              12,
+              19,
+              14,
+              25,
+              8,
+              14,
+              19,
+              14,
+              16
+            ],
+            "dependencyOutcomes": [
+              [
+                "401910204",
+                0
+              ],
+              [
+                "401909101",
+                1
+              ],
+              [
+                "401910186",
+                0
+              ],
+              [
+                "401910157",
+                0
+              ],
+              [
+                "401910139",
+                1
+              ],
+              [
+                "401910120",
+                0
+              ],
+              [
+                "401910110",
+                0
+              ],
+              [
+                "401910093",
+                1
+              ],
+              [
+                "401937114",
+                1
+              ],
+              [
+                "401937106",
+                0
+              ],
+              [
+                "401910075",
+                1
+              ],
+              [
+                "401910059",
+                1
+              ],
+              [
+                "401909336",
+                1
+              ],
+              [
+                "401909324",
+                0
+              ],
+              [
+                "401910035",
+                1
+              ],
+              [
+                "401910019",
+                1
+              ],
+              [
+                "401910000",
+                0
+              ],
+              [
+                "401909302",
+                0
+              ],
+              [
+                "401909974",
+                1
+              ],
+              [
+                "401909959",
+                1
+              ],
+              [
+                "401909942",
+                1
+              ],
+              [
+                "401909937",
+                1
+              ],
+              [
+                "401909905",
+                1
+              ],
+              [
+                "401909285",
+                0
+              ],
+              [
+                "401909888",
+                1
+              ],
+              [
+                "401909876",
+                1
+              ],
+              [
+                "401909850",
+                1
+              ],
+              [
+                "401909092",
+                0
+              ],
+              [
+                "401898409",
+                1
+              ],
+              [
+                "401898399",
+                1
+              ],
+              [
+                "401918010",
+                1
+              ],
+              [
+                "401810317",
+                1
+              ],
+              [
+                "401810296",
+                1
+              ],
+              [
+                "401809240",
+                1
+              ],
+              [
+                "401810188",
+                1
+              ],
+              [
+                "401809798",
+                1
+              ],
+              [
+                "401810104",
+                1
+              ],
+              [
+                "401810092",
+                1
+              ],
+              [
+                "401809789",
+                0
+              ],
+              [
+                "401810075",
+                1
+              ],
+              [
+                "401810051",
+                1
+              ],
+              [
+                "401810036",
+                1
+              ],
+              [
+                "401809999",
+                1
+              ],
+              [
+                "401809994",
+                1
+              ],
+              [
+                "401809982",
+                0
+              ],
+              [
+                "401809237",
+                1
+              ],
+              [
+                "401809244",
+                1
+              ],
+              [
+                "401812737",
+                1
+              ],
+              [
+                "401812720",
+                1
+              ],
+              [
+                "401812689",
+                0
+              ],
+              [
+                "401812677",
+                1
+              ],
+              [
+                "401769751",
+                1
+              ],
+              [
+                "401769750",
+                1
+              ],
+              [
+                "401769749",
+                1
+              ],
+              [
+                "401769748",
+                1
+              ],
+              [
+                "401769747",
+                1
+              ],
+              [
+                "401769746",
+                1
+              ],
+              [
+                "401768032",
+                1
+              ],
+              [
+                "401768031",
+                1
+              ],
+              [
+                "401768030",
+                1
+              ]
+            ],
+            "playerId": "espn:3213",
+            "gameLogFetchedAt": "2026-12-30T23:38:49.282Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true,
+            "rawProbability": 0.6328,
+            "calibrationSampleSize": 148,
+            "calibratedProbability": 0.6217,
+            "calibrationApplied": true
+          }
+        },
+        {
           "id": "basketball_nba:401910231:4712896:player_points:Under:8.5",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -495070,389 +495453,6 @@
             "rawProbability": 0.5677,
             "calibrationSampleSize": 119,
             "calibratedProbability": 0.5983,
-            "calibrationApplied": true
-          }
-        },
-        {
-          "id": "basketball_nba:401910225:3213:player_pra:Over:6.5",
-          "sportKey": "basketball_nba",
-          "sportLabel": "NBA",
-          "eventId": "401910225",
-          "player": "Al Horford",
-          "team": "Golden State Warriors",
-          "opponentTeam": "Houston Rockets",
-          "market": "player_pra",
-          "period": "FULL",
-          "point": 6.5,
-          "side": "Over",
-          "price": -148,
-          "bookmaker": "Model fair odds",
-          "probability": 0.5968,
-          "commenceTime": "2026-12-31T03:00Z",
-          "homeTeam": "Golden State Warriors",
-          "awayTeam": "Houston Rockets",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Over",
-            "probability": 0.5968,
-            "projectedStat": 11.04,
-            "sampleSize": 421,
-            "effectiveSampleSize": 42.14,
-            "confidence": "medium",
-            "last5": 10.39,
-            "last10": 9.38,
-            "last20": 9.59,
-            "opponentSampleSize": 7,
-            "opponentMean": 16.49,
-            "opponentHitRate": 0.8178,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 2,
-              "total": 5,
-              "rate": 0.4
-            },
-            "hit10": {
-              "hits": 4,
-              "total": 10,
-              "rate": 0.4
-            },
-            "hit20": {
-              "hits": 11,
-              "total": 20,
-              "rate": 0.55
-            },
-            "standardDeviation": 6.86,
-            "price": -148,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 5.489889598659632,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.24630995351271429,
-            "residualBrier": 0.22463411746763953,
-            "residualWeight": 0.298,
-            "baselineProbability": 0.635,
-            "horizonWeights": [
-              0.4071,
-              0.4192,
-              0.1736
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (148 comparable settled forecasts)",
-            "lineCheckValues": [
-              6,
-              21,
-              1,
-              6,
-              19,
-              6,
-              0,
-              11,
-              20,
-              3,
-              13,
-              10,
-              19,
-              6,
-              12,
-              7,
-              5,
-              4,
-              7,
-              13,
-              11,
-              14,
-              16,
-              5,
-              11,
-              14,
-              8,
-              6,
-              18,
-              12,
-              7,
-              16,
-              17,
-              11,
-              12,
-              4,
-              27,
-              13,
-              28,
-              26,
-              15,
-              20,
-              30,
-              17,
-              11,
-              31,
-              8,
-              21,
-              12,
-              23,
-              22,
-              17,
-              14,
-              20,
-              14,
-              15,
-              12,
-              15,
-              16,
-              24
-            ],
-            "dependencyOutcomes": [
-              [
-                "401910204",
-                0
-              ],
-              [
-                "401909101",
-                1
-              ],
-              [
-                "401910186",
-                0
-              ],
-              [
-                "401910157",
-                0
-              ],
-              [
-                "401910139",
-                1
-              ],
-              [
-                "401910120",
-                0
-              ],
-              [
-                "401910110",
-                0
-              ],
-              [
-                "401910093",
-                1
-              ],
-              [
-                "401937114",
-                1
-              ],
-              [
-                "401937106",
-                0
-              ],
-              [
-                "401910075",
-                1
-              ],
-              [
-                "401910059",
-                1
-              ],
-              [
-                "401909336",
-                1
-              ],
-              [
-                "401909324",
-                0
-              ],
-              [
-                "401910035",
-                1
-              ],
-              [
-                "401910019",
-                1
-              ],
-              [
-                "401910000",
-                0
-              ],
-              [
-                "401909302",
-                0
-              ],
-              [
-                "401909974",
-                1
-              ],
-              [
-                "401909959",
-                1
-              ],
-              [
-                "401909942",
-                1
-              ],
-              [
-                "401909937",
-                1
-              ],
-              [
-                "401909905",
-                1
-              ],
-              [
-                "401909285",
-                0
-              ],
-              [
-                "401909888",
-                1
-              ],
-              [
-                "401909876",
-                1
-              ],
-              [
-                "401909850",
-                1
-              ],
-              [
-                "401909092",
-                0
-              ],
-              [
-                "401898409",
-                1
-              ],
-              [
-                "401898399",
-                1
-              ],
-              [
-                "401918010",
-                1
-              ],
-              [
-                "401866759",
-                1
-              ],
-              [
-                "401866756",
-                1
-              ],
-              [
-                "401811054",
-                1
-              ],
-              [
-                "401811039",
-                1
-              ],
-              [
-                "401810821",
-                0
-              ],
-              [
-                "401810798",
-                1
-              ],
-              [
-                "401810775",
-                1
-              ],
-              [
-                "401810757",
-                1
-              ],
-              [
-                "401810737",
-                1
-              ],
-              [
-                "401810721",
-                1
-              ],
-              [
-                "401810699",
-                1
-              ],
-              [
-                "401810675",
-                1
-              ],
-              [
-                "401810654",
-                1
-              ],
-              [
-                "401810643",
-                1
-              ],
-              [
-                "401810623",
-                1
-              ],
-              [
-                "401810608",
-                1
-              ],
-              [
-                "401810594",
-                1
-              ],
-              [
-                "401810579",
-                1
-              ],
-              [
-                "401810551",
-                1
-              ],
-              [
-                "401810533",
-                1
-              ],
-              [
-                "401857824",
-                1
-              ],
-              [
-                "401810485",
-                1
-              ],
-              [
-                "401810467",
-                1
-              ],
-              [
-                "401810454",
-                1
-              ],
-              [
-                "401810439",
-                1
-              ],
-              [
-                "401810425",
-                1
-              ],
-              [
-                "401810411",
-                1
-              ],
-              [
-                "401810394",
-                1
-              ],
-              [
-                "401810381",
-                1
-              ]
-            ],
-            "playerId": "espn:3213",
-            "gameLogFetchedAt": "2026-12-30T18:51:38.762Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.6177,
-            "calibrationSampleSize": 148,
-            "calibratedProbability": 0.5968,
             "calibrationApplied": true
           }
         },
@@ -520041,7 +520041,7 @@
               ]
             ],
             "playerId": "espn:4426875",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.849Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.710Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.732,
@@ -523567,7 +523567,7 @@
               ]
             ],
             "playerId": "espn:4911851",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.855Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.727Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.7261,
@@ -548068,7 +548068,7 @@
               ]
             ],
             "playerId": "espn:4426875",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.849Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.710Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.7663,
@@ -552303,7 +552303,7 @@
               ]
             ],
             "playerId": "espn:4911851",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.855Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.727Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6777,
@@ -558912,7 +558912,7 @@
               ]
             ],
             "playerId": "espn:4426875",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.849Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.710Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.7492,
@@ -578502,7 +578502,7 @@
               ]
             ],
             "playerId": "espn:4685415",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.856Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.735Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6594,
@@ -632905,7 +632905,7 @@
               ]
             ],
             "playerId": "espn:4685415",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.856Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.735Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6625,
@@ -673592,7 +673592,7 @@
               ]
             ],
             "playerId": "espn:4599739",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.854Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.712Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.5968,
@@ -691698,7 +691698,7 @@
               ]
             ],
             "playerId": "espn:4911851",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.855Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.727Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.579,
@@ -746836,7 +746836,7 @@
               ]
             ],
             "playerId": "espn:4599739",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.854Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.712Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.5723,
@@ -751248,7 +751248,7 @@
               ]
             ],
             "playerId": "espn:4889929",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.853Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.711Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6117,
@@ -767016,7 +767016,7 @@
               ]
             ],
             "playerId": "espn:4599739",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.854Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.712Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6151,
@@ -800722,7 +800722,7 @@
               ]
             ],
             "playerId": "espn:4685415",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.856Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.735Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.5514,
@@ -810793,7 +810793,7 @@
               ]
             ],
             "playerId": "espn:4889929",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.853Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.711Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.5574,
@@ -813616,7 +813616,7 @@
               ]
             ],
             "playerId": "espn:4889929",
-            "gameLogFetchedAt": "2026-12-29T23:38:49.853Z",
+            "gameLogFetchedAt": "2026-12-30T23:39:04.711Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.5504,
@@ -814165,6 +814165,6 @@
     }
   },
   "modelProvider": "ESPN public athlete gamelog",
-  "modelGeneratedAt": "2026-12-30T22:43:25.454Z",
+  "modelGeneratedAt": "2026-12-30T23:39:13.033Z",
   "estimatedLines": true
 }
