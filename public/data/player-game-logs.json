@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T00:58:41.868Z",
+  "generatedAt": "2026-12-30T02:00:17.488Z",
   "provider": "ESPN public athlete gamelog API",
   "players": {
     "basketball_nba": {
@@ -180670,10 +180670,12 @@
             "categories": {
               "nbafinals": {
                 "min": 42,
-                "fg": 50,
+                "fg": 5,
+                "fgpct": 50,
                 "3pt": 2,
-                "3p": 40,
+                "3ppct": 40,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 12,
                 "ast": 8,
                 "blk": 2,
@@ -180692,10 +180694,12 @@
             "categories": {
               "nbafinals": {
                 "min": 35,
-                "fg": 50,
+                "fg": 3,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 7,
                 "ast": 6,
                 "blk": 0,
@@ -180714,10 +180718,12 @@
             "categories": {
               "nbafinals": {
                 "min": 33,
-                "fg": 14.3,
+                "fg": 1,
+                "fgpct": 14.3,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 9,
                 "ast": 8,
                 "blk": 0,
@@ -180736,10 +180742,12 @@
             "categories": {
               "nbafinals": {
                 "min": 35,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 3,
                 "blk": 1,
@@ -180758,10 +180766,12 @@
             "categories": {
               "nbafinals": {
                 "min": 35,
-                "fg": 66.7,
+                "fg": 2,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 71.4,
+                "3ppct": 0,
+                "ft": 5,
+                "ftpct": 71.4,
                 "reb": 5,
                 "ast": 7,
                 "blk": 1,
@@ -180780,10 +180790,12 @@
             "categories": {
               "nbafinals": {
                 "min": 38,
-                "fg": 16.7,
+                "fg": 2,
+                "fgpct": 16.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 11,
                 "ast": 5,
                 "blk": 0,
@@ -180802,10 +180814,12 @@
             "categories": {
               "conferencefinals": {
                 "min": 31,
-                "fg": 85.7,
+                "fg": 6,
+                "fgpct": 85.7,
                 "3pt": 1,
-                "3p": 100,
-                "ft": 100,
+                "3ppct": 100,
+                "ft": 4,
+                "ftpct": 100,
                 "reb": 6,
                 "ast": 9,
                 "blk": 1,
@@ -180824,10 +180838,12 @@
             "categories": {
               "conferencefinals": {
                 "min": 26,
-                "fg": 50,
+                "fg": 4,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 40,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 40,
                 "reb": 6,
                 "ast": 6,
                 "blk": 2,
@@ -180846,10 +180862,12 @@
             "categories": {
               "conferencefinals": {
                 "min": 37,
-                "fg": 50,
+                "fg": 5,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 5,
                 "blk": 1,
@@ -180868,10 +180886,12 @@
             "categories": {
               "conferencefinals": {
                 "min": 28,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 1,
-                "3p": 50,
-                "ft": 50,
+                "3ppct": 50,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 6,
                 "ast": 5,
                 "blk": 0,
@@ -180890,10 +180910,12 @@
             "categories": {
               "conferencefinals": {
                 "min": 29,
-                "fg": 66.7,
+                "fg": 4,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 66.7,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 66.7,
                 "reb": 9,
                 "ast": 3,
                 "blk": 1,
@@ -180912,10 +180934,12 @@
             "categories": {
               "conferencesemifinals": {
                 "min": 39,
-                "fg": 42.9,
+                "fg": 6,
+                "fgpct": 42.9,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 15,
                 "ast": 8,
                 "blk": 0,
@@ -180934,10 +180958,12 @@
             "categories": {
               "conferencesemifinals": {
                 "min": 22,
-                "fg": 50,
+                "fg": 2,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 7,
                 "ast": 5,
                 "blk": 1,
@@ -180956,10 +180982,12 @@
             "categories": {
               "conferencesemifinals": {
                 "min": 33,
-                "fg": 50,
+                "fg": 1,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 11,
                 "ast": 5,
                 "blk": 1,
@@ -180978,10 +181006,12 @@
             "categories": {
               "conferencesemifinals": {
                 "min": 27,
-                "fg": 66.7,
+                "fg": 2,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 5,
                 "ast": 8,
                 "blk": 1,
@@ -181000,10 +181030,12 @@
             "categories": {
               "conferencesemifinals": {
                 "min": 32,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 10,
                 "ast": 7,
                 "blk": 1,
@@ -181022,10 +181054,12 @@
             "categories": {
               "conferencesemifinals": {
                 "min": 17,
-                "fg": 66.7,
+                "fg": 2,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 66.7,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 66.7,
                 "reb": 4,
                 "ast": 3,
                 "blk": 1,
@@ -181044,10 +181078,12 @@
             "categories": {
               "conferencequarterfinals": {
                 "min": 36,
-                "fg": 40,
+                "fg": 4,
+                "fgpct": 40,
                 "3pt": 1,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 2,
                 "ast": 6,
                 "blk": 3,
@@ -181066,10 +181102,12 @@
             "categories": {
               "conferencequarterfinals": {
                 "min": 34,
-                "fg": 83.3,
+                "fg": 5,
+                "fgpct": 83.3,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 100,
                 "reb": 11,
                 "ast": 6,
                 "blk": 0,
@@ -181088,10 +181126,12 @@
             "categories": {
               "conferencequarterfinals": {
                 "min": 35,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 1,
-                "3p": 33.3,
-                "ft": 25,
+                "3ppct": 33.3,
+                "ft": 1,
+                "ftpct": 25,
                 "reb": 5,
                 "ast": 10,
                 "blk": 1,
@@ -181110,10 +181150,12 @@
             "categories": {
               "conferencequarterfinals": {
                 "min": 30,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 1,
-                "3p": 33.3,
-                "ft": 50,
+                "3ppct": 33.3,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 3,
                 "ast": 6,
                 "blk": 1,
@@ -181132,10 +181174,12 @@
             "categories": {
               "conferencequarterfinals": {
                 "min": 29,
-                "fg": 71.4,
+                "fg": 5,
+                "fgpct": 71.4,
                 "3pt": 1,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 1,
+                "ftpct": 100,
                 "reb": 6,
                 "ast": 9,
                 "blk": 3,
@@ -181154,10 +181198,12 @@
             "categories": {
               "april": {
                 "min": 25,
-                "fg": 100,
+                "fg": 2,
+                "fgpct": 100,
                 "3pt": 1,
-                "3p": 100,
-                "ft": 100,
+                "3ppct": 100,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 3,
                 "ast": 6,
                 "blk": 0,
@@ -181176,10 +181222,12 @@
             "categories": {
               "april": {
                 "min": 32,
-                "fg": 60,
+                "fg": 6,
+                "fgpct": 60,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 13,
                 "ast": 8,
                 "blk": 1,
@@ -181198,10 +181246,12 @@
             "categories": {
               "april": {
                 "min": 26,
-                "fg": 55.6,
+                "fg": 5,
+                "fgpct": 55.6,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 7,
                 "blk": 2,
@@ -181220,10 +181270,12 @@
             "categories": {
               "april": {
                 "min": 24,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 2,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 7,
                 "ast": 5,
                 "blk": 2,
@@ -181242,10 +181294,12 @@
             "categories": {
               "april": {
                 "min": 33,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 80,
+                "3ppct": 0,
+                "ft": 4,
+                "ftpct": 80,
                 "reb": 9,
                 "ast": 7,
                 "blk": 1,
@@ -181264,10 +181318,12 @@
             "categories": {
               "march": {
                 "min": 31,
-                "fg": 50,
+                "fg": 2,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 80,
+                "3ppct": 0,
+                "ft": 4,
+                "ftpct": 80,
                 "reb": 10,
                 "ast": 7,
                 "blk": 3,
@@ -181286,10 +181342,12 @@
             "categories": {
               "march": {
                 "min": 26,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 100,
                 "reb": 5,
                 "ast": 6,
                 "blk": 0,
@@ -181308,10 +181366,12 @@
             "categories": {
               "march": {
                 "min": 24,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 66.7,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 66.7,
                 "reb": 5,
                 "ast": 3,
                 "blk": 0,
@@ -181330,10 +181390,12 @@
             "categories": {
               "march": {
                 "min": 29,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 7,
                 "blk": 0,
@@ -181352,10 +181414,12 @@
             "categories": {
               "march": {
                 "min": 18,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 6,
                 "ast": 5,
                 "blk": 0,
@@ -181375,9 +181439,11 @@
               "march": {
                 "min": 22,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 8,
                 "ast": 3,
                 "blk": 0,
@@ -181396,10 +181462,12 @@
             "categories": {
               "march": {
                 "min": 20,
-                "fg": 50,
+                "fg": 2,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 33.3,
-                "ft": 50,
+                "3ppct": 33.3,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 7,
                 "ast": 6,
                 "blk": 0,
@@ -181419,9 +181487,11 @@
               "january": {
                 "min": 0,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -181440,10 +181510,12 @@
             "categories": {
               "january": {
                 "min": 32,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 4,
                 "blk": 1,
@@ -181462,10 +181534,12 @@
             "categories": {
               "january": {
                 "min": 36,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 8,
                 "ast": 13,
                 "blk": 4,
@@ -181484,10 +181558,12 @@
             "categories": {
               "december": {
                 "min": 34,
-                "fg": 42.9,
+                "fg": 3,
+                "fgpct": 42.9,
                 "3pt": 2,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 8,
                 "ast": 10,
                 "blk": 3,
@@ -181506,10 +181582,12 @@
             "categories": {
               "december": {
                 "min": 34,
-                "fg": 50,
+                "fg": 4,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 9,
                 "blk": 3,
@@ -181528,10 +181606,12 @@
             "categories": {
               "december": {
                 "min": 33,
-                "fg": 63.6,
+                "fg": 7,
+                "fgpct": 63.6,
                 "3pt": 1,
-                "3p": 50,
-                "ft": 50,
+                "3ppct": 50,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 11,
                 "ast": 10,
                 "blk": 2,
@@ -181550,10 +181630,12 @@
             "categories": {
               "december": {
                 "min": 31,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 5,
                 "ast": 8,
                 "blk": 1,
@@ -181572,10 +181654,12 @@
             "categories": {
               "december": {
                 "min": 32,
-                "fg": 50,
+                "fg": 3,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 100,
-                "ft": 50,
+                "3ppct": 100,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 11,
                 "ast": 7,
                 "blk": 3,
@@ -181594,10 +181678,12 @@
             "categories": {
               "december": {
                 "min": 31,
-                "fg": 70,
+                "fg": 7,
+                "fgpct": 70,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 9,
                 "ast": 5,
                 "blk": 0,
@@ -181616,10 +181702,12 @@
             "categories": {
               "december": {
                 "min": 29,
-                "fg": 50,
+                "fg": 2,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 75,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 75,
                 "reb": 4,
                 "ast": 2,
                 "blk": 0,
@@ -181638,10 +181726,12 @@
             "categories": {
               "december": {
                 "min": 32,
-                "fg": 20,
+                "fg": 1,
+                "fgpct": 20,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 50,
                 "reb": 10,
                 "ast": 8,
                 "blk": 1,
@@ -181660,10 +181750,12 @@
             "categories": {
               "december": {
                 "min": 29,
-                "fg": 75,
+                "fg": 3,
+                "fgpct": 75,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 7,
                 "ast": 3,
                 "blk": 1,
@@ -181682,10 +181774,12 @@
             "categories": {
               "december": {
                 "min": 33,
-                "fg": 57.1,
+                "fg": 4,
+                "fgpct": 57.1,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 8,
                 "ast": 9,
                 "blk": 1,
@@ -181704,10 +181798,12 @@
             "categories": {
               "december": {
                 "min": 30,
-                "fg": 66.7,
+                "fg": 4,
+                "fgpct": 66.7,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 9,
                 "ast": 9,
                 "blk": 3,
@@ -181726,10 +181822,12 @@
             "categories": {
               "november": {
                 "min": 32,
-                "fg": 50,
+                "fg": 4,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 11,
                 "ast": 5,
                 "blk": 1,
@@ -181748,10 +181846,12 @@
             "categories": {
               "november": {
                 "min": 30,
-                "fg": 42.9,
+                "fg": 3,
+                "fgpct": 42.9,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 50,
                 "reb": 4,
                 "ast": 7,
                 "blk": 0,
@@ -181770,10 +181870,12 @@
             "categories": {
               "november": {
                 "min": 34,
-                "fg": 62.5,
+                "fg": 5,
+                "fgpct": 62.5,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 66.7,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 66.7,
                 "reb": 8,
                 "ast": 12,
                 "blk": 3,
@@ -181792,10 +181894,12 @@
             "categories": {
               "november": {
                 "min": 28,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 4,
+                "ftpct": 100,
                 "reb": 9,
                 "ast": 7,
                 "blk": 0,
@@ -181814,10 +181918,12 @@
             "categories": {
               "november": {
                 "min": 32,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 14,
                 "ast": 8,
                 "blk": 1,
@@ -181836,10 +181942,12 @@
             "categories": {
               "november": {
                 "min": 30,
-                "fg": 66.7,
+                "fg": 2,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 14,
                 "blk": 1,
@@ -181858,10 +181966,12 @@
             "categories": {
               "november": {
                 "min": 29,
-                "fg": 83.3,
+                "fg": 5,
+                "fgpct": 83.3,
                 "3pt": 1,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 8,
                 "blk": 0,
@@ -181880,10 +181990,12 @@
             "categories": {
               "november": {
                 "min": 32,
-                "fg": 71.4,
+                "fg": 5,
+                "fgpct": 71.4,
                 "3pt": 1,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 6,
                 "blk": 2,
@@ -181902,10 +182014,12 @@
             "categories": {
               "november": {
                 "min": 28,
-                "fg": 66.7,
+                "fg": 4,
+                "fgpct": 66.7,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 9,
                 "ast": 7,
                 "blk": 0,
@@ -181925,9 +182039,11 @@
               "november": {
                 "min": 21,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 87.5,
+                "3ppct": 0,
+                "ft": 7,
+                "ftpct": 87.5,
                 "reb": 5,
                 "ast": 6,
                 "blk": 1,
@@ -181946,10 +182062,12 @@
             "categories": {
               "november": {
                 "min": 30,
-                "fg": 25,
+                "fg": 2,
+                "fgpct": 25,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 7,
                 "ast": 9,
                 "blk": 0,
@@ -181968,10 +182086,12 @@
             "categories": {
               "november": {
                 "min": 22,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 8,
                 "ast": 9,
                 "blk": 1,
@@ -181990,10 +182110,12 @@
             "categories": {
               "november": {
                 "min": 25,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 8,
                 "ast": 5,
                 "blk": 1,
@@ -182012,10 +182134,12 @@
             "categories": {
               "november": {
                 "min": 35,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 33.3,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 33.3,
                 "reb": 10,
                 "ast": 8,
                 "blk": 0,
@@ -182034,10 +182158,12 @@
             "categories": {
               "october": {
                 "min": 26,
-                "fg": 75,
+                "fg": 6,
+                "fgpct": 75,
                 "3pt": 1,
-                "3p": 50,
-                "ft": 50,
+                "3ppct": 50,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 11,
                 "ast": 8,
                 "blk": 1,
@@ -182056,10 +182182,12 @@
             "categories": {
               "october": {
                 "min": 38,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 12,
                 "ast": 7,
                 "blk": 5,
@@ -182078,10 +182206,12 @@
             "categories": {
               "october": {
                 "min": 32,
-                "fg": 75,
+                "fg": 3,
+                "fgpct": 75,
                 "3pt": 1,
-                "3p": 100,
-                "ft": 50,
+                "3ppct": 100,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 9,
                 "ast": 8,
                 "blk": 1,
@@ -182100,10 +182230,12 @@
             "categories": {
               "october": {
                 "min": 34,
-                "fg": 50,
+                "fg": 6,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 50,
-                "ft": 50,
+                "3ppct": 50,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 6,
                 "ast": 6,
                 "blk": 0,
@@ -182122,10 +182254,12 @@
             "categories": {
               "october": {
                 "min": 34,
-                "fg": 80,
+                "fg": 4,
+                "fgpct": 80,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 22.2,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 22.2,
                 "reb": 6,
                 "ast": 7,
                 "blk": 0,
@@ -182144,10 +182278,12 @@
             "categories": {
               "october": {
                 "min": 30,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 50,
                 "reb": 8,
                 "ast": 6,
                 "blk": 0,
@@ -182166,10 +182302,12 @@
             "categories": {
               "preseason": {
                 "min": 24,
-                "fg": 40,
+                "fg": 4,
+                "fgpct": 40,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 50,
                 "reb": 6,
                 "ast": 7,
                 "blk": 1,
@@ -182188,10 +182326,12 @@
             "categories": {
               "preseason": {
                 "min": 24,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 7,
                 "blk": 2,
@@ -182210,10 +182350,12 @@
             "categories": {
               "preseason": {
                 "min": 15,
-                "fg": 50,
+                "fg": 2,
+                "fgpct": 50,
                 "3pt": 2,
-                "3p": 100,
-                "ft": 100,
+                "3ppct": 100,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 3,
                 "ast": 1,
                 "blk": 0,
@@ -182232,10 +182374,12 @@
             "categories": {
               "preseason": {
                 "min": 14,
-                "fg": 75,
+                "fg": 3,
+                "fgpct": 75,
                 "3pt": 1,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 0,
                 "blk": 0,
@@ -182249,7 +182393,7 @@
         ],
         "error": null,
         "seasonFetchedAt": {
-          "2022": "2026-12-22T13:00:19.264Z",
+          "2022": "2026-12-30T02:00:00.089Z",
           "2023": "2026-12-22T12:00:27.158Z",
           "2024": "2026-12-22T11:31:11.297Z",
           "2025": "2026-12-22T20:15:45.613Z",
@@ -559811,7 +559955,7 @@
         "team": "Minnesota Timberwolves",
         "position": "F",
         "athleteId": "3136196",
-        "fetchedAt": "2026-12-28T02:10:47.951Z",
+        "fetchedAt": "2026-12-30T02:00:00.107Z",
         "seasonFetchedAt": {
           "2022": "2026-12-24T05:44:14.190Z",
           "2023": "2026-12-24T04:45:35.062Z",
@@ -559820,6 +559964,54 @@
           "2026": "2026-12-24T01:38:26.811Z"
         },
         "games": [
+          {
+            "eventId": "401910210",
+            "date": "2026-12-29T03:30:00.000+00:00",
+            "opponent": "Denver Nuggets",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 24,
+                "fg": 3,
+                "fgpct": 60,
+                "3pt": 2,
+                "3ppct": 50,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 4,
+                "ast": 4,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401910204",
+            "date": "2026-12-28T01:30:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 23,
+                "fg": 2,
+                "fgpct": 40,
+                "3pt": 1,
+                "3ppct": 25,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 11,
+                "ast": 2,
+                "blk": 1,
+                "stl": 0,
+                "pf": 0,
+                "to": 2,
+                "pts": 5
+              }
+            }
+          },
           {
             "eventId": "401909100",
             "date": "2026-12-26T01:00:00.000+00:00",
@@ -845250,8 +845442,32 @@
         "team": "Boston Celtics",
         "position": "F",
         "athleteId": "4065804",
-        "fetchedAt": "2026-12-29T01:48:46.543Z",
+        "fetchedAt": "2026-12-30T01:59:59.910Z",
         "games": [
+          {
+            "eventId": "401910208",
+            "date": "2026-12-29T01:00:00.000+00:00",
+            "opponent": "Cleveland Cavaliers",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 17,
+                "fg": 2,
+                "fgpct": 33.3,
+                "3pt": 2,
+                "3ppct": 33.3,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 1,
+                "blk": 0,
+                "stl": 1,
+                "pf": 0,
+                "to": 1,
+                "pts": 6
+              }
+            }
+          },
           {
             "eventId": "401909098",
             "date": "2026-12-25T19:30:00.000+00:00",
@@ -853095,9 +853311,11 @@
               "conferencesemifinals": {
                 "min": 1,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -853117,9 +853335,11 @@
               "conferencesemifinals": {
                 "min": 1,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 1,
                 "blk": 0,
@@ -853139,9 +853359,11 @@
               "conferencesemifinals": {
                 "min": 2,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -853160,10 +853382,12 @@
             "categories": {
               "conferencesemifinals": {
                 "min": 6,
-                "fg": 50,
+                "fg": 1,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 1,
                 "blk": 0,
@@ -853183,9 +853407,11 @@
               "conferencesemifinals": {
                 "min": 1,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -853205,9 +853431,11 @@
               "conferencequarterfinals": {
                 "min": 2,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -853227,9 +853455,11 @@
               "conferencequarterfinals": {
                 "min": 2,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -853248,10 +853478,12 @@
             "categories": {
               "april": {
                 "min": 9,
-                "fg": 50,
+                "fg": 2,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 1,
                 "blk": 0,
@@ -853270,10 +853502,12 @@
             "categories": {
               "april": {
                 "min": 18,
-                "fg": 80,
+                "fg": 4,
+                "fgpct": 80,
                 "3pt": 3,
-                "3p": 75,
+                "3ppct": 75,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 1,
                 "blk": 0,
@@ -853293,9 +853527,11 @@
               "april": {
                 "min": 5,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 1,
                 "blk": 0,
@@ -853315,9 +853551,11 @@
               "april": {
                 "min": 8,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 3,
                 "blk": 0,
@@ -853336,10 +853574,12 @@
             "categories": {
               "march": {
                 "min": 21,
-                "fg": 66.7,
+                "fg": 4,
+                "fgpct": 66.7,
                 "3pt": 2,
-                "3p": 66.7,
+                "3ppct": 66.7,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 0,
                 "blk": 1,
@@ -853358,10 +853598,12 @@
             "categories": {
               "march": {
                 "min": 4,
-                "fg": 100,
+                "fg": 2,
+                "fgpct": 100,
                 "3pt": 2,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -853381,9 +853623,11 @@
               "march": {
                 "min": 5,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 0,
                 "blk": 0,
@@ -853402,10 +853646,12 @@
             "categories": {
               "march": {
                 "min": 12,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -853425,9 +853671,11 @@
               "march": {
                 "min": 5,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 0,
                 "blk": 0,
@@ -853446,10 +853694,12 @@
             "categories": {
               "march": {
                 "min": 3,
-                "fg": 100,
+                "fg": 1,
+                "fgpct": 100,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 0,
                 "blk": 0,
@@ -853468,10 +853718,12 @@
             "categories": {
               "march": {
                 "min": 3,
-                "fg": 100,
+                "fg": 1,
+                "fgpct": 100,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -853491,9 +853743,11 @@
               "march": {
                 "min": 2,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -853513,9 +853767,11 @@
               "march": {
                 "min": 1,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -853534,10 +853790,12 @@
             "categories": {
               "february": {
                 "min": 3,
-                "fg": 100,
+                "fg": 1,
+                "fgpct": 100,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -853557,9 +853815,11 @@
               "february": {
                 "min": 6,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -853578,10 +853838,12 @@
             "categories": {
               "february": {
                 "min": 13,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 3,
-                "3p": 60,
+                "3ppct": 60,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 3,
                 "blk": 0,
@@ -853600,10 +853862,12 @@
             "categories": {
               "january": {
                 "min": 5,
-                "fg": 100,
+                "fg": 1,
+                "fgpct": 100,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -853623,9 +853887,11 @@
               "january": {
                 "min": 2,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -853645,9 +853911,11 @@
               "january": {
                 "min": 3,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 0,
                 "blk": 0,
@@ -853667,9 +853935,11 @@
               "january": {
                 "min": 2,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -853689,9 +853959,11 @@
               "january": {
                 "min": 6,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 1,
                 "blk": 0,
@@ -853710,10 +853982,12 @@
             "categories": {
               "december": {
                 "min": 7,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 1,
@@ -853732,10 +854006,12 @@
             "categories": {
               "december": {
                 "min": 11,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 1,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -853754,10 +854030,12 @@
             "categories": {
               "december": {
                 "min": 2,
-                "fg": 100,
+                "fg": 1,
+                "fgpct": 100,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -853777,9 +854055,11 @@
               "november": {
                 "min": 4,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -853799,9 +854079,11 @@
               "november": {
                 "min": 1,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -853820,10 +854102,12 @@
             "categories": {
               "preseason": {
                 "min": 12,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 1,
-                "3p": 20,
+                "3ppct": 20,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -853842,10 +854126,12 @@
             "categories": {
               "preseason": {
                 "min": 13,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 2,
-                "3p": 66.7,
+                "3ppct": 66.7,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 0,
                 "blk": 0,
@@ -853865,9 +854151,11 @@
               "preseason": {
                 "min": 6,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -853881,7 +854169,7 @@
         ],
         "error": null,
         "seasonFetchedAt": {
-          "2022": "2026-12-22T13:00:18.961Z",
+          "2022": "2026-12-30T01:59:59.910Z",
           "2023": "2026-12-22T12:00:26.885Z",
           "2024": "2026-12-22T11:31:11.135Z",
           "2025": "2026-12-22T20:15:45.053Z",
@@ -1528990,6 +1529278,894 @@
             }
           },
           {
+            "eventId": "401811044",
+            "date": "2026-04-12T22:00:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "W",
+            "categories": {
+              "april": {
+                "min": 6,
+                "fg": 1,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401811027",
+            "date": "2026-04-10T23:00:00.000+00:00",
+            "opponent": "Washington Wizards",
+            "gameResult": "W",
+            "categories": {
+              "april": {
+                "min": 3,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 1,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401811020",
+            "date": "2026-04-09T23:00:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "L",
+            "categories": {
+              "april": {
+                "min": 3,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401811006",
+            "date": "2026-04-07T23:30:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "L",
+            "categories": {
+              "april": {
+                "min": 3,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 1,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810938",
+            "date": "2026-03-29T21:00:00.000+00:00",
+            "opponent": "Indiana Pacers",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 1,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 1,
+                "stl": 0,
+                "pf": 1,
+                "to": 1,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401810923",
+            "date": "2026-03-27T23:30:00.000+00:00",
+            "opponent": "Cleveland Cavaliers",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 7,
+                "fg": 1,
+                "fgpct": 33.3,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 0,
+                "ast": 1,
+                "blk": 0,
+                "stl": 1,
+                "pf": 3,
+                "to": 0,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401810896",
+            "date": "2026-03-23T23:00:00.000+00:00",
+            "opponent": "San Antonio Spurs",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 18,
+                "fg": 3,
+                "fgpct": 42.9,
+                "3pt": 2,
+                "3ppct": 33.3,
+                "ft": 1,
+                "ftpct": 100,
+                "reb": 2,
+                "ast": 0,
+                "blk": 2,
+                "stl": 1,
+                "pf": 3,
+                "to": 0,
+                "pts": 9
+              }
+            }
+          },
+          {
+            "eventId": "401810882",
+            "date": "2026-03-22T00:00:00.000+00:00",
+            "opponent": "Houston Rockets",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 20,
+                "fg": 3,
+                "fgpct": 75,
+                "3pt": 2,
+                "3ppct": 66.7,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 5,
+                "to": 2,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401810846",
+            "date": "2026-03-17T23:00:00.000+00:00",
+            "opponent": "Charlotte Hornets",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 4,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 1,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810827",
+            "date": "2026-03-15T00:00:00.000+00:00",
+            "opponent": "Orlando Magic",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 3,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 1,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810812",
+            "date": "2026-03-12T23:30:00.000+00:00",
+            "opponent": "Milwaukee Bucks",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 9,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 1,
+                "3ppct": 100,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 4,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 1,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401810793",
+            "date": "2026-03-10T23:30:00.000+00:00",
+            "opponent": "Washington Wizards",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 26,
+                "fg": 2,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 8,
+                "ast": 2,
+                "blk": 0,
+                "stl": 3,
+                "pf": 4,
+                "to": 2,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401810778",
+            "date": "2026-03-08T22:00:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 16,
+                "fg": 1,
+                "fgpct": 33.3,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 6,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 4,
+                "to": 1,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401810764",
+            "date": "2026-03-07T00:00:00.000+00:00",
+            "opponent": "Charlotte Hornets",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 16,
+                "fg": 2,
+                "fgpct": 50,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 5,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401810756",
+            "date": "2026-03-06T00:30:00.000+00:00",
+            "opponent": "Brooklyn Nets",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 0,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810741",
+            "date": "2026-03-04T00:30:00.000+00:00",
+            "opponent": "Brooklyn Nets",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 4,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 1,
+                "3ppct": 100,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401810692",
+            "date": "2026-02-25T01:00:00.000+00:00",
+            "opponent": "Milwaukee Bucks",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 3,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810668",
+            "date": "2026-02-22T01:00:00.000+00:00",
+            "opponent": "Memphis Grizzlies",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 6,
+                "fg": 2,
+                "fgpct": 66.7,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401810660",
+            "date": "2026-02-21T00:30:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 7,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 100,
+                "reb": 2,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 4,
+                "to": 0,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401810639",
+            "date": "2026-02-12T01:00:00.000+00:00",
+            "opponent": "New Orleans Pelicans",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 23,
+                "fg": 3,
+                "fgpct": 42.9,
+                "3pt": 2,
+                "3ppct": 40,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 10,
+                "ast": 3,
+                "blk": 1,
+                "stl": 1,
+                "pf": 2,
+                "to": 0,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401810618",
+            "date": "2026-02-10T00:30:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 6,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 1,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810613",
+            "date": "2026-02-08T19:00:00.000+00:00",
+            "opponent": "Washington Wizards",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 21,
+                "fg": 4,
+                "fgpct": 44.4,
+                "3pt": 2,
+                "3ppct": 66.7,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 7,
+                "ast": 6,
+                "blk": 0,
+                "stl": 2,
+                "pf": 3,
+                "to": 2,
+                "pts": 10
+              }
+            }
+          },
+          {
+            "eventId": "401810596",
+            "date": "2026-02-07T00:30:00.000+00:00",
+            "opponent": "Boston Celtics",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 6,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810575",
+            "date": "2026-02-04T00:30:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 22,
+                "fg": 5,
+                "fgpct": 62.5,
+                "3pt": 2,
+                "3ppct": 66.7,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 6,
+                "ast": 0,
+                "blk": 0,
+                "stl": 2,
+                "pf": 1,
+                "to": 0,
+                "pts": 14
+              }
+            }
+          },
+          {
+            "eventId": "401810560",
+            "date": "2026-02-01T23:00:00.000+00:00",
+            "opponent": "Chicago Bulls",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 23,
+                "fg": 2,
+                "fgpct": 28.6,
+                "3pt": 1,
+                "3ppct": 33.3,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 7,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 4,
+                "to": 0,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401810547",
+            "date": "2026-02-01T01:00:00.000+00:00",
+            "opponent": "Chicago Bulls",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 23,
+                "fg": 4,
+                "fgpct": 80,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 3,
+                "ftpct": 60,
+                "reb": 11,
+                "ast": 0,
+                "blk": 0,
+                "stl": 2,
+                "pf": 3,
+                "to": 1,
+                "pts": 12
+              }
+            }
+          },
+          {
+            "eventId": "401810510",
+            "date": "2026-01-26T01:00:00.000+00:00",
+            "opponent": "Phoenix Suns",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 3,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401810504",
+            "date": "2026-01-25T02:30:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 10,
+                "fg": 1,
+                "fgpct": 25,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 6,
+                "ast": 4,
+                "blk": 2,
+                "stl": 0,
+                "pf": 4,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401810489",
+            "date": "2026-01-23T03:00:00.000+00:00",
+            "opponent": "Portland Trail Blazers",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 16,
+                "fg": 2,
+                "fgpct": 40,
+                "3pt": 2,
+                "3ppct": 40,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 3,
+                "ast": 1,
+                "blk": 0,
+                "stl": 2,
+                "pf": 4,
+                "to": 1,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401810474",
+            "date": "2026-01-21T03:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 15,
+                "fg": 2,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 100,
+                "reb": 1,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401810467",
+            "date": "2026-01-20T03:00:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 4,
+                "fg": 2,
+                "fgpct": 66.7,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401810452",
+            "date": "2026-01-18T01:00:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 15,
+                "fg": 4,
+                "fgpct": 100,
+                "3pt": 3,
+                "3ppct": 100,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 5,
+                "ast": 1,
+                "blk": 1,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 11
+              }
+            }
+          },
+          {
+            "eventId": "401810408",
+            "date": "2026-01-12T00:00:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 2,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810398",
+            "date": "2026-01-11T00:00:00.000+00:00",
+            "opponent": "Indiana Pacers",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 12,
+                "fg": 1,
+                "fgpct": 16.7,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 7,
+                "ast": 0,
+                "blk": 1,
+                "stl": 1,
+                "pf": 4,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401810368",
+            "date": "2026-01-07T01:00:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 5,
+                "fg": 1,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 0,
+                "ast": 1,
+                "blk": 0,
+                "stl": 1,
+                "pf": 0,
+                "to": 0,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401810352",
+            "date": "2026-01-04T23:00:00.000+00:00",
+            "opponent": "New Orleans Pelicans",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 13,
+                "fg": 1,
+                "fgpct": 20,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 3,
+                "ast": 0,
+                "blk": 0,
+                "stl": 2,
+                "pf": 2,
+                "to": 1,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401810341",
+            "date": "2026-01-03T22:00:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 5,
+                "fg": 3,
+                "fgpct": 100,
+                "3pt": 1,
+                "3ppct": 100,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 7
+              }
+            }
+          },
+          {
             "eventId": "401810305",
             "date": "2025-12-30T00:30:00.000+00:00",
             "opponent": "Denver Nuggets",
@@ -1528998,9 +1530174,11 @@
               "december": {
                 "min": 3,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 0,
                 "blk": 0,
@@ -1529020,9 +1530198,11 @@
               "december": {
                 "min": 2,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -1529042,9 +1530222,11 @@
               "december": {
                 "min": 1,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -1529063,10 +1530245,12 @@
             "categories": {
               "december": {
                 "min": 17,
-                "fg": 50,
+                "fg": 2,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 1,
                 "blk": 0,
@@ -1529086,9 +1530270,11 @@
               "december": {
                 "min": 1,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -1529108,9 +1530294,11 @@
               "november": {
                 "min": 1,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -1529129,10 +1530317,12 @@
             "categories": {
               "november": {
                 "min": 5,
-                "fg": 100,
+                "fg": 1,
+                "fgpct": 100,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -1529151,10 +1530341,12 @@
             "categories": {
               "october": {
                 "min": 3,
-                "fg": 100,
+                "fg": 1,
+                "fgpct": 100,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 1,
                 "blk": 0,
@@ -1529173,10 +1530365,12 @@
             "categories": {
               "preseason": {
                 "min": 5,
-                "fg": 100,
+                "fg": 1,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 0,
                 "blk": 0,
@@ -1529195,10 +1530389,12 @@
             "categories": {
               "preseason": {
                 "min": 14,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 1,
                 "blk": 1,
@@ -1529217,10 +1530413,12 @@
             "categories": {
               "preseason": {
                 "min": 30,
-                "fg": 41.7,
+                "fg": 5,
+                "fgpct": 41.7,
                 "3pt": 1,
-                "3p": 20,
+                "3ppct": 20,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 7,
                 "ast": 2,
                 "blk": 3,
@@ -1529240,9 +1530438,11 @@
               "preseason": {
                 "min": 14,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -1529261,10 +1530461,12 @@
             "categories": {
               "preseason": {
                 "min": 25,
-                "fg": 40,
+                "fg": 4,
+                "fgpct": 40,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 7,
                 "ast": 0,
                 "blk": 1,
@@ -1529283,10 +1530485,12 @@
             "categories": {
               "preseason": {
                 "min": 12,
-                "fg": 28.6,
+                "fg": 2,
+                "fgpct": 28.6,
                 "3pt": 2,
-                "3p": 50,
-                "ft": 66.7,
+                "3ppct": 50,
+                "ft": 4,
+                "ftpct": 66.7,
                 "reb": 4,
                 "ast": 1,
                 "blk": 0,
@@ -1529304,7 +1530508,7 @@
           "2023": "2026-12-22T12:00:27.479Z",
           "2024": "2026-12-22T11:31:11.509Z",
           "2025": "2026-12-22T20:15:45.944Z",
-          "2026": "2026-12-22T19:27:09.876Z"
+          "2026": "2026-12-30T02:00:00.111Z"
         },
         "historyFailures": []
       },
@@ -1715048,7 +1716252,7 @@
         "team": "New York Knicks",
         "position": "G",
         "athleteId": "4433225",
-        "fetchedAt": "2026-12-28T05:09:43.867Z",
+        "fetchedAt": "2026-12-30T02:00:00.139Z",
         "games": [
           {
             "eventId": "401910198",
@@ -1715819,6 +1717023,966 @@
             }
           },
           {
+            "eventId": "401873344",
+            "date": "2026-05-26T00:00:00.000+00:00",
+            "opponent": "Cleveland Cavaliers",
+            "gameResult": "W",
+            "categories": {
+              "conferencefinals": {
+                "min": 8,
+                "fg": 3,
+                "fgpct": 42.9,
+                "3pt": 2,
+                "3ppct": 66.7,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401873342",
+            "date": "2026-05-22T00:00:00.000+00:00",
+            "opponent": "Cleveland Cavaliers",
+            "gameResult": "W",
+            "categories": {
+              "conferencefinals": {
+                "min": 1,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401871162",
+            "date": "2026-05-10T19:30:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "W",
+            "categories": {
+              "conferencesemifinals": {
+                "min": 13,
+                "fg": 2,
+                "fgpct": 40,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 1,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401871161",
+            "date": "2026-05-08T23:00:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "W",
+            "categories": {
+              "conferencesemifinals": {
+                "min": 2,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401871159",
+            "date": "2026-05-05T00:00:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "W",
+            "categories": {
+              "conferencesemifinals": {
+                "min": 10,
+                "fg": 3,
+                "fgpct": 60,
+                "3pt": 2,
+                "3ppct": 100,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 4,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401869393",
+            "date": "2026-04-30T23:00:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "W",
+            "categories": {
+              "conferencequarterfinals": {
+                "min": 12,
+                "fg": 2,
+                "fgpct": 40,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 1,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 1,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401869392",
+            "date": "2026-04-29T00:00:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "W",
+            "categories": {
+              "conferencequarterfinals": {
+                "min": 3,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401869391",
+            "date": "2026-04-25T22:00:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "W",
+            "categories": {
+              "conferencequarterfinals": {
+                "min": 4,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 1,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401810978",
+            "date": "2026-04-03T23:30:00.000+00:00",
+            "opponent": "Chicago Bulls",
+            "gameResult": "W",
+            "categories": {
+              "april": {
+                "min": 12,
+                "fg": 3,
+                "fgpct": 50,
+                "3pt": 2,
+                "3ppct": 66.7,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 2,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 2,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401810858",
+            "date": "2026-04-02T00:00:00.000+00:00",
+            "opponent": "Memphis Grizzlies",
+            "gameResult": "W",
+            "categories": {
+              "april": {
+                "min": 19,
+                "fg": 3,
+                "fgpct": 50,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 3,
+                "ast": 7,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 9
+              }
+            }
+          },
+          {
+            "eventId": "401810957",
+            "date": "2026-04-01T00:00:00.000+00:00",
+            "opponent": "Houston Rockets",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 2,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810918",
+            "date": "2026-03-26T23:00:00.000+00:00",
+            "opponent": "Charlotte Hornets",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 6,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810889",
+            "date": "2026-03-22T23:30:00.000+00:00",
+            "opponent": "Washington Wizards",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 5,
+                "fg": 4,
+                "fgpct": 100,
+                "3pt": 3,
+                "3ppct": 100,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 11
+              }
+            }
+          },
+          {
+            "eventId": "401810849",
+            "date": "2026-03-17T23:30:00.000+00:00",
+            "opponent": "Indiana Pacers",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 21,
+                "fg": 1,
+                "fgpct": 33.3,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 5,
+                "blk": 1,
+                "stl": 2,
+                "pf": 0,
+                "to": 0,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401810804",
+            "date": "2026-03-12T01:00:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 3,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810790",
+            "date": "2026-03-10T02:00:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 2,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810766",
+            "date": "2026-03-07T02:00:00.000+00:00",
+            "opponent": "Denver Nuggets",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 9,
+                "fg": 1,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 8,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401810742",
+            "date": "2026-03-04T00:30:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 1,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810723",
+            "date": "2026-03-01T18:00:00.000+00:00",
+            "opponent": "San Antonio Spurs",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 2,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810715",
+            "date": "2026-02-28T01:00:00.000+00:00",
+            "opponent": "Milwaukee Bucks",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 6,
+                "fg": 1,
+                "fgpct": 33.3,
+                "3pt": 1,
+                "3ppct": 33.3,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 2,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401810690",
+            "date": "2026-02-25T00:30:00.000+00:00",
+            "opponent": "Cleveland Cavaliers",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 3,
+                "fg": 2,
+                "fgpct": 66.7,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401810635",
+            "date": "2026-02-12T00:30:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 10,
+                "fg": 1,
+                "fgpct": 25,
+                "3pt": 1,
+                "3ppct": 33.3,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401810612",
+            "date": "2026-02-08T17:30:00.000+00:00",
+            "opponent": "Boston Celtics",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 4,
+                "fg": 2,
+                "fgpct": 100,
+                "3pt": 2,
+                "3ppct": 100,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401810597",
+            "date": "2026-02-07T00:30:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 20,
+                "fg": 2,
+                "fgpct": 33.3,
+                "3pt": 1,
+                "3ppct": 33.3,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 3,
+                "blk": 0,
+                "stl": 1,
+                "pf": 0,
+                "to": 2,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401810581",
+            "date": "2026-02-05T00:00:00.000+00:00",
+            "opponent": "Denver Nuggets",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 13,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 1,
+                "ast": 4,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 2,
+                "pts": 1
+              }
+            }
+          },
+          {
+            "eventId": "401810573",
+            "date": "2026-02-04T00:00:00.000+00:00",
+            "opponent": "Washington Wizards",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 21,
+                "fg": 1,
+                "fgpct": 14.3,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 4,
+                "ast": 6,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 2,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401810563",
+            "date": "2026-02-02T00:00:00.000+00:00",
+            "opponent": "Los Angeles Lakers",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 14,
+                "fg": 3,
+                "fgpct": 30,
+                "3pt": 2,
+                "3ppct": 33.3,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 4,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401810545",
+            "date": "2026-01-31T00:30:00.000+00:00",
+            "opponent": "Portland Trail Blazers",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 18,
+                "fg": 5,
+                "fgpct": 71.4,
+                "3pt": 3,
+                "3ppct": 60,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 4,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 2,
+                "pts": 13
+              }
+            }
+          },
+          {
+            "eventId": "401810530",
+            "date": "2026-01-29T00:30:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 20,
+                "fg": 2,
+                "fgpct": 50,
+                "3pt": 1,
+                "3ppct": 100,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 10,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 3,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401810477",
+            "date": "2026-01-22T00:30:00.000+00:00",
+            "opponent": "Brooklyn Nets",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 10,
+                "fg": 2,
+                "fgpct": 50,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 1,
+                "ftpct": 100,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 1,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401809249",
+            "date": "2026-01-19T22:00:00.000+00:00",
+            "opponent": "Dallas Mavericks",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 3,
+                "fg": 1,
+                "fgpct": 33.3,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401810451",
+            "date": "2026-01-18T00:30:00.000+00:00",
+            "opponent": "Phoenix Suns",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 17,
+                "fg": 1,
+                "fgpct": 33.3,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 3,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401810439",
+            "date": "2026-01-16T03:00:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 11,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 5,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 2,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810431",
+            "date": "2026-01-15T03:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 24,
+                "fg": 3,
+                "fgpct": 33.3,
+                "3pt": 1,
+                "3ppct": 25,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 5,
+                "ast": 5,
+                "blk": 0,
+                "stl": 1,
+                "pf": 3,
+                "to": 0,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401810393",
+            "date": "2026-01-10T02:00:00.000+00:00",
+            "opponent": "Phoenix Suns",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 10,
+                "fg": 1,
+                "fgpct": 25,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 3,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401810377",
+            "date": "2026-01-08T00:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 14,
+                "fg": 1,
+                "fgpct": 25,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 4,
+                "ast": 5,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 2,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401810357",
+            "date": "2026-01-06T00:00:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 19,
+                "fg": 3,
+                "fgpct": 37.5,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 3,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 9
+              }
+            }
+          },
+          {
+            "eventId": "401810342",
+            "date": "2026-01-04T00:30:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 14,
+                "fg": 2,
+                "fgpct": 28.6,
+                "3pt": 2,
+                "3ppct": 40,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401810334",
+            "date": "2026-01-03T00:30:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 17,
+                "fg": 3,
+                "fgpct": 60,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 3,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401810322",
+            "date": "2026-01-01T00:00:00.000+00:00",
+            "opponent": "San Antonio Spurs",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 15,
+                "fg": 1,
+                "fgpct": 33.3,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 6,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 0,
+                "pts": 3
+              }
+            }
+          },
+          {
             "eventId": "401810309",
             "date": "2025-12-30T01:00:00.000+00:00",
             "opponent": "New Orleans Pelicans",
@@ -1715826,10 +1717990,12 @@
             "categories": {
               "december": {
                 "min": 12,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 2,
-                "3p": 50,
-                "ft": 50,
+                "3ppct": 50,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 2,
                 "ast": 5,
                 "blk": 0,
@@ -1715848,10 +1718014,12 @@
             "categories": {
               "december": {
                 "min": 19,
-                "fg": 16.7,
+                "fg": 1,
+                "fgpct": 16.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 2,
                 "blk": 0,
@@ -1715870,10 +1718038,12 @@
             "categories": {
               "december": {
                 "min": 25,
-                "fg": 55.6,
+                "fg": 5,
+                "fgpct": 55.6,
                 "3pt": 4,
-                "3p": 80,
-                "ft": 100,
+                "3ppct": 80,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 3,
                 "ast": 9,
                 "blk": 1,
@@ -1715892,10 +1718062,12 @@
             "categories": {
               "december": {
                 "min": 31,
-                "fg": 40.9,
+                "fg": 9,
+                "fgpct": 40.9,
                 "3pt": 2,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 11,
                 "ast": 8,
                 "blk": 0,
@@ -1715914,10 +1718086,12 @@
             "categories": {
               "december": {
                 "min": 22,
-                "fg": 50,
+                "fg": 3,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 3,
                 "blk": 0,
@@ -1715936,10 +1718110,12 @@
             "categories": {
               "december": {
                 "min": 15,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 2,
                 "blk": 0,
@@ -1715958,10 +1718134,12 @@
             "categories": {
               "december": {
                 "min": 26,
-                "fg": 70,
+                "fg": 7,
+                "fgpct": 70,
                 "3pt": 2,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 11,
                 "blk": 1,
@@ -1715980,10 +1718158,12 @@
             "categories": {
               "december": {
                 "min": 20,
-                "fg": 55.6,
+                "fg": 5,
+                "fgpct": 55.6,
                 "3pt": 2,
-                "3p": 40,
-                "ft": 100,
+                "3ppct": 40,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 5,
                 "ast": 5,
                 "blk": 0,
@@ -1716002,10 +1718182,12 @@
             "categories": {
               "december": {
                 "min": 16,
-                "fg": 66.7,
+                "fg": 2,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 4,
                 "blk": 0,
@@ -1716024,10 +1718206,12 @@
             "categories": {
               "december": {
                 "min": 8,
-                "fg": 100,
+                "fg": 1,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 1,
                 "blk": 0,
@@ -1716046,10 +1718230,12 @@
             "categories": {
               "december": {
                 "min": 8,
-                "fg": 50,
+                "fg": 1,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 1,
                 "blk": 0,
@@ -1716068,10 +1718254,12 @@
             "categories": {
               "december": {
                 "min": 14,
-                "fg": 50,
+                "fg": 3,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 1,
                 "blk": 0,
@@ -1716090,10 +1718278,12 @@
             "categories": {
               "december": {
                 "min": 13,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 2,
-                "3p": 66.7,
+                "3ppct": 66.7,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 5,
                 "blk": 1,
@@ -1716112,10 +1718302,12 @@
             "categories": {
               "december": {
                 "min": 15,
-                "fg": 50,
+                "fg": 2,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 3,
                 "blk": 0,
@@ -1716134,10 +1718326,12 @@
             "categories": {
               "november": {
                 "min": 14,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 2,
                 "ast": 3,
                 "blk": 0,
@@ -1716156,10 +1718350,12 @@
             "categories": {
               "november": {
                 "min": 10,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 1,
                 "blk": 0,
@@ -1716178,10 +1718374,12 @@
             "categories": {
               "november": {
                 "min": 15,
-                "fg": 75,
+                "fg": 3,
+                "fgpct": 75,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 3,
                 "blk": 0,
@@ -1716200,10 +1718398,12 @@
             "categories": {
               "november": {
                 "min": 17,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 5,
                 "blk": 0,
@@ -1716222,10 +1718422,12 @@
             "categories": {
               "november": {
                 "min": 17,
-                "fg": 66.7,
+                "fg": 2,
+                "fgpct": 66.7,
                 "3pt": 1,
-                "3p": 50,
-                "ft": 50,
+                "3ppct": 50,
+                "ft": 3,
+                "ftpct": 50,
                 "reb": 1,
                 "ast": 1,
                 "blk": 0,
@@ -1716244,10 +1718446,12 @@
             "categories": {
               "november": {
                 "min": 2,
-                "fg": 100,
+                "fg": 1,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -1716267,9 +1718471,11 @@
               "november": {
                 "min": 5,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 3,
                 "blk": 0,
@@ -1716289,9 +1718495,11 @@
               "november": {
                 "min": 3,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 2,
                 "blk": 0,
@@ -1716310,10 +1718518,12 @@
             "categories": {
               "november": {
                 "min": 4,
-                "fg": 50,
+                "fg": 1,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -1716333,9 +1718543,11 @@
               "november": {
                 "min": 1,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -1716355,9 +1718567,11 @@
               "october": {
                 "min": 4,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -1716376,10 +1718590,12 @@
             "categories": {
               "october": {
                 "min": 11,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 2,
                 "blk": 0,
@@ -1716398,10 +1718614,12 @@
             "categories": {
               "october": {
                 "min": 10,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 1,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -1716420,10 +1718638,12 @@
             "categories": {
               "october": {
                 "min": 13,
-                "fg": 50,
+                "fg": 1,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 4,
                 "blk": 0,
@@ -1716442,10 +1718662,12 @@
             "categories": {
               "october": {
                 "min": 14,
-                "fg": 50,
+                "fg": 3,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 2,
                 "blk": 0,
@@ -1716464,10 +1718686,12 @@
             "categories": {
               "preseason": {
                 "min": 14,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 2,
                 "ast": 1,
                 "blk": 0,
@@ -1716486,10 +1718710,12 @@
             "categories": {
               "preseason": {
                 "min": 23,
-                "fg": 53.8,
+                "fg": 7,
+                "fgpct": 53.8,
                 "3pt": 1,
-                "3p": 20,
-                "ft": 100,
+                "3ppct": 20,
+                "ft": 5,
+                "ftpct": 100,
                 "reb": 4,
                 "ast": 6,
                 "blk": 0,
@@ -1716508,10 +1718734,12 @@
             "categories": {
               "preseason": {
                 "min": 11,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 3,
                 "blk": 0,
@@ -1716530,10 +1718758,12 @@
             "categories": {
               "preseason": {
                 "min": 14,
-                "fg": 11.1,
+                "fg": 1,
+                "fgpct": 11.1,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 1,
                 "blk": 0,
@@ -1716552,10 +1718782,12 @@
             "categories": {
               "preseason": {
                 "min": 11,
-                "fg": 42.9,
+                "fg": 3,
+                "fgpct": 42.9,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 1,
                 "blk": 0,
@@ -1717629,7 +1719861,7 @@
           "2023": "2026-12-22T12:00:27.253Z",
           "2024": "2026-12-22T11:31:11.382Z",
           "2025": "2026-12-22T20:15:45.686Z",
-          "2026": "2026-12-22T19:27:09.772Z"
+          "2026": "2026-12-30T02:00:00.139Z"
         },
         "historyFailures": []
       },
@@ -1940804,7 +1943036,7 @@
         "team": "Detroit Pistons",
         "position": "G",
         "athleteId": "4700852",
-        "fetchedAt": "2026-12-29T01:48:46.523Z",
+        "fetchedAt": "2026-12-30T02:00:00.070Z",
         "seasonFetchedAt": {
           "2022": "2026-12-24T05:44:14.210Z",
           "2023": "2026-12-24T09:44:12.400Z",
@@ -1955376,7 +1957608,7 @@
         "team": "Cleveland Cavaliers",
         "position": "G",
         "athleteId": "4702099",
-        "fetchedAt": "2026-12-28T02:10:47.936Z",
+        "fetchedAt": "2026-12-30T02:00:00.029Z",
         "games": [
           {
             "eventId": "401910093",
@@ -1955589,7 +1957821,7 @@
         ],
         "error": null,
         "seasonFetchedAt": {
-          "2022": "2026-12-22T13:00:19.623Z",
+          "2022": "2026-12-30T02:00:00.029Z",
           "2023": "2026-12-22T12:00:27.885Z",
           "2024": "2026-12-22T11:31:12.211Z",
           "2025": "2026-12-22T20:15:46.335Z",
@@ -2143868,7 +2146100,7 @@
         "team": "Houston Rockets",
         "position": "F",
         "athleteId": "5105553",
-        "fetchedAt": "2026-12-29T01:48:46.549Z",
+        "fetchedAt": "2026-12-30T02:00:00.073Z",
         "seasonFetchedAt": {
           "2022": "2026-12-24T00:00:43.202Z",
           "2023": "2026-12-25T20:29:43.267Z",
@@ -2147348,7 +2149580,7 @@
         "team": "Chicago Bulls",
         "position": "F",
         "athleteId": "5105555",
-        "fetchedAt": "2026-12-29T01:48:46.518Z",
+        "fetchedAt": "2026-12-30T02:00:00.037Z",
         "games": [
           {
             "eventId": "401910177",
@@ -2147521,7 +2149753,7 @@
         ],
         "error": null,
         "seasonFetchedAt": {
-          "2022": "2026-12-22T13:00:19.509Z",
+          "2022": "2026-12-30T02:00:00.037Z",
           "2023": "2026-12-22T12:00:27.642Z",
           "2024": "2026-12-22T11:31:11.657Z",
           "2025": "2026-12-22T20:15:46.104Z",
@@ -2152217,7 +2154449,7 @@
         "team": "Denver Nuggets",
         "position": "F",
         "athleteId": "5105592",
-        "fetchedAt": "2026-12-28T01:05:15.744Z",
+        "fetchedAt": "2026-12-30T02:00:00.075Z",
         "seasonFetchedAt": {
           "2022": "2026-12-28T04:45:00.697Z",
           "2023": "2026-12-24T04:45:35.074Z",
@@ -2152226,6 +2154458,54 @@
           "2026": "2026-12-24T01:38:27.429Z"
         },
         "games": [
+          {
+            "eventId": "401910210",
+            "date": "2026-12-29T03:30:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 3,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401910203",
+            "date": "2026-12-28T01:00:00.000+00:00",
+            "opponent": "Indiana Pacers",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 3,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
           {
             "eventId": "401910062",
             "date": "2026-12-01T00:00:00.000+00:00",
@@ -2210422,7 +2212702,7 @@
         "team": "New Orleans Pelicans",
         "position": "G",
         "athleteId": "5170947",
-        "fetchedAt": "2026-12-29T04:03:37.559Z",
+        "fetchedAt": "2026-12-30T02:00:00.115Z",
         "games": [
           {
             "eventId": "401910027",
@@ -2210641,6 +2212921,798 @@
             }
           },
           {
+            "eventId": "401811048",
+            "date": "2026-04-13T00:30:00.000+00:00",
+            "opponent": "Chicago Bulls",
+            "gameResult": "W",
+            "categories": {
+              "april": {
+                "min": 25,
+                "fg": 6,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 8,
+                "ftpct": 88.9,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 5,
+                "to": 5,
+                "pts": 20
+              }
+            }
+          },
+          {
+            "eventId": "401811035",
+            "date": "2026-04-11T00:00:00.000+00:00",
+            "opponent": "San Antonio Spurs",
+            "gameResult": "L",
+            "categories": {
+              "april": {
+                "min": 20,
+                "fg": 4,
+                "fgpct": 44.4,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 4,
+                "ftpct": 100,
+                "reb": 1,
+                "ast": 2,
+                "blk": 1,
+                "stl": 0,
+                "pf": 1,
+                "to": 1,
+                "pts": 13
+              }
+            }
+          },
+          {
+            "eventId": "401811019",
+            "date": "2026-04-09T02:00:00.000+00:00",
+            "opponent": "Phoenix Suns",
+            "gameResult": "L",
+            "categories": {
+              "april": {
+                "min": 17,
+                "fg": 1,
+                "fgpct": 9.1,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 1,
+                "ast": 3,
+                "blk": 0,
+                "stl": 1,
+                "pf": 0,
+                "to": 0,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401811011",
+            "date": "2026-04-08T02:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "L",
+            "categories": {
+              "april": {
+                "min": 5,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 2,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 1
+              }
+            }
+          },
+          {
+            "eventId": "401810982",
+            "date": "2026-04-04T00:30:00.000+00:00",
+            "opponent": "Orlando Magic",
+            "gameResult": "L",
+            "categories": {
+              "april": {
+                "min": 2,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401858694",
+            "date": "2026-04-01T00:00:00.000+00:00",
+            "opponent": "Milwaukee Bucks",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 16,
+                "fg": 3,
+                "fgpct": 37.5,
+                "3pt": 2,
+                "3ppct": 66.7,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 3,
+                "blk": 0,
+                "stl": 1,
+                "pf": 2,
+                "to": 0,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401810950",
+            "date": "2026-03-31T00:30:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 5,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810929",
+            "date": "2026-03-28T02:00:00.000+00:00",
+            "opponent": "Portland Trail Blazers",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 10,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810861",
+            "date": "2026-03-19T00:30:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 10,
+                "fg": 1,
+                "fgpct": 33.3,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 100,
+                "reb": 0,
+                "ast": 2,
+                "blk": 1,
+                "stl": 1,
+                "pf": 1,
+                "to": 0,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401810843",
+            "date": "2026-03-17T00:00:00.000+00:00",
+            "opponent": "New Orleans Pelicans",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 12,
+                "fg": 2,
+                "fgpct": 40,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 1,
+                "blk": 1,
+                "stl": 0,
+                "pf": 2,
+                "to": 1,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401810820",
+            "date": "2026-03-13T23:30:00.000+00:00",
+            "opponent": "Cleveland Cavaliers",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 6,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401810966",
+            "date": "2026-03-13T00:00:00.000+00:00",
+            "opponent": "Memphis Grizzlies",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 2,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810779",
+            "date": "2026-03-08T22:00:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 5,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810763",
+            "date": "2026-03-07T00:00:00.000+00:00",
+            "opponent": "Boston Celtics",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 4,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810738",
+            "date": "2026-03-04T00:00:00.000+00:00",
+            "opponent": "Charlotte Hornets",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 13,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 2,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 1,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401810731",
+            "date": "2026-03-02T01:00:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 22,
+                "fg": 3,
+                "fgpct": 33.3,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 4,
+                "ast": 4,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 1,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401810716",
+            "date": "2026-02-28T01:30:00.000+00:00",
+            "opponent": "Memphis Grizzlies",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 34,
+                "fg": 3,
+                "fgpct": 23.1,
+                "3pt": 1,
+                "3ppct": 12.5,
+                "ft": 5,
+                "ftpct": 83.3,
+                "reb": 3,
+                "ast": 4,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 2,
+                "pts": 12
+              }
+            }
+          },
+          {
+            "eventId": "401810709",
+            "date": "2026-02-27T01:30:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 15,
+                "fg": 4,
+                "fgpct": 100,
+                "3pt": 1,
+                "3ppct": 100,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 2,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 11
+              }
+            }
+          },
+          {
+            "eventId": "401810688",
+            "date": "2026-02-25T00:30:00.000+00:00",
+            "opponent": "Brooklyn Nets",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 1,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810661",
+            "date": "2026-02-21T00:30:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 5,
+                "fg": 1,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401810646",
+            "date": "2026-02-13T03:00:00.000+00:00",
+            "opponent": "Los Angeles Lakers",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 3,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810604",
+            "date": "2026-02-07T23:00:00.000+00:00",
+            "opponent": "San Antonio Spurs",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 7,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810573",
+            "date": "2026-02-04T00:00:00.000+00:00",
+            "opponent": "New York Knicks",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 24,
+                "fg": 4,
+                "fgpct": 50,
+                "3pt": 1,
+                "3ppct": 100,
+                "ft": 5,
+                "ftpct": 83.3,
+                "reb": 4,
+                "ast": 4,
+                "blk": 0,
+                "stl": 1,
+                "pf": 4,
+                "to": 0,
+                "pts": 14
+              }
+            }
+          },
+          {
+            "eventId": "401810562",
+            "date": "2026-02-01T23:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 27,
+                "fg": 7,
+                "fgpct": 53.8,
+                "3pt": 2,
+                "3ppct": 40,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 1,
+                "ast": 4,
+                "blk": 0,
+                "stl": 1,
+                "pf": 2,
+                "to": 7,
+                "pts": 17
+              }
+            }
+          },
+          {
+            "eventId": "401810447",
+            "date": "2026-01-17T03:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 11,
+                "fg": 2,
+                "fgpct": 33.3,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 0,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 1,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401810432",
+            "date": "2026-01-15T03:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 3,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810410",
+            "date": "2026-01-12T01:00:00.000+00:00",
+            "opponent": "Phoenix Suns",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 10,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 2,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810389",
+            "date": "2026-01-10T00:00:00.000+00:00",
+            "opponent": "New Orleans Pelicans",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 16,
+                "fg": 3,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 6,
+                "ast": 1,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 1,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401810373",
+            "date": "2026-01-08T00:00:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 20,
+                "fg": 3,
+                "fgpct": 33.3,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 4,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401810366",
+            "date": "2026-01-07T00:00:00.000+00:00",
+            "opponent": "Orlando Magic",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 6,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401810353",
+            "date": "2026-01-04T23:00:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 13,
+                "fg": 2,
+                "fgpct": 40,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 3,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 1,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401810332",
+            "date": "2026-01-03T00:00:00.000+00:00",
+            "opponent": "Brooklyn Nets",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 14,
+                "fg": 1,
+                "fgpct": 16.7,
+                "3pt": 1,
+                "3ppct": 33.3,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 1,
+                "blk": 0,
+                "stl": 1,
+                "pf": 0,
+                "to": 0,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401810324",
+            "date": "2026-01-01T01:00:00.000+00:00",
+            "opponent": "Milwaukee Bucks",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 16,
+                "fg": 3,
+                "fgpct": 60,
+                "3pt": 2,
+                "3ppct": 66.7,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 2,
+                "blk": 0,
+                "stl": 1,
+                "pf": 0,
+                "to": 2,
+                "pts": 8
+              }
+            }
+          },
+          {
             "eventId": "401810303",
             "date": "2025-12-30T00:00:00.000+00:00",
             "opponent": "Phoenix Suns",
@@ -2210649,9 +2213721,11 @@
               "december": {
                 "min": 1,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -2210671,9 +2213745,11 @@
               "december": {
                 "min": 3,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -2210693,9 +2213769,11 @@
               "december": {
                 "min": 2,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -2210715,9 +2213793,11 @@
               "december": {
                 "min": 4,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 1,
                 "blk": 0,
@@ -2210737,9 +2213817,11 @@
               "december": {
                 "min": 2,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -2210759,9 +2213841,11 @@
               "november": {
                 "min": 6,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -2210781,9 +2213865,11 @@
               "november": {
                 "min": 3,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -2210802,10 +2213888,12 @@
             "categories": {
               "november": {
                 "min": 9,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 0,
                 "ast": 2,
                 "blk": 0,
@@ -2210825,9 +2213913,11 @@
               "november": {
                 "min": 6,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 2,
                 "ast": 1,
                 "blk": 0,
@@ -2210847,9 +2213937,11 @@
               "november": {
                 "min": 4,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -2210868,10 +2213960,12 @@
             "categories": {
               "november": {
                 "min": 6,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -2210891,9 +2213985,11 @@
               "october": {
                 "min": 4,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -2210913,9 +2214009,11 @@
               "october": {
                 "min": 4,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -2210935,9 +2214033,11 @@
               "october": {
                 "min": 2,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 1,
                 "blk": 0,
@@ -2211703,7 +2214803,7 @@
           "2023": "2026-12-22T12:00:27.904Z",
           "2024": "2026-12-22T11:31:12.217Z",
           "2025": "2026-12-22T20:15:46.405Z",
-          "2026": "2026-12-22T19:27:10.054Z"
+          "2026": "2026-12-30T02:00:00.115Z"
         },
         "historyFailures": []
       },
@@ -2215546,7 +2218646,7 @@
         "team": "Brooklyn Nets",
         "position": "F",
         "athleteId": "5174655",
-        "fetchedAt": "2026-12-29T01:48:46.528Z",
+        "fetchedAt": "2026-12-30T01:59:59.968Z",
         "seasonFetchedAt": {
           "2022": "2026-12-24T00:00:43.105Z",
           "2023": "2026-12-24T09:44:12.405Z",
@@ -2216090,7 +2219190,7 @@
         "team": "Oklahoma City Thunder",
         "position": "C",
         "athleteId": "5174983",
-        "fetchedAt": "2026-12-29T01:48:46.502Z",
+        "fetchedAt": "2026-12-30T01:59:59.894Z",
         "games": [
           {
             "eventId": "401910195",
@@ -2221455,7 +2224555,7 @@
         ],
         "error": null,
         "seasonFetchedAt": {
-          "2022": "2026-12-22T13:00:19.622Z",
+          "2022": "2026-12-30T01:59:59.989Z",
           "2023": "2026-12-22T12:00:27.876Z",
           "2024": "2026-12-22T11:31:12.052Z",
           "2025": "2026-12-22T20:15:46.335Z",
@@ -2263436,7 +2266536,7 @@
         "team": "Kansas City Chiefs",
         "position": "TE",
         "athleteId": "15847",
-        "fetchedAt": "2026-12-29T01:48:56.379Z",
+        "fetchedAt": "2026-12-30T02:00:12.147Z",
         "games": [
           {
             "eventId": "401873153",
@@ -2263843,33 +2266943,6 @@
               },
               "fumbles": {
                 "fum": 0,
-                "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772957",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "Las Vegas Raiders",
-            "gameResult": "L",
-            "categories": {
-              "receiving": {
-                "rec": 3,
-                "tgts": 6,
-                "yds": 12,
-                "avg": 4,
-                "td": 0,
-                "lng": 5
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 1,
                 "lst": 0
               }
             }
@@ -2682007,7 +2685080,7 @@
         "team": "Kansas City Chiefs",
         "position": "TE",
         "athleteId": "4240472",
-        "fetchedAt": "2026-12-29T01:48:56.386Z",
+        "fetchedAt": "2026-12-30T02:00:12.147Z",
         "games": [
           {
             "eventId": "401873153",
@@ -2682404,33 +2685477,6 @@
                 "avg": 5,
                 "td": 0,
                 "lng": 5
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772957",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "Las Vegas Raiders",
-            "gameResult": "L",
-            "categories": {
-              "receiving": {
-                "rec": 3,
-                "tgts": 5,
-                "yds": 30,
-                "avg": 10,
-                "td": 0,
-                "lng": 13
               },
               "rushing": {
                 "car": 0,
@@ -3027109,7 +3030155,7 @@
         "team": "Kansas City Chiefs",
         "position": "WR",
         "athleteId": "4428331",
-        "fetchedAt": "2026-12-29T01:48:56.375Z",
+        "fetchedAt": "2026-12-30T02:00:12.142Z",
         "games": [
           {
             "eventId": "401873153",
@@ -3131297,7 +3134343,7 @@
         "team": "Kansas City Chiefs",
         "position": "OT",
         "athleteId": "4566190",
-        "fetchedAt": "2026-12-29T01:48:56.385Z",
+        "fetchedAt": "2026-12-30T02:00:12.157Z",
         "games": [],
         "error": "No parsed completed game rows",
         "seasonFetchedAt": {
@@ -3131330,7 +3134376,7 @@
         "playerName": "Kenneth Walker III",
         "team": "Kansas City Chiefs",
         "athleteId": "4567048",
-        "fetchedAt": "2026-12-29T01:48:56.377Z",
+        "fetchedAt": "2026-12-30T02:00:12.139Z",
         "games": [
           {
             "eventId": "401873153",
@@ -3131649,114 +3134695,6 @@
                 "avg": 6,
                 "td": 1,
                 "lng": 11
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772988",
-            "date": "2026-02-08T23:30:00.000+00:00",
-            "opponent": "New England Patriots",
-            "gameResult": "W",
-            "categories": {
-              "rushing": {
-                "car": 27,
-                "yds": 135,
-                "avg": 5,
-                "td": 0,
-                "lng": 30
-              },
-              "receiving": {
-                "rec": 2,
-                "tgts": 4,
-                "yds": 26,
-                "avg": 13,
-                "td": 0,
-                "lng": 20
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772987",
-            "date": "2026-01-25T23:30:00.000+00:00",
-            "opponent": "Los Angeles Rams",
-            "gameResult": "W",
-            "categories": {
-              "rushing": {
-                "car": 19,
-                "yds": 62,
-                "avg": 3.3,
-                "td": 1,
-                "lng": 11
-              },
-              "receiving": {
-                "rec": 4,
-                "tgts": 4,
-                "yds": 49,
-                "avg": 12.3,
-                "td": 0,
-                "lng": 15
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772984",
-            "date": "2026-01-18T01:00:00.000+00:00",
-            "opponent": "San Francisco 49ers",
-            "gameResult": "W",
-            "categories": {
-              "rushing": {
-                "car": 19,
-                "yds": 116,
-                "avg": 6.1,
-                "td": 3,
-                "lng": 15
-              },
-              "receiving": {
-                "rec": 3,
-                "tgts": 3,
-                "yds": 29,
-                "avg": 9.7,
-                "td": 0,
-                "lng": 15
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772961",
-            "date": "2026-01-04T01:00:00.000+00:00",
-            "opponent": "San Francisco 49ers",
-            "gameResult": "W",
-            "categories": {
-              "rushing": {
-                "car": 16,
-                "yds": 97,
-                "avg": 6.1,
-                "td": 0,
-                "lng": 20
-              },
-              "receiving": {
-                "rec": 4,
-                "tgts": 4,
-                "yds": 36,
-                "avg": 9,
-                "td": 0,
-                "lng": 20
               },
               "fumbles": {
                 "fum": 0,
@@ -3171880,7 +3174818,7 @@
           "2023": "2026-12-30T00:58:38.140Z",
           "2024": "2026-12-29T23:38:49.948Z",
           "2025": "2026-12-23T01:04:11.221Z",
-          "2026": "2026-12-23T00:03:09.843Z"
+          "2026": "2026-12-30T02:00:12.137Z"
         },
         "historyFailures": []
       },
@@ -3202933,7 +3205871,7 @@
         "team": "Kansas City Chiefs",
         "position": "WR",
         "athleteId": "4683062",
-        "fetchedAt": "2026-12-29T01:48:56.376Z",
+        "fetchedAt": "2026-12-30T02:00:12.145Z",
         "games": [
           {
             "eventId": "401873153",
@@ -3238962,7 +3241900,7 @@
         "team": "Kansas City Chiefs",
         "position": "WR",
         "athleteId": "4688813",
-        "fetchedAt": "2026-12-29T01:48:56.380Z",
+        "fetchedAt": "2026-12-30T02:00:12.143Z",
         "games": [
           {
             "eventId": "401873153",
@@ -3239399,33 +3242337,6 @@
                 "lst": 0,
                 "ff": 0,
                 "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772962",
-            "date": "2026-01-04T18:00:00.000+00:00",
-            "opponent": "Houston Texans",
-            "gameResult": "L",
-            "categories": {
-              "receiving": {
-                "rec": 4,
-                "tgts": 4,
-                "yds": 61,
-                "avg": 15.3,
-                "td": 0,
-                "lng": 30
-              },
-              "rushing": {
-                "car": 1,
-                "yds": -5,
-                "avg": -5,
-                "lng": -5,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
               }
             }
           },
@@ -3270180,7 +3273091,7 @@
         "team": "Los Angeles Chargers",
         "position": "RB",
         "athleteId": "4722893",
-        "fetchedAt": "2026-12-29T01:48:56.369Z",
+        "fetchedAt": "2026-12-30T02:00:12.140Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T23:23:19.821Z",
           "2023": "2026-12-27T22:38:39.450Z",
@@ -3279220,7 +3282131,7 @@
         "team": "Kansas City Chiefs",
         "position": "RB",
         "athleteId": "4832955",
-        "fetchedAt": "2026-12-29T01:48:56.374Z",
+        "fetchedAt": "2026-12-30T02:00:12.141Z",
         "games": [
           {
             "eventId": "401873153",
@@ -3301708,7 +3304619,7 @@
         "team": "Kansas City Chiefs",
         "position": "WR",
         "athleteId": "4912218",
-        "fetchedAt": "2026-12-29T01:48:56.377Z",
+        "fetchedAt": "2026-12-30T02:00:12.144Z",
         "games": [
           {
             "eventId": "401873153",
