@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-30T12:56:00.729Z",
+  "generatedAt": "2026-12-30T14:00:06.522Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -267070,11 +267070,49 @@
       "recordedAt": "2026-12-30T10:48:09.130Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "football_nfl:401873167:4240703:player_pass_completions:Under:4.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873167",
+      "player": "Kenny Pickett",
+      "playerId": "espn:4240703",
+      "market": "player_pass_completions",
+      "side": "Under",
+      "line": 4.5,
+      "team": "Carolina Panthers",
+      "opponentTeam": "Seattle Seahawks",
+      "predictedProbability": 0.676,
+      "rawProbability": 0.676,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2027-01-03T18:00Z",
+      "recordedAt": "2026-12-30T14:00:06.482Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "football_nfl:401873166:3116407:player_pass_completions:Under:18.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873166",
+      "player": "Mason Rudolph",
+      "playerId": "espn:3116407",
+      "market": "player_pass_completions",
+      "side": "Under",
+      "line": 18.5,
+      "team": "Pittsburgh Steelers",
+      "opponentTeam": "Tennessee Titans",
+      "predictedProbability": 0.6227,
+      "rawProbability": 0.6227,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2027-01-03T18:00Z",
+      "recordedAt": "2026-12-30T14:00:06.482Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-30T12:56:00.729Z",
-    "totalPredictions": 14153,
+    "generatedAt": "2026-12-30T14:00:06.522Z",
+    "totalPredictions": 14155,
     "sports": {
       "basketball_nba": {
         "graded": 5949,
@@ -267101,7 +267139,7 @@
         "wins": 1005,
         "losses": 364,
         "pushes": 0,
-        "pending": 2296,
+        "pending": 2298,
         "accuracy": 0.7341,
         "learning": {
           "sampleSize": 590,

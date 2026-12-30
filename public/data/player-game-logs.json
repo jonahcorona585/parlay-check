@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T12:56:00.795Z",
+  "generatedAt": "2026-12-30T14:00:06.557Z",
   "provider": "ESPN public athlete gamelog API",
   "players": {
     "basketball_nba": {
@@ -2086546,7 +2086546,7 @@
         "team": "Atlanta Falcons",
         "position": "QB",
         "athleteId": "14012",
-        "fetchedAt": "2026-12-29T13:59:51.672Z",
+        "fetchedAt": "2026-12-30T14:00:01.122Z",
         "games": [
           {
             "eventId": "401873127",
@@ -2128585,7 +2128585,7 @@
         "team": "Baltimore Ravens",
         "position": "WR",
         "athleteId": "2576581",
-        "fetchedAt": "2026-12-29T13:59:52.120Z",
+        "fetchedAt": "2026-12-30T14:00:01.302Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:21.714Z",
           "2023": "2026-12-29T14:52:54.916Z",
@@ -2128717,35 +2128717,6 @@
                 "avg": 53,
                 "td": 0,
                 "lng": 53
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0,
-                "ff": 0,
-                "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772959",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "Philadelphia Eagles",
-            "gameResult": "W",
-            "categories": {
-              "receiving": {
-                "rec": 0,
-                "tgts": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
               },
               "rushing": {
                 "car": 0,
@@ -2161649,7 +2161620,7 @@
         "team": "New York Jets",
         "position": "WR",
         "athleteId": "2976592",
-        "fetchedAt": "2026-12-29T13:59:52.169Z",
+        "fetchedAt": "2026-12-30T14:00:01.301Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:22.935Z",
           "2023": "2026-12-29T14:52:56.123Z",
@@ -2189454,7 +2189425,7 @@
         "team": "Atlanta Falcons",
         "position": "TE",
         "athleteId": "3043275",
-        "fetchedAt": "2026-12-29T13:59:52.188Z",
+        "fetchedAt": "2026-12-30T14:00:01.307Z",
         "games": [
           {
             "eventId": "401873127",
@@ -2189826,147 +2189797,6 @@
                 "avg": 0,
                 "td": 0,
                 "lng": 0
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0,
-                "ff": 0,
-                "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772988",
-            "date": "2026-02-08T23:30:00.000+00:00",
-            "opponent": "Seattle Seahawks",
-            "gameResult": "L",
-            "categories": {
-              "receiving": {
-                "rec": 2,
-                "tgts": 3,
-                "yds": 10,
-                "avg": 5,
-                "td": 0,
-                "lng": 5
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772986",
-            "date": "2026-01-25T20:00:00.000+00:00",
-            "opponent": "Denver Broncos",
-            "gameResult": "W",
-            "categories": {
-              "receiving": {
-                "rec": 0,
-                "tgts": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0,
-                "ff": 0,
-                "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772983",
-            "date": "2026-01-18T20:00:00.000+00:00",
-            "opponent": "Houston Texans",
-            "gameResult": "W",
-            "categories": {
-              "receiving": {
-                "rec": 1,
-                "tgts": 2,
-                "yds": 14,
-                "avg": 14,
-                "td": 0,
-                "lng": 14
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772978",
-            "date": "2026-01-12T01:15:00.000+00:00",
-            "opponent": "Los Angeles Chargers",
-            "gameResult": "W",
-            "categories": {
-              "receiving": {
-                "rec": 0,
-                "tgts": 2,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0,
-                "ff": 0,
-                "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772958",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "Miami Dolphins",
-            "gameResult": "W",
-            "categories": {
-              "receiving": {
-                "rec": 1,
-                "tgts": 1,
-                "yds": 5,
-                "avg": 5,
-                "td": 0,
-                "lng": 5
               },
               "rushing": {
                 "car": 0,
@@ -2253076,7 +2252906,7 @@
         "team": "Pittsburgh Steelers",
         "position": "QB",
         "athleteId": "3116407",
-        "fetchedAt": "2026-12-29T13:59:51.718Z",
+        "fetchedAt": "2026-12-30T14:00:01.126Z",
         "games": [
           {
             "eventId": "401873128",
@@ -2253351,34 +2253181,6 @@
                 "avg": 3,
                 "td": 0,
                 "lng": 3
-              }
-            }
-          },
-          {
-            "eventId": "401772976",
-            "date": "2026-01-13T01:15:00.000+00:00",
-            "opponent": "Houston Texans",
-            "gameResult": "L",
-            "categories": {
-              "passing": {
-                "cmp": 1,
-                "att": 1,
-                "yds": 2,
-                "cmppct": 100,
-                "avg": 2,
-                "td": 0,
-                "int": 0,
-                "lng": 2,
-                "sack": 0,
-                "rtg": 79.2,
-                "qbr": 99.9
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
               }
             }
           },
@@ -2532372,7 +2532174,7 @@
         "team": "Carolina Panthers",
         "position": "QB",
         "athleteId": "4240703",
-        "fetchedAt": "2026-12-29T13:59:51.806Z",
+        "fetchedAt": "2026-12-30T14:00:01.217Z",
         "games": [
           {
             "eventId": "401873129",
@@ -2532509,34 +2532311,6 @@
                 "avg": 24,
                 "td": 0,
                 "lng": 24
-              }
-            }
-          },
-          {
-            "eventId": "401772957",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "Kansas City Chiefs",
-            "gameResult": "W",
-            "categories": {
-              "passing": {
-                "cmp": 1,
-                "att": 4,
-                "yds": 3,
-                "cmppct": 25,
-                "avg": 0.8,
-                "td": 0,
-                "int": 1,
-                "lng": 3,
-                "sack": 2,
-                "rtg": 0,
-                "qbr": 0.2
-              },
-              "rushing": {
-                "car": 1,
-                "yds": 9,
-                "avg": 9,
-                "td": 0,
-                "lng": 9
               }
             }
           },
@@ -2558226,7 +2558000,7 @@
         "team": "Miami Dolphins",
         "position": "WR",
         "athleteId": "4241802",
-        "fetchedAt": "2026-12-29T13:59:52.170Z",
+        "fetchedAt": "2026-12-30T14:00:01.301Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:23.357Z",
           "2023": "2026-12-29T14:52:56.354Z",
@@ -2667897,36 +2667671,8 @@
         "team": "New Orleans Saints",
         "position": "QB",
         "athleteId": "4361259",
-        "fetchedAt": "2026-12-29T13:59:51.855Z",
+        "fetchedAt": "2026-12-30T14:00:01.221Z",
         "games": [
-          {
-            "eventId": "401772958",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "New England Patriots",
-            "gameResult": "L",
-            "categories": {
-              "passing": {
-                "cmp": 0,
-                "att": 2,
-                "yds": 0,
-                "cmppct": 0,
-                "avg": 0,
-                "td": 0,
-                "int": 0,
-                "lng": 0,
-                "sack": 0,
-                "rtg": 39.6,
-                "qbr": 0.5
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              }
-            }
-          },
           {
             "eventId": "401772790",
             "date": "2025-12-07T18:00:00.000+00:00",
@@ -2677837,7 +2677583,7 @@
         "team": "Pittsburgh Steelers",
         "position": "TE",
         "athleteId": "4361411",
-        "fetchedAt": "2026-12-29T13:59:52.190Z",
+        "fetchedAt": "2026-12-30T14:00:01.306Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:24.343Z",
           "2023": "2026-12-29T14:52:57.409Z",
@@ -2678210,60 +2677956,6 @@
                 "avg": 9.2,
                 "td": 1,
                 "lng": 19
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772976",
-            "date": "2026-01-13T01:15:00.000+00:00",
-            "opponent": "Houston Texans",
-            "gameResult": "L",
-            "categories": {
-              "receiving": {
-                "rec": 1,
-                "tgts": 3,
-                "yds": 18,
-                "avg": 18,
-                "td": 0,
-                "lng": 18
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772960",
-            "date": "2026-01-05T01:20:00.000+00:00",
-            "opponent": "Baltimore Ravens",
-            "gameResult": "W",
-            "categories": {
-              "receiving": {
-                "rec": 3,
-                "tgts": 5,
-                "yds": 51,
-                "avg": 17,
-                "td": 0,
-                "lng": 31
               },
               "rushing": {
                 "car": 0,
@@ -2680068,7 +2679760,7 @@
         "team": "New York Jets",
         "position": "QB",
         "athleteId": "4361418",
-        "fetchedAt": "2026-12-29T13:59:51.783Z",
+        "fetchedAt": "2026-12-30T14:00:01.214Z",
         "games": [
           {
             "eventId": "401671826",
@@ -2689011,7 +2688703,7 @@
         "team": "Detroit Lions",
         "position": "RB",
         "athleteId": "4361529",
-        "fetchedAt": "2026-12-29T12:56:10.255Z",
+        "fetchedAt": "2026-12-30T14:00:01.223Z",
         "games": [
           {
             "eventId": "401873117",
@@ -2753817,7 +2753509,7 @@
         "team": "Arizona Cardinals",
         "position": "RB",
         "athleteId": "4372019",
-        "fetchedAt": "2026-12-29T13:59:52.063Z",
+        "fetchedAt": "2026-12-30T14:00:01.252Z",
         "games": [
           {
             "eventId": "401873104",
@@ -2829404,7 +2829096,7 @@
         "team": "Atlanta Falcons",
         "position": "WR",
         "athleteId": "4426502",
-        "fetchedAt": "2026-12-29T13:59:51.996Z",
+        "fetchedAt": "2026-12-30T14:00:01.253Z",
         "games": [
           {
             "eventId": "401873127",
@@ -2829786,33 +2829478,6 @@
                 "yds": 6,
                 "avg": 6,
                 "lng": 6,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772966",
-            "date": "2026-01-04T18:00:00.000+00:00",
-            "opponent": "New Orleans Saints",
-            "gameResult": "W",
-            "categories": {
-              "receiving": {
-                "rec": 4,
-                "tgts": 8,
-                "yds": 78,
-                "avg": 19.5,
-                "td": 1,
-                "lng": 37
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
                 "td": 0
               },
               "fumbles": {
@@ -2842724,7 +2842389,7 @@
         "team": "Cleveland Browns",
         "position": "QB",
         "athleteId": "4427238",
-        "fetchedAt": "2026-12-29T13:59:51.740Z",
+        "fetchedAt": "2026-12-30T14:00:01.163Z",
         "games": [
           {
             "eventId": "401772802",
@@ -2913666,7 +2913331,7 @@
         "team": "Atlanta Falcons",
         "position": "RB",
         "athleteId": "4430807",
-        "fetchedAt": "2026-12-29T13:59:51.810Z",
+        "fetchedAt": "2026-12-30T14:00:01.165Z",
         "games": [
           {
             "eventId": "401873127",
@@ -2914045,33 +2913710,6 @@
                 "lst": 0,
                 "ff": 0,
                 "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772966",
-            "date": "2026-01-04T18:00:00.000+00:00",
-            "opponent": "New Orleans Saints",
-            "gameResult": "W",
-            "categories": {
-              "rushing": {
-                "car": 15,
-                "yds": 33,
-                "avg": 2.2,
-                "td": 0,
-                "lng": 12
-              },
-              "receiving": {
-                "rec": 3,
-                "tgts": 3,
-                "yds": 10,
-                "avg": 3.3,
-                "td": 0,
-                "lng": 12
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
               }
             }
           },
@@ -2939638,7 +2939276,7 @@
         "team": "New York Giants",
         "position": "RB",
         "athleteId": "4431562",
-        "fetchedAt": "2026-12-29T12:56:10.256Z",
+        "fetchedAt": "2026-12-30T14:00:01.298Z",
         "games": [
           {
             "eventId": "401873095",
@@ -2939722,33 +2939360,6 @@
                 "lst": 0,
                 "ff": 0,
                 "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772963",
-            "date": "2026-01-04T18:00:00.000+00:00",
-            "opponent": "New York Giants",
-            "gameResult": "L",
-            "categories": {
-              "rushing": {
-                "car": 5,
-                "yds": 18,
-                "avg": 3.6,
-                "td": 1,
-                "lng": 8
-              },
-              "receiving": {
-                "rec": 2,
-                "tgts": 2,
-                "yds": 11,
-                "avg": 5.5,
-                "td": 0,
-                "lng": 10
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
               }
             }
           }
@@ -2980303,7 +2979914,7 @@
         "team": "Arizona Cardinals",
         "position": "RB",
         "athleteId": "4569609",
-        "fetchedAt": "2026-12-29T13:59:52.131Z",
+        "fetchedAt": "2026-12-30T14:00:01.302Z",
         "games": [
           {
             "eventId": "401873135",
@@ -2980526,33 +2980137,6 @@
                 "lst": 0,
                 "ff": 0,
                 "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772966",
-            "date": "2026-01-04T18:00:00.000+00:00",
-            "opponent": "Atlanta Falcons",
-            "gameResult": "L",
-            "categories": {
-              "rushing": {
-                "car": 2,
-                "yds": 11,
-                "avg": 5.5,
-                "td": 0,
-                "lng": 8
-              },
-              "receiving": {
-                "rec": 0,
-                "tgts": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
               }
             }
           },
@@ -3077307,7 +3076891,7 @@
         "team": "Arizona Cardinals",
         "position": "WR",
         "athleteId": "4692835",
-        "fetchedAt": "2026-12-29T13:59:52.171Z",
+        "fetchedAt": "2026-12-30T14:00:01.303Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:23.691Z",
           "2023": "2026-12-29T14:52:56.624Z",
@@ -3077485,35 +3077069,6 @@
             "date": "2026-09-13T20:25:00.000+00:00",
             "opponent": "Los Angeles Chargers",
             "gameResult": "W",
-            "categories": {
-              "receiving": {
-                "rec": 0,
-                "tgts": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0,
-                "ff": 0,
-                "kb": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772955",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "Los Angeles Rams",
-            "gameResult": "L",
             "categories": {
               "receiving": {
                 "rec": 0,
@@ -3091832,7 +3091387,7 @@
         "team": "Cleveland Browns",
         "position": "WR",
         "athleteId": "4708486",
-        "fetchedAt": "2026-12-29T13:59:52.187Z",
+        "fetchedAt": "2026-12-30T14:00:01.300Z",
         "seasonFetchedAt": {
           "2022": "2026-12-29T15:51:23.684Z",
           "2023": "2026-12-29T14:52:56.614Z",
@@ -3091865,60 +3091420,6 @@
               "fumbles": {
                 "fum": 1,
                 "lst": 1
-              }
-            }
-          },
-          {
-            "eventId": "401772979",
-            "date": "2026-01-10T21:30:00.000+00:00",
-            "opponent": "Los Angeles Rams",
-            "gameResult": "L",
-            "categories": {
-              "receiving": {
-                "rec": 0,
-                "tgts": 2,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772969",
-            "date": "2026-01-03T21:30:00.000+00:00",
-            "opponent": "Tampa Bay Buccaneers",
-            "gameResult": "L",
-            "categories": {
-              "receiving": {
-                "rec": 1,
-                "tgts": 1,
-                "yds": 15,
-                "avg": 15,
-                "td": 0,
-                "lng": 15
-              },
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "lng": 0,
-                "td": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0
               }
             }
           },
@@ -3128532,7 +3128033,7 @@
         "team": "Detroit Lions",
         "position": "RB",
         "athleteId": "4912274",
-        "fetchedAt": "2026-12-29T12:56:10.258Z",
+        "fetchedAt": "2026-12-30T14:00:01.304Z",
         "games": [
           {
             "eventId": "401873155",
@@ -3128919,35 +3128420,6 @@
               "fumbles": {
                 "fum": 0,
                 "lst": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772965",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "Chicago Bears",
-            "gameResult": "W",
-            "categories": {
-              "rushing": {
-                "car": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "receiving": {
-                "rec": 0,
-                "tgts": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0
-              },
-              "fumbles": {
-                "fum": 0,
-                "lst": 0,
-                "ff": 0,
-                "kb": 0
               }
             }
           },
