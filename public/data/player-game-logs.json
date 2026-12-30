@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T17:45:18.066Z",
+  "generatedAt": "2026-12-30T18:51:51.164Z",
   "provider": "ESPN public athlete gamelog API",
   "players": {
     "basketball_nba": {
@@ -25622,8 +25622,80 @@
         "team": "Golden State Warriors",
         "position": "C",
         "athleteId": "3213",
-        "fetchedAt": "2026-12-24T02:44:32.582Z",
+        "fetchedAt": "2026-12-30T18:51:38.762Z",
         "games": [
+          {
+            "eventId": "401910204",
+            "date": "2026-12-28T01:30:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 17,
+                "fg": 1,
+                "fgpct": 25,
+                "3pt": 1,
+                "3ppct": 25,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 1,
+                "blk": 1,
+                "stl": 3,
+                "pf": 2,
+                "to": 0,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401909101",
+            "date": "2026-12-26T03:30:00.000+00:00",
+            "opponent": "Denver Nuggets",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 24,
+                "fg": 5,
+                "fgpct": 55.6,
+                "3pt": 2,
+                "3ppct": 33.3,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 7,
+                "ast": 2,
+                "blk": 0,
+                "stl": 1,
+                "pf": 2,
+                "to": 1,
+                "pts": 12
+              }
+            }
+          },
+          {
+            "eventId": "401910186",
+            "date": "2026-12-24T03:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 13,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 0
+              }
+            }
+          },
           {
             "eventId": "401910157",
             "date": "2026-12-21T01:00:00.000+00:00",
@@ -25632,10 +25704,12 @@
             "categories": {
               "december": {
                 "min": 18,
-                "fg": 16.7,
+                "fg": 1,
+                "fgpct": 16.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 1,
                 "blk": 1,
@@ -25654,10 +25728,12 @@
             "categories": {
               "december": {
                 "min": 22,
-                "fg": 75,
+                "fg": 3,
+                "fgpct": 75,
                 "3pt": 3,
-                "3p": 75,
+                "3ppct": 75,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 4,
                 "blk": 2,
@@ -25676,10 +25752,12 @@
             "categories": {
               "december": {
                 "min": 15,
-                "fg": 50,
+                "fg": 2,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 1,
                 "blk": 0,
@@ -25699,9 +25777,11 @@
               "december": {
                 "min": 5,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -25720,10 +25800,12 @@
             "categories": {
               "december": {
                 "min": 21,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 2,
                 "blk": 1,
@@ -25742,10 +25824,12 @@
             "categories": {
               "december": {
                 "min": 22,
-                "fg": 57.1,
+                "fg": 4,
+                "fgpct": 57.1,
                 "3pt": 4,
-                "3p": 66.7,
+                "3ppct": 66.7,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 4,
                 "blk": 0,
@@ -25765,9 +25849,11 @@
               "december": {
                 "min": 7,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 0,
                 "blk": 2,
@@ -25786,10 +25872,12 @@
             "categories": {
               "december": {
                 "min": 16,
-                "fg": 28.6,
+                "fg": 2,
+                "fgpct": 28.6,
                 "3pt": 1,
-                "3p": 16.7,
+                "3ppct": 16.7,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 3,
                 "blk": 1,
@@ -25808,10 +25896,12 @@
             "categories": {
               "november": {
                 "min": 16,
-                "fg": 20,
+                "fg": 1,
+                "fgpct": 20,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 7,
                 "ast": 1,
                 "blk": 1,
@@ -25830,10 +25920,12 @@
             "categories": {
               "november": {
                 "min": 20,
-                "fg": 28.6,
+                "fg": 2,
+                "fgpct": 28.6,
                 "3pt": 2,
-                "3p": 40,
+                "3ppct": 40,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 9,
                 "ast": 4,
                 "blk": 1,
@@ -25852,10 +25944,12 @@
             "categories": {
               "november": {
                 "min": 13,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 2,
                 "blk": 1,
@@ -25874,10 +25968,12 @@
             "categories": {
               "november": {
                 "min": 18,
-                "fg": 33.3,
+                "fg": 3,
+                "fgpct": 33.3,
                 "3pt": 1,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 2,
                 "blk": 1,
@@ -25896,10 +25992,12 @@
             "categories": {
               "november": {
                 "min": 17,
-                "fg": 20,
+                "fg": 1,
+                "fgpct": 20,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 100,
                 "reb": 2,
                 "ast": 2,
                 "blk": 1,
@@ -25919,9 +26017,11 @@
               "november": {
                 "min": 14,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 0,
                 "blk": 3,
@@ -25941,9 +26041,11 @@
               "november": {
                 "min": 10,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 1,
                 "blk": 0,
@@ -25962,10 +26064,12 @@
             "categories": {
               "november": {
                 "min": 21,
-                "fg": 14.3,
+                "fg": 1,
+                "fgpct": 14.3,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 4,
                 "blk": 0,
@@ -25984,10 +26088,12 @@
             "categories": {
               "november": {
                 "min": 15,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 6,
                 "blk": 3,
@@ -26006,10 +26112,12 @@
             "categories": {
               "november": {
                 "min": 13,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 4,
                 "blk": 2,
@@ -26028,10 +26136,12 @@
             "categories": {
               "november": {
                 "min": 18,
-                "fg": 100,
+                "fg": 3,
+                "fgpct": 100,
                 "3pt": 2,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 1,
                 "blk": 0,
@@ -26050,10 +26160,12 @@
             "categories": {
               "november": {
                 "min": 22,
-                "fg": 42.9,
+                "fg": 3,
+                "fgpct": 42.9,
                 "3pt": 3,
-                "3p": 42.9,
+                "3ppct": 42.9,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 2,
                 "blk": 1,
@@ -26072,10 +26184,12 @@
             "categories": {
               "october": {
                 "min": 17,
-                "fg": 16.7,
+                "fg": 1,
+                "fgpct": 16.7,
                 "3pt": 1,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 0,
                 "blk": 0,
@@ -26094,10 +26208,12 @@
             "categories": {
               "october": {
                 "min": 18,
-                "fg": 66.7,
+                "fg": 2,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 2,
                 "blk": 1,
@@ -26116,10 +26232,12 @@
             "categories": {
               "october": {
                 "min": 19,
-                "fg": 80,
+                "fg": 4,
+                "fgpct": 80,
                 "3pt": 3,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 0,
                 "blk": 0,
@@ -26138,10 +26256,12 @@
             "categories": {
               "october": {
                 "min": 19,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 0,
                 "blk": 2,
@@ -26161,9 +26281,11 @@
               "october": {
                 "min": 17,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 2,
                 "blk": 0,
@@ -26182,10 +26304,12 @@
             "categories": {
               "preseason": {
                 "min": 15,
-                "fg": 62.5,
+                "fg": 5,
+                "fgpct": 62.5,
                 "3pt": 5,
-                "3p": 62.5,
+                "3ppct": 62.5,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 1,
                 "blk": 0,
@@ -26204,10 +26328,12 @@
             "categories": {
               "preseason": {
                 "min": 21,
-                "fg": 11.1,
+                "fg": 1,
+                "fgpct": 11.1,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 5,
                 "ast": 3,
                 "blk": 1,
@@ -26226,10 +26352,12 @@
             "categories": {
               "preseason": {
                 "min": 16,
-                "fg": 20,
+                "fg": 1,
+                "fgpct": 20,
                 "3pt": 1,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 1,
                 "blk": 0,
@@ -26688,10 +26816,12 @@
             "categories": {
               "conferencesemifinals": {
                 "min": 27,
-                "fg": 57.1,
+                "fg": 4,
+                "fgpct": 57.1,
                 "3pt": 2,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 0,
                 "blk": 0,
@@ -26710,10 +26840,12 @@
             "categories": {
               "conferencesemifinals": {
                 "min": 24,
-                "fg": 71.4,
+                "fg": 5,
+                "fgpct": 71.4,
                 "3pt": 2,
-                "3p": 66.7,
+                "3ppct": 66.7,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 2,
                 "blk": 1,
@@ -26732,10 +26864,12 @@
             "categories": {
               "conferencesemifinals": {
                 "min": 38,
-                "fg": 50,
+                "fg": 1,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 5,
                 "ast": 4,
                 "blk": 0,
@@ -26754,10 +26888,12 @@
             "categories": {
               "conferencesemifinals": {
                 "min": 35,
-                "fg": 66.7,
+                "fg": 6,
+                "fgpct": 66.7,
                 "3pt": 3,
-                "3p": 75,
+                "3ppct": 75,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 9,
                 "ast": 1,
                 "blk": 2,
@@ -26776,10 +26912,12 @@
             "categories": {
               "conferencesemifinals": {
                 "min": 29,
-                "fg": 18.2,
+                "fg": 2,
+                "fgpct": 18.2,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 0,
                 "blk": 1,
@@ -26798,10 +26936,12 @@
             "categories": {
               "conferencesemifinals": {
                 "min": 34,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 1,
-                "3p": 20,
-                "ft": 100,
+                "3ppct": 20,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 7,
                 "ast": 0,
                 "blk": 1,
@@ -26820,10 +26960,12 @@
             "categories": {
               "conferencequarterfinals": {
                 "min": 34,
-                "fg": 80,
+                "fg": 4,
+                "fgpct": 80,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 4,
                 "blk": 1,
@@ -26842,10 +26984,12 @@
             "categories": {
               "conferencequarterfinals": {
                 "min": 35,
-                "fg": 28.6,
+                "fg": 2,
+                "fgpct": 28.6,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 6,
                 "ast": 2,
                 "blk": 5,
@@ -26864,10 +27008,12 @@
             "categories": {
               "conferencequarterfinals": {
                 "min": 34,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 2,
-                "3p": 66.7,
+                "3ppct": 66.7,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 7,
                 "ast": 3,
                 "blk": 2,
@@ -26886,10 +27032,12 @@
             "categories": {
               "conferencequarterfinals": {
                 "min": 32,
-                "fg": 40,
+                "fg": 4,
+                "fgpct": 40,
                 "3pt": 1,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 10,
                 "ast": 1,
                 "blk": 1,
@@ -26908,10 +27056,12 @@
             "categories": {
               "conferencequarterfinals": {
                 "min": 25,
-                "fg": 66.7,
+                "fg": 2,
+                "fgpct": 66.7,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 3,
                 "blk": 0,
@@ -26930,10 +27080,12 @@
             "categories": {
               "april": {
                 "min": 28,
-                "fg": 50,
+                "fg": 5,
+                "fgpct": 50,
                 "3pt": 3,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 11,
                 "ast": 0,
                 "blk": 1,
@@ -26952,10 +27104,12 @@
             "categories": {
               "april": {
                 "min": 28,
-                "fg": 33.3,
+                "fg": 4,
+                "fgpct": 33.3,
                 "3pt": 3,
-                "3p": 37.5,
+                "3ppct": 37.5,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 10,
                 "ast": 4,
                 "blk": 0,
@@ -26974,10 +27128,12 @@
             "categories": {
               "april": {
                 "min": 25,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 2,
                 "blk": 1,
@@ -26996,10 +27152,12 @@
             "categories": {
               "march": {
                 "min": 37,
-                "fg": 50,
+                "fg": 9,
+                "fgpct": 50,
                 "3pt": 6,
-                "3p": 46.2,
-                "ft": 100,
+                "3ppct": 46.2,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 8,
                 "ast": 2,
                 "blk": 0,
@@ -27018,10 +27176,12 @@
             "categories": {
               "march": {
                 "min": 26,
-                "fg": 50,
+                "fg": 5,
+                "fgpct": 50,
                 "3pt": 2,
-                "3p": 28.6,
-                "ft": 100,
+                "3ppct": 28.6,
+                "ft": 4,
+                "ftpct": 100,
                 "reb": 10,
                 "ast": 5,
                 "blk": 2,
@@ -27040,10 +27200,12 @@
             "categories": {
               "march": {
                 "min": 30,
-                "fg": 50,
+                "fg": 6,
+                "fgpct": 50,
                 "3pt": 2,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 1,
                 "blk": 1,
@@ -27062,10 +27224,12 @@
             "categories": {
               "march": {
                 "min": 27,
-                "fg": 28.6,
+                "fg": 2,
+                "fgpct": 28.6,
                 "3pt": 1,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 9,
                 "ast": 2,
                 "blk": 0,
@@ -27084,10 +27248,12 @@
             "categories": {
               "march": {
                 "min": 32,
-                "fg": 20,
+                "fg": 1,
+                "fgpct": 20,
                 "3pt": 1,
-                "3p": 20,
-                "ft": 50,
+                "3ppct": 20,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 5,
                 "ast": 6,
                 "blk": 0,
@@ -27106,10 +27272,12 @@
             "categories": {
               "march": {
                 "min": 32,
-                "fg": 42.9,
+                "fg": 3,
+                "fgpct": 42.9,
                 "3pt": 1,
-                "3p": 25,
-                "ft": 100,
+                "3ppct": 25,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 9,
                 "ast": 5,
                 "blk": 1,
@@ -27128,10 +27296,12 @@
             "categories": {
               "march": {
                 "min": 34,
-                "fg": 42.9,
+                "fg": 6,
+                "fgpct": 42.9,
                 "3pt": 6,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 10,
                 "ast": 6,
                 "blk": 2,
@@ -27150,10 +27320,12 @@
             "categories": {
               "march": {
                 "min": 37,
-                "fg": 55.6,
+                "fg": 5,
+                "fgpct": 55.6,
                 "3pt": 1,
-                "3p": 33.3,
-                "ft": 75,
+                "3ppct": 33.3,
+                "ft": 3,
+                "ftpct": 75,
                 "reb": 9,
                 "ast": 4,
                 "blk": 1,
@@ -27172,10 +27344,12 @@
             "categories": {
               "march": {
                 "min": 31,
-                "fg": 44.4,
+                "fg": 4,
+                "fgpct": 44.4,
                 "3pt": 2,
-                "3p": 28.6,
-                "ft": 100,
+                "3ppct": 28.6,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 9,
                 "ast": 4,
                 "blk": 2,
@@ -27194,10 +27368,12 @@
             "categories": {
               "march": {
                 "min": 35,
-                "fg": 58.3,
+                "fg": 7,
+                "fgpct": 58.3,
                 "3pt": 1,
-                "3p": 33.3,
-                "ft": 100,
+                "3ppct": 33.3,
+                "ft": 4,
+                "ftpct": 100,
                 "reb": 8,
                 "ast": 0,
                 "blk": 0,
@@ -27216,10 +27392,12 @@
             "categories": {
               "february": {
                 "min": 38,
-                "fg": 50,
+                "fg": 2,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 7,
                 "ast": 2,
                 "blk": 0,
@@ -27238,10 +27416,12 @@
             "categories": {
               "february": {
                 "min": 30,
-                "fg": 30,
+                "fg": 3,
+                "fgpct": 30,
                 "3pt": 3,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 10,
                 "ast": 2,
                 "blk": 1,
@@ -27260,10 +27440,12 @@
             "categories": {
               "february": {
                 "min": 25,
-                "fg": 66.7,
+                "fg": 2,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 1,
                 "blk": 0,
@@ -27282,10 +27464,12 @@
             "categories": {
               "february": {
                 "min": 18,
-                "fg": 57.1,
+                "fg": 4,
+                "fgpct": 57.1,
                 "3pt": 3,
-                "3p": 60,
+                "3ppct": 60,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 1,
                 "blk": 0,
@@ -27304,10 +27488,12 @@
             "categories": {
               "february": {
                 "min": 34,
-                "fg": 20,
+                "fg": 2,
+                "fgpct": 20,
                 "3pt": 2,
-                "3p": 28.6,
+                "3ppct": 28.6,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 10,
                 "ast": 3,
                 "blk": 2,
@@ -27326,10 +27512,12 @@
             "categories": {
               "february": {
                 "min": 33,
-                "fg": 54.5,
+                "fg": 6,
+                "fgpct": 54.5,
                 "3pt": 4,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 10,
                 "ast": 0,
                 "blk": 2,
@@ -27348,10 +27536,12 @@
             "categories": {
               "february": {
                 "min": 31,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 1,
-                "3p": 33.3,
-                "ft": 100,
+                "3ppct": 33.3,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 8,
                 "ast": 1,
                 "blk": 1,
@@ -27370,10 +27560,12 @@
             "categories": {
               "february": {
                 "min": 21,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 1,
                 "blk": 0,
@@ -27392,10 +27584,12 @@
             "categories": {
               "february": {
                 "min": 27,
-                "fg": 41.7,
+                "fg": 5,
+                "fgpct": 41.7,
                 "3pt": 3,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 10,
                 "ast": 2,
                 "blk": 1,
@@ -27414,10 +27608,12 @@
             "categories": {
               "february": {
                 "min": 11,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 2,
                 "ast": 0,
                 "blk": 0,
@@ -27436,10 +27632,12 @@
             "categories": {
               "january": {
                 "min": 25,
-                "fg": 20,
+                "fg": 1,
+                "fgpct": 20,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 4,
                 "ast": 0,
                 "blk": 1,
@@ -27458,10 +27656,12 @@
             "categories": {
               "january": {
                 "min": 19,
-                "fg": 25,
+                "fg": 2,
+                "fgpct": 25,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 1,
                 "blk": 0,
@@ -27480,10 +27680,12 @@
             "categories": {
               "january": {
                 "min": 24,
-                "fg": 20,
+                "fg": 1,
+                "fgpct": 20,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 2,
                 "blk": 1,
@@ -27502,10 +27704,12 @@
             "categories": {
               "january": {
                 "min": 20,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 1,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 2,
                 "blk": 2,
@@ -27524,10 +27728,12 @@
             "categories": {
               "january": {
                 "min": 23,
-                "fg": 50,
+                "fg": 2,
+                "fgpct": 50,
                 "3pt": 2,
-                "3p": 66.7,
+                "3ppct": 66.7,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 2,
                 "blk": 0,
@@ -27546,10 +27752,12 @@
             "categories": {
               "january": {
                 "min": 21,
-                "fg": 40,
+                "fg": 4,
+                "fgpct": 40,
                 "3pt": 2,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 2,
                 "blk": 4,
@@ -27568,10 +27776,12 @@
             "categories": {
               "january": {
                 "min": 23,
-                "fg": 66.7,
+                "fg": 4,
+                "fgpct": 66.7,
                 "3pt": 3,
-                "3p": 75,
+                "3ppct": 75,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 7,
                 "ast": 0,
                 "blk": 1,
@@ -27590,10 +27800,12 @@
             "categories": {
               "january": {
                 "min": 23,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 1,
                 "blk": 0,
@@ -27612,10 +27824,12 @@
             "categories": {
               "january": {
                 "min": 34,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 3,
-                "3p": 60,
+                "3ppct": 60,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 7,
                 "ast": 0,
                 "blk": 0,
@@ -27634,10 +27848,12 @@
             "categories": {
               "january": {
                 "min": 25,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 2,
-                "3p": 40,
+                "3ppct": 40,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 8,
                 "ast": 1,
                 "blk": 0,
@@ -27656,10 +27872,12 @@
             "categories": {
               "january": {
                 "min": 35,
-                "fg": 50,
+                "fg": 4,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 20,
+                "3ppct": 20,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 4,
                 "blk": 2,
@@ -27679,9 +27897,11 @@
               "december": {
                 "min": 21,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 4,
                 "blk": 0,
@@ -27700,10 +27920,12 @@
             "categories": {
               "december": {
                 "min": 31,
-                "fg": 16.7,
+                "fg": 2,
+                "fgpct": 16.7,
                 "3pt": 1,
-                "3p": 10,
+                "3ppct": 10,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 3,
                 "blk": 0,
@@ -27722,10 +27944,12 @@
             "categories": {
               "december": {
                 "min": 20,
-                "fg": 50,
+                "fg": 4,
+                "fgpct": 50,
                 "3pt": 3,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 5,
                 "ast": 2,
                 "blk": 1,
@@ -27744,10 +27968,12 @@
             "categories": {
               "december": {
                 "min": 33,
-                "fg": 46.2,
+                "fg": 6,
+                "fgpct": 46.2,
                 "3pt": 5,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 2,
                 "blk": 1,
@@ -27766,10 +27992,12 @@
             "categories": {
               "december": {
                 "min": 35,
-                "fg": 30,
+                "fg": 3,
+                "fgpct": 30,
                 "3pt": 1,
-                "3p": 20,
-                "ft": 50,
+                "3ppct": 20,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 6,
                 "ast": 2,
                 "blk": 0,
@@ -27788,10 +28016,12 @@
             "categories": {
               "december": {
                 "min": 25,
-                "fg": 42.9,
+                "fg": 3,
+                "fgpct": 42.9,
                 "3pt": 1,
-                "3p": 33.3,
-                "ft": 50,
+                "3ppct": 33.3,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 7,
                 "ast": 0,
                 "blk": 1,
@@ -27810,10 +28040,12 @@
             "categories": {
               "december": {
                 "min": 22,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 2,
                 "blk": 2,
@@ -27832,10 +28064,12 @@
             "categories": {
               "december": {
                 "min": 20,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 1,
                 "blk": 0,
@@ -27854,10 +28088,12 @@
             "categories": {
               "december": {
                 "min": 36,
-                "fg": 37.5,
+                "fg": 3,
+                "fgpct": 37.5,
                 "3pt": 2,
-                "3p": 28.6,
+                "3ppct": 28.6,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 9,
                 "ast": 3,
                 "blk": 2,
@@ -27876,10 +28112,12 @@
             "categories": {
               "december": {
                 "min": 30,
-                "fg": 71.4,
+                "fg": 5,
+                "fgpct": 71.4,
                 "3pt": 4,
-                "3p": 66.7,
+                "3ppct": 66.7,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 3,
                 "blk": 1,
@@ -27898,10 +28136,12 @@
             "categories": {
               "december": {
                 "min": 30,
-                "fg": 30,
+                "fg": 3,
+                "fgpct": 30,
                 "3pt": 2,
-                "3p": 22.2,
+                "3ppct": 22.2,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 1,
                 "blk": 1,
@@ -27920,10 +28160,12 @@
             "categories": {
               "november": {
                 "min": 25,
-                "fg": 16.7,
+                "fg": 1,
+                "fgpct": 16.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 3,
                 "blk": 0,
@@ -27942,10 +28184,12 @@
             "categories": {
               "november": {
                 "min": 34,
-                "fg": 30,
+                "fg": 3,
+                "fgpct": 30,
                 "3pt": 2,
-                "3p": 22.2,
+                "3ppct": 22.2,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 4,
                 "blk": 2,
@@ -27964,10 +28208,12 @@
             "categories": {
               "november": {
                 "min": 32,
-                "fg": 63.6,
+                "fg": 7,
+                "fgpct": 63.6,
                 "3pt": 4,
-                "3p": 80,
-                "ft": 100,
+                "3ppct": 80,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 7,
                 "ast": 1,
                 "blk": 3,
@@ -27986,10 +28232,12 @@
             "categories": {
               "november": {
                 "min": 32,
-                "fg": 54.5,
+                "fg": 6,
+                "fgpct": 54.5,
                 "3pt": 5,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 1,
+                "ftpct": 100,
                 "reb": 4,
                 "ast": 2,
                 "blk": 1,
@@ -28008,10 +28256,12 @@
             "categories": {
               "november": {
                 "min": 26,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 2,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 2,
                 "blk": 0,
@@ -28030,10 +28280,12 @@
             "categories": {
               "november": {
                 "min": 32,
-                "fg": 42.9,
+                "fg": 3,
+                "fgpct": 42.9,
                 "3pt": 2,
-                "3p": 33.3,
-                "ft": 100,
+                "3ppct": 33.3,
+                "ft": 1,
+                "ftpct": 100,
                 "reb": 7,
                 "ast": 4,
                 "blk": 1,
@@ -28052,10 +28304,12 @@
             "categories": {
               "november": {
                 "min": 31,
-                "fg": 41.7,
+                "fg": 5,
+                "fgpct": 41.7,
                 "3pt": 3,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 10,
                 "ast": 0,
                 "blk": 1,
@@ -28074,10 +28328,12 @@
             "categories": {
               "november": {
                 "min": 30,
-                "fg": 44.4,
+                "fg": 4,
+                "fgpct": 44.4,
                 "3pt": 2,
-                "3p": 33.3,
+                "3ppct": 33.3,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 7,
                 "ast": 3,
                 "blk": 0,
@@ -28096,10 +28352,12 @@
             "categories": {
               "november": {
                 "min": 22,
-                "fg": 75,
+                "fg": 3,
+                "fgpct": 75,
                 "3pt": 1,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 5,
                 "ast": 3,
                 "blk": 2,
@@ -28119,9 +28377,11 @@
               "november": {
                 "min": 27,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 5,
                 "blk": 0,
@@ -28140,10 +28400,12 @@
             "categories": {
               "october": {
                 "min": 19,
-                "fg": 50,
+                "fg": 3,
+                "fgpct": 50,
                 "3pt": 2,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 1,
                 "blk": 0,
@@ -28162,10 +28424,12 @@
             "categories": {
               "october": {
                 "min": 27,
-                "fg": 80,
+                "fg": 4,
+                "fgpct": 80,
                 "3pt": 2,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 1,
                 "blk": 2,
@@ -28184,10 +28448,12 @@
             "categories": {
               "october": {
                 "min": 32,
-                "fg": 60,
+                "fg": 6,
+                "fgpct": 60,
                 "3pt": 5,
-                "3p": 62.5,
+                "3ppct": 62.5,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 1,
                 "blk": 0,
@@ -28207,9 +28473,11 @@
               "october": {
                 "min": 20,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 1,
                 "blk": 0,
@@ -28228,10 +28496,12 @@
             "categories": {
               "october": {
                 "min": 26,
-                "fg": 57.1,
+                "fg": 4,
+                "fgpct": 57.1,
                 "3pt": 3,
-                "3p": 60,
+                "3ppct": 60,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 5,
                 "blk": 1,
@@ -28250,10 +28520,12 @@
             "categories": {
               "preseason": {
                 "min": 23,
-                "fg": 16.7,
+                "fg": 1,
+                "fgpct": 16.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 1,
                 "blk": 0,
@@ -34144,7 +34416,7 @@
           "2022": "2026-12-22T13:00:19.405Z",
           "2023": "2026-12-22T12:00:27.454Z",
           "2024": "2026-12-22T11:31:11.501Z",
-          "2025": "2026-12-22T20:15:45.885Z",
+          "2025": "2026-12-30T18:51:38.762Z",
           "2026": "2026-12-22T19:27:09.837Z"
         },
         "historyFailures": []
