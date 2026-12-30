@@ -1,6 +1,6 @@
 {
   "provider": "ESPN public athlete gamelog",
-  "generatedAt": "2026-12-30T19:52:22.304Z",
+  "generatedAt": "2026-12-30T20:45:53.117Z",
   "maxAgeSeconds": 900,
   "books": [
     "draftkings",
@@ -14472,752 +14472,6 @@
           }
         },
         {
-          "id": "basketball_nba:401910224:4683736:player_blocks:Under:0.5",
-          "sportKey": "basketball_nba",
-          "sportLabel": "NBA",
-          "eventId": "401910224",
-          "player": "Kobe Bufkin",
-          "team": "Utah Jazz",
-          "opponentTeam": "New York Knicks",
-          "market": "player_blocks",
-          "period": "FULL",
-          "point": 0.5,
-          "side": "Under",
-          "price": -444,
-          "bookmaker": "Model fair odds",
-          "probability": 0.8163,
-          "commenceTime": "2026-12-31T02:00Z",
-          "homeTeam": "Utah Jazz",
-          "awayTeam": "New York Knicks",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.8163,
-            "projectedStat": 0.07,
-            "sampleSize": 58,
-            "effectiveSampleSize": 28.1,
-            "confidence": "medium",
-            "last5": 0,
-            "last10": 0,
-            "last20": 0.06,
-            "opponentSampleSize": 0,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 5,
-              "total": 5,
-              "rate": 1
-            },
-            "hit10": {
-              "hits": 10,
-              "total": 10,
-              "rate": 1
-            },
-            "hit20": {
-              "hits": 18,
-              "total": 20,
-              "rate": 0.9
-            },
-            "standardDeviation": 0.75,
-            "price": -444,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 0.4343174057065954,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.11938259994535741,
-            "residualBrier": 0.09780107023019648,
-            "residualWeight": 0.2967,
-            "baselineProbability": 0.7614,
-            "horizonWeights": [
-              0.4328,
-              0.3883,
-              0.1789
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (119 comparable settled forecasts)",
-            "lineCheckValues": [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              2,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              2,
-              0,
-              1,
-              2,
-              0,
-              1,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              2,
-              1,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0
-            ],
-            "dependencyOutcomes": [
-              [
-                "401910044",
-                1
-              ],
-              [
-                "401901825",
-                1
-              ],
-              [
-                "401898393",
-                1
-              ],
-              [
-                "401898389",
-                1
-              ],
-              [
-                "401811025",
-                1
-              ],
-              [
-                "401811010",
-                1
-              ],
-              [
-                "401810995",
-                1
-              ],
-              [
-                "401810958",
-                1
-              ],
-              [
-                "401810953",
-                1
-              ],
-              [
-                "401810801",
-                1
-              ],
-              [
-                "401810769",
-                1
-              ],
-              [
-                "401810733",
-                1
-              ],
-              [
-                "401810721",
-                1
-              ],
-              [
-                "401810678",
-                1
-              ],
-              [
-                "401810646",
-                1
-              ],
-              [
-                "401810629",
-                1
-              ],
-              [
-                "401810462",
-                1
-              ],
-              [
-                "401810456",
-                0
-              ],
-              [
-                "401810441",
-                0
-              ],
-              [
-                "401810424",
-                1
-              ],
-              [
-                "401812696",
-                1
-              ],
-              [
-                "401812484",
-                1
-              ],
-              [
-                "401704916",
-                1
-              ],
-              [
-                "401704889",
-                1
-              ],
-              [
-                "401704881",
-                1
-              ],
-              [
-                "401704866",
-                1
-              ],
-              [
-                "401703410",
-                1
-              ],
-              [
-                "401704853",
-                1
-              ],
-              [
-                "401704846",
-                1
-              ],
-              [
-                "401703399",
-                1
-              ],
-              [
-                "401704824",
-                0
-              ],
-              [
-                "401704816",
-                1
-              ],
-              [
-                "401717016",
-                0
-              ],
-              [
-                "401716977",
-                0
-              ],
-              [
-                "401716998",
-                1
-              ],
-              [
-                "401716965",
-                0
-              ],
-              [
-                "401585816",
-                1
-              ],
-              [
-                "401585806",
-                1
-              ],
-              [
-                "401585787",
-                0
-              ],
-              [
-                "401585775",
-                1
-              ],
-              [
-                "401585758",
-                1
-              ],
-              [
-                "401585752",
-                1
-              ],
-              [
-                "401585732",
-                0
-              ],
-              [
-                "401585719",
-                0
-              ],
-              [
-                "401585494",
-                1
-              ],
-              [
-                "401585479",
-                1
-              ],
-              [
-                "401585463",
-                1
-              ],
-              [
-                "401585449",
-                0
-              ],
-              [
-                "401585405",
-                1
-              ],
-              [
-                "401585382",
-                1
-              ],
-              [
-                "401585297",
-                1
-              ],
-              [
-                "401584732",
-                1
-              ],
-              [
-                "401584725",
-                1
-              ],
-              [
-                "401591936",
-                0
-              ],
-              [
-                "401591913",
-                1
-              ],
-              [
-                "401591903",
-                1
-              ],
-              [
-                "401591896",
-                1
-              ],
-              [
-                "401591883",
-                1
-              ]
-            ],
-            "playerId": "espn:4683736",
-            "gameLogFetchedAt": "2026-12-29T18:53:34.584Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.7896,
-            "calibrationSampleSize": 119,
-            "calibratedProbability": 0.8163,
-            "calibrationApplied": true
-          }
-        },
-        {
-          "id": "basketball_nba:401910240:4683736:player_blocks:Under:0.5",
-          "sportKey": "basketball_nba",
-          "sportLabel": "NBA",
-          "eventId": "401910240",
-          "player": "Kobe Bufkin",
-          "team": "Utah Jazz",
-          "opponentTeam": "Boston Celtics",
-          "market": "player_blocks",
-          "period": "FULL",
-          "point": 0.5,
-          "side": "Under",
-          "price": -444,
-          "bookmaker": "Model fair odds",
-          "probability": 0.8163,
-          "commenceTime": "2027-01-02T02:30Z",
-          "homeTeam": "Utah Jazz",
-          "awayTeam": "Boston Celtics",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.8163,
-            "projectedStat": 0.07,
-            "sampleSize": 58,
-            "effectiveSampleSize": 28.1,
-            "confidence": "medium",
-            "last5": 0,
-            "last10": 0,
-            "last20": 0.06,
-            "opponentSampleSize": 1,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 5,
-              "total": 5,
-              "rate": 1
-            },
-            "hit10": {
-              "hits": 10,
-              "total": 10,
-              "rate": 1
-            },
-            "hit20": {
-              "hits": 18,
-              "total": 20,
-              "rate": 0.9
-            },
-            "standardDeviation": 0.75,
-            "price": -444,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 0.4343174057065954,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.11938259994535741,
-            "residualBrier": 0.09780107023019648,
-            "residualWeight": 0.2967,
-            "baselineProbability": 0.7614,
-            "horizonWeights": [
-              0.4328,
-              0.3883,
-              0.1789
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (119 comparable settled forecasts)",
-            "lineCheckValues": [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              2,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              2,
-              0,
-              1,
-              2,
-              0,
-              1,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              2,
-              1,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0
-            ],
-            "dependencyOutcomes": [
-              [
-                "401910044",
-                1
-              ],
-              [
-                "401901825",
-                1
-              ],
-              [
-                "401898393",
-                1
-              ],
-              [
-                "401898389",
-                1
-              ],
-              [
-                "401811025",
-                1
-              ],
-              [
-                "401811010",
-                1
-              ],
-              [
-                "401810995",
-                1
-              ],
-              [
-                "401810958",
-                1
-              ],
-              [
-                "401810953",
-                1
-              ],
-              [
-                "401810801",
-                1
-              ],
-              [
-                "401810769",
-                1
-              ],
-              [
-                "401810733",
-                1
-              ],
-              [
-                "401810721",
-                1
-              ],
-              [
-                "401810678",
-                1
-              ],
-              [
-                "401810646",
-                1
-              ],
-              [
-                "401810629",
-                1
-              ],
-              [
-                "401810462",
-                1
-              ],
-              [
-                "401810456",
-                0
-              ],
-              [
-                "401810441",
-                0
-              ],
-              [
-                "401810424",
-                1
-              ],
-              [
-                "401812696",
-                1
-              ],
-              [
-                "401812484",
-                1
-              ],
-              [
-                "401704916",
-                1
-              ],
-              [
-                "401704889",
-                1
-              ],
-              [
-                "401704881",
-                1
-              ],
-              [
-                "401704866",
-                1
-              ],
-              [
-                "401703410",
-                1
-              ],
-              [
-                "401704853",
-                1
-              ],
-              [
-                "401704846",
-                1
-              ],
-              [
-                "401703399",
-                1
-              ],
-              [
-                "401704824",
-                0
-              ],
-              [
-                "401704816",
-                1
-              ],
-              [
-                "401717016",
-                0
-              ],
-              [
-                "401716977",
-                0
-              ],
-              [
-                "401716998",
-                1
-              ],
-              [
-                "401716965",
-                0
-              ],
-              [
-                "401585816",
-                1
-              ],
-              [
-                "401585806",
-                1
-              ],
-              [
-                "401585787",
-                0
-              ],
-              [
-                "401585775",
-                1
-              ],
-              [
-                "401585758",
-                1
-              ],
-              [
-                "401585752",
-                1
-              ],
-              [
-                "401585732",
-                0
-              ],
-              [
-                "401585719",
-                0
-              ],
-              [
-                "401585494",
-                1
-              ],
-              [
-                "401585479",
-                1
-              ],
-              [
-                "401585463",
-                1
-              ],
-              [
-                "401585449",
-                0
-              ],
-              [
-                "401585405",
-                1
-              ],
-              [
-                "401585382",
-                1
-              ],
-              [
-                "401585297",
-                1
-              ],
-              [
-                "401584732",
-                1
-              ],
-              [
-                "401584725",
-                1
-              ],
-              [
-                "401591936",
-                0
-              ],
-              [
-                "401591913",
-                1
-              ],
-              [
-                "401591903",
-                1
-              ],
-              [
-                "401591896",
-                1
-              ],
-              [
-                "401591883",
-                1
-              ]
-            ],
-            "playerId": "espn:4683736",
-            "gameLogFetchedAt": "2026-12-29T18:53:34.584Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.7896,
-            "calibrationSampleSize": 119,
-            "calibratedProbability": 0.8163,
-            "calibrationApplied": true
-          }
-        },
-        {
           "id": "basketball_nba:401910233:4702384:player_blocks:Under:0.5",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -17216,7 +16470,7 @@
               ]
             ],
             "playerId": "espn:6585",
-            "gameLogFetchedAt": "2026-12-29T19:52:41.042Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:40.223Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.7814,
@@ -20280,7 +19534,7 @@
               ]
             ],
             "playerId": "espn:6585",
-            "gameLogFetchedAt": "2026-12-29T19:52:41.042Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:40.223Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.7791,
@@ -80727,752 +79981,6 @@
             "rawProbability": 0.7053,
             "calibrationSampleSize": 173,
             "calibratedProbability": 0.7519,
-            "calibrationApplied": true
-          }
-        },
-        {
-          "id": "basketball_nba:401910224:4683736:player_steals:Under:0.5",
-          "sportKey": "basketball_nba",
-          "sportLabel": "NBA",
-          "eventId": "401910224",
-          "player": "Kobe Bufkin",
-          "team": "Utah Jazz",
-          "opponentTeam": "New York Knicks",
-          "market": "player_steals",
-          "period": "FULL",
-          "point": 0.5,
-          "side": "Under",
-          "price": -302,
-          "bookmaker": "Model fair odds",
-          "probability": 0.7513,
-          "commenceTime": "2026-12-31T02:00Z",
-          "homeTeam": "Utah Jazz",
-          "awayTeam": "New York Knicks",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.7513,
-            "projectedStat": 0.07,
-            "sampleSize": 58,
-            "effectiveSampleSize": 28.1,
-            "confidence": "medium",
-            "last5": 0,
-            "last10": 0,
-            "last20": 0.04,
-            "opponentSampleSize": 0,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 5,
-              "total": 5,
-              "rate": 1
-            },
-            "hit10": {
-              "hits": 10,
-              "total": 10,
-              "rate": 1
-            },
-            "hit20": {
-              "hits": 18,
-              "total": 20,
-              "rate": 0.9
-            },
-            "standardDeviation": 0.75,
-            "price": -302,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 0.3799701169134916,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.1638192119795714,
-            "residualBrier": 0.15344158363377333,
-            "residualWeight": 0.1427,
-            "baselineProbability": 0.7491,
-            "horizonWeights": [
-              0.4271,
-              0.3919,
-              0.181
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (33 comparable settled forecasts)",
-            "lineCheckValues": [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              1,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0,
-              1,
-              1,
-              1,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              1,
-              1,
-              0,
-              0,
-              0,
-              1,
-              0,
-              1,
-              2,
-              0,
-              0,
-              0,
-              2,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0
-            ],
-            "dependencyOutcomes": [
-              [
-                "401910044",
-                1
-              ],
-              [
-                "401901825",
-                1
-              ],
-              [
-                "401898393",
-                1
-              ],
-              [
-                "401898389",
-                1
-              ],
-              [
-                "401811025",
-                1
-              ],
-              [
-                "401811010",
-                1
-              ],
-              [
-                "401810995",
-                1
-              ],
-              [
-                "401810958",
-                1
-              ],
-              [
-                "401810953",
-                1
-              ],
-              [
-                "401810801",
-                1
-              ],
-              [
-                "401810769",
-                1
-              ],
-              [
-                "401810733",
-                1
-              ],
-              [
-                "401810721",
-                1
-              ],
-              [
-                "401810678",
-                1
-              ],
-              [
-                "401810646",
-                1
-              ],
-              [
-                "401810629",
-                0
-              ],
-              [
-                "401810462",
-                1
-              ],
-              [
-                "401810456",
-                1
-              ],
-              [
-                "401810441",
-                0
-              ],
-              [
-                "401810424",
-                1
-              ],
-              [
-                "401812696",
-                0
-              ],
-              [
-                "401812484",
-                1
-              ],
-              [
-                "401704916",
-                1
-              ],
-              [
-                "401704889",
-                1
-              ],
-              [
-                "401704881",
-                1
-              ],
-              [
-                "401704866",
-                0
-              ],
-              [
-                "401703410",
-                0
-              ],
-              [
-                "401704853",
-                0
-              ],
-              [
-                "401704846",
-                1
-              ],
-              [
-                "401703399",
-                1
-              ],
-              [
-                "401704824",
-                1
-              ],
-              [
-                "401704816",
-                1
-              ],
-              [
-                "401717016",
-                0
-              ],
-              [
-                "401716977",
-                1
-              ],
-              [
-                "401716998",
-                0
-              ],
-              [
-                "401716965",
-                0
-              ],
-              [
-                "401585816",
-                1
-              ],
-              [
-                "401585806",
-                1
-              ],
-              [
-                "401585787",
-                1
-              ],
-              [
-                "401585775",
-                0
-              ],
-              [
-                "401585758",
-                1
-              ],
-              [
-                "401585752",
-                0
-              ],
-              [
-                "401585732",
-                0
-              ],
-              [
-                "401585719",
-                1
-              ],
-              [
-                "401585494",
-                1
-              ],
-              [
-                "401585479",
-                1
-              ],
-              [
-                "401585463",
-                0
-              ],
-              [
-                "401585449",
-                0
-              ],
-              [
-                "401585405",
-                1
-              ],
-              [
-                "401585382",
-                1
-              ],
-              [
-                "401585297",
-                1
-              ],
-              [
-                "401584732",
-                1
-              ],
-              [
-                "401584725",
-                1
-              ],
-              [
-                "401591936",
-                1
-              ],
-              [
-                "401591913",
-                1
-              ],
-              [
-                "401591903",
-                1
-              ],
-              [
-                "401591896",
-                0
-              ],
-              [
-                "401591883",
-                1
-              ]
-            ],
-            "playerId": "espn:4683736",
-            "gameLogFetchedAt": "2026-12-29T18:53:34.584Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.7572,
-            "calibrationSampleSize": 33,
-            "calibratedProbability": 0.7513,
-            "calibrationApplied": true
-          }
-        },
-        {
-          "id": "basketball_nba:401910240:4683736:player_steals:Under:0.5",
-          "sportKey": "basketball_nba",
-          "sportLabel": "NBA",
-          "eventId": "401910240",
-          "player": "Kobe Bufkin",
-          "team": "Utah Jazz",
-          "opponentTeam": "Boston Celtics",
-          "market": "player_steals",
-          "period": "FULL",
-          "point": 0.5,
-          "side": "Under",
-          "price": -302,
-          "bookmaker": "Model fair odds",
-          "probability": 0.7513,
-          "commenceTime": "2027-01-02T02:30Z",
-          "homeTeam": "Utah Jazz",
-          "awayTeam": "Boston Celtics",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.7513,
-            "projectedStat": 0.07,
-            "sampleSize": 58,
-            "effectiveSampleSize": 28.1,
-            "confidence": "medium",
-            "last5": 0,
-            "last10": 0,
-            "last20": 0.04,
-            "opponentSampleSize": 1,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 5,
-              "total": 5,
-              "rate": 1
-            },
-            "hit10": {
-              "hits": 10,
-              "total": 10,
-              "rate": 1
-            },
-            "hit20": {
-              "hits": 18,
-              "total": 20,
-              "rate": 0.9
-            },
-            "standardDeviation": 0.75,
-            "price": -302,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 0.3799701169134916,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.1638192119795714,
-            "residualBrier": 0.15344158363377333,
-            "residualWeight": 0.1427,
-            "baselineProbability": 0.7491,
-            "horizonWeights": [
-              0.4271,
-              0.3919,
-              0.181
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (33 comparable settled forecasts)",
-            "lineCheckValues": [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              1,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0,
-              1,
-              1,
-              1,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              1,
-              1,
-              0,
-              0,
-              0,
-              1,
-              0,
-              1,
-              2,
-              0,
-              0,
-              0,
-              2,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0
-            ],
-            "dependencyOutcomes": [
-              [
-                "401910044",
-                1
-              ],
-              [
-                "401901825",
-                1
-              ],
-              [
-                "401898393",
-                1
-              ],
-              [
-                "401898389",
-                1
-              ],
-              [
-                "401811025",
-                1
-              ],
-              [
-                "401811010",
-                1
-              ],
-              [
-                "401810995",
-                1
-              ],
-              [
-                "401810958",
-                1
-              ],
-              [
-                "401810953",
-                1
-              ],
-              [
-                "401810801",
-                1
-              ],
-              [
-                "401810769",
-                1
-              ],
-              [
-                "401810733",
-                1
-              ],
-              [
-                "401810721",
-                1
-              ],
-              [
-                "401810678",
-                1
-              ],
-              [
-                "401810646",
-                1
-              ],
-              [
-                "401810629",
-                0
-              ],
-              [
-                "401810462",
-                1
-              ],
-              [
-                "401810456",
-                1
-              ],
-              [
-                "401810441",
-                0
-              ],
-              [
-                "401810424",
-                1
-              ],
-              [
-                "401812696",
-                0
-              ],
-              [
-                "401812484",
-                1
-              ],
-              [
-                "401704916",
-                1
-              ],
-              [
-                "401704889",
-                1
-              ],
-              [
-                "401704881",
-                1
-              ],
-              [
-                "401704866",
-                0
-              ],
-              [
-                "401703410",
-                0
-              ],
-              [
-                "401704853",
-                0
-              ],
-              [
-                "401704846",
-                1
-              ],
-              [
-                "401703399",
-                1
-              ],
-              [
-                "401704824",
-                1
-              ],
-              [
-                "401704816",
-                1
-              ],
-              [
-                "401717016",
-                0
-              ],
-              [
-                "401716977",
-                1
-              ],
-              [
-                "401716998",
-                0
-              ],
-              [
-                "401716965",
-                0
-              ],
-              [
-                "401585816",
-                1
-              ],
-              [
-                "401585806",
-                1
-              ],
-              [
-                "401585787",
-                1
-              ],
-              [
-                "401585775",
-                0
-              ],
-              [
-                "401585758",
-                1
-              ],
-              [
-                "401585752",
-                0
-              ],
-              [
-                "401585732",
-                0
-              ],
-              [
-                "401585719",
-                1
-              ],
-              [
-                "401585494",
-                1
-              ],
-              [
-                "401585479",
-                1
-              ],
-              [
-                "401585463",
-                0
-              ],
-              [
-                "401585449",
-                0
-              ],
-              [
-                "401585405",
-                1
-              ],
-              [
-                "401585382",
-                1
-              ],
-              [
-                "401585297",
-                1
-              ],
-              [
-                "401584732",
-                1
-              ],
-              [
-                "401584725",
-                1
-              ],
-              [
-                "401591936",
-                1
-              ],
-              [
-                "401591913",
-                1
-              ],
-              [
-                "401591903",
-                1
-              ],
-              [
-                "401591896",
-                0
-              ],
-              [
-                "401591883",
-                1
-              ]
-            ],
-            "playerId": "espn:4683736",
-            "gameLogFetchedAt": "2026-12-29T18:53:34.584Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.7572,
-            "calibrationSampleSize": 33,
-            "calibratedProbability": 0.7513,
             "calibrationApplied": true
           }
         },
@@ -333261,752 +331769,6 @@
           }
         },
         {
-          "id": "basketball_nba:401910224:4683736:player_points:Over:0.5",
-          "sportKey": "basketball_nba",
-          "sportLabel": "NBA",
-          "eventId": "401910224",
-          "player": "Kobe Bufkin",
-          "team": "Utah Jazz",
-          "opponentTeam": "New York Knicks",
-          "market": "player_points",
-          "period": "FULL",
-          "point": 0.5,
-          "side": "Over",
-          "price": -200,
-          "bookmaker": "Model fair odds",
-          "probability": 0.6667,
-          "commenceTime": "2026-12-31T02:00Z",
-          "homeTeam": "Utah Jazz",
-          "awayTeam": "New York Knicks",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Over",
-            "probability": 0.6667,
-            "projectedStat": 3.37,
-            "sampleSize": 58,
-            "effectiveSampleSize": 28.1,
-            "confidence": "medium",
-            "last5": 3.17,
-            "last10": 3.06,
-            "last20": 3.04,
-            "opponentSampleSize": 0,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 3,
-              "total": 5,
-              "rate": 0.6
-            },
-            "hit10": {
-              "hits": 6,
-              "total": 10,
-              "rate": 0.6
-            },
-            "hit20": {
-              "hits": 12,
-              "total": 20,
-              "rate": 0.6
-            },
-            "standardDeviation": 5.36,
-            "price": -200,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 4.291086925518244,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.24552527995865078,
-            "residualBrier": 0.23359754333654556,
-            "residualWeight": 0.164,
-            "baselineProbability": 0.6239,
-            "horizonWeights": [
-              0.4156,
-              0.3945,
-              0.1898
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (151 comparable settled forecasts)",
-            "lineCheckValues": [
-              0,
-              0,
-              9,
-              6,
-              2,
-              9,
-              0,
-              0,
-              2,
-              2,
-              0,
-              2,
-              8,
-              2,
-              0,
-              7,
-              0,
-              9,
-              0,
-              3,
-              6,
-              8,
-              4,
-              2,
-              10,
-              9,
-              2,
-              9,
-              4,
-              2,
-              6,
-              5,
-              31,
-              15,
-              5,
-              9,
-              2,
-              6,
-              11,
-              4,
-              4,
-              9,
-              9,
-              3,
-              3,
-              12,
-              7,
-              2,
-              2,
-              3,
-              3,
-              0,
-              1,
-              3,
-              8,
-              4,
-              12,
-              9
-            ],
-            "dependencyOutcomes": [
-              [
-                "401910044",
-                0
-              ],
-              [
-                "401901825",
-                0
-              ],
-              [
-                "401898393",
-                1
-              ],
-              [
-                "401898389",
-                1
-              ],
-              [
-                "401811025",
-                1
-              ],
-              [
-                "401811010",
-                1
-              ],
-              [
-                "401810995",
-                0
-              ],
-              [
-                "401810958",
-                0
-              ],
-              [
-                "401810953",
-                1
-              ],
-              [
-                "401810801",
-                1
-              ],
-              [
-                "401810769",
-                0
-              ],
-              [
-                "401810733",
-                1
-              ],
-              [
-                "401810721",
-                1
-              ],
-              [
-                "401810678",
-                1
-              ],
-              [
-                "401810646",
-                0
-              ],
-              [
-                "401810629",
-                1
-              ],
-              [
-                "401810462",
-                0
-              ],
-              [
-                "401810456",
-                1
-              ],
-              [
-                "401810441",
-                0
-              ],
-              [
-                "401810424",
-                1
-              ],
-              [
-                "401812696",
-                1
-              ],
-              [
-                "401812484",
-                1
-              ],
-              [
-                "401704916",
-                1
-              ],
-              [
-                "401704889",
-                1
-              ],
-              [
-                "401704881",
-                1
-              ],
-              [
-                "401704866",
-                1
-              ],
-              [
-                "401703410",
-                1
-              ],
-              [
-                "401704853",
-                1
-              ],
-              [
-                "401704846",
-                1
-              ],
-              [
-                "401703399",
-                1
-              ],
-              [
-                "401704824",
-                1
-              ],
-              [
-                "401704816",
-                1
-              ],
-              [
-                "401717016",
-                1
-              ],
-              [
-                "401716977",
-                1
-              ],
-              [
-                "401716998",
-                1
-              ],
-              [
-                "401716965",
-                1
-              ],
-              [
-                "401585816",
-                1
-              ],
-              [
-                "401585806",
-                1
-              ],
-              [
-                "401585787",
-                1
-              ],
-              [
-                "401585775",
-                1
-              ],
-              [
-                "401585758",
-                1
-              ],
-              [
-                "401585752",
-                1
-              ],
-              [
-                "401585732",
-                1
-              ],
-              [
-                "401585719",
-                1
-              ],
-              [
-                "401585494",
-                1
-              ],
-              [
-                "401585479",
-                1
-              ],
-              [
-                "401585463",
-                1
-              ],
-              [
-                "401585449",
-                1
-              ],
-              [
-                "401585405",
-                1
-              ],
-              [
-                "401585382",
-                1
-              ],
-              [
-                "401585297",
-                1
-              ],
-              [
-                "401584732",
-                0
-              ],
-              [
-                "401584725",
-                1
-              ],
-              [
-                "401591936",
-                1
-              ],
-              [
-                "401591913",
-                1
-              ],
-              [
-                "401591903",
-                1
-              ],
-              [
-                "401591896",
-                1
-              ],
-              [
-                "401591883",
-                1
-              ]
-            ],
-            "playerId": "espn:4683736",
-            "gameLogFetchedAt": "2026-12-29T18:53:34.584Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.6145,
-            "calibrationSampleSize": 151,
-            "calibratedProbability": 0.6667,
-            "calibrationApplied": true
-          }
-        },
-        {
-          "id": "basketball_nba:401910240:4683736:player_points:Over:0.5",
-          "sportKey": "basketball_nba",
-          "sportLabel": "NBA",
-          "eventId": "401910240",
-          "player": "Kobe Bufkin",
-          "team": "Utah Jazz",
-          "opponentTeam": "Boston Celtics",
-          "market": "player_points",
-          "period": "FULL",
-          "point": 0.5,
-          "side": "Over",
-          "price": -200,
-          "bookmaker": "Model fair odds",
-          "probability": 0.6667,
-          "commenceTime": "2027-01-02T02:30Z",
-          "homeTeam": "Utah Jazz",
-          "awayTeam": "Boston Celtics",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Over",
-            "probability": 0.6667,
-            "projectedStat": 3.37,
-            "sampleSize": 58,
-            "effectiveSampleSize": 28.1,
-            "confidence": "medium",
-            "last5": 3.17,
-            "last10": 3.06,
-            "last20": 3.04,
-            "opponentSampleSize": 1,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 3,
-              "total": 5,
-              "rate": 0.6
-            },
-            "hit10": {
-              "hits": 6,
-              "total": 10,
-              "rate": 0.6
-            },
-            "hit20": {
-              "hits": 12,
-              "total": 20,
-              "rate": 0.6
-            },
-            "standardDeviation": 5.36,
-            "price": -200,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 4.291086925518244,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.24552527995865078,
-            "residualBrier": 0.23359754333654556,
-            "residualWeight": 0.164,
-            "baselineProbability": 0.6239,
-            "horizonWeights": [
-              0.4156,
-              0.3945,
-              0.1898
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (151 comparable settled forecasts)",
-            "lineCheckValues": [
-              0,
-              0,
-              9,
-              6,
-              2,
-              9,
-              0,
-              0,
-              2,
-              2,
-              0,
-              2,
-              8,
-              2,
-              0,
-              7,
-              0,
-              9,
-              0,
-              3,
-              6,
-              8,
-              4,
-              2,
-              10,
-              9,
-              2,
-              9,
-              4,
-              2,
-              6,
-              5,
-              31,
-              15,
-              5,
-              9,
-              2,
-              6,
-              11,
-              4,
-              4,
-              9,
-              9,
-              3,
-              3,
-              12,
-              7,
-              2,
-              2,
-              3,
-              3,
-              0,
-              1,
-              3,
-              8,
-              4,
-              12,
-              9
-            ],
-            "dependencyOutcomes": [
-              [
-                "401910044",
-                0
-              ],
-              [
-                "401901825",
-                0
-              ],
-              [
-                "401898393",
-                1
-              ],
-              [
-                "401898389",
-                1
-              ],
-              [
-                "401811025",
-                1
-              ],
-              [
-                "401811010",
-                1
-              ],
-              [
-                "401810995",
-                0
-              ],
-              [
-                "401810958",
-                0
-              ],
-              [
-                "401810953",
-                1
-              ],
-              [
-                "401810801",
-                1
-              ],
-              [
-                "401810769",
-                0
-              ],
-              [
-                "401810733",
-                1
-              ],
-              [
-                "401810721",
-                1
-              ],
-              [
-                "401810678",
-                1
-              ],
-              [
-                "401810646",
-                0
-              ],
-              [
-                "401810629",
-                1
-              ],
-              [
-                "401810462",
-                0
-              ],
-              [
-                "401810456",
-                1
-              ],
-              [
-                "401810441",
-                0
-              ],
-              [
-                "401810424",
-                1
-              ],
-              [
-                "401812696",
-                1
-              ],
-              [
-                "401812484",
-                1
-              ],
-              [
-                "401704916",
-                1
-              ],
-              [
-                "401704889",
-                1
-              ],
-              [
-                "401704881",
-                1
-              ],
-              [
-                "401704866",
-                1
-              ],
-              [
-                "401703410",
-                1
-              ],
-              [
-                "401704853",
-                1
-              ],
-              [
-                "401704846",
-                1
-              ],
-              [
-                "401703399",
-                1
-              ],
-              [
-                "401704824",
-                1
-              ],
-              [
-                "401704816",
-                1
-              ],
-              [
-                "401717016",
-                1
-              ],
-              [
-                "401716977",
-                1
-              ],
-              [
-                "401716998",
-                1
-              ],
-              [
-                "401716965",
-                1
-              ],
-              [
-                "401585816",
-                1
-              ],
-              [
-                "401585806",
-                1
-              ],
-              [
-                "401585787",
-                1
-              ],
-              [
-                "401585775",
-                1
-              ],
-              [
-                "401585758",
-                1
-              ],
-              [
-                "401585752",
-                1
-              ],
-              [
-                "401585732",
-                1
-              ],
-              [
-                "401585719",
-                1
-              ],
-              [
-                "401585494",
-                1
-              ],
-              [
-                "401585479",
-                1
-              ],
-              [
-                "401585463",
-                1
-              ],
-              [
-                "401585449",
-                1
-              ],
-              [
-                "401585405",
-                1
-              ],
-              [
-                "401585382",
-                1
-              ],
-              [
-                "401585297",
-                1
-              ],
-              [
-                "401584732",
-                0
-              ],
-              [
-                "401584725",
-                1
-              ],
-              [
-                "401591936",
-                1
-              ],
-              [
-                "401591913",
-                1
-              ],
-              [
-                "401591903",
-                1
-              ],
-              [
-                "401591896",
-                1
-              ],
-              [
-                "401591883",
-                1
-              ]
-            ],
-            "playerId": "espn:4683736",
-            "gameLogFetchedAt": "2026-12-29T18:53:34.584Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.6145,
-            "calibrationSampleSize": 151,
-            "calibratedProbability": 0.6667,
-            "calibrationApplied": true
-          }
-        },
-        {
           "id": "basketball_nba:401910224:4066336:player_pra:Over:22.5",
           "sportKey": "basketball_nba",
           "sportLabel": "NBA",
@@ -390836,7 +388598,7 @@
               ]
             ],
             "playerId": "espn:6585",
-            "gameLogFetchedAt": "2026-12-29T19:52:41.042Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:40.223Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.664,
@@ -444959,7 +442721,7 @@
               ]
             ],
             "playerId": "espn:6585",
-            "gameLogFetchedAt": "2026-12-29T19:52:41.042Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:40.223Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.633,
@@ -465070,7 +462832,7 @@
               ]
             ],
             "playerId": "espn:6585",
-            "gameLogFetchedAt": "2026-12-29T19:52:41.042Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:40.223Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6395,
@@ -469666,7 +467428,7 @@
               ]
             ],
             "playerId": "espn:6585",
-            "gameLogFetchedAt": "2026-12-29T19:52:41.042Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:40.223Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6376,
@@ -505119,7 +502881,7 @@
           }
         }
       ],
-      "qualifiedProps": 1443,
+      "qualifiedProps": 1437,
       "estimatedLines": true,
       "historyCoverage": {
         "seasons": [
@@ -509729,384 +507491,6 @@
             "estimatedLine": true,
             "rawProbability": 0.8042,
             "calibrationSampleSize": 58,
-            "calibratedProbability": 0.8781,
-            "calibrationApplied": true
-          }
-        },
-        {
-          "id": "football_nfl:401873168:4372019:player_rush_attempts:Under:5.5",
-          "sportKey": "football_nfl",
-          "sportLabel": "NFL",
-          "eventId": "401873168",
-          "player": "Jerome Ford",
-          "team": "Arizona Cardinals",
-          "opponentTeam": "Las Vegas Raiders",
-          "market": "player_rush_attempts",
-          "period": "FULL",
-          "point": 5.5,
-          "side": "Under",
-          "price": -720,
-          "bookmaker": "Model fair odds",
-          "probability": 0.8781,
-          "commenceTime": "2027-01-03T21:05Z",
-          "homeTeam": "Arizona Cardinals",
-          "awayTeam": "Las Vegas Raiders",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.8781,
-            "projectedStat": 2.46,
-            "sampleSize": 59,
-            "effectiveSampleSize": 28.32,
-            "confidence": "medium",
-            "last5": 1.07,
-            "last10": 1.27,
-            "last20": 2.31,
-            "opponentSampleSize": 2,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 5,
-              "total": 5,
-              "rate": 1
-            },
-            "hit10": {
-              "hits": 10,
-              "total": 10,
-              "rate": 1
-            },
-            "hit20": {
-              "hits": 13,
-              "total": 20,
-              "rate": 0.65
-            },
-            "standardDeviation": 5.15,
-            "price": -720,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 2.8265510089631256,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.22104789826764928,
-            "residualBrier": 0.14850089010252154,
-            "residualWeight": 0.55,
-            "baselineProbability": 0.6468,
-            "horizonWeights": [
-              0.4588,
-              0.3776,
-              0.1636
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (69 comparable settled forecasts)",
-            "lineCheckValues": [
-              3,
-              0,
-              0,
-              1,
-              1,
-              1,
-              0,
-              1,
-              2,
-              5,
-              1,
-              0,
-              6,
-              6,
-              6,
-              11,
-              7,
-              10,
-              9,
-              4,
-              5,
-              2,
-              2,
-              9,
-              10,
-              10,
-              7,
-              12,
-              9,
-              3,
-              12,
-              15,
-              8,
-              12,
-              9,
-              9,
-              12,
-              17,
-              20,
-              9,
-              11,
-              17,
-              9,
-              10,
-              16,
-              15,
-              0,
-              5,
-              0,
-              0,
-              0,
-              3,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "dependencyOutcomes": [
-              [
-                "401873104",
-                1
-              ],
-              [
-                "401772898",
-                1
-              ],
-              [
-                "401772785",
-                1
-              ],
-              [
-                "401772784",
-                1
-              ],
-              [
-                "401772777",
-                1
-              ],
-              [
-                "401772769",
-                1
-              ],
-              [
-                "401772868",
-                1
-              ],
-              [
-                "401772754",
-                1
-              ],
-              [
-                "401772748",
-                1
-              ],
-              [
-                "401772633",
-                1
-              ],
-              [
-                "401772846",
-                1
-              ],
-              [
-                "401772842",
-                1
-              ],
-              [
-                "401772726",
-                0
-              ],
-              [
-                "401772829",
-                0
-              ],
-              [
-                "401671877",
-                0
-              ],
-              [
-                "401671811",
-                0
-              ],
-              [
-                "401671854",
-                0
-              ],
-              [
-                "401671631",
-                0
-              ],
-              [
-                "401671686",
-                0
-              ],
-              [
-                "401671875",
-                1
-              ],
-              [
-                "401671746",
-                1
-              ],
-              [
-                "401671629",
-                1
-              ],
-              [
-                "401671714",
-                1
-              ],
-              [
-                "401671718",
-                0
-              ],
-              [
-                "401671672",
-                0
-              ],
-              [
-                "401671855",
-                0
-              ],
-              [
-                "401671635",
-                0
-              ],
-              [
-                "401671761",
-                0
-              ],
-              [
-                "401547749",
-                0
-              ],
-              [
-                "401547641",
-                1
-              ],
-              [
-                "401547623",
-                0
-              ],
-              [
-                "401547612",
-                0
-              ],
-              [
-                "401547605",
-                0
-              ],
-              [
-                "401547581",
-                0
-              ],
-              [
-                "401547575",
-                0
-              ],
-              [
-                "401547563",
-                0
-              ],
-              [
-                "401547539",
-                0
-              ],
-              [
-                "401547531",
-                0
-              ],
-              [
-                "401547514",
-                0
-              ],
-              [
-                "401547509",
-                0
-              ],
-              [
-                "401547484",
-                0
-              ],
-              [
-                "401547476",
-                0
-              ],
-              [
-                "401547445",
-                0
-              ],
-              [
-                "401547428",
-                0
-              ],
-              [
-                "401547424",
-                0
-              ],
-              [
-                "401547397",
-                0
-              ],
-              [
-                "401437958",
-                1
-              ],
-              [
-                "401437942",
-                1
-              ],
-              [
-                "401437921",
-                1
-              ],
-              [
-                "401437903",
-                1
-              ],
-              [
-                "401437890",
-                1
-              ],
-              [
-                "401437878",
-                1
-              ],
-              [
-                "401437861",
-                1
-              ],
-              [
-                "401437847",
-                1
-              ],
-              [
-                "401437836",
-                1
-              ],
-              [
-                "401437749",
-                1
-              ],
-              [
-                "401437735",
-                1
-              ],
-              [
-                "401437635",
-                1
-              ],
-              [
-                "401437651",
-                1
-              ]
-            ],
-            "playerId": "espn:4372019",
-            "gameLogFetchedAt": "2026-12-30T14:00:01.252Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.788,
-            "calibrationSampleSize": 69,
             "calibratedProbability": 0.8781,
             "calibrationApplied": true
           }
@@ -525126,264 +522510,6 @@
           }
         },
         {
-          "id": "football_nfl:401873166:4360978:player_receptions:Under:0.5",
-          "sportKey": "football_nfl",
-          "sportLabel": "NFL",
-          "eventId": "401873166",
-          "player": "David Martin-Robinson",
-          "team": "Tennessee Titans",
-          "opponentTeam": "Pittsburgh Steelers",
-          "market": "player_receptions",
-          "period": "FULL",
-          "point": 0.5,
-          "side": "Under",
-          "price": -474,
-          "bookmaker": "Model fair odds",
-          "probability": 0.8259,
-          "commenceTime": "2027-01-03T18:00Z",
-          "homeTeam": "Tennessee Titans",
-          "awayTeam": "Pittsburgh Steelers",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.8259,
-            "projectedStat": 0.05,
-            "sampleSize": 35,
-            "effectiveSampleSize": 22.54,
-            "confidence": "medium",
-            "last5": 0,
-            "last10": 0,
-            "last20": 0.05,
-            "opponentSampleSize": 0,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 5,
-              "total": 5,
-              "rate": 1
-            },
-            "hit10": {
-              "hits": 10,
-              "total": 10,
-              "rate": 1
-            },
-            "hit20": {
-              "hits": 18,
-              "total": 20,
-              "rate": 0.9
-            },
-            "standardDeviation": 0.75,
-            "price": -474,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 29,
-            "walkForwardMAE": 0.21293769734681495,
-            "probabilityBacktestTests": 42,
-            "baselineBrier": 0.11728522009467329,
-            "residualBrier": 0.08973717549434197,
-            "residualWeight": 0.3788,
-            "baselineProbability": 0.7571,
-            "horizonWeights": [
-              0.4049,
-              0.3976,
-              0.1974
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (26 comparable settled forecasts)",
-            "lineCheckValues": [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0
-            ],
-            "dependencyOutcomes": [
-              [
-                "401873152",
-                1
-              ],
-              [
-                "401873131",
-                1
-              ],
-              [
-                "401873117",
-                1
-              ],
-              [
-                "401873102",
-                1
-              ],
-              [
-                "401873090",
-                1
-              ],
-              [
-                "401873073",
-                1
-              ],
-              [
-                "401873057",
-                1
-              ],
-              [
-                "401873031",
-                1
-              ],
-              [
-                "401873013",
-                1
-              ],
-              [
-                "401873003",
-                1
-              ],
-              [
-                "401872973",
-                1
-              ],
-              [
-                "401872956",
-                1
-              ],
-              [
-                "401872939",
-                1
-              ],
-              [
-                "401872924",
-                1
-              ],
-              [
-                "401772809",
-                0
-              ],
-              [
-                "401772803",
-                1
-              ],
-              [
-                "401772907",
-                1
-              ],
-              [
-                "401772898",
-                0
-              ],
-              [
-                "401772786",
-                1
-              ],
-              [
-                "401772886",
-                1
-              ],
-              [
-                "401772881",
-                1
-              ],
-              [
-                "401772764",
-                1
-              ],
-              [
-                "401772761",
-                1
-              ],
-              [
-                "401772755",
-                1
-              ],
-              [
-                "401772859",
-                0
-              ],
-              [
-                "401772747",
-                1
-              ],
-              [
-                "401772738",
-                1
-              ],
-              [
-                "401772733",
-                1
-              ],
-              [
-                "401772724",
-                1
-              ],
-              [
-                "401772832",
-                1
-              ],
-              [
-                "401671826",
-                1
-              ],
-              [
-                "401671634",
-                1
-              ],
-              [
-                "401671862",
-                0
-              ],
-              [
-                "401671825",
-                1
-              ],
-              [
-                "401671821",
-                1
-              ]
-            ],
-            "playerId": "espn:4360978",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.489Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.7974,
-            "calibrationSampleSize": 26,
-            "calibratedProbability": 0.8259,
-            "calibrationApplied": true
-          }
-        },
-        {
           "id": "football_nfl:401873156:4368003:player_rush_yds:Under:0.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -526674,390 +523800,12 @@
               ]
             ],
             "playerId": "espn:4249624",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.464Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:48.402Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.7916,
             "calibrationSampleSize": 27,
             "calibratedProbability": 0.821,
-            "calibrationApplied": true
-          }
-        },
-        {
-          "id": "football_nfl:401873168:4372019:player_rush_yds:Under:18.5",
-          "sportKey": "football_nfl",
-          "sportLabel": "NFL",
-          "eventId": "401873168",
-          "player": "Jerome Ford",
-          "team": "Arizona Cardinals",
-          "opponentTeam": "Las Vegas Raiders",
-          "market": "player_rush_yds",
-          "period": "FULL",
-          "point": 18.5,
-          "side": "Under",
-          "price": -456,
-          "bookmaker": "Model fair odds",
-          "probability": 0.8202,
-          "commenceTime": "2027-01-03T21:05Z",
-          "homeTeam": "Arizona Cardinals",
-          "awayTeam": "Las Vegas Raiders",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.8202,
-            "projectedStat": 10.13,
-            "sampleSize": 59,
-            "effectiveSampleSize": 28.32,
-            "confidence": "medium",
-            "last5": 1.98,
-            "last10": 3.53,
-            "last20": 9.83,
-            "opponentSampleSize": 2,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 5,
-              "total": 5,
-              "rate": 1
-            },
-            "hit10": {
-              "hits": 10,
-              "total": 10,
-              "rate": 1
-            },
-            "hit20": {
-              "hits": 13,
-              "total": 20,
-              "rate": 0.65
-            },
-            "standardDeviation": 28.28,
-            "price": -456,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 20.24998121314611,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.2195085163774119,
-            "residualBrier": 0.18053587243258984,
-            "residualWeight": 0.5359,
-            "baselineProbability": 0.6339,
-            "horizonWeights": [
-              0.4383,
-              0.3821,
-              0.1795
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (67 comparable settled forecasts)",
-            "lineCheckValues": [
-              9,
-              0,
-              0,
-              -3,
-              2,
-              1,
-              0,
-              0,
-              17,
-              18,
-              -1,
-              0,
-              31,
-              8,
-              22,
-              92,
-              84,
-              28,
-              41,
-              19,
-              10,
-              5,
-              14,
-              47,
-              58,
-              37,
-              64,
-              44,
-              17,
-              6,
-              64,
-              25,
-              20,
-              51,
-              19,
-              65,
-              31,
-              107,
-              44,
-              37,
-              74,
-              84,
-              26,
-              18,
-              106,
-              36,
-              0,
-              9,
-              0,
-              0,
-              0,
-              3,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "dependencyOutcomes": [
-              [
-                "401873104",
-                1
-              ],
-              [
-                "401772898",
-                1
-              ],
-              [
-                "401772785",
-                1
-              ],
-              [
-                "401772784",
-                1
-              ],
-              [
-                "401772777",
-                1
-              ],
-              [
-                "401772769",
-                1
-              ],
-              [
-                "401772868",
-                1
-              ],
-              [
-                "401772754",
-                1
-              ],
-              [
-                "401772748",
-                1
-              ],
-              [
-                "401772633",
-                1
-              ],
-              [
-                "401772846",
-                1
-              ],
-              [
-                "401772842",
-                1
-              ],
-              [
-                "401772726",
-                0
-              ],
-              [
-                "401772829",
-                1
-              ],
-              [
-                "401671877",
-                0
-              ],
-              [
-                "401671811",
-                0
-              ],
-              [
-                "401671854",
-                0
-              ],
-              [
-                "401671631",
-                0
-              ],
-              [
-                "401671686",
-                0
-              ],
-              [
-                "401671875",
-                0
-              ],
-              [
-                "401671746",
-                1
-              ],
-              [
-                "401671629",
-                1
-              ],
-              [
-                "401671714",
-                1
-              ],
-              [
-                "401671718",
-                0
-              ],
-              [
-                "401671672",
-                0
-              ],
-              [
-                "401671855",
-                0
-              ],
-              [
-                "401671635",
-                0
-              ],
-              [
-                "401671761",
-                0
-              ],
-              [
-                "401547749",
-                1
-              ],
-              [
-                "401547641",
-                1
-              ],
-              [
-                "401547623",
-                0
-              ],
-              [
-                "401547612",
-                0
-              ],
-              [
-                "401547605",
-                0
-              ],
-              [
-                "401547581",
-                0
-              ],
-              [
-                "401547575",
-                0
-              ],
-              [
-                "401547563",
-                0
-              ],
-              [
-                "401547539",
-                0
-              ],
-              [
-                "401547531",
-                0
-              ],
-              [
-                "401547514",
-                0
-              ],
-              [
-                "401547509",
-                0
-              ],
-              [
-                "401547484",
-                0
-              ],
-              [
-                "401547476",
-                0
-              ],
-              [
-                "401547445",
-                0
-              ],
-              [
-                "401547428",
-                1
-              ],
-              [
-                "401547424",
-                0
-              ],
-              [
-                "401547397",
-                0
-              ],
-              [
-                "401437958",
-                1
-              ],
-              [
-                "401437942",
-                1
-              ],
-              [
-                "401437921",
-                1
-              ],
-              [
-                "401437903",
-                1
-              ],
-              [
-                "401437890",
-                1
-              ],
-              [
-                "401437878",
-                1
-              ],
-              [
-                "401437861",
-                1
-              ],
-              [
-                "401437847",
-                1
-              ],
-              [
-                "401437836",
-                1
-              ],
-              [
-                "401437749",
-                1
-              ],
-              [
-                "401437735",
-                1
-              ],
-              [
-                "401437635",
-                1
-              ],
-              [
-                "401437651",
-                1
-              ]
-            ],
-            "playerId": "espn:4372019",
-            "gameLogFetchedAt": "2026-12-30T14:00:01.252Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.7225,
-            "calibrationSampleSize": 67,
-            "calibratedProbability": 0.8202,
             "calibrationApplied": true
           }
         },
@@ -545385,264 +542133,6 @@
           }
         },
         {
-          "id": "football_nfl:401873166:4360978:player_rec_yds:Under:0.5",
-          "sportKey": "football_nfl",
-          "sportLabel": "NFL",
-          "eventId": "401873166",
-          "player": "David Martin-Robinson",
-          "team": "Tennessee Titans",
-          "opponentTeam": "Pittsburgh Steelers",
-          "market": "player_rec_yds",
-          "period": "FULL",
-          "point": 0.5,
-          "side": "Under",
-          "price": -343,
-          "bookmaker": "Model fair odds",
-          "probability": 0.7742,
-          "commenceTime": "2027-01-03T18:00Z",
-          "homeTeam": "Tennessee Titans",
-          "awayTeam": "Pittsburgh Steelers",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.7742,
-            "projectedStat": 0.31,
-            "sampleSize": 35,
-            "effectiveSampleSize": 22.54,
-            "confidence": "medium",
-            "last5": 0,
-            "last10": 0,
-            "last20": 0.35,
-            "opponentSampleSize": 0,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 5,
-              "total": 5,
-              "rate": 1
-            },
-            "hit10": {
-              "hits": 10,
-              "total": 10,
-              "rate": 1
-            },
-            "hit20": {
-              "hits": 18,
-              "total": 20,
-              "rate": 0.9
-            },
-            "standardDeviation": 1.91,
-            "price": -343,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 29,
-            "walkForwardMAE": 1.1399112324278633,
-            "probabilityBacktestTests": 42,
-            "baselineBrier": 0.1396267604727669,
-            "residualBrier": 0.20660789083227152,
-            "residualWeight": 0,
-            "baselineProbability": 0.7186,
-            "horizonWeights": [
-              0.4062,
-              0.3952,
-              0.1986
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (56 comparable settled forecasts)",
-            "lineCheckValues": [
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              9,
-              0,
-              0,
-              6,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              6,
-              0,
-              0
-            ],
-            "dependencyOutcomes": [
-              [
-                "401873152",
-                1
-              ],
-              [
-                "401873131",
-                1
-              ],
-              [
-                "401873117",
-                1
-              ],
-              [
-                "401873102",
-                1
-              ],
-              [
-                "401873090",
-                1
-              ],
-              [
-                "401873073",
-                1
-              ],
-              [
-                "401873057",
-                1
-              ],
-              [
-                "401873031",
-                1
-              ],
-              [
-                "401873013",
-                1
-              ],
-              [
-                "401873003",
-                1
-              ],
-              [
-                "401872973",
-                1
-              ],
-              [
-                "401872956",
-                1
-              ],
-              [
-                "401872939",
-                1
-              ],
-              [
-                "401872924",
-                1
-              ],
-              [
-                "401772809",
-                0
-              ],
-              [
-                "401772803",
-                1
-              ],
-              [
-                "401772907",
-                1
-              ],
-              [
-                "401772898",
-                0
-              ],
-              [
-                "401772786",
-                1
-              ],
-              [
-                "401772886",
-                1
-              ],
-              [
-                "401772881",
-                1
-              ],
-              [
-                "401772764",
-                1
-              ],
-              [
-                "401772761",
-                1
-              ],
-              [
-                "401772755",
-                1
-              ],
-              [
-                "401772859",
-                0
-              ],
-              [
-                "401772747",
-                1
-              ],
-              [
-                "401772738",
-                1
-              ],
-              [
-                "401772733",
-                1
-              ],
-              [
-                "401772724",
-                1
-              ],
-              [
-                "401772832",
-                1
-              ],
-              [
-                "401671826",
-                1
-              ],
-              [
-                "401671634",
-                1
-              ],
-              [
-                "401671862",
-                0
-              ],
-              [
-                "401671825",
-                1
-              ],
-              [
-                "401671821",
-                1
-              ]
-            ],
-            "playerId": "espn:4360978",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.489Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.7186,
-            "calibrationSampleSize": 56,
-            "calibratedProbability": 0.7742,
-            "calibrationApplied": true
-          }
-        },
-        {
           "id": "football_nfl:401873162:4613104:player_rush_yds:Under:0.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -549554,7 +546044,7 @@
               ]
             ],
             "playerId": "espn:4431588",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.494Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:48.474Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.7077,
@@ -549787,7 +546277,7 @@
               ]
             ],
             "playerId": "espn:4249624",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.464Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:48.402Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.7085,
@@ -559713,7 +556203,7 @@
               ]
             ],
             "playerId": "espn:4700712",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.497Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:48.477Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6856,
@@ -580971,249 +577461,6 @@
             ],
             "playerId": "espn:4241961",
             "gameLogFetchedAt": "2026-12-27T19:37:36.905Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.6428,
-            "calibrationSampleSize": 71,
-            "calibratedProbability": 0.7242,
-            "calibrationApplied": true
-          }
-        },
-        {
-          "id": "football_nfl:401873161:4242512:player_rush_yds:Under:38.5",
-          "sportKey": "football_nfl",
-          "sportLabel": "NFL",
-          "eventId": "401873161",
-          "player": "Malik Willis",
-          "team": "Miami Dolphins",
-          "opponentTeam": "Buffalo Bills",
-          "market": "player_rush_yds",
-          "period": "FULL",
-          "point": 38.5,
-          "side": "Under",
-          "price": -263,
-          "bookmaker": "Model fair odds",
-          "probability": 0.7242,
-          "commenceTime": "2027-01-03T18:00Z",
-          "homeTeam": "Miami Dolphins",
-          "awayTeam": "Buffalo Bills",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.7242,
-            "projectedStat": 23.37,
-            "sampleSize": 32,
-            "effectiveSampleSize": 21.73,
-            "confidence": "medium",
-            "last5": 16.02,
-            "last10": 24.51,
-            "last20": 25.03,
-            "opponentSampleSize": 1,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 5,
-              "total": 5,
-              "rate": 1
-            },
-            "hit10": {
-              "hits": 7,
-              "total": 10,
-              "rate": 0.7
-            },
-            "hit20": {
-              "hits": 13,
-              "total": 20,
-              "rate": 0.65
-            },
-            "standardDeviation": 26.2,
-            "price": -263,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 26,
-            "walkForwardMAE": 20.961331865410802,
-            "probabilityBacktestTests": 36,
-            "baselineBrier": 0.22428233762494446,
-            "residualBrier": 0.22946040171398882,
-            "residualWeight": 0,
-            "baselineProbability": 0.6428,
-            "horizonWeights": [
-              0.3881,
-              0.4069,
-              0.205
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (71 comparable settled forecasts)",
-            "lineCheckValues": [
-              0,
-              38,
-              7,
-              2,
-              37,
-              74,
-              11,
-              56,
-              6,
-              39,
-              60,
-              44,
-              3,
-              16,
-              3,
-              -2,
-              0,
-              23,
-              73,
-              41,
-              0,
-              4,
-              17,
-              0,
-              43,
-              8,
-              8,
-              -4,
-              40,
-              12,
-              0,
-              16
-            ],
-            "dependencyOutcomes": [
-              [
-                "401873150",
-                1
-              ],
-              [
-                "401873133",
-                1
-              ],
-              [
-                "401873042",
-                1
-              ],
-              [
-                "401873034",
-                1
-              ],
-              [
-                "401873015",
-                1
-              ],
-              [
-                "401872982",
-                0
-              ],
-              [
-                "401872974",
-                1
-              ],
-              [
-                "401872952",
-                0
-              ],
-              [
-                "401872942",
-                1
-              ],
-              [
-                "401872928",
-                0
-              ],
-              [
-                "401772953",
-                0
-              ],
-              [
-                "401772613",
-                0
-              ],
-              [
-                "401772887",
-                1
-              ],
-              [
-                "401772883",
-                1
-              ],
-              [
-                "401671844",
-                1
-              ],
-              [
-                "401671692",
-                1
-              ],
-              [
-                "401671768",
-                1
-              ],
-              [
-                "401671707",
-                1
-              ],
-              [
-                "401671823",
-                0
-              ],
-              [
-                "401671723",
-                0
-              ],
-              [
-                "401671805",
-                1
-              ],
-              [
-                "401547500",
-                1
-              ],
-              [
-                "401547229",
-                1
-              ],
-              [
-                "401547428",
-                1
-              ],
-              [
-                "401437925",
-                0
-              ],
-              [
-                "401437913",
-                1
-              ],
-              [
-                "401437881",
-                1
-              ],
-              [
-                "401437839",
-                1
-              ],
-              [
-                "401437830",
-                0
-              ],
-              [
-                "401437813",
-                1
-              ],
-              [
-                "401437797",
-                1
-              ],
-              [
-                "401436831",
-                1
-              ]
-            ],
-            "playerId": "espn:4242512",
-            "gameLogFetchedAt": "2026-12-30T05:54:52.822Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6428,
@@ -612565,7 +608812,7 @@
               ]
             ],
             "playerId": "espn:4239944",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.495Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:48.393Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6391,
@@ -616259,384 +612506,6 @@
           }
         },
         {
-          "id": "football_nfl:401873168:4372019:player_rec_yds:Under:14.5",
-          "sportKey": "football_nfl",
-          "sportLabel": "NFL",
-          "eventId": "401873168",
-          "player": "Jerome Ford",
-          "team": "Arizona Cardinals",
-          "opponentTeam": "Las Vegas Raiders",
-          "market": "player_rec_yds",
-          "period": "FULL",
-          "point": 14.5,
-          "side": "Under",
-          "price": -224,
-          "bookmaker": "Model fair odds",
-          "probability": 0.6913,
-          "commenceTime": "2027-01-03T21:05Z",
-          "homeTeam": "Arizona Cardinals",
-          "awayTeam": "Las Vegas Raiders",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.6913,
-            "projectedStat": 7.96,
-            "sampleSize": 59,
-            "effectiveSampleSize": 28.32,
-            "confidence": "medium",
-            "last5": 5.56,
-            "last10": 6.2,
-            "last20": 7.94,
-            "opponentSampleSize": 2,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 4,
-              "total": 5,
-              "rate": 0.8
-            },
-            "hit10": {
-              "hits": 8,
-              "total": 10,
-              "rate": 0.8
-            },
-            "hit20": {
-              "hits": 13,
-              "total": 20,
-              "rate": 0.65
-            },
-            "standardDeviation": 14.6,
-            "price": -224,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 11.681793221107776,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.22047465813565742,
-            "residualBrier": 0.222256655465643,
-            "residualWeight": 0,
-            "baselineProbability": 0.6364,
-            "horizonWeights": [
-              0.3972,
-              0.4009,
-              0.2019
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (80 comparable settled forecasts)",
-            "lineCheckValues": [
-              0,
-              10,
-              17,
-              0,
-              0,
-              0,
-              -1,
-              10,
-              13,
-              20,
-              4,
-              10,
-              23,
-              -3,
-              0,
-              39,
-              20,
-              19,
-              21,
-              8,
-              29,
-              2,
-              0,
-              2,
-              27,
-              33,
-              0,
-              25,
-              15,
-              26,
-              57,
-              -2,
-              11,
-              31,
-              33,
-              14,
-              8,
-              2,
-              33,
-              2,
-              20,
-              7,
-              19,
-              33,
-              25,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "dependencyOutcomes": [
-              [
-                "401873104",
-                1
-              ],
-              [
-                "401772898",
-                1
-              ],
-              [
-                "401772785",
-                0
-              ],
-              [
-                "401772784",
-                1
-              ],
-              [
-                "401772777",
-                1
-              ],
-              [
-                "401772769",
-                1
-              ],
-              [
-                "401772868",
-                1
-              ],
-              [
-                "401772754",
-                1
-              ],
-              [
-                "401772748",
-                1
-              ],
-              [
-                "401772633",
-                0
-              ],
-              [
-                "401772846",
-                1
-              ],
-              [
-                "401772842",
-                1
-              ],
-              [
-                "401772726",
-                0
-              ],
-              [
-                "401772829",
-                1
-              ],
-              [
-                "401671877",
-                1
-              ],
-              [
-                "401671811",
-                0
-              ],
-              [
-                "401671854",
-                0
-              ],
-              [
-                "401671631",
-                0
-              ],
-              [
-                "401671686",
-                0
-              ],
-              [
-                "401671875",
-                1
-              ],
-              [
-                "401671746",
-                0
-              ],
-              [
-                "401671629",
-                1
-              ],
-              [
-                "401671714",
-                1
-              ],
-              [
-                "401671718",
-                1
-              ],
-              [
-                "401671672",
-                0
-              ],
-              [
-                "401671855",
-                0
-              ],
-              [
-                "401671635",
-                1
-              ],
-              [
-                "401671761",
-                0
-              ],
-              [
-                "401547749",
-                0
-              ],
-              [
-                "401547641",
-                0
-              ],
-              [
-                "401547623",
-                0
-              ],
-              [
-                "401547612",
-                1
-              ],
-              [
-                "401547605",
-                1
-              ],
-              [
-                "401547581",
-                0
-              ],
-              [
-                "401547575",
-                0
-              ],
-              [
-                "401547563",
-                1
-              ],
-              [
-                "401547539",
-                1
-              ],
-              [
-                "401547531",
-                1
-              ],
-              [
-                "401547514",
-                0
-              ],
-              [
-                "401547509",
-                1
-              ],
-              [
-                "401547484",
-                0
-              ],
-              [
-                "401547476",
-                1
-              ],
-              [
-                "401547445",
-                0
-              ],
-              [
-                "401547428",
-                0
-              ],
-              [
-                "401547424",
-                0
-              ],
-              [
-                "401547397",
-                1
-              ],
-              [
-                "401437958",
-                1
-              ],
-              [
-                "401437942",
-                1
-              ],
-              [
-                "401437921",
-                1
-              ],
-              [
-                "401437903",
-                1
-              ],
-              [
-                "401437890",
-                1
-              ],
-              [
-                "401437878",
-                1
-              ],
-              [
-                "401437861",
-                1
-              ],
-              [
-                "401437847",
-                1
-              ],
-              [
-                "401437836",
-                1
-              ],
-              [
-                "401437749",
-                1
-              ],
-              [
-                "401437735",
-                1
-              ],
-              [
-                "401437635",
-                1
-              ],
-              [
-                "401437651",
-                1
-              ]
-            ],
-            "playerId": "espn:4372019",
-            "gameLogFetchedAt": "2026-12-30T14:00:01.252Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.6364,
-            "calibrationSampleSize": 80,
-            "calibratedProbability": 0.6913,
-            "calibrationApplied": true
-          }
-        },
-        {
           "id": "football_nfl:401873157:4613202:player_rec_yds:Under:18.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -619727,7 +615596,7 @@
               ]
             ],
             "playerId": "espn:4700712",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.497Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:48.477Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6872,
@@ -648437,389 +644306,6 @@
           }
         },
         {
-          "id": "football_nfl:401873164:4036131:player_rec_yds:Over:4.5",
-          "sportKey": "football_nfl",
-          "sportLabel": "NFL",
-          "eventId": "401873164",
-          "player": "Noah Fant",
-          "team": "New Orleans Saints",
-          "opponentTeam": "Atlanta Falcons",
-          "market": "player_rec_yds",
-          "period": "FULL",
-          "point": 4.5,
-          "side": "Over",
-          "price": -201,
-          "bookmaker": "Model fair odds",
-          "probability": 0.6682,
-          "commenceTime": "2027-01-03T18:00Z",
-          "homeTeam": "Atlanta Falcons",
-          "awayTeam": "New Orleans Saints",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Over",
-            "probability": 0.6682,
-            "projectedStat": 15.03,
-            "sampleSize": 78,
-            "effectiveSampleSize": 31.97,
-            "confidence": "medium",
-            "last5": 15.33,
-            "last10": 12.97,
-            "last20": 12.63,
-            "opponentSampleSize": 2,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 4,
-              "total": 5,
-              "rate": 0.8
-            },
-            "hit10": {
-              "hits": 7,
-              "total": 10,
-              "rate": 0.7
-            },
-            "hit20": {
-              "hits": 13,
-              "total": 20,
-              "rate": 0.65
-            },
-            "standardDeviation": 16.93,
-            "price": -201,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 13.541315184576787,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.21433804105186893,
-            "residualBrier": 0.2197785872203001,
-            "residualWeight": 0,
-            "baselineProbability": 0.6688,
-            "horizonWeights": [
-              0.425,
-              0.3945,
-              0.1805
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (69 comparable settled forecasts)",
-            "lineCheckValues": [
-              36,
-              7,
-              0,
-              20,
-              9,
-              19,
-              0,
-              12,
-              11,
-              0,
-              7,
-              33,
-              0,
-              33,
-              5,
-              0,
-              0,
-              15,
-              3,
-              9,
-              36,
-              28,
-              41,
-              44,
-              27,
-              0,
-              26,
-              28,
-              26,
-              63,
-              43,
-              50,
-              15,
-              18,
-              26,
-              22,
-              65,
-              63,
-              24,
-              26,
-              60,
-              14,
-              11,
-              0,
-              59,
-              0,
-              16,
-              35,
-              43,
-              25,
-              4,
-              6,
-              0,
-              32,
-              25,
-              9,
-              63,
-              41,
-              56,
-              0
-            ],
-            "dependencyOutcomes": [
-              [
-                "401873148",
-                1
-              ],
-              [
-                "401873134",
-                1
-              ],
-              [
-                "401873115",
-                0
-              ],
-              [
-                "401873099",
-                1
-              ],
-              [
-                "401873087",
-                1
-              ],
-              [
-                "401873071",
-                1
-              ],
-              [
-                "401873055",
-                0
-              ],
-              [
-                "401873039",
-                1
-              ],
-              [
-                "401873011",
-                1
-              ],
-              [
-                "401873000",
-                0
-              ],
-              [
-                "401872987",
-                1
-              ],
-              [
-                "401872961",
-                1
-              ],
-              [
-                "401872938",
-                0
-              ],
-              [
-                "401872923",
-                1
-              ],
-              [
-                "401772964",
-                1
-              ],
-              [
-                "401772954",
-                0
-              ],
-              [
-                "401772796",
-                0
-              ],
-              [
-                "401772902",
-                1
-              ],
-              [
-                "401772930",
-                0
-              ],
-              [
-                "401772781",
-                1
-              ],
-              [
-                "401772774",
-                1
-              ],
-              [
-                "401772765",
-                1
-              ],
-              [
-                "401772758",
-                1
-              ],
-              [
-                "401772941",
-                1
-              ],
-              [
-                "401772752",
-                1
-              ],
-              [
-                "401772854",
-                0
-              ],
-              [
-                "401772731",
-                1
-              ],
-              [
-                "401772725",
-                1
-              ],
-              [
-                "401772829",
-                1
-              ],
-              [
-                "401671830",
-                1
-              ],
-              [
-                "401671876",
-                1
-              ],
-              [
-                "401671759",
-                1
-              ],
-              [
-                "401671796",
-                1
-              ],
-              [
-                "401671660",
-                1
-              ],
-              [
-                "401671703",
-                1
-              ],
-              [
-                "401671760",
-                1
-              ],
-              [
-                "401671730",
-                1
-              ],
-              [
-                "401671819",
-                1
-              ],
-              [
-                "401671680",
-                1
-              ],
-              [
-                "401671491",
-                1
-              ],
-              [
-                "401671662",
-                1
-              ],
-              [
-                "401671702",
-                1
-              ],
-              [
-                "401671664",
-                1
-              ],
-              [
-                "401547638",
-                0
-              ],
-              [
-                "401547636",
-                1
-              ],
-              [
-                "401547614",
-                0
-              ],
-              [
-                "401547601",
-                1
-              ],
-              [
-                "401547589",
-                1
-              ],
-              [
-                "401547566",
-                1
-              ],
-              [
-                "401547553",
-                1
-              ],
-              [
-                "401547544",
-                0
-              ],
-              [
-                "401547535",
-                1
-              ],
-              [
-                "401547513",
-                0
-              ],
-              [
-                "401547509",
-                1
-              ],
-              [
-                "401547493",
-                1
-              ],
-              [
-                "401547471",
-                1
-              ],
-              [
-                "401547456",
-                1
-              ],
-              [
-                "401547432",
-                1
-              ],
-              [
-                "401547418",
-                1
-              ],
-              [
-                "401547408",
-                0
-              ]
-            ],
-            "playerId": "espn:4036131",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.501Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.6688,
-            "calibrationSampleSize": 69,
-            "calibratedProbability": 0.6682,
-            "calibrationApplied": true
-          }
-        },
-        {
           "id": "football_nfl:401873171:4242546:player_pass_completions:Over:1.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -658486,7 +653972,7 @@
               ]
             ],
             "playerId": "espn:4431588",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.494Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:48.474Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6171,
@@ -663727,7 +659213,7 @@
               ]
             ],
             "playerId": "espn:4685116",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.469Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:48.315Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.6127,
@@ -667305,389 +662791,6 @@
           }
         },
         {
-          "id": "football_nfl:401873166:4361516:player_receptions:Under:1.5",
-          "sportKey": "football_nfl",
-          "sportLabel": "NFL",
-          "eventId": "401873166",
-          "player": "Daniel Bellinger",
-          "team": "Tennessee Titans",
-          "opponentTeam": "Pittsburgh Steelers",
-          "market": "player_receptions",
-          "period": "FULL",
-          "point": 1.5,
-          "side": "Under",
-          "price": -194,
-          "bookmaker": "Model fair odds",
-          "probability": 0.6595,
-          "commenceTime": "2027-01-03T18:00Z",
-          "homeTeam": "Tennessee Titans",
-          "awayTeam": "Pittsburgh Steelers",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.6595,
-            "projectedStat": 1.35,
-            "sampleSize": 79,
-            "effectiveSampleSize": 32.14,
-            "confidence": "medium",
-            "last5": 1.36,
-            "last10": 1.39,
-            "last20": 1.34,
-            "opponentSampleSize": 1,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 4,
-              "total": 5,
-              "rate": 0.8
-            },
-            "hit10": {
-              "hits": 7,
-              "total": 10,
-              "rate": 0.7
-            },
-            "hit20": {
-              "hits": 13,
-              "total": 20,
-              "rate": 0.65
-            },
-            "standardDeviation": 1.27,
-            "price": -194,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 1.0197166031226468,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.2215697493183531,
-            "residualBrier": 0.21985679602160169,
-            "residualWeight": 0.0236,
-            "baselineProbability": 0.608,
-            "horizonWeights": [
-              0.3771,
-              0.4161,
-              0.2068
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (73 comparable settled forecasts)",
-            "lineCheckValues": [
-              1,
-              1,
-              1,
-              3,
-              1,
-              1,
-              2,
-              3,
-              1,
-              0,
-              1,
-              1,
-              2,
-              0,
-              1,
-              2,
-              2,
-              0,
-              3,
-              0,
-              0,
-              0,
-              1,
-              1,
-              3,
-              0,
-              4,
-              1,
-              1,
-              0,
-              1,
-              2,
-              0,
-              1,
-              3,
-              5,
-              0,
-              0,
-              0,
-              0,
-              0,
-              1,
-              0,
-              0,
-              0,
-              1,
-              0,
-              1,
-              0,
-              4,
-              4,
-              2,
-              2,
-              1,
-              3,
-              2,
-              3,
-              0,
-              0,
-              0
-            ],
-            "dependencyOutcomes": [
-              [
-                "401873152",
-                1
-              ],
-              [
-                "401873131",
-                1
-              ],
-              [
-                "401873117",
-                1
-              ],
-              [
-                "401873102",
-                0
-              ],
-              [
-                "401873090",
-                1
-              ],
-              [
-                "401873073",
-                1
-              ],
-              [
-                "401873057",
-                0
-              ],
-              [
-                "401873031",
-                0
-              ],
-              [
-                "401873013",
-                1
-              ],
-              [
-                "401873003",
-                1
-              ],
-              [
-                "401872984",
-                1
-              ],
-              [
-                "401872973",
-                1
-              ],
-              [
-                "401872956",
-                0
-              ],
-              [
-                "401872939",
-                1
-              ],
-              [
-                "401872924",
-                1
-              ],
-              [
-                "401772963",
-                0
-              ],
-              [
-                "401772950",
-                0
-              ],
-              [
-                "401772911",
-                1
-              ],
-              [
-                "401772905",
-                0
-              ],
-              [
-                "401772821",
-                1
-              ],
-              [
-                "401772888",
-                1
-              ],
-              [
-                "401772883",
-                1
-              ],
-              [
-                "401772875",
-                1
-              ],
-              [
-                "401772867",
-                1
-              ],
-              [
-                "401772757",
-                0
-              ],
-              [
-                "401772940",
-                1
-              ],
-              [
-                "401772744",
-                0
-              ],
-              [
-                "401772737",
-                1
-              ],
-              [
-                "401772920",
-                1
-              ],
-              [
-                "401772834",
-                1
-              ],
-              [
-                "401772827",
-                1
-              ],
-              [
-                "401671841",
-                0
-              ],
-              [
-                "401671846",
-                1
-              ],
-              [
-                "401671729",
-                1
-              ],
-              [
-                "401671639",
-                0
-              ],
-              [
-                "401671601",
-                0
-              ],
-              [
-                "401671779",
-                1
-              ],
-              [
-                "401671638",
-                1
-              ],
-              [
-                "401671803",
-                1
-              ],
-              [
-                "401671711",
-                1
-              ],
-              [
-                "401671685",
-                1
-              ],
-              [
-                "401671710",
-                1
-              ],
-              [
-                "401671791",
-                1
-              ],
-              [
-                "401671680",
-                1
-              ],
-              [
-                "401671812",
-                1
-              ],
-              [
-                "401671855",
-                1
-              ],
-              [
-                "401671716",
-                1
-              ],
-              [
-                "401671712",
-                1
-              ],
-              [
-                "401547650",
-                1
-              ],
-              [
-                "401547632",
-                0
-              ],
-              [
-                "401547241",
-                0
-              ],
-              [
-                "401547599",
-                0
-              ],
-              [
-                "401547591",
-                0
-              ],
-              [
-                "401547560",
-                1
-              ],
-              [
-                "401547548",
-                0
-              ],
-              [
-                "401547534",
-                0
-              ],
-              [
-                "401547521",
-                0
-              ],
-              [
-                "401547498",
-                1
-              ],
-              [
-                "401547486",
-                1
-              ],
-              [
-                "401547481",
-                1
-              ]
-            ],
-            "playerId": "espn:4361516",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.469Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.6094,
-            "calibrationSampleSize": 73,
-            "calibratedProbability": 0.6595,
-            "calibrationApplied": true
-          }
-        },
-        {
           "id": "football_nfl:401873156:2578570:player_pass_completions:Under:26.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -670557,6 +665660,389 @@
           }
         },
         {
+          "id": "football_nfl:401873164:4036131:player_rec_yds:Over:5.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873164",
+          "player": "Noah Fant",
+          "team": "New Orleans Saints",
+          "opponentTeam": "Atlanta Falcons",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 5.5,
+          "side": "Over",
+          "price": -193,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6584,
+          "commenceTime": "2027-01-03T18:00Z",
+          "homeTeam": "Atlanta Falcons",
+          "awayTeam": "New Orleans Saints",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6584,
+            "projectedStat": 15.5,
+            "sampleSize": 77,
+            "effectiveSampleSize": 31.8,
+            "confidence": "medium",
+            "last5": 15.33,
+            "last10": 12.97,
+            "last20": 13.11,
+            "opponentSampleSize": 2,
+            "opponentMean": null,
+            "opponentHitRate": null,
+            "historicalSeasonsChecked": 5,
+            "hit5": {
+              "hits": 4,
+              "total": 5,
+              "rate": 0.8
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 13,
+              "total": 20,
+              "rate": 0.65
+            },
+            "standardDeviation": 17.73,
+            "price": -193,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "modelVersion": "walk-forward-v3",
+            "walkForwardTests": 36,
+            "walkForwardMAE": 14.18108143032484,
+            "probabilityBacktestTests": 56,
+            "baselineBrier": 0.2048671533037691,
+            "residualBrier": 0.2063193332980605,
+            "residualWeight": 0,
+            "baselineProbability": 0.6617,
+            "horizonWeights": [
+              0.4247,
+              0.3929,
+              0.1824
+            ],
+            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (71 comparable settled forecasts)",
+            "lineCheckValues": [
+              36,
+              7,
+              0,
+              20,
+              9,
+              19,
+              0,
+              12,
+              11,
+              0,
+              7,
+              33,
+              0,
+              33,
+              0,
+              0,
+              15,
+              3,
+              9,
+              36,
+              28,
+              41,
+              44,
+              27,
+              0,
+              26,
+              28,
+              26,
+              63,
+              43,
+              50,
+              15,
+              18,
+              26,
+              22,
+              65,
+              63,
+              24,
+              26,
+              60,
+              14,
+              11,
+              0,
+              59,
+              0,
+              16,
+              35,
+              43,
+              25,
+              4,
+              6,
+              0,
+              32,
+              25,
+              9,
+              63,
+              41,
+              56,
+              0,
+              11
+            ],
+            "dependencyOutcomes": [
+              [
+                "401873148",
+                1
+              ],
+              [
+                "401873134",
+                1
+              ],
+              [
+                "401873115",
+                0
+              ],
+              [
+                "401873099",
+                1
+              ],
+              [
+                "401873087",
+                1
+              ],
+              [
+                "401873071",
+                1
+              ],
+              [
+                "401873055",
+                0
+              ],
+              [
+                "401873039",
+                1
+              ],
+              [
+                "401873011",
+                1
+              ],
+              [
+                "401873000",
+                0
+              ],
+              [
+                "401872987",
+                1
+              ],
+              [
+                "401872961",
+                1
+              ],
+              [
+                "401872938",
+                0
+              ],
+              [
+                "401872923",
+                1
+              ],
+              [
+                "401772954",
+                0
+              ],
+              [
+                "401772796",
+                0
+              ],
+              [
+                "401772902",
+                1
+              ],
+              [
+                "401772930",
+                0
+              ],
+              [
+                "401772781",
+                1
+              ],
+              [
+                "401772774",
+                1
+              ],
+              [
+                "401772765",
+                1
+              ],
+              [
+                "401772758",
+                1
+              ],
+              [
+                "401772941",
+                1
+              ],
+              [
+                "401772752",
+                1
+              ],
+              [
+                "401772854",
+                0
+              ],
+              [
+                "401772731",
+                1
+              ],
+              [
+                "401772725",
+                1
+              ],
+              [
+                "401772829",
+                1
+              ],
+              [
+                "401671830",
+                1
+              ],
+              [
+                "401671876",
+                1
+              ],
+              [
+                "401671759",
+                1
+              ],
+              [
+                "401671796",
+                1
+              ],
+              [
+                "401671660",
+                1
+              ],
+              [
+                "401671703",
+                1
+              ],
+              [
+                "401671760",
+                1
+              ],
+              [
+                "401671730",
+                1
+              ],
+              [
+                "401671819",
+                1
+              ],
+              [
+                "401671680",
+                1
+              ],
+              [
+                "401671491",
+                1
+              ],
+              [
+                "401671662",
+                1
+              ],
+              [
+                "401671702",
+                1
+              ],
+              [
+                "401671664",
+                1
+              ],
+              [
+                "401547638",
+                0
+              ],
+              [
+                "401547636",
+                1
+              ],
+              [
+                "401547614",
+                0
+              ],
+              [
+                "401547601",
+                1
+              ],
+              [
+                "401547589",
+                1
+              ],
+              [
+                "401547566",
+                1
+              ],
+              [
+                "401547553",
+                1
+              ],
+              [
+                "401547544",
+                0
+              ],
+              [
+                "401547535",
+                1
+              ],
+              [
+                "401547513",
+                0
+              ],
+              [
+                "401547509",
+                1
+              ],
+              [
+                "401547493",
+                1
+              ],
+              [
+                "401547471",
+                1
+              ],
+              [
+                "401547456",
+                1
+              ],
+              [
+                "401547432",
+                1
+              ],
+              [
+                "401547418",
+                1
+              ],
+              [
+                "401547408",
+                0
+              ],
+              [
+                "401438000",
+                1
+              ]
+            ],
+            "playerId": "espn:4036131",
+            "gameLogFetchedAt": "2026-12-30T20:45:48.438Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true,
+            "rawProbability": 0.6617,
+            "calibrationSampleSize": 71,
+            "calibratedProbability": 0.6584,
+            "calibrationApplied": true
+          }
+        },
+        {
           "id": "football_nfl:401873161:4635008:player_receptions:Under:2.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -672376,249 +667862,6 @@
             "rawProbability": 0.6093,
             "calibrationSampleSize": 50,
             "calibratedProbability": 0.6579,
-            "calibrationApplied": true
-          }
-        },
-        {
-          "id": "football_nfl:401873161:4242512:player_rush_attempts:Under:5.5",
-          "sportKey": "football_nfl",
-          "sportLabel": "NFL",
-          "eventId": "401873161",
-          "player": "Malik Willis",
-          "team": "Miami Dolphins",
-          "opponentTeam": "Buffalo Bills",
-          "market": "player_rush_attempts",
-          "period": "FULL",
-          "point": 5.5,
-          "side": "Under",
-          "price": -192,
-          "bookmaker": "Model fair odds",
-          "probability": 0.6575,
-          "commenceTime": "2027-01-03T18:00Z",
-          "homeTeam": "Miami Dolphins",
-          "awayTeam": "Buffalo Bills",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.6575,
-            "projectedStat": 3.78,
-            "sampleSize": 32,
-            "effectiveSampleSize": 21.73,
-            "confidence": "medium",
-            "last5": 2.95,
-            "last10": 3.9,
-            "last20": 4.06,
-            "opponentSampleSize": 1,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 4,
-              "total": 5,
-              "rate": 0.8
-            },
-            "hit10": {
-              "hits": 6,
-              "total": 10,
-              "rate": 0.6
-            },
-            "hit20": {
-              "hits": 12,
-              "total": 20,
-              "rate": 0.6
-            },
-            "standardDeviation": 3.49,
-            "price": -192,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 26,
-            "walkForwardMAE": 2.795666585117011,
-            "probabilityBacktestTests": 36,
-            "baselineBrier": 0.2314690297191551,
-            "residualBrier": 0.23155090455868796,
-            "residualWeight": 0,
-            "baselineProbability": 0.6089,
-            "horizonWeights": [
-              0.3978,
-              0.4007,
-              0.2015
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (50 comparable settled forecasts)",
-            "lineCheckValues": [
-              0,
-              5,
-              2,
-              1,
-              8,
-              8,
-              2,
-              9,
-              2,
-              6,
-              9,
-              10,
-              2,
-              1,
-              1,
-              3,
-              0,
-              4,
-              6,
-              6,
-              0,
-              2,
-              3,
-              0,
-              7,
-              1,
-              1,
-              1,
-              8,
-              5,
-              0,
-              4
-            ],
-            "dependencyOutcomes": [
-              [
-                "401873150",
-                1
-              ],
-              [
-                "401873133",
-                1
-              ],
-              [
-                "401873042",
-                1
-              ],
-              [
-                "401873034",
-                1
-              ],
-              [
-                "401873015",
-                0
-              ],
-              [
-                "401872982",
-                0
-              ],
-              [
-                "401872974",
-                1
-              ],
-              [
-                "401872952",
-                0
-              ],
-              [
-                "401872942",
-                1
-              ],
-              [
-                "401872928",
-                0
-              ],
-              [
-                "401772953",
-                0
-              ],
-              [
-                "401772613",
-                0
-              ],
-              [
-                "401772887",
-                1
-              ],
-              [
-                "401772883",
-                1
-              ],
-              [
-                "401671844",
-                1
-              ],
-              [
-                "401671692",
-                1
-              ],
-              [
-                "401671768",
-                1
-              ],
-              [
-                "401671707",
-                1
-              ],
-              [
-                "401671823",
-                0
-              ],
-              [
-                "401671723",
-                0
-              ],
-              [
-                "401671805",
-                1
-              ],
-              [
-                "401547500",
-                1
-              ],
-              [
-                "401547229",
-                1
-              ],
-              [
-                "401547428",
-                1
-              ],
-              [
-                "401437925",
-                0
-              ],
-              [
-                "401437913",
-                1
-              ],
-              [
-                "401437881",
-                1
-              ],
-              [
-                "401437839",
-                1
-              ],
-              [
-                "401437830",
-                0
-              ],
-              [
-                "401437813",
-                1
-              ],
-              [
-                "401437797",
-                1
-              ],
-              [
-                "401436831",
-                1
-              ]
-            ],
-            "playerId": "espn:4242512",
-            "gameLogFetchedAt": "2026-12-30T05:54:52.822Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.6089,
-            "calibrationSampleSize": 50,
-            "calibratedProbability": 0.6575,
             "calibrationApplied": true
           }
         },
@@ -689040,249 +684283,6 @@
             "calibrationSampleSize": 44,
             "calibratedProbability": 0.6482,
             "calibrationApplied": true
-          }
-        },
-        {
-          "id": "football_nfl:401873161:4242512:player_pass_completions:Over:9.5",
-          "sportKey": "football_nfl",
-          "sportLabel": "NFL",
-          "eventId": "401873161",
-          "player": "Malik Willis",
-          "team": "Miami Dolphins",
-          "opponentTeam": "Buffalo Bills",
-          "market": "player_pass_completions",
-          "period": "FULL",
-          "point": 9.5,
-          "side": "Over",
-          "price": -184,
-          "bookmaker": "Model fair odds",
-          "probability": 0.6481,
-          "commenceTime": "2027-01-03T18:00Z",
-          "homeTeam": "Miami Dolphins",
-          "awayTeam": "Buffalo Bills",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Over",
-            "probability": 0.6481,
-            "projectedStat": 12.45,
-            "sampleSize": 32,
-            "effectiveSampleSize": 21.73,
-            "confidence": "medium",
-            "last5": 14.68,
-            "last10": 14.61,
-            "last20": 12.73,
-            "opponentSampleSize": 1,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 4,
-              "total": 5,
-              "rate": 0.8
-            },
-            "hit10": {
-              "hits": 8,
-              "total": 10,
-              "rate": 0.8
-            },
-            "hit20": {
-              "hits": 12,
-              "total": 20,
-              "rate": 0.6
-            },
-            "standardDeviation": 7.36,
-            "price": -184,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 26,
-            "walkForwardMAE": 5.318075725790379,
-            "probabilityBacktestTests": 36,
-            "baselineBrier": 0.21698016937229989,
-            "residualBrier": 0.18235574720229045,
-            "residualWeight": 0.4761,
-            "baselineProbability": 0.5747,
-            "horizonWeights": [
-              0.4169,
-              0.3976,
-              0.1855
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; uncalibrated cold start (0 comparable settled forecasts)",
-            "lineCheckValues": [
-              17,
-              9,
-              13,
-              21,
-              14,
-              15,
-              9,
-              20,
-              14,
-              15,
-              18,
-              9,
-              1,
-              2,
-              10,
-              1,
-              0,
-              4,
-              13,
-              12,
-              0,
-              0,
-              4,
-              0,
-              14,
-              3,
-              2,
-              0,
-              5,
-              6,
-              0,
-              1
-            ],
-            "dependencyOutcomes": [
-              [
-                "401873150",
-                1
-              ],
-              [
-                "401873133",
-                0
-              ],
-              [
-                "401873042",
-                1
-              ],
-              [
-                "401873034",
-                1
-              ],
-              [
-                "401873015",
-                1
-              ],
-              [
-                "401872982",
-                1
-              ],
-              [
-                "401872974",
-                0
-              ],
-              [
-                "401872952",
-                1
-              ],
-              [
-                "401872942",
-                1
-              ],
-              [
-                "401872928",
-                1
-              ],
-              [
-                "401772953",
-                1
-              ],
-              [
-                "401772613",
-                0
-              ],
-              [
-                "401772887",
-                0
-              ],
-              [
-                "401772883",
-                0
-              ],
-              [
-                "401671844",
-                1
-              ],
-              [
-                "401671692",
-                0
-              ],
-              [
-                "401671768",
-                0
-              ],
-              [
-                "401671707",
-                0
-              ],
-              [
-                "401671823",
-                1
-              ],
-              [
-                "401671723",
-                1
-              ],
-              [
-                "401671805",
-                0
-              ],
-              [
-                "401547500",
-                0
-              ],
-              [
-                "401547229",
-                0
-              ],
-              [
-                "401547428",
-                0
-              ],
-              [
-                "401437925",
-                1
-              ],
-              [
-                "401437913",
-                0
-              ],
-              [
-                "401437881",
-                0
-              ],
-              [
-                "401437839",
-                0
-              ],
-              [
-                "401437830",
-                0
-              ],
-              [
-                "401437813",
-                0
-              ],
-              [
-                "401437797",
-                0
-              ],
-              [
-                "401436831",
-                0
-              ]
-            ],
-            "playerId": "espn:4242512",
-            "gameLogFetchedAt": "2026-12-30T05:54:52.822Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.6481,
-            "calibrationSampleSize": 0,
-            "calibratedProbability": 0.6481,
-            "calibrationApplied": false
           }
         },
         {
@@ -758144,6 +753144,389 @@
           }
         },
         {
+          "id": "football_nfl:401873166:4361516:player_rec_yds:Over:1.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873166",
+          "player": "Daniel Bellinger",
+          "team": "Tennessee Titans",
+          "opponentTeam": "Pittsburgh Steelers",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 1.5,
+          "side": "Over",
+          "price": -156,
+          "bookmaker": "Model fair odds",
+          "probability": 0.6101,
+          "commenceTime": "2027-01-03T18:00Z",
+          "homeTeam": "Tennessee Titans",
+          "awayTeam": "Pittsburgh Steelers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Over",
+            "probability": 0.6101,
+            "projectedStat": 8.65,
+            "sampleSize": 78,
+            "effectiveSampleSize": 31.97,
+            "confidence": "medium",
+            "last5": 6.75,
+            "last10": 8.09,
+            "last20": 7.89,
+            "opponentSampleSize": 1,
+            "opponentMean": null,
+            "opponentHitRate": null,
+            "historicalSeasonsChecked": 5,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 13,
+              "total": 20,
+              "rate": 0.65
+            },
+            "standardDeviation": 17.33,
+            "price": -156,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "modelVersion": "walk-forward-v3",
+            "walkForwardTests": 36,
+            "walkForwardMAE": 13.861682233602899,
+            "probabilityBacktestTests": 56,
+            "baselineBrier": 0.22934514568274245,
+            "residualBrier": 0.2521842552535806,
+            "residualWeight": 0,
+            "baselineProbability": 0.6252,
+            "horizonWeights": [
+              0.3943,
+              0.4027,
+              0.203
+            ],
+            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (73 comparable settled forecasts)",
+            "lineCheckValues": [
+              1,
+              9,
+              3,
+              23,
+              -1,
+              5,
+              6,
+              36,
+              4,
+              0,
+              5,
+              2,
+              16,
+              0,
+              7,
+              11,
+              0,
+              35,
+              0,
+              0,
+              0,
+              8,
+              21,
+              88,
+              0,
+              52,
+              13,
+              6,
+              0,
+              14,
+              9,
+              0,
+              5,
+              35,
+              45,
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0,
+              0,
+              17,
+              0,
+              3,
+              0,
+              39,
+              43,
+              13,
+              15,
+              8,
+              38,
+              34,
+              43,
+              0,
+              0,
+              0,
+              7
+            ],
+            "dependencyOutcomes": [
+              [
+                "401873152",
+                0
+              ],
+              [
+                "401873131",
+                1
+              ],
+              [
+                "401873117",
+                1
+              ],
+              [
+                "401873102",
+                1
+              ],
+              [
+                "401873090",
+                0
+              ],
+              [
+                "401873073",
+                1
+              ],
+              [
+                "401873057",
+                1
+              ],
+              [
+                "401873031",
+                1
+              ],
+              [
+                "401873013",
+                1
+              ],
+              [
+                "401873003",
+                0
+              ],
+              [
+                "401872984",
+                1
+              ],
+              [
+                "401872973",
+                1
+              ],
+              [
+                "401872956",
+                1
+              ],
+              [
+                "401872939",
+                0
+              ],
+              [
+                "401872924",
+                1
+              ],
+              [
+                "401772950",
+                1
+              ],
+              [
+                "401772911",
+                0
+              ],
+              [
+                "401772905",
+                1
+              ],
+              [
+                "401772821",
+                0
+              ],
+              [
+                "401772888",
+                0
+              ],
+              [
+                "401772883",
+                0
+              ],
+              [
+                "401772875",
+                1
+              ],
+              [
+                "401772867",
+                1
+              ],
+              [
+                "401772757",
+                1
+              ],
+              [
+                "401772940",
+                0
+              ],
+              [
+                "401772744",
+                1
+              ],
+              [
+                "401772737",
+                1
+              ],
+              [
+                "401772920",
+                1
+              ],
+              [
+                "401772834",
+                0
+              ],
+              [
+                "401772827",
+                1
+              ],
+              [
+                "401671841",
+                1
+              ],
+              [
+                "401671846",
+                0
+              ],
+              [
+                "401671729",
+                1
+              ],
+              [
+                "401671639",
+                1
+              ],
+              [
+                "401671601",
+                1
+              ],
+              [
+                "401671779",
+                0
+              ],
+              [
+                "401671638",
+                0
+              ],
+              [
+                "401671803",
+                0
+              ],
+              [
+                "401671711",
+                0
+              ],
+              [
+                "401671685",
+                0
+              ],
+              [
+                "401671710",
+                1
+              ],
+              [
+                "401671791",
+                0
+              ],
+              [
+                "401671680",
+                0
+              ],
+              [
+                "401671812",
+                0
+              ],
+              [
+                "401671855",
+                1
+              ],
+              [
+                "401671716",
+                0
+              ],
+              [
+                "401671712",
+                1
+              ],
+              [
+                "401547650",
+                0
+              ],
+              [
+                "401547632",
+                1
+              ],
+              [
+                "401547241",
+                1
+              ],
+              [
+                "401547599",
+                1
+              ],
+              [
+                "401547591",
+                1
+              ],
+              [
+                "401547560",
+                1
+              ],
+              [
+                "401547548",
+                1
+              ],
+              [
+                "401547534",
+                1
+              ],
+              [
+                "401547521",
+                1
+              ],
+              [
+                "401547498",
+                0
+              ],
+              [
+                "401547486",
+                0
+              ],
+              [
+                "401547481",
+                0
+              ],
+              [
+                "401547465",
+                1
+              ]
+            ],
+            "playerId": "espn:4361516",
+            "gameLogFetchedAt": "2026-12-30T20:45:48.315Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true,
+            "rawProbability": 0.6252,
+            "calibrationSampleSize": 73,
+            "calibratedProbability": 0.6101,
+            "calibrationApplied": true
+          }
+        },
+        {
           "id": "football_nfl:401873170:16737:player_receptions:Over:3.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -773740,389 +769123,6 @@
           }
         },
         {
-          "id": "football_nfl:401873166:4361516:player_rec_yds:Over:2.5",
-          "sportKey": "football_nfl",
-          "sportLabel": "NFL",
-          "eventId": "401873166",
-          "player": "Daniel Bellinger",
-          "team": "Tennessee Titans",
-          "opponentTeam": "Pittsburgh Steelers",
-          "market": "player_rec_yds",
-          "period": "FULL",
-          "point": 2.5,
-          "side": "Over",
-          "price": -151,
-          "bookmaker": "Model fair odds",
-          "probability": 0.6013,
-          "commenceTime": "2027-01-03T18:00Z",
-          "homeTeam": "Tennessee Titans",
-          "awayTeam": "Pittsburgh Steelers",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Over",
-            "probability": 0.6013,
-            "projectedStat": 9.29,
-            "sampleSize": 79,
-            "effectiveSampleSize": 32.14,
-            "confidence": "medium",
-            "last5": 6.75,
-            "last10": 8.09,
-            "last20": 8.69,
-            "opponentSampleSize": 1,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 3,
-              "total": 5,
-              "rate": 0.6
-            },
-            "hit10": {
-              "hits": 7,
-              "total": 10,
-              "rate": 0.7
-            },
-            "hit20": {
-              "hits": 13,
-              "total": 20,
-              "rate": 0.65
-            },
-            "standardDeviation": 18.4,
-            "price": -151,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 14.720999527388244,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.23360612209446233,
-            "residualBrier": 0.2587679473625542,
-            "residualWeight": 0,
-            "baselineProbability": 0.6147,
-            "horizonWeights": [
-              0.3852,
-              0.4076,
-              0.2072
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (72 comparable settled forecasts)",
-            "lineCheckValues": [
-              1,
-              9,
-              3,
-              23,
-              -1,
-              5,
-              6,
-              36,
-              4,
-              0,
-              5,
-              2,
-              16,
-              0,
-              7,
-              38,
-              11,
-              0,
-              35,
-              0,
-              0,
-              0,
-              8,
-              21,
-              88,
-              0,
-              52,
-              13,
-              6,
-              0,
-              14,
-              9,
-              0,
-              5,
-              35,
-              45,
-              0,
-              0,
-              0,
-              0,
-              0,
-              11,
-              0,
-              0,
-              0,
-              17,
-              0,
-              3,
-              0,
-              39,
-              43,
-              13,
-              15,
-              8,
-              38,
-              34,
-              43,
-              0,
-              0,
-              0
-            ],
-            "dependencyOutcomes": [
-              [
-                "401873152",
-                0
-              ],
-              [
-                "401873131",
-                1
-              ],
-              [
-                "401873117",
-                1
-              ],
-              [
-                "401873102",
-                1
-              ],
-              [
-                "401873090",
-                0
-              ],
-              [
-                "401873073",
-                1
-              ],
-              [
-                "401873057",
-                1
-              ],
-              [
-                "401873031",
-                1
-              ],
-              [
-                "401873013",
-                1
-              ],
-              [
-                "401873003",
-                0
-              ],
-              [
-                "401872984",
-                1
-              ],
-              [
-                "401872973",
-                0
-              ],
-              [
-                "401872956",
-                1
-              ],
-              [
-                "401872939",
-                0
-              ],
-              [
-                "401872924",
-                1
-              ],
-              [
-                "401772963",
-                1
-              ],
-              [
-                "401772950",
-                1
-              ],
-              [
-                "401772911",
-                0
-              ],
-              [
-                "401772905",
-                1
-              ],
-              [
-                "401772821",
-                0
-              ],
-              [
-                "401772888",
-                0
-              ],
-              [
-                "401772883",
-                0
-              ],
-              [
-                "401772875",
-                1
-              ],
-              [
-                "401772867",
-                1
-              ],
-              [
-                "401772757",
-                1
-              ],
-              [
-                "401772940",
-                0
-              ],
-              [
-                "401772744",
-                1
-              ],
-              [
-                "401772737",
-                1
-              ],
-              [
-                "401772920",
-                1
-              ],
-              [
-                "401772834",
-                0
-              ],
-              [
-                "401772827",
-                1
-              ],
-              [
-                "401671841",
-                1
-              ],
-              [
-                "401671846",
-                0
-              ],
-              [
-                "401671729",
-                1
-              ],
-              [
-                "401671639",
-                1
-              ],
-              [
-                "401671601",
-                1
-              ],
-              [
-                "401671779",
-                0
-              ],
-              [
-                "401671638",
-                0
-              ],
-              [
-                "401671803",
-                0
-              ],
-              [
-                "401671711",
-                0
-              ],
-              [
-                "401671685",
-                0
-              ],
-              [
-                "401671710",
-                1
-              ],
-              [
-                "401671791",
-                0
-              ],
-              [
-                "401671680",
-                0
-              ],
-              [
-                "401671812",
-                0
-              ],
-              [
-                "401671855",
-                1
-              ],
-              [
-                "401671716",
-                0
-              ],
-              [
-                "401671712",
-                1
-              ],
-              [
-                "401547650",
-                0
-              ],
-              [
-                "401547632",
-                1
-              ],
-              [
-                "401547241",
-                1
-              ],
-              [
-                "401547599",
-                1
-              ],
-              [
-                "401547591",
-                1
-              ],
-              [
-                "401547560",
-                1
-              ],
-              [
-                "401547548",
-                1
-              ],
-              [
-                "401547534",
-                1
-              ],
-              [
-                "401547521",
-                1
-              ],
-              [
-                "401547498",
-                0
-              ],
-              [
-                "401547486",
-                0
-              ],
-              [
-                "401547481",
-                0
-              ]
-            ],
-            "playerId": "espn:4361516",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.469Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.6147,
-            "calibrationSampleSize": 72,
-            "calibratedProbability": 0.6013,
-            "calibrationApplied": true
-          }
-        },
-        {
           "id": "football_nfl:401873162:4708486:player_rec_yds:Under:7.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -787997,7 +782997,7 @@
               ]
             ],
             "playerId": "espn:4685116",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.469Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:48.315Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.569,
@@ -798029,389 +793029,6 @@
           }
         },
         {
-          "id": "football_nfl:401873166:4361516:player_rec_yds:Under:7.5",
-          "sportKey": "football_nfl",
-          "sportLabel": "NFL",
-          "eventId": "401873166",
-          "player": "Daniel Bellinger",
-          "team": "Tennessee Titans",
-          "opponentTeam": "Pittsburgh Steelers",
-          "market": "player_rec_yds",
-          "period": "FULL",
-          "point": 7.5,
-          "side": "Under",
-          "price": -140,
-          "bookmaker": "Model fair odds",
-          "probability": 0.583,
-          "commenceTime": "2027-01-03T18:00Z",
-          "homeTeam": "Tennessee Titans",
-          "awayTeam": "Pittsburgh Steelers",
-          "bookCount": 0,
-          "books": [],
-          "maxAgeSeconds": null,
-          "estimatedLine": true,
-          "model": {
-            "side": "Under",
-            "probability": 0.583,
-            "projectedStat": 9.29,
-            "sampleSize": 79,
-            "effectiveSampleSize": 32.14,
-            "confidence": "medium",
-            "last5": 6.75,
-            "last10": 8.09,
-            "last20": 8.69,
-            "opponentSampleSize": 1,
-            "opponentMean": null,
-            "opponentHitRate": null,
-            "historicalSeasonsChecked": 5,
-            "hit5": {
-              "hits": 3,
-              "total": 5,
-              "rate": 0.6
-            },
-            "hit10": {
-              "hits": 7,
-              "total": 10,
-              "rate": 0.7
-            },
-            "hit20": {
-              "hits": 13,
-              "total": 20,
-              "rate": 0.65
-            },
-            "standardDeviation": 18.4,
-            "price": -140,
-            "bookmaker": "Model fair odds",
-            "priceSource": "Model-derived fair odds; not a DraftKings quote",
-            "modelVersion": "walk-forward-v3",
-            "walkForwardTests": 36,
-            "walkForwardMAE": 14.720999527388244,
-            "probabilityBacktestTests": 56,
-            "baselineBrier": 0.23360612209446233,
-            "residualBrier": 0.2587679473625542,
-            "residualWeight": 0,
-            "baselineProbability": 0.5617,
-            "horizonWeights": [
-              0.3852,
-              0.4076,
-              0.2072
-            ],
-            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (58 comparable settled forecasts)",
-            "lineCheckValues": [
-              1,
-              9,
-              3,
-              23,
-              -1,
-              5,
-              6,
-              36,
-              4,
-              0,
-              5,
-              2,
-              16,
-              0,
-              7,
-              38,
-              11,
-              0,
-              35,
-              0,
-              0,
-              0,
-              8,
-              21,
-              88,
-              0,
-              52,
-              13,
-              6,
-              0,
-              14,
-              9,
-              0,
-              5,
-              35,
-              45,
-              0,
-              0,
-              0,
-              0,
-              0,
-              11,
-              0,
-              0,
-              0,
-              17,
-              0,
-              3,
-              0,
-              39,
-              43,
-              13,
-              15,
-              8,
-              38,
-              34,
-              43,
-              0,
-              0,
-              0
-            ],
-            "dependencyOutcomes": [
-              [
-                "401873152",
-                1
-              ],
-              [
-                "401873131",
-                0
-              ],
-              [
-                "401873117",
-                1
-              ],
-              [
-                "401873102",
-                0
-              ],
-              [
-                "401873090",
-                1
-              ],
-              [
-                "401873073",
-                1
-              ],
-              [
-                "401873057",
-                1
-              ],
-              [
-                "401873031",
-                0
-              ],
-              [
-                "401873013",
-                1
-              ],
-              [
-                "401873003",
-                1
-              ],
-              [
-                "401872984",
-                1
-              ],
-              [
-                "401872973",
-                1
-              ],
-              [
-                "401872956",
-                0
-              ],
-              [
-                "401872939",
-                1
-              ],
-              [
-                "401872924",
-                1
-              ],
-              [
-                "401772963",
-                0
-              ],
-              [
-                "401772950",
-                0
-              ],
-              [
-                "401772911",
-                1
-              ],
-              [
-                "401772905",
-                0
-              ],
-              [
-                "401772821",
-                1
-              ],
-              [
-                "401772888",
-                1
-              ],
-              [
-                "401772883",
-                1
-              ],
-              [
-                "401772875",
-                0
-              ],
-              [
-                "401772867",
-                0
-              ],
-              [
-                "401772757",
-                0
-              ],
-              [
-                "401772940",
-                1
-              ],
-              [
-                "401772744",
-                0
-              ],
-              [
-                "401772737",
-                0
-              ],
-              [
-                "401772920",
-                1
-              ],
-              [
-                "401772834",
-                1
-              ],
-              [
-                "401772827",
-                0
-              ],
-              [
-                "401671841",
-                0
-              ],
-              [
-                "401671846",
-                1
-              ],
-              [
-                "401671729",
-                1
-              ],
-              [
-                "401671639",
-                0
-              ],
-              [
-                "401671601",
-                0
-              ],
-              [
-                "401671779",
-                1
-              ],
-              [
-                "401671638",
-                1
-              ],
-              [
-                "401671803",
-                1
-              ],
-              [
-                "401671711",
-                1
-              ],
-              [
-                "401671685",
-                1
-              ],
-              [
-                "401671710",
-                0
-              ],
-              [
-                "401671791",
-                1
-              ],
-              [
-                "401671680",
-                1
-              ],
-              [
-                "401671812",
-                1
-              ],
-              [
-                "401671855",
-                0
-              ],
-              [
-                "401671716",
-                1
-              ],
-              [
-                "401671712",
-                1
-              ],
-              [
-                "401547650",
-                1
-              ],
-              [
-                "401547632",
-                0
-              ],
-              [
-                "401547241",
-                0
-              ],
-              [
-                "401547599",
-                0
-              ],
-              [
-                "401547591",
-                0
-              ],
-              [
-                "401547560",
-                0
-              ],
-              [
-                "401547548",
-                0
-              ],
-              [
-                "401547534",
-                0
-              ],
-              [
-                "401547521",
-                0
-              ],
-              [
-                "401547498",
-                1
-              ],
-              [
-                "401547486",
-                1
-              ],
-              [
-                "401547481",
-                1
-              ]
-            ],
-            "playerId": "espn:4361516",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.469Z",
-            "source": "ESPN public athlete gamelog",
-            "estimatedLine": true,
-            "rawProbability": 0.5617,
-            "calibrationSampleSize": 58,
-            "calibratedProbability": 0.583,
-            "calibrationApplied": true
-          }
-        },
-        {
           "id": "football_nfl:401873160:4690923:player_rec_yds:Under:5.5",
           "sportKey": "football_nfl",
           "sportLabel": "NFL",
@@ -798735,7 +793352,7 @@
               ]
             ],
             "playerId": "espn:4690923",
-            "gameLogFetchedAt": "2026-12-29T19:52:55.491Z",
+            "gameLogFetchedAt": "2026-12-30T20:45:48.441Z",
             "source": "ESPN public athlete gamelog",
             "estimatedLine": true,
             "rawProbability": 0.5616,
@@ -807779,6 +802396,389 @@
             "rawProbability": 0.5542,
             "calibrationSampleSize": 56,
             "calibratedProbability": 0.5716,
+            "calibrationApplied": true
+          }
+        },
+        {
+          "id": "football_nfl:401873166:4361516:player_rec_yds:Under:6.5",
+          "sportKey": "football_nfl",
+          "sportLabel": "NFL",
+          "eventId": "401873166",
+          "player": "Daniel Bellinger",
+          "team": "Tennessee Titans",
+          "opponentTeam": "Pittsburgh Steelers",
+          "market": "player_rec_yds",
+          "period": "FULL",
+          "point": 6.5,
+          "side": "Under",
+          "price": -133,
+          "bookmaker": "Model fair odds",
+          "probability": 0.5708,
+          "commenceTime": "2027-01-03T18:00Z",
+          "homeTeam": "Tennessee Titans",
+          "awayTeam": "Pittsburgh Steelers",
+          "bookCount": 0,
+          "books": [],
+          "maxAgeSeconds": null,
+          "estimatedLine": true,
+          "model": {
+            "side": "Under",
+            "probability": 0.5708,
+            "projectedStat": 8.65,
+            "sampleSize": 78,
+            "effectiveSampleSize": 31.97,
+            "confidence": "medium",
+            "last5": 6.75,
+            "last10": 8.09,
+            "last20": 7.89,
+            "opponentSampleSize": 1,
+            "opponentMean": null,
+            "opponentHitRate": null,
+            "historicalSeasonsChecked": 5,
+            "hit5": {
+              "hits": 3,
+              "total": 5,
+              "rate": 0.6
+            },
+            "hit10": {
+              "hits": 7,
+              "total": 10,
+              "rate": 0.7
+            },
+            "hit20": {
+              "hits": 13,
+              "total": 20,
+              "rate": 0.65
+            },
+            "standardDeviation": 17.33,
+            "price": -133,
+            "bookmaker": "Model fair odds",
+            "priceSource": "Model-derived fair odds; not a DraftKings quote",
+            "modelVersion": "walk-forward-v3",
+            "walkForwardTests": 36,
+            "walkForwardMAE": 13.861682233602899,
+            "probabilityBacktestTests": 56,
+            "baselineBrier": 0.22934514568274245,
+            "residualBrier": 0.2521842552535806,
+            "residualWeight": 0,
+            "baselineProbability": 0.554,
+            "horizonWeights": [
+              0.3943,
+              0.4027,
+              0.203
+            ],
+            "method": "ESPN game logs (5/5 historical seasons queried); prequential short/mid/long horizon forecasts; skill-gated residual distribution; effective-sample shrinkage; matchup effect; learned adjustment (55 comparable settled forecasts)",
+            "lineCheckValues": [
+              1,
+              9,
+              3,
+              23,
+              -1,
+              5,
+              6,
+              36,
+              4,
+              0,
+              5,
+              2,
+              16,
+              0,
+              7,
+              11,
+              0,
+              35,
+              0,
+              0,
+              0,
+              8,
+              21,
+              88,
+              0,
+              52,
+              13,
+              6,
+              0,
+              14,
+              9,
+              0,
+              5,
+              35,
+              45,
+              0,
+              0,
+              0,
+              0,
+              0,
+              11,
+              0,
+              0,
+              0,
+              17,
+              0,
+              3,
+              0,
+              39,
+              43,
+              13,
+              15,
+              8,
+              38,
+              34,
+              43,
+              0,
+              0,
+              0,
+              7
+            ],
+            "dependencyOutcomes": [
+              [
+                "401873152",
+                1
+              ],
+              [
+                "401873131",
+                0
+              ],
+              [
+                "401873117",
+                1
+              ],
+              [
+                "401873102",
+                0
+              ],
+              [
+                "401873090",
+                1
+              ],
+              [
+                "401873073",
+                1
+              ],
+              [
+                "401873057",
+                1
+              ],
+              [
+                "401873031",
+                0
+              ],
+              [
+                "401873013",
+                1
+              ],
+              [
+                "401873003",
+                1
+              ],
+              [
+                "401872984",
+                1
+              ],
+              [
+                "401872973",
+                1
+              ],
+              [
+                "401872956",
+                0
+              ],
+              [
+                "401872939",
+                1
+              ],
+              [
+                "401872924",
+                0
+              ],
+              [
+                "401772950",
+                0
+              ],
+              [
+                "401772911",
+                1
+              ],
+              [
+                "401772905",
+                0
+              ],
+              [
+                "401772821",
+                1
+              ],
+              [
+                "401772888",
+                1
+              ],
+              [
+                "401772883",
+                1
+              ],
+              [
+                "401772875",
+                0
+              ],
+              [
+                "401772867",
+                0
+              ],
+              [
+                "401772757",
+                0
+              ],
+              [
+                "401772940",
+                1
+              ],
+              [
+                "401772744",
+                0
+              ],
+              [
+                "401772737",
+                0
+              ],
+              [
+                "401772920",
+                1
+              ],
+              [
+                "401772834",
+                1
+              ],
+              [
+                "401772827",
+                0
+              ],
+              [
+                "401671841",
+                0
+              ],
+              [
+                "401671846",
+                1
+              ],
+              [
+                "401671729",
+                1
+              ],
+              [
+                "401671639",
+                0
+              ],
+              [
+                "401671601",
+                0
+              ],
+              [
+                "401671779",
+                1
+              ],
+              [
+                "401671638",
+                1
+              ],
+              [
+                "401671803",
+                1
+              ],
+              [
+                "401671711",
+                1
+              ],
+              [
+                "401671685",
+                1
+              ],
+              [
+                "401671710",
+                0
+              ],
+              [
+                "401671791",
+                1
+              ],
+              [
+                "401671680",
+                1
+              ],
+              [
+                "401671812",
+                1
+              ],
+              [
+                "401671855",
+                0
+              ],
+              [
+                "401671716",
+                1
+              ],
+              [
+                "401671712",
+                1
+              ],
+              [
+                "401547650",
+                1
+              ],
+              [
+                "401547632",
+                0
+              ],
+              [
+                "401547241",
+                0
+              ],
+              [
+                "401547599",
+                0
+              ],
+              [
+                "401547591",
+                0
+              ],
+              [
+                "401547560",
+                0
+              ],
+              [
+                "401547548",
+                0
+              ],
+              [
+                "401547534",
+                0
+              ],
+              [
+                "401547521",
+                0
+              ],
+              [
+                "401547498",
+                1
+              ],
+              [
+                "401547486",
+                1
+              ],
+              [
+                "401547481",
+                1
+              ],
+              [
+                "401547465",
+                0
+              ]
+            ],
+            "playerId": "espn:4361516",
+            "gameLogFetchedAt": "2026-12-30T20:45:48.315Z",
+            "source": "ESPN public athlete gamelog",
+            "estimatedLine": true,
+            "rawProbability": 0.554,
+            "calibrationSampleSize": 55,
+            "calibratedProbability": 0.5708,
             "calibrationApplied": true
           }
         },
@@ -818238,7 +813238,7 @@
           }
         }
       ],
-      "qualifiedProps": 1061,
+      "qualifiedProps": 1052,
       "estimatedLines": true,
       "historyCoverage": {
         "seasons": [
@@ -818276,6 +813276,6 @@
     }
   },
   "modelProvider": "ESPN public athlete gamelog",
-  "modelGeneratedAt": "2026-12-30T19:52:22.304Z",
+  "modelGeneratedAt": "2026-12-30T20:45:53.117Z",
   "estimatedLines": true
 }
