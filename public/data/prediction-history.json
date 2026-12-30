@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-30T21:42:14.271Z",
+  "generatedAt": "2026-12-30T22:43:24.620Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -267422,11 +267422,30 @@
       "recordedAt": "2026-12-30T19:52:21.793Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "football_nfl:401873158:4038941:player_pass_completions:Over:15.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873158",
+      "player": "Justin Herbert",
+      "playerId": "espn:4038941",
+      "market": "player_pass_completions",
+      "side": "Over",
+      "line": 15.5,
+      "team": "Los Angeles Chargers",
+      "opponentTeam": "Kansas City Chiefs",
+      "predictedProbability": 0.6759,
+      "rawProbability": 0.6759,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2027-01-03T01:00Z",
+      "recordedAt": "2026-12-30T22:43:24.588Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-30T21:42:14.271Z",
-    "totalPredictions": 14169,
+    "generatedAt": "2026-12-30T22:43:24.620Z",
+    "totalPredictions": 14170,
     "sports": {
       "basketball_nba": {
         "graded": 5997,
@@ -267453,7 +267472,7 @@
         "wins": 1005,
         "losses": 364,
         "pushes": 0,
-        "pending": 2299,
+        "pending": 2300,
         "accuracy": 0.7341,
         "learning": {
           "sampleSize": 590,
