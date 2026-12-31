@@ -49,7 +49,25 @@ export async function fetchAllowlistedSource(sourceId: string, fetcher: typeof f
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const upstream = await fetcher(upstreamUrl, { method: 'GET', credentials: 'omit', redirect: 'follow', signal: controller.signal });
+    let currentUrl = new URL(upstreamUrl);
+    let upstream: Response | undefined;
+    for (let redirectCount = 0; redirectCount <= 3; redirectCount += 1) {
+      upstream = await fetcher(currentUrl, { method: 'GET', credentials: 'omit', redirect: 'manual', signal: controller.signal });
+      const location = upstream.status >= 300 && upstream.status < 400 ? upstream.headers.get('location') : null;
+      if (!location) break;
+      if (redirectCount === 3) return { status: 502, contentType: 'text/plain; charset=utf-8', body: 'Upstream redirect limit exceeded.' };
+      let destination: URL;
+      try { destination = new URL(location, currentUrl); }
+      catch { return { status: 502, contentType: 'text/plain; charset=utf-8', body: 'Upstream redirect was invalid.' }; }
+      const allowedAssetHost = destination.hostname === 'release-assets.githubusercontent.com';
+      const safeHttpsUrl = destination.protocol === 'https:' && !destination.username && !destination.password &&
+        (!destination.port || destination.port === '443');
+      if (!safeHttpsUrl || !allowedAssetHost) {
+        return { status: 502, contentType: 'text/plain; charset=utf-8', body: 'Upstream redirect host is not allowlisted.' };
+      }
+      currentUrl = destination;
+    }
+    if (!upstream) return { status: 502, contentType: 'text/plain; charset=utf-8', body: 'Upstream source request failed.' };
     const body = upstream.ok ? await upstream.text() : '';
     const contentType = sourceId.endsWith('.json') ? 'application/json; charset=utf-8' : 'text/csv; charset=utf-8';
     return { status: upstream.status, contentType, body };
