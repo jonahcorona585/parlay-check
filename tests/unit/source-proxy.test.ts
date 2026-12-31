@@ -22,12 +22,39 @@ describe('allowlisted NFL data proxy', () => {
       expect(String(input)).toBe('https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv');
       expect(init?.method).toBe('GET');
       expect(init?.credentials).toBe('omit');
-      expect(init?.redirect).toBe('follow');
+      expect(init?.redirect).toBe('manual');
       return new Response('game_id,season\n', { status: 200 });
     });
     const result = await fetchAllowlistedSource('nflverse:asset:schedules:games.csv', fakeFetch);
     expect(result.status).toBe(200);
     expect(result.body).toContain('game_id,season');
+    expect(fakeFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('follows only HTTPS redirects to the GitHub release asset host', async () => {
+    const releaseUrl = 'https://release-assets.githubusercontent.com/assets/data.csv';
+    const fakeFetch = vi.fn(async (input: RequestInfo | URL) => {
+      if (fakeFetch.mock.calls.length === 1) {
+        return new Response(null, { status: 302, headers: { location: releaseUrl } });
+      }
+      expect(String(input)).toBe(releaseUrl);
+      return new Response('game_id,season\n', { status: 200 });
+    });
+    const result = await fetchAllowlistedSource('nflverse:asset:schedules:games.csv', fakeFetch);
+    expect(result.status).toBe(200);
+    expect(result.body).toBe('game_id,season\n');
+    expect(fakeFetch).toHaveBeenCalledTimes(2);
+    expect(fakeFetch.mock.calls[0][1]?.redirect).toBe('manual');
+  });
+
+  it('rejects an upstream redirect to a non-allowlisted host', async () => {
+    const fakeFetch = vi.fn(async () => new Response(null, {
+      status: 302,
+      headers: { location: 'https://evil.example/collect' },
+    }));
+    const result = await fetchAllowlistedSource('nflverse:asset:schedules:games.csv', fakeFetch);
+    expect(result.status).toBe(502);
+    expect(result.body).toContain('not allowlisted');
     expect(fakeFetch).toHaveBeenCalledTimes(1);
   });
 
