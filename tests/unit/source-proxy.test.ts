@@ -1,11 +1,12 @@
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { describe, expect, it, vi } from 'vitest';
 import { clearNflverseResponseCache, fetchCachedText } from '../../src/adapters/nflverse';
 import { fetchAllowlistedSource, resolveAllowlistedSource, sourceProxyUrl } from '../../src/adapters/source-proxy';
 
 describe('allowlisted NFL data proxy', () => {
   it('maps only approved nflverse assets to the GitHub release host', () => {
-    expect(resolveAllowlistedSource('nflverse:asset:schedules:games.csv', 2026)).toBe('https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv');
-    expect(resolveAllowlistedSource('nflverse:asset:stats_player:stats_player_week_2022.csv', 2026)).toContain('/stats_player/stats_player_week_2022.csv');
+    expect(resolveAllowlistedSource('nflverse:asset:schedules:games.csv', 2026)).toBe('https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv.gz');
+    expect(resolveAllowlistedSource('nflverse:asset:stats_player:stats_player_week_2022.csv', 2026)).toContain('/stats_player/stats_player_week_2022.csv.gz');
     expect(resolveAllowlistedSource('nflverse:manifest:stats_player:timestamp.json', 2026)).toContain('/stats_player/timestamp.json');
     expect(resolveAllowlistedSource('nflverse:asset:stats_player:stats_player_week_2020.csv', 2026)).toBeUndefined();
     expect(resolveAllowlistedSource('nflverse:asset:other:../../etc/passwd', 2026)).toBeUndefined();
@@ -23,16 +24,17 @@ describe('allowlisted NFL data proxy', () => {
       expect(init?.method).toBe('GET');
       expect(init?.credentials).toBe('omit');
       expect(init?.redirect).toBe('manual');
-      return new Response('game_id,season\n', { status: 200 });
+      return new Response(gzipSync('game_id,season\n'), { status: 200 });
     });
     const result = await fetchAllowlistedSource('nflverse:asset:schedules:games.csv', fakeFetch);
     expect(result.status).toBe(200);
-    expect(result.body).toContain('game_id,season');
+    expect(result.contentEncoding).toBe('gzip');
+    expect(gunzipSync(result.body as Uint8Array).toString('utf8')).toContain('game_id,season');
     expect(fakeFetch).toHaveBeenCalledTimes(1);
   });
 
   it('follows only HTTPS redirects to the GitHub release asset host', async () => {
-    const releaseUrl = 'https://release-assets.githubusercontent.com/assets/data.csv';
+    const releaseUrl = 'https://release-assets.githubusercontent.com/assets/data.csv.gz';
     const fakeFetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       expect(init?.redirect).toBe('manual');
       if (fakeFetch.mock.calls.length === 1) {
@@ -43,7 +45,8 @@ describe('allowlisted NFL data proxy', () => {
     });
     const result = await fetchAllowlistedSource('nflverse:asset:schedules:games.csv', fakeFetch);
     expect(result.status).toBe(200);
-    expect(result.body).toBe('game_id,season\n');
+    expect(result.contentEncoding).toBe('gzip');
+    expect(gunzipSync(result.body as Uint8Array).toString('utf8')).toBe('game_id,season\n');
     expect(fakeFetch).toHaveBeenCalledTimes(2);
     expect(fakeFetch.mock.calls[0][1]?.redirect).toBe('manual');
   });
