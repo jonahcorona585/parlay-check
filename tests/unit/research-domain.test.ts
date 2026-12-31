@@ -199,6 +199,7 @@ describe('frozen forecast evaluation and settlement', () => {
 describe('Quick Draw official archive results', () => {
   it('loads a bounded, timestamped latest-results slice and never labels results as forecasts', async () => {
     clearNflverseResponseCache();
+    vi.spyOn(Date, 'now').mockReturnValue(Date.parse(now));
     const numbers = Array.from({ length: 20 }, (_, index) => index + 1).join(', ');
     const fetcher = async (input: RequestInfo | URL) => String(input).includes('/resource/7sqk-ycpk.json')
       ? new Response(JSON.stringify([{ draw_date: '2026-12-30T00:00:00.000', draw_time: '13:00', draw_number: '999', winning_numbers: numbers, extra_multiplier: '2X' }]))
