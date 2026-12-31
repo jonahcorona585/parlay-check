@@ -42,7 +42,7 @@ describe('allowlisted NFL data proxy', () => {
         return new Response(null, { status: 302, headers: { location: releaseUrl } });
       }
       expect(String(input)).toBe(releaseUrl);
-      return new Response('game_id,season\n', { status: 200 });
+      return new Response(gzipFixture, { status: 200 });
     });
     const result = await fetchAllowlistedSource('nflverse:asset:schedules:games.csv', fakeFetch);
     expect(result.status).toBe(200);
