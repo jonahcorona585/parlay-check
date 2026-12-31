@@ -19,6 +19,18 @@ describe('allowlisted NFL data proxy', () => {
     expect(sourceProxyUrl('nflverse:asset:schedules:games.csv')).toBe('/api/source-proxy?source=nflverse%3Aasset%3Aschedules%3Agames.csv');
   });
 
+  it('preserves same-origin preview credentials only for first-party proxy requests', async () => {
+    clearNflverseResponseCache();
+    const sameOriginFetch = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => new Response('ok'));
+    await fetchCachedText(sourceProxyUrl('nflverse:asset:schedules:games.csv'), sameOriginFetch);
+    expect(sameOriginFetch.mock.calls[0][1]?.credentials).toBe('same-origin');
+
+    clearNflverseResponseCache();
+    const externalFetch = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => new Response('ok'));
+    await fetchCachedText('https://data.ny.gov/resource/quick-draw.json', externalFetch);
+    expect(externalFetch.mock.calls[0][1]?.credentials).toBe('omit');
+  });
+
   it('omits credentials and forwards only the allowlisted upstream response', async () => {
     const fakeFetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       expect(String(input)).toBe('https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv.gz');
