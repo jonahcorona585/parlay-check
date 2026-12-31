@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 
 describe('native Node ESM source-proxy packaging', () => {
-  it('imports the API entry point and its TypeScript adapter using explicit extensions', () => {
+  it('imports the API entry point and its JavaScript runtime adapter using explicit extensions', () => {
     const source = `
       const module = await import('./api/source-proxy.ts');
       if (typeof module.default?.fetch !== 'function') throw new Error('Web fetch handler export missing');
