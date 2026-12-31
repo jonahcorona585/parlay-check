@@ -27,7 +27,7 @@ The current user-side Quick Draw predictions/ledgers, virtual-wallet records, an
 2. Replace the tracked application tree with new contracts, source documentation, CI, and architecture. (Implemented on the isolated branch.)
 3. Implement source adapters, validation, forecast and evaluation gates. (Implemented, with prediction and scoring unavailable until required evidence exists.)
 4. Build accessible responsive feature flows, ten-leg paper builder, Showdown manual worksheet, wallet import/export, and sample-aware evaluation interval display. (Implemented on the isolated branch; full browser rerun and preview remain pending.)
-5. Run adapter, domain, integration, end-to-end, accessibility, dependency-audit, and production-build checks. Then provide a branch-only review preview if available. No production deployment is part of this work.
+5. CI run #11 passed typecheck, 67 unit/integration tests across 11 files, production build, and eight Playwright browser tests. CI now also runs an npm dependency audit. Build and verify a branch-only preview next. No production deployment is part of this work.
 
 ## Rollback
 
