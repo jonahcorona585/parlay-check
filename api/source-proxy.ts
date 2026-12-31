@@ -23,6 +23,7 @@ export async function handleSourceProxyRequest(request: Request): Promise<Respon
     'Cache-Control': successful ? 'public, max-age=60, s-maxage=300, stale-while-revalidate=300' : 'no-store',
     'X-Content-Type-Options': 'nosniff',
   });
+  if (result.contentEncoding) headers.set('Content-Encoding', result.contentEncoding);
   const body = [204, 205, 304].includes(result.status) ? null : result.body;
   return new Response(body, { status: result.status, headers });
 }
