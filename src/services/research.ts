@@ -171,7 +171,8 @@ export async function loadQuickDrawHistory(now = new Date(), fetcher: typeof fet
     const source: SourceStamp = { provider: 'New York State Gaming Commission / NY Open Data', dataset,
       sourceUrl: 'https://data.ny.gov/d/7sqk-ycpk', license: 'Unspecified by dataset publisher; source attribution retained',
       ...(providerUpdatedAt ? { providerUpdatedAt } : {}), checkedAt: sourceCheckedAt, freshness };
-    if (freshness === 'unknown' || freshness === 'stale') return { status: 'unavailable', reason: 'The NY Open Data archive has no trusted recent update timestamp. Historical results are withheld.', checkedAt: sourceCheckedAt };
+    if (freshness === 'unknown') return { status: 'unavailable', reason: 'The NY Open Data archive has no trusted recent update timestamp. Historical results are withheld.', checkedAt: sourceCheckedAt };
+    if (freshness === 'stale') return { status: 'unavailable', reason: 'The NY Open Data archive update is stale. Historical results are withheld.', checkedAt: sourceCheckedAt };
     const excluded = rows.length;
     const history = rows.flatMap(row => row && typeof row === 'object' ? [normalizeQuickDrawRow(row as Record<string, unknown>, source)].filter((value): value is QuickDrawResult => Boolean(value)) : [])
       .sort((a, b) => Date.parse(b.drawnAtUtc) - Date.parse(a.drawnAtUtc));
