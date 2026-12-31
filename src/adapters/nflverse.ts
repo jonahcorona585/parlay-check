@@ -20,6 +20,12 @@ export type DatasetLoad<T> =
 
 type FetchLike = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>;
 class DataContractError extends Error {}
+
+function sourceRequestCredentials(url: string): RequestCredentials {
+  if (typeof location === 'undefined') return 'omit';
+  try { return new URL(url, location.href).origin === location.origin ? 'same-origin' : 'omit'; }
+  catch { return 'omit'; }
+}
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const CACHE_MAX_BYTES = 64 * 1024 * 1024;
 const CACHE_MAX_ENTRIES = 24;
@@ -146,7 +152,7 @@ export async function fetchCachedText(url: string, fetcher: FetchLike = fetch): 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 30_000);
     try {
-      const response = await fetcher(url, { cache: 'no-store', credentials: 'omit', signal: controller.signal });
+      const response = await fetcher(url, { cache: 'no-store', credentials: sourceRequestCredentials(url), signal: controller.signal });
       if ((response.status === 429 || response.status >= 500) && attempt === 0) {
         await response.text().catch(() => '');
         await new Promise(resolve => setTimeout(resolve, 100));
