@@ -46,15 +46,15 @@ describe('research snapshot integration', () => {
         const sourceId = new URL(url, 'http://local').searchParams.get('source') ?? '';
         url = resolveAllowlistedSource(sourceId, 2026) ?? '';
       }
-      if (url.endsWith('/schedules/games.csv')) return new Response(scheduleCsv);
-      const statsMatch = /stats_player_week_(\d{4})\.csv$/.exec(url);
+      if (url.endsWith('/schedules/games.csv.gz')) return new Response(scheduleCsv);
+      const statsMatch = /stats_player_week_(\d{4})\.csv\.gz$/.exec(url);
       if (statsMatch) {
         const year = Number(statsMatch[1]);
         return new Response(csv([{ season: String(year), game_id: `${year}_01_MIA_BUF`, player_id: 'p1', recent_team: 'BUF', opponent_team: 'MIA',
           passing_yards: 'NA', rushing_yards: '0', receiving_yards: String(40 + (year - 2022) * 10), receptions: '4', passing_interceptions: 'NA', carries: '0' }], statColumns));
       }
-      if (url.endsWith('/roster_weekly_2026.csv')) return new Response(rosterCsv);
-      if (url.endsWith('/injuries_2026.csv')) return new Response(injuriesCsv);
+      if (url.endsWith('/roster_weekly_2026.csv.gz')) return new Response(rosterCsv);
+      if (url.endsWith('/injuries_2026.csv.gz')) return new Response(injuriesCsv);
       if (url.includes('/timestamp.json')) return new Response(JSON.stringify({ updated_at: '2026-12-30T17:45:00.000Z' }));
       if (url.includes('/timestamp.txt')) return new Response('', { status: 404 });
       if (url.includes('/resource/7sqk-ycpk.json')) return new Response(JSON.stringify(latestDraw));
