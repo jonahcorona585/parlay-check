@@ -20,7 +20,7 @@ describe('allowlisted NFL data proxy', () => {
 
   it('omits credentials and forwards only the allowlisted upstream response', async () => {
     const fakeFetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
-      expect(String(input)).toBe('https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv');
+      expect(String(input)).toBe('https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv.gz');
       expect(init?.method).toBe('GET');
       expect(init?.credentials).toBe('omit');
       expect(init?.redirect).toBe('manual');
