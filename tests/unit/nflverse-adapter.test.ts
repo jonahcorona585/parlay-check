@@ -150,7 +150,7 @@ describe('nflverse CSV normalization', () => {
     const game: Event = { id: '2026_17_BUF_MIA', sport: 'NFL', homeTeamId: 'MIA', awayTeamId: 'BUF',
       startsAtUtc: '2027-01-01T01:15:00.000Z', status: 'scheduled', source: stamp };
     const schedules = [{ game_id: game.id, season: '2026', week: '17', game_type: 'REG' }];
-    const rows = [
+    const rows: CsvRow[] = [
       { season: '2026', week: '17', game_type: 'REG', team: 'BUF', gsis_id: 'p1', full_name: 'Player One', football_name: 'Player', position: 'QB', status: 'ACT' },
       { season: '2026', week: '16', game_type: 'REG', team: 'BUF', gsis_id: 'p2', full_name: 'Wrong Week', position: 'QB', status: 'ACT' },
       { season: '2026', week: '17', game_type: 'REG', team: 'MIA', gsis_id: 'p3', full_name: 'Inactive Player', position: 'WR', status: 'INA' },
