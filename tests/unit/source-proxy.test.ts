@@ -33,7 +33,8 @@ describe('allowlisted NFL data proxy', () => {
 
   it('follows only HTTPS redirects to the GitHub release asset host', async () => {
     const releaseUrl = 'https://release-assets.githubusercontent.com/assets/data.csv';
-    const fakeFetch = vi.fn(async (input: RequestInfo | URL) => {
+    const fakeFetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      expect(init?.redirect).toBe('manual');
       if (fakeFetch.mock.calls.length === 1) {
         return new Response(null, { status: 302, headers: { location: releaseUrl } });
       }
