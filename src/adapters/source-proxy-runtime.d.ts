@@ -1,7 +1,8 @@
 export interface ProxyResponse {
   status: number;
   contentType: string;
-  body: string;
+  body: string | Uint8Array;
+  contentEncoding?: 'gzip';
 }
 export declare const SOURCE_PROXY_PATH: string;
 export declare function resolveAllowlistedSource(sourceId: string, currentYear?: number): string | undefined;
