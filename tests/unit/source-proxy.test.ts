@@ -1,7 +1,8 @@
-import { gunzipSync, gzipSync } from 'node:zlib';
 import { describe, expect, it, vi } from 'vitest';
 import { clearNflverseResponseCache, fetchCachedText } from '../../src/adapters/nflverse';
 import { fetchAllowlistedSource, resolveAllowlistedSource, sourceProxyUrl } from '../../src/adapters/source-proxy';
+
+const gzipFixture = Uint8Array.from([0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00]);
 
 describe('allowlisted NFL data proxy', () => {
   it('maps only approved nflverse assets to the GitHub release host', () => {
@@ -24,12 +25,12 @@ describe('allowlisted NFL data proxy', () => {
       expect(init?.method).toBe('GET');
       expect(init?.credentials).toBe('omit');
       expect(init?.redirect).toBe('manual');
-      return new Response(gzipSync('game_id,season\n'), { status: 200 });
+      return new Response(gzipFixture, { status: 200 });
     });
     const result = await fetchAllowlistedSource('nflverse:asset:schedules:games.csv', fakeFetch);
     expect(result.status).toBe(200);
     expect(result.contentEncoding).toBe('gzip');
-    expect(gunzipSync(result.body as Uint8Array).toString('utf8')).toContain('game_id,season');
+    expect(result.body).toEqual(gzipFixture);
     expect(fakeFetch).toHaveBeenCalledTimes(1);
   });
 
@@ -46,7 +47,7 @@ describe('allowlisted NFL data proxy', () => {
     const result = await fetchAllowlistedSource('nflverse:asset:schedules:games.csv', fakeFetch);
     expect(result.status).toBe(200);
     expect(result.contentEncoding).toBe('gzip');
-    expect(gunzipSync(result.body as Uint8Array).toString('utf8')).toBe('game_id,season\n');
+    expect(result.body).toEqual(gzipFixture);
     expect(fakeFetch).toHaveBeenCalledTimes(2);
     expect(fakeFetch.mock.calls[0][1]?.redirect).toBe('manual');
   });
