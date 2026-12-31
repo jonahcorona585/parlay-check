@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-31T17:46:48.872Z",
+  "generatedAt": "2026-12-31T18:48:11.031Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -307425,11 +307425,49 @@
       "recordedAt": "2026-12-31T17:46:48.839Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "basketball_nba:401910240:4065663:player_points:Over:1.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401910240",
+      "player": "Josh Okogie",
+      "playerId": "espn:4065663",
+      "market": "player_points",
+      "side": "Over",
+      "line": 1.5,
+      "team": "Utah Jazz",
+      "opponentTeam": "Boston Celtics",
+      "predictedProbability": 0.6285,
+      "rawProbability": 0.6285,
+      "modelVersion": "walk-forward-v4",
+      "commenceTime": "2027-01-02T02:30Z",
+      "recordedAt": "2026-12-31T18:48:10.998Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "basketball_nba:401910247:4065663:player_points:Over:1.5",
+      "sportKey": "basketball_nba",
+      "eventId": "401910247",
+      "player": "Josh Okogie",
+      "playerId": "espn:4065663",
+      "market": "player_points",
+      "side": "Over",
+      "line": 1.5,
+      "team": "Utah Jazz",
+      "opponentTeam": "Oklahoma City Thunder",
+      "predictedProbability": 0.6154,
+      "rawProbability": 0.6154,
+      "modelVersion": "walk-forward-v4",
+      "commenceTime": "2027-01-03T01:00Z",
+      "recordedAt": "2026-12-31T18:48:10.998Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-31T17:46:48.872Z",
-    "totalPredictions": 16216,
+    "generatedAt": "2026-12-31T18:48:11.031Z",
+    "totalPredictions": 16218,
     "sports": {
       "basketball_nba": {
         "graded": 7064,
@@ -307437,7 +307475,7 @@
         "wins": 4691,
         "losses": 2289,
         "pushes": 84,
-        "pending": 4947,
+        "pending": 4949,
         "accuracy": 0.6721,
         "learning": {
           "sampleSize": 38,
