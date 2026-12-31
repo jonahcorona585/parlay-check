@@ -163,7 +163,7 @@ export async function loadQuickDrawHistory(now = new Date(), fetcher: typeof fet
     catch { return { status: 'error', message: 'NY Open Data returned malformed JSON.', checkedAt: recordsResponse.checkedAt, retryable: false }; }
     if (!Array.isArray(rows)) return { status: 'error', message: 'NY Open Data results were not a row array.', checkedAt: recordsResponse.checkedAt, retryable: false };
     const providerUpdatedAt = metadataUpdatedAt(metadata);
-    const maxAgeSeconds = 48 * 60 * 60;
+    const maxAgeSeconds = 4 * 60 * 60;
     const sourceCheckedAt = [recordsResponse.checkedAt, metadataResponse.checkedAt]
       .sort((a, b) => Date.parse(a) - Date.parse(b))[0] ?? checkedAt;
     const ageSeconds = providerUpdatedAt ? Math.floor((Date.parse(sourceCheckedAt) - Date.parse(providerUpdatedAt)) / 1000) : Number.NaN;
