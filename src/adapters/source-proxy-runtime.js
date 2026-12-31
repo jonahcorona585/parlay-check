@@ -15,17 +15,17 @@ export function resolveAllowlistedSource(sourceId, currentYear = new Date().getU
   if (parts[1] !== 'asset' || parts.length !== 4) return undefined;
   const [, , tag, filename] = parts;
   if (tag === 'schedules' && filename === 'games.csv') return `${NFLVERSE_RELEASE_ROOT}/schedules/games.csv`;
-  const stats = /^stats_player_week_(\\d{4})\\.csv$/.exec(filename);
+  const stats = /^stats_player_week_(\d{4})\.csv$/.exec(filename);
   if (tag === 'stats_player' && stats) {
     const year = Number(stats[1]);
     return year >= currentYear - 5 && year <= currentYear ? `${NFLVERSE_RELEASE_ROOT}/stats_player/${filename}` : undefined;
   }
-  const roster = /^roster_weekly_(\\d{4})\\.csv$/.exec(filename);
+  const roster = /^roster_weekly_(\d{4})\.csv$/.exec(filename);
   if (tag === 'weekly_rosters' && roster) {
     const year = Number(roster[1]);
     return year >= currentYear - 1 && year <= currentYear ? `${NFLVERSE_RELEASE_ROOT}/weekly_rosters/${filename}` : undefined;
   }
-  const injury = /^injuries_(\\d{4})\\.csv$/.exec(filename);
+  const injury = /^injuries_(\d{4})\.csv$/.exec(filename);
   if (tag === 'injuries' && injury) {
     const year = Number(injury[1]);
     return year >= currentYear - 1 && year <= currentYear ? `${NFLVERSE_RELEASE_ROOT}/injuries/${filename}` : undefined;
