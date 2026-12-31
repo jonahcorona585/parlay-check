@@ -5,8 +5,8 @@
   "officialBoardUrl": "https://nylottery.ny.gov/live-drawings/quickdraw/",
   "publicationCadence": "daily",
   "sourceStatus": "delayed-archive",
-  "updatedAt": "2026-12-31T02:02:47.100Z",
-  "checkedAt": "2026-12-31T02:02:47.100Z",
+  "updatedAt": "2026-12-31T02:06:49.189Z",
+  "checkedAt": "2026-12-31T02:06:49.189Z",
   "latestDrawDate": "2026-12-30T08:24:00.000Z",
   "latestDraws": [
     {
@@ -46320,13 +46320,36 @@
         "resultDrawId": null,
         "matchedNumbers": null,
         "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798689840000",
+        "bucket": 1798689840000,
+        "createdAt": "2026-12-31T02:06:49.229Z",
+        "targetTimestamp": "2026-12-31T04:04:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          22,
+          25,
+          33,
+          46,
+          51
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
       }
     ],
-    "generatedAt": "2026-12-31T02:02:47.160Z",
+    "generatedAt": "2026-12-31T02:06:49.229Z",
     "newPredictions": 1,
     "settledCount": 903,
     "meanMatches": 1.2203765227021042,
     "expectedRandomMatches": 1.25,
-    "coverageThrough": "2026-12-31T04:00:00.000Z"
+    "coverageThrough": "2026-12-31T04:04:00.000Z"
   }
 }

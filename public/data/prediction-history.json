@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-31T02:02:41.488Z",
+  "generatedAt": "2026-12-31T02:06:45.200Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -108791,6 +108791,46 @@
       "gradedAt": "2026-12-31T02:02:41.398Z"
     },
     {
+      "id": "football_nfl:401873155:2531358:player_receptions:Under:0.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873155",
+      "player": "Chris Manhertz",
+      "playerId": "espn:2531358",
+      "market": "player_receptions",
+      "side": "Under",
+      "line": 0.5,
+      "team": "New York Giants",
+      "opponentTeam": "Detroit Lions",
+      "predictedProbability": 0.7863,
+      "rawProbability": 0.7863,
+      "modelVersion": "walk-forward-v2",
+      "commenceTime": "2026-12-29T01:15Z",
+      "recordedAt": "2026-12-27T17:11:25.917Z",
+      "result": "win",
+      "actual": 0,
+      "gradedAt": "2026-12-31T02:06:45.137Z"
+    },
+    {
+      "id": "football_nfl:401873155:2531358:player_rec_yds:Under:0.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873155",
+      "player": "Chris Manhertz",
+      "playerId": "espn:2531358",
+      "market": "player_rec_yds",
+      "side": "Under",
+      "line": 0.5,
+      "team": "New York Giants",
+      "opponentTeam": "Detroit Lions",
+      "predictedProbability": 0.7244,
+      "rawProbability": 0.7244,
+      "modelVersion": "walk-forward-v2",
+      "commenceTime": "2026-12-29T01:15Z",
+      "recordedAt": "2026-12-27T17:11:25.917Z",
+      "result": "win",
+      "actual": 0,
+      "gradedAt": "2026-12-31T02:06:45.137Z"
+    },
+    {
       "id": "basketball_nba:401910195:3102529:player_threes:Under:0.5",
       "sportKey": "basketball_nba",
       "eventId": "401910195",
@@ -117854,25 +117894,6 @@
       "actual": null
     },
     {
-      "id": "football_nfl:401873155:2531358:player_receptions:Under:0.5",
-      "sportKey": "football_nfl",
-      "eventId": "401873155",
-      "player": "Chris Manhertz",
-      "playerId": "espn:2531358",
-      "market": "player_receptions",
-      "side": "Under",
-      "line": 0.5,
-      "team": "New York Giants",
-      "opponentTeam": "Detroit Lions",
-      "predictedProbability": 0.7863,
-      "rawProbability": 0.7863,
-      "modelVersion": "walk-forward-v2",
-      "commenceTime": "2026-12-29T01:15Z",
-      "recordedAt": "2026-12-27T17:11:25.917Z",
-      "result": null,
-      "actual": null
-    },
-    {
       "id": "football_nfl:401873158:4688813:player_rush_attempts:Under:0.5",
       "sportKey": "football_nfl",
       "eventId": "401873158",
@@ -118381,25 +118402,6 @@
       "rawProbability": 0.727,
       "modelVersion": "walk-forward-v2",
       "commenceTime": "2027-01-02T21:30Z",
-      "recordedAt": "2026-12-27T17:11:25.917Z",
-      "result": null,
-      "actual": null
-    },
-    {
-      "id": "football_nfl:401873155:2531358:player_rec_yds:Under:0.5",
-      "sportKey": "football_nfl",
-      "eventId": "401873155",
-      "player": "Chris Manhertz",
-      "playerId": "espn:2531358",
-      "market": "player_rec_yds",
-      "side": "Under",
-      "line": 0.5,
-      "team": "New York Giants",
-      "opponentTeam": "Detroit Lions",
-      "predictedProbability": 0.7244,
-      "rawProbability": 0.7244,
-      "modelVersion": "walk-forward-v2",
-      "commenceTime": "2026-12-29T01:15Z",
       "recordedAt": "2026-12-27T17:11:25.917Z",
       "result": null,
       "actual": null
@@ -170721,6 +170723,46 @@
       "gradedAt": "2026-12-31T02:02:41.402Z"
     },
     {
+      "id": "football_nfl:401873155:2531358:player_receptions:Under:0.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873155",
+      "player": "Chris Manhertz",
+      "playerId": "espn:2531358",
+      "market": "player_receptions",
+      "side": "Under",
+      "line": 0.5,
+      "team": "New York Giants",
+      "opponentTeam": "Detroit Lions",
+      "predictedProbability": 0.791,
+      "rawProbability": 0.791,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2026-12-29T01:15Z",
+      "recordedAt": "2026-12-27T17:43:00.620Z",
+      "result": "win",
+      "actual": 0,
+      "gradedAt": "2026-12-31T02:06:45.139Z"
+    },
+    {
+      "id": "football_nfl:401873155:2531358:player_rec_yds:Under:0.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873155",
+      "player": "Chris Manhertz",
+      "playerId": "espn:2531358",
+      "market": "player_rec_yds",
+      "side": "Under",
+      "line": 0.5,
+      "team": "New York Giants",
+      "opponentTeam": "Detroit Lions",
+      "predictedProbability": 0.711,
+      "rawProbability": 0.711,
+      "modelVersion": "walk-forward-v3",
+      "commenceTime": "2026-12-29T01:15Z",
+      "recordedAt": "2026-12-27T17:43:00.620Z",
+      "result": "win",
+      "actual": 0,
+      "gradedAt": "2026-12-31T02:06:45.139Z"
+    },
+    {
       "id": "basketball_nba:401910214:4701208:player_threes:Under:0.5",
       "sportKey": "basketball_nba",
       "eventId": "401910214",
@@ -181418,25 +181460,6 @@
       "actual": null
     },
     {
-      "id": "football_nfl:401873155:2531358:player_receptions:Under:0.5",
-      "sportKey": "football_nfl",
-      "eventId": "401873155",
-      "player": "Chris Manhertz",
-      "playerId": "espn:2531358",
-      "market": "player_receptions",
-      "side": "Under",
-      "line": 0.5,
-      "team": "New York Giants",
-      "opponentTeam": "Detroit Lions",
-      "predictedProbability": 0.791,
-      "rawProbability": 0.791,
-      "modelVersion": "walk-forward-v3",
-      "commenceTime": "2026-12-29T01:15Z",
-      "recordedAt": "2026-12-27T17:43:00.620Z",
-      "result": null,
-      "actual": null
-    },
-    {
       "id": "football_nfl:401873155:2975417:player_rush_attempts:Under:0.5",
       "sportKey": "football_nfl",
       "eventId": "401873155",
@@ -182382,25 +182405,6 @@
       "rawProbability": 0.7119,
       "modelVersion": "walk-forward-v3",
       "commenceTime": "2027-01-01T01:15Z",
-      "recordedAt": "2026-12-27T17:43:00.620Z",
-      "result": null,
-      "actual": null
-    },
-    {
-      "id": "football_nfl:401873155:2531358:player_rec_yds:Under:0.5",
-      "sportKey": "football_nfl",
-      "eventId": "401873155",
-      "player": "Chris Manhertz",
-      "playerId": "espn:2531358",
-      "market": "player_rec_yds",
-      "side": "Under",
-      "line": 0.5,
-      "team": "New York Giants",
-      "opponentTeam": "Detroit Lions",
-      "predictedProbability": 0.711,
-      "rawProbability": 0.711,
-      "modelVersion": "walk-forward-v3",
-      "commenceTime": "2026-12-29T01:15Z",
       "recordedAt": "2026-12-27T17:43:00.620Z",
       "result": null,
       "actual": null
@@ -293259,7 +293263,7 @@
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-31T02:02:41.488Z",
+    "generatedAt": "2026-12-31T02:06:45.200Z",
     "totalPredictions": 15505,
     "sports": {
       "basketball_nba": {
@@ -293282,22 +293286,22 @@
         }
       },
       "football_nfl": {
-        "graded": 1393,
-        "settled": 1393,
-        "wins": 1027,
+        "graded": 1397,
+        "settled": 1397,
+        "wins": 1031,
         "losses": 366,
         "pushes": 0,
-        "pending": 2812,
-        "accuracy": 0.7373,
+        "pending": 2808,
+        "accuracy": 0.738,
         "learning": {
           "sampleSize": 0,
           "rawBrier": null,
           "forecastBrier": null
         },
         "previousModelLearning": {
-          "sampleSize": 538,
-          "rawBrier": 0.1797858307806691,
-          "forecastBrier": 0.1797858307806691
+          "sampleSize": 540,
+          "rawBrier": 0.17934518520370366,
+          "forecastBrier": 0.17934518520370366
         }
       }
     }

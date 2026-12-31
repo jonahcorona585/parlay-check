@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T02:02:41.544Z",
+  "generatedAt": "2026-12-31T02:06:45.235Z",
   "provider": "ESPN public athlete gamelog API",
   "players": {
     "basketball_nba": {
@@ -1704044,11 +1704044,36 @@
         "team": "Phoenix Suns",
         "position": "G",
         "athleteId": "4592714",
-        "fetchedAt": "2026-12-24T01:38:27.171Z",
+        "fetchedAt": "2026-12-31T02:06:35.441Z",
         "seasonFetchedAt": {
+          "2022": "2026-12-31T02:06:35.441Z",
           "2026": "2026-12-24T01:38:27.171Z"
         },
         "games": [
+          {
+            "eventId": "401910183",
+            "date": "2026-12-24T02:00:00.000+00:00",
+            "opponent": "Indiana Pacers",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 9,
+                "fg": 3,
+                "fgpct": 75,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 100,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 1,
+                "pts": 7
+              }
+            }
+          },
           {
             "eventId": "401910119",
             "date": "2026-12-17T00:00:00.000+00:00",
@@ -1704058,9 +1704083,11 @@
               "december": {
                 "min": 2,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -1704080,9 +1704107,11 @@
               "december": {
                 "min": 3,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 1,
                 "blk": 0,
@@ -1704102,9 +1704131,11 @@
               "december": {
                 "min": 1,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -1704124,9 +1704155,11 @@
               "december": {
                 "min": 2,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -1704145,10 +1704178,12 @@
             "categories": {
               "november": {
                 "min": 6,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 2,
                 "blk": 1,
@@ -1704168,9 +1704203,11 @@
               "november": {
                 "min": 2,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 0,
                 "blk": 0,
@@ -1704190,9 +1704227,11 @@
               "november": {
                 "min": 3,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 1,
                 "blk": 0,
@@ -1704211,10 +1704250,12 @@
             "categories": {
               "october": {
                 "min": 7,
-                "fg": 50,
+                "fg": 1,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 1,
                 "blk": 1,
@@ -1704233,10 +1704274,12 @@
             "categories": {
               "preseason": {
                 "min": 9,
-                "fg": 42.9,
+                "fg": 3,
+                "fgpct": 42.9,
                 "3pt": 2,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -1704255,10 +1704298,12 @@
             "categories": {
               "preseason": {
                 "min": 20,
-                "fg": 50,
+                "fg": 3,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 1,
                 "ast": 4,
                 "blk": 0,
@@ -1704277,10 +1704322,12 @@
             "categories": {
               "preseason": {
                 "min": 12,
-                "fg": 40,
+                "fg": 2,
+                "fgpct": 40,
                 "3pt": 2,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 0,
                 "ast": 1,
                 "blk": 0,
@@ -1704300,9 +1704347,11 @@
               "preseason": {
                 "min": 7,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 0,
                 "ast": 1,
                 "blk": 0,
@@ -1704310,974 +1704359,6 @@
                 "pf": 0,
                 "to": 2,
                 "pts": 1
-              }
-            }
-          },
-          {
-            "eventId": "401866759",
-            "date": "2026-04-18T02:00:00.000+00:00",
-            "opponent": "Phoenix Suns",
-            "gameResult": "L",
-            "categories": {
-              "april": {
-                "min": 1,
-                "fg": 50,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 0,
-                "reb": 0,
-                "ast": 0,
-                "blk": 0,
-                "stl": 0,
-                "pf": 0,
-                "to": 0,
-                "pts": 2
-              }
-            }
-          },
-          {
-            "eventId": "401811054",
-            "date": "2026-04-13T00:30:00.000+00:00",
-            "opponent": "LA Clippers",
-            "gameResult": "L",
-            "categories": {
-              "april": {
-                "min": 19,
-                "fg": 37.5,
-                "3pt": 1,
-                "3p": 33.3,
-                "ft": 0,
-                "reb": 3,
-                "ast": 3,
-                "blk": 0,
-                "stl": 0,
-                "pf": 2,
-                "to": 1,
-                "pts": 7
-              }
-            }
-          },
-          {
-            "eventId": "401811039",
-            "date": "2026-04-11T02:00:00.000+00:00",
-            "opponent": "Sacramento Kings",
-            "gameResult": "L",
-            "categories": {
-              "april": {
-                "min": 14,
-                "fg": 33.3,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 0,
-                "reb": 1,
-                "ast": 4,
-                "blk": 0,
-                "stl": 0,
-                "pf": 1,
-                "to": 0,
-                "pts": 2
-              }
-            }
-          },
-          {
-            "eventId": "401811025",
-            "date": "2026-04-10T02:00:00.000+00:00",
-            "opponent": "Los Angeles Lakers",
-            "gameResult": "L",
-            "categories": {
-              "april": {
-                "min": 38,
-                "fg": 41.7,
-                "3pt": 2,
-                "3p": 40,
-                "ft": 0,
-                "reb": 4,
-                "ast": 6,
-                "blk": 0,
-                "stl": 1,
-                "pf": 0,
-                "to": 3,
-                "pts": 12
-              }
-            }
-          },
-          {
-            "eventId": "401811009",
-            "date": "2026-04-08T02:00:00.000+00:00",
-            "opponent": "Sacramento Kings",
-            "gameResult": "W",
-            "categories": {
-              "april": {
-                "min": 41,
-                "fg": 31.3,
-                "3pt": 3,
-                "3p": 37.5,
-                "ft": 50,
-                "reb": 2,
-                "ast": 3,
-                "blk": 0,
-                "stl": 1,
-                "pf": 2,
-                "to": 3,
-                "pts": 14
-              }
-            }
-          },
-          {
-            "eventId": "401810997",
-            "date": "2026-04-06T02:00:00.000+00:00",
-            "opponent": "Houston Rockets",
-            "gameResult": "L",
-            "categories": {
-              "april": {
-                "min": 12,
-                "fg": 50,
-                "3pt": 1,
-                "3p": 50,
-                "ft": 100,
-                "reb": 1,
-                "ast": 3,
-                "blk": 0,
-                "stl": 1,
-                "pf": 0,
-                "to": 0,
-                "pts": 7
-              }
-            }
-          },
-          {
-            "eventId": "401810972",
-            "date": "2026-04-03T02:00:00.000+00:00",
-            "opponent": "Cleveland Cavaliers",
-            "gameResult": "L",
-            "categories": {
-              "april": {
-                "min": 16,
-                "fg": 62.5,
-                "3pt": 2,
-                "3p": 50,
-                "ft": 0,
-                "reb": 1,
-                "ast": 2,
-                "blk": 0,
-                "stl": 0,
-                "pf": 0,
-                "to": 1,
-                "pts": 12
-              }
-            }
-          },
-          {
-            "eventId": "401810968",
-            "date": "2026-04-02T02:00:00.000+00:00",
-            "opponent": "San Antonio Spurs",
-            "gameResult": "L",
-            "categories": {
-              "april": {
-                "min": 38,
-                "fg": 40,
-                "3pt": 2,
-                "3p": 33.3,
-                "ft": 0,
-                "reb": 8,
-                "ast": 7,
-                "blk": 1,
-                "stl": 1,
-                "pf": 1,
-                "to": 5,
-                "pts": 14
-              }
-            }
-          },
-          {
-            "eventId": "401810945",
-            "date": "2026-03-30T02:00:00.000+00:00",
-            "opponent": "Denver Nuggets",
-            "gameResult": "L",
-            "categories": {
-              "march": {
-                "min": 24,
-                "fg": 33.3,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 33.3,
-                "reb": 5,
-                "ast": 8,
-                "blk": 0,
-                "stl": 2,
-                "pf": 2,
-                "to": 0,
-                "pts": 7
-              }
-            }
-          },
-          {
-            "eventId": "401810928",
-            "date": "2026-03-28T02:00:00.000+00:00",
-            "opponent": "Washington Wizards",
-            "gameResult": "W",
-            "categories": {
-              "march": {
-                "min": 25,
-                "fg": 55.6,
-                "3pt": 1,
-                "3p": 50,
-                "ft": 100,
-                "reb": 5,
-                "ast": 2,
-                "blk": 0,
-                "stl": 1,
-                "pf": 2,
-                "to": 2,
-                "pts": 13
-              }
-            }
-          },
-          {
-            "eventId": "401810915",
-            "date": "2026-03-26T02:00:00.000+00:00",
-            "opponent": "Brooklyn Nets",
-            "gameResult": "W",
-            "categories": {
-              "march": {
-                "min": 15,
-                "fg": 40,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 0,
-                "reb": 3,
-                "ast": 3,
-                "blk": 0,
-                "stl": 1,
-                "pf": 1,
-                "to": 2,
-                "pts": 4
-              }
-            }
-          },
-          {
-            "eventId": "401810899",
-            "date": "2026-03-24T01:30:00.000+00:00",
-            "opponent": "Dallas Mavericks",
-            "gameResult": "W",
-            "categories": {
-              "march": {
-                "min": 12,
-                "fg": 50,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 0,
-                "reb": 2,
-                "ast": 4,
-                "blk": 0,
-                "stl": 0,
-                "pf": 0,
-                "to": 1,
-                "pts": 2
-              }
-            }
-          },
-          {
-            "eventId": "401810881",
-            "date": "2026-03-22T00:00:00.000+00:00",
-            "opponent": "Atlanta Hawks",
-            "gameResult": "L",
-            "categories": {
-              "march": {
-                "min": 26,
-                "fg": 57.1,
-                "3pt": 2,
-                "3p": 50,
-                "ft": 0,
-                "reb": 0,
-                "ast": 3,
-                "blk": 0,
-                "stl": 1,
-                "pf": 1,
-                "to": 1,
-                "pts": 18
-              }
-            }
-          },
-          {
-            "eventId": "401810872",
-            "date": "2026-03-20T23:30:00.000+00:00",
-            "opponent": "Detroit Pistons",
-            "gameResult": "L",
-            "categories": {
-              "march": {
-                "min": 23,
-                "fg": 50,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 0,
-                "reb": 4,
-                "ast": 2,
-                "blk": 1,
-                "stl": 0,
-                "pf": 0,
-                "to": 2,
-                "pts": 6
-              }
-            }
-          },
-          {
-            "eventId": "401810854",
-            "date": "2026-03-18T23:00:00.000+00:00",
-            "opponent": "Boston Celtics",
-            "gameResult": "L",
-            "categories": {
-              "march": {
-                "min": 20,
-                "fg": 45.5,
-                "3pt": 2,
-                "3p": 66.7,
-                "ft": 100,
-                "reb": 1,
-                "ast": 2,
-                "blk": 0,
-                "stl": 1,
-                "pf": 1,
-                "to": 3,
-                "pts": 14
-              }
-            }
-          },
-          {
-            "eventId": "401810839",
-            "date": "2026-03-16T23:00:00.000+00:00",
-            "opponent": "Washington Wizards",
-            "gameResult": "W",
-            "categories": {
-              "march": {
-                "min": 22,
-                "fg": 33.3,
-                "3pt": 2,
-                "3p": 50,
-                "ft": 100,
-                "reb": 3,
-                "ast": 4,
-                "blk": 0,
-                "stl": 1,
-                "pf": 0,
-                "to": 1,
-                "pts": 10
-              }
-            }
-          },
-          {
-            "eventId": "401810836",
-            "date": "2026-03-16T00:00:00.000+00:00",
-            "opponent": "New York Knicks",
-            "gameResult": "L",
-            "categories": {
-              "march": {
-                "min": 23,
-                "fg": 37.5,
-                "3pt": 1,
-                "3p": 33.3,
-                "ft": 100,
-                "reb": 2,
-                "ast": 4,
-                "blk": 0,
-                "stl": 0,
-                "pf": 1,
-                "to": 0,
-                "pts": 9
-              }
-            }
-          },
-          {
-            "eventId": "401810821",
-            "date": "2026-03-14T02:00:00.000+00:00",
-            "opponent": "Minnesota Timberwolves",
-            "gameResult": "L",
-            "categories": {
-              "march": {
-                "min": 19,
-                "fg": 50,
-                "3pt": 1,
-                "3p": 33.3,
-                "ft": 0,
-                "reb": 2,
-                "ast": 3,
-                "blk": 0,
-                "stl": 1,
-                "pf": 2,
-                "to": 2,
-                "pts": 7
-              }
-            }
-          },
-          {
-            "eventId": "401810798",
-            "date": "2026-03-11T02:00:00.000+00:00",
-            "opponent": "Chicago Bulls",
-            "gameResult": "L",
-            "categories": {
-              "march": {
-                "min": 30,
-                "fg": 43.8,
-                "3pt": 3,
-                "3p": 37.5,
-                "ft": 0,
-                "reb": 3,
-                "ast": 6,
-                "blk": 0,
-                "stl": 1,
-                "pf": 0,
-                "to": 1,
-                "pts": 17
-              }
-            }
-          },
-          {
-            "eventId": "401810789",
-            "date": "2026-03-10T01:00:00.000+00:00",
-            "opponent": "Utah Jazz",
-            "gameResult": "L",
-            "categories": {
-              "march": {
-                "min": 13,
-                "fg": 0,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 0,
-                "reb": 4,
-                "ast": 2,
-                "blk": 0,
-                "stl": 1,
-                "pf": 1,
-                "to": 1,
-                "pts": 0
-              }
-            }
-          },
-          {
-            "eventId": "401810775",
-            "date": "2026-03-08T01:30:00.000+00:00",
-            "opponent": "Oklahoma City Thunder",
-            "gameResult": "L",
-            "categories": {
-              "march": {
-                "min": 25,
-                "fg": 66.7,
-                "3pt": 1,
-                "3p": 50,
-                "ft": 0,
-                "reb": 1,
-                "ast": 1,
-                "blk": 0,
-                "stl": 1,
-                "pf": 2,
-                "to": 2,
-                "pts": 9
-              }
-            }
-          },
-          {
-            "eventId": "401810757",
-            "date": "2026-03-06T00:30:00.000+00:00",
-            "opponent": "Houston Rockets",
-            "gameResult": "W",
-            "categories": {
-              "march": {
-                "min": 16,
-                "fg": 50,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 100,
-                "reb": 2,
-                "ast": 3,
-                "blk": 0,
-                "stl": 2,
-                "pf": 0,
-                "to": 1,
-                "pts": 8
-              }
-            }
-          },
-          {
-            "eventId": "401810737",
-            "date": "2026-03-03T03:00:00.000+00:00",
-            "opponent": "LA Clippers",
-            "gameResult": "L",
-            "categories": {
-              "march": {
-                "min": 21,
-                "fg": 37.5,
-                "3pt": 1,
-                "3p": 25,
-                "ft": 100,
-                "reb": 2,
-                "ast": 5,
-                "blk": 0,
-                "stl": 0,
-                "pf": 2,
-                "to": 1,
-                "pts": 9
-              }
-            }
-          },
-          {
-            "eventId": "401810721",
-            "date": "2026-03-01T01:30:00.000+00:00",
-            "opponent": "Los Angeles Lakers",
-            "gameResult": "L",
-            "categories": {
-              "february": {
-                "min": 27,
-                "fg": 33.3,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 66.7,
-                "reb": 3,
-                "ast": 4,
-                "blk": 0,
-                "stl": 0,
-                "pf": 2,
-                "to": 0,
-                "pts": 4
-              }
-            }
-          },
-          {
-            "eventId": "401810699",
-            "date": "2026-02-26T00:30:00.000+00:00",
-            "opponent": "Memphis Grizzlies",
-            "gameResult": "W",
-            "categories": {
-              "february": {
-                "min": 32,
-                "fg": 38.5,
-                "3pt": 2,
-                "3p": 40,
-                "ft": 0,
-                "reb": 2,
-                "ast": 9,
-                "blk": 1,
-                "stl": 1,
-                "pf": 4,
-                "to": 2,
-                "pts": 12
-              }
-            }
-          },
-          {
-            "eventId": "401810693",
-            "date": "2026-02-25T01:00:00.000+00:00",
-            "opponent": "New Orleans Pelicans",
-            "gameResult": "L",
-            "categories": {
-              "february": {
-                "min": 23,
-                "fg": 28.6,
-                "3pt": 1,
-                "3p": 25,
-                "ft": 0,
-                "reb": 2,
-                "ast": 4,
-                "blk": 0,
-                "stl": 1,
-                "pf": 1,
-                "to": 3,
-                "pts": 5
-              }
-            }
-          },
-          {
-            "eventId": "401810675",
-            "date": "2026-02-22T20:30:00.000+00:00",
-            "opponent": "Denver Nuggets",
-            "gameResult": "W",
-            "categories": {
-              "february": {
-                "min": 19,
-                "fg": 33.3,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 0,
-                "reb": 0,
-                "ast": 5,
-                "blk": 0,
-                "stl": 1,
-                "pf": 4,
-                "to": 2,
-                "pts": 2
-              }
-            }
-          },
-          {
-            "eventId": "401810654",
-            "date": "2026-02-20T03:00:00.000+00:00",
-            "opponent": "Boston Celtics",
-            "gameResult": "L",
-            "categories": {
-              "february": {
-                "min": 27,
-                "fg": 28.6,
-                "3pt": 1,
-                "3p": 33.3,
-                "ft": 0,
-                "reb": 2,
-                "ast": 7,
-                "blk": 0,
-                "stl": 2,
-                "pf": 0,
-                "to": 0,
-                "pts": 5
-              }
-            }
-          },
-          {
-            "eventId": "401810643",
-            "date": "2026-02-12T03:00:00.000+00:00",
-            "opponent": "San Antonio Spurs",
-            "gameResult": "L",
-            "categories": {
-              "february": {
-                "min": 31,
-                "fg": 36.4,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 50,
-                "reb": 4,
-                "ast": 4,
-                "blk": 0,
-                "stl": 0,
-                "pf": 1,
-                "to": 2,
-                "pts": 9
-              }
-            }
-          },
-          {
-            "eventId": "401810623",
-            "date": "2026-02-10T03:00:00.000+00:00",
-            "opponent": "Memphis Grizzlies",
-            "gameResult": "W",
-            "categories": {
-              "february": {
-                "min": 32,
-                "fg": 61.5,
-                "3pt": 1,
-                "3p": 20,
-                "ft": 0,
-                "reb": 3,
-                "ast": 7,
-                "blk": 0,
-                "stl": 2,
-                "pf": 2,
-                "to": 2,
-                "pts": 17
-              }
-            }
-          },
-          {
-            "eventId": "401810608",
-            "date": "2026-02-08T01:30:00.000+00:00",
-            "opponent": "Los Angeles Lakers",
-            "gameResult": "L",
-            "categories": {
-              "february": {
-                "min": 28,
-                "fg": 50,
-                "3pt": 2,
-                "3p": 40,
-                "ft": 0,
-                "reb": 5,
-                "ast": 7,
-                "blk": 0,
-                "stl": 1,
-                "pf": 3,
-                "to": 1,
-                "pts": 14
-              }
-            }
-          },
-          {
-            "eventId": "401810594",
-            "date": "2026-02-06T03:00:00.000+00:00",
-            "opponent": "Phoenix Suns",
-            "gameResult": "W",
-            "categories": {
-              "february": {
-                "min": 32,
-                "fg": 54.5,
-                "3pt": 6,
-                "3p": 60,
-                "ft": 100,
-                "reb": 6,
-                "ast": 4,
-                "blk": 0,
-                "stl": 2,
-                "pf": 2,
-                "to": 4,
-                "pts": 20
-              }
-            }
-          },
-          {
-            "eventId": "401810579",
-            "date": "2026-02-04T03:00:00.000+00:00",
-            "opponent": "Philadelphia 76ers",
-            "gameResult": "L",
-            "categories": {
-              "february": {
-                "min": 26,
-                "fg": 62.5,
-                "3pt": 3,
-                "3p": 75,
-                "ft": 0,
-                "reb": 4,
-                "ast": 3,
-                "blk": 0,
-                "stl": 1,
-                "pf": 1,
-                "to": 5,
-                "pts": 13
-              }
-            }
-          },
-          {
-            "eventId": "401810551",
-            "date": "2026-01-31T03:00:00.000+00:00",
-            "opponent": "Detroit Pistons",
-            "gameResult": "L",
-            "categories": {
-              "january": {
-                "min": 8,
-                "fg": 0,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 50,
-                "reb": 2,
-                "ast": 3,
-                "blk": 1,
-                "stl": 0,
-                "pf": 0,
-                "to": 0,
-                "pts": 1
-              }
-            }
-          },
-          {
-            "eventId": "401810533",
-            "date": "2026-01-29T02:00:00.000+00:00",
-            "opponent": "Utah Jazz",
-            "gameResult": "W",
-            "categories": {
-              "january": {
-                "min": 4,
-                "fg": 0,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 50,
-                "reb": 1,
-                "ast": 0,
-                "blk": 0,
-                "stl": 0,
-                "pf": 0,
-                "to": 0,
-                "pts": 1
-              }
-            }
-          },
-          {
-            "eventId": "401810518",
-            "date": "2026-01-27T02:30:00.000+00:00",
-            "opponent": "Minnesota Timberwolves",
-            "gameResult": "L",
-            "categories": {
-              "january": {
-                "min": 34,
-                "fg": 36.4,
-                "3pt": 2,
-                "3p": 50,
-                "ft": 0,
-                "reb": 5,
-                "ast": 6,
-                "blk": 0,
-                "stl": 1,
-                "pf": 1,
-                "to": 4,
-                "pts": 10
-              }
-            }
-          },
-          {
-            "eventId": "401857824",
-            "date": "2026-01-25T22:30:00.000+00:00",
-            "opponent": "Minnesota Timberwolves",
-            "gameResult": "W",
-            "categories": {
-              "january": {
-                "min": 3,
-                "fg": 0,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 0,
-                "reb": 1,
-                "ast": 0,
-                "blk": 0,
-                "stl": 1,
-                "pf": 0,
-                "to": 0,
-                "pts": 0
-              }
-            }
-          },
-          {
-            "eventId": "401810473",
-            "date": "2026-01-21T03:00:00.000+00:00",
-            "opponent": "Toronto Raptors",
-            "gameResult": "L",
-            "categories": {
-              "january": {
-                "min": 9,
-                "fg": 100,
-                "3pt": 1,
-                "3p": 100,
-                "ft": 0,
-                "reb": 2,
-                "ast": 5,
-                "blk": 0,
-                "stl": 0,
-                "pf": 1,
-                "to": 1,
-                "pts": 9
-              }
-            }
-          },
-          {
-            "eventId": "401810467",
-            "date": "2026-01-20T03:00:00.000+00:00",
-            "opponent": "Miami Heat",
-            "gameResult": "W",
-            "categories": {
-              "january": {
-                "min": 13,
-                "fg": 0,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 0,
-                "reb": 0,
-                "ast": 3,
-                "blk": 0,
-                "stl": 0,
-                "pf": 0,
-                "to": 1,
-                "pts": 0
-              }
-            }
-          },
-          {
-            "eventId": "401810454",
-            "date": "2026-01-18T01:30:00.000+00:00",
-            "opponent": "Charlotte Hornets",
-            "gameResult": "W",
-            "categories": {
-              "january": {
-                "min": 4,
-                "fg": 0,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 0,
-                "reb": 2,
-                "ast": 0,
-                "blk": 0,
-                "stl": 0,
-                "pf": 0,
-                "to": 0,
-                "pts": 0
-              }
-            }
-          },
-          {
-            "eventId": "401810439",
-            "date": "2026-01-16T03:00:00.000+00:00",
-            "opponent": "New York Knicks",
-            "gameResult": "W",
-            "categories": {
-              "january": {
-                "min": 1,
-                "fg": 0,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 0,
-                "reb": 0,
-                "ast": 0,
-                "blk": 0,
-                "stl": 0,
-                "pf": 0,
-                "to": 0,
-                "pts": 0
-              }
-            }
-          },
-          {
-            "eventId": "401810425",
-            "date": "2026-01-14T04:00:00.000+00:00",
-            "opponent": "Portland Trail Blazers",
-            "gameResult": "W",
-            "categories": {
-              "january": {
-                "min": 6,
-                "fg": 0,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 0,
-                "reb": 1,
-                "ast": 0,
-                "blk": 0,
-                "stl": 1,
-                "pf": 0,
-                "to": 1,
-                "pts": 0
-              }
-            }
-          },
-          {
-            "eventId": "401810394",
-            "date": "2026-01-10T03:00:00.000+00:00",
-            "opponent": "Sacramento Kings",
-            "gameResult": "W",
-            "categories": {
-              "january": {
-                "min": 4,
-                "fg": 0,
-                "3pt": 0,
-                "3p": 0,
-                "ft": 0,
-                "reb": 1,
-                "ast": 2,
-                "blk": 0,
-                "stl": 0,
-                "pf": 0,
-                "to": 1,
-                "pts": 0
-              }
-            }
-          },
-          {
-            "eventId": "401810339",
-            "date": "2026-01-03T03:00:00.000+00:00",
-            "opponent": "Oklahoma City Thunder",
-            "gameResult": "L",
-            "categories": {
-              "january": {
-                "min": 31,
-                "fg": 12.5,
-                "3pt": 1,
-                "3p": 25,
-                "ft": 0,
-                "reb": 3,
-                "ast": 11,
-                "blk": 0,
-                "stl": 1,
-                "pf": 1,
-                "to": 3,
-                "pts": 3
               }
             }
           },
@@ -2099376,7 +2098457,7 @@
         "team": "Dallas Cowboys",
         "position": "P",
         "athleteId": "14950",
-        "fetchedAt": "2026-12-27T21:35:43.832Z",
+        "fetchedAt": "2026-12-31T02:06:42.552Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T23:23:21.341Z",
           "2023": "2026-12-27T22:38:45.276Z",
@@ -2099384,6 +2098465,26 @@
           "2025": "2026-12-28T01:05:28.423Z"
         },
         "games": [
+          {
+            "eventId": "401873154",
+            "date": "2026-12-28T01:20:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "L",
+            "categories": {
+              "punting": {
+                "punts": 2,
+                "avg": 0,
+                "lng": 54,
+                "yds": 0,
+                "tb": 0,
+                "tbpct": 0,
+                "in20": 0,
+                "in20pct": 0,
+                "att": 1,
+                "net": 52
+              }
+            }
+          },
           {
             "eventId": "401873136",
             "date": "2026-12-20T21:25:00.000+00:00",
@@ -2099661,26 +2098762,6 @@
                 "in20pct": 100,
                 "att": 0,
                 "net": 48
-              }
-            }
-          },
-          {
-            "eventId": "401772963",
-            "date": "2026-01-04T18:00:00.000+00:00",
-            "opponent": "New York Giants",
-            "gameResult": "L",
-            "categories": {
-              "punting": {
-                "punts": 2,
-                "avg": 15.5,
-                "lng": 65,
-                "yds": 31,
-                "tb": 0,
-                "tbpct": 0,
-                "in20": 0,
-                "in20pct": 0,
-                "att": 2,
-                "net": 39.5
               }
             }
           },
@@ -2101093,7 +2100174,7 @@
         "team": "Detroit Lions",
         "position": "LB",
         "athleteId": "14979",
-        "fetchedAt": "2026-12-27T21:35:43.480Z",
+        "fetchedAt": "2026-12-31T02:06:42.858Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T23:23:20.611Z",
           "2023": "2026-12-27T22:38:44.457Z",
@@ -2101101,6 +2100182,35 @@
           "2025": "2026-12-28T01:05:28.321Z"
         },
         "games": [
+          {
+            "eventId": "401873155",
+            "date": "2026-12-29T01:15:00.000+00:00",
+            "opponent": "New York Giants",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 3,
+                "solo": 1,
+                "ast": 2,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
           {
             "eventId": "401873138",
             "date": "2026-12-21T01:20:00.000+00:00",
@@ -2101142,35 +2100252,6 @@
                 "ast": 1,
                 "sack": 0,
                 "stf": 1.5,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0,
-                "pd": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772959",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "Philadelphia Eagles",
-            "gameResult": "W",
-            "categories": {
-              "tackles": {
-                "tot": 5,
-                "solo": 1,
-                "ast": 4,
-                "sack": 0,
-                "stf": 1,
                 "stfyds": 0
               },
               "fumbles": {
@@ -2128798,7 +2127879,7 @@
         "team": "New York Giants",
         "position": "TE",
         "athleteId": "2531358",
-        "fetchedAt": "2026-12-27T19:37:36.893Z",
+        "fetchedAt": "2026-12-31T02:06:42.746Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.385Z",
           "2023": "2026-12-25T20:29:44.012Z",
@@ -2128807,6 +2127888,35 @@
           "2026": "2026-12-25T22:01:07.980Z"
         },
         "games": [
+          {
+            "eventId": "401873155",
+            "date": "2026-12-29T01:15:00.000+00:00",
+            "opponent": "Detroit Lions",
+            "gameResult": "L",
+            "categories": {
+              "receiving": {
+                "rec": 0,
+                "tgts": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0
+              },
+              "rushing": {
+                "car": 0,
+                "yds": 0,
+                "avg": 0,
+                "lng": 0,
+                "td": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "kb": 0
+              }
+            }
+          },
           {
             "eventId": "401873130",
             "date": "2026-12-20T18:00:00.000+00:00",
@@ -2133607,8 +2132717,66 @@
         "team": "New England Patriots",
         "position": "S",
         "athleteId": "2574056",
-        "fetchedAt": "2026-12-21T17:26:21.679Z",
+        "fetchedAt": "2026-12-31T02:06:42.731Z",
         "games": [
+          {
+            "eventId": "401873151",
+            "date": "2026-12-27T18:00:00.000+00:00",
+            "opponent": "New York Jets",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 15,
+                "solo": 8,
+                "ast": 7,
+                "sack": 1,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 1,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873139",
+            "date": "2026-12-22T01:15:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 4,
+                "solo": 4,
+                "ast": 0,
+                "sack": 0,
+                "stf": 1,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
           {
             "eventId": "401873109",
             "date": "2026-12-11T01:15:00.000+00:00",
@@ -2133985,9 +2133153,540 @@
                 "pd": 0
               }
             }
+          },
+          {
+            "eventId": "401437954",
+            "date": "2023-01-08T01:15:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 5,
+                "solo": 3,
+                "ast": 2,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437932",
+            "date": "2022-12-30T01:15:00.000+00:00",
+            "opponent": "Dallas Cowboys",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 6,
+                "solo": 4,
+                "ast": 2,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 2,
+                "yds": 30,
+                "avg": 15,
+                "td": 0,
+                "lng": 0,
+                "pd": 2
+              }
+            }
+          },
+          {
+            "eventId": "401437925",
+            "date": "2022-12-24T19:00:00.000+00:00",
+            "opponent": "Houston Texans",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 9,
+                "solo": 6,
+                "ast": 3,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437913",
+            "date": "2022-12-18T21:25:00.000+00:00",
+            "opponent": "Los Angeles Chargers",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 5,
+                "solo": 3,
+                "ast": 2,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 1,
+                "yds": 3,
+                "avg": 3,
+                "td": 0,
+                "lng": 0,
+                "pd": 1
+              }
+            }
+          },
+          {
+            "eventId": "401437895",
+            "date": "2022-12-11T18:00:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 3,
+                "solo": 3,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 2
+              }
+            }
+          },
+          {
+            "eventId": "401437881",
+            "date": "2022-12-04T18:00:00.000+00:00",
+            "opponent": "Philadelphia Eagles",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 7,
+                "solo": 4,
+                "ast": 3,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437865",
+            "date": "2022-11-27T18:00:00.000+00:00",
+            "opponent": "Cincinnati Bengals",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 7,
+                "solo": 5,
+                "ast": 2,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437844",
+            "date": "2022-11-18T01:15:00.000+00:00",
+            "opponent": "Green Bay Packers",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 6,
+                "solo": 6,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437839",
+            "date": "2022-11-13T18:00:00.000+00:00",
+            "opponent": "Denver Broncos",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 3,
+                "solo": 0,
+                "ast": 3,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437830",
+            "date": "2022-11-07T01:20:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 12,
+                "solo": 6,
+                "ast": 6,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437813",
+            "date": "2022-10-30T20:05:00.000+00:00",
+            "opponent": "Houston Texans",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 4,
+                "solo": 3,
+                "ast": 1,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437797",
+            "date": "2022-10-23T17:00:00.000+00:00",
+            "opponent": "Indianapolis Colts",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 4,
+                "solo": 2,
+                "ast": 2,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437771",
+            "date": "2022-10-09T17:00:00.000+00:00",
+            "opponent": "Washington Commanders",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 8,
+                "solo": 6,
+                "ast": 2,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437754",
+            "date": "2022-10-02T17:00:00.000+00:00",
+            "opponent": "Indianapolis Colts",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 6,
+                "solo": 3,
+                "ast": 3,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437741",
+            "date": "2022-09-25T17:00:00.000+00:00",
+            "opponent": "Las Vegas Raiders",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 4,
+                "solo": 1,
+                "ast": 3,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 1,
+                "yds": 24,
+                "avg": 24,
+                "td": 0,
+                "lng": 0,
+                "pd": 1
+              }
+            }
+          },
+          {
+            "eventId": "401436831",
+            "date": "2022-09-19T23:15:00.000+00:00",
+            "opponent": "Buffalo Bills",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 7,
+                "solo": 6,
+                "ast": 1,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437640",
+            "date": "2022-09-11T20:25:00.000+00:00",
+            "opponent": "New York Giants",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 12,
+                "solo": 8,
+                "ast": 4,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
           }
         ],
-        "error": null
+        "error": null,
+        "seasonFetchedAt": {
+          "2022": "2026-12-31T02:06:42.731Z"
+        },
+        "historyFailures": []
       },
       "2574511": {
         "playerName": "Brandon Allen",
@@ -2182182,7 +2181881,7 @@
         "team": "Dallas Cowboys",
         "position": "DT",
         "athleteId": "2980097",
-        "fetchedAt": "2026-12-27T18:18:04.521Z",
+        "fetchedAt": "2026-12-31T02:06:42.738Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:04.521Z",
           "2023": "2026-12-27T22:38:40.440Z",
@@ -2182191,6 +2181890,35 @@
           "2026": "2026-12-27T19:06:57.288Z"
         },
         "games": [
+          {
+            "eventId": "401873154",
+            "date": "2026-12-28T01:20:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 2,
+                "solo": 1,
+                "ast": 1,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
           {
             "eventId": "401873136",
             "date": "2026-12-20T21:25:00.000+00:00",
@@ -2182347,35 +2182075,6 @@
                 "solo": 0,
                 "ast": 2,
                 "sack": 0.5,
-                "stf": 0,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0,
-                "pd": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772966",
-            "date": "2026-01-04T18:00:00.000+00:00",
-            "opponent": "Atlanta Falcons",
-            "gameResult": "L",
-            "categories": {
-              "tackles": {
-                "tot": 1,
-                "solo": 0,
-                "ast": 1,
-                "sack": 0,
                 "stf": 0,
                 "stfyds": 0
               },
@@ -2201465,7 +2201164,7 @@
         "team": "Kansas City Chiefs",
         "position": "DT",
         "athleteId": "3044859",
-        "fetchedAt": "2026-12-28T01:05:28.260Z",
+        "fetchedAt": "2026-12-31T02:06:42.747Z",
         "games": [
           {
             "eventId": "401873153",
@@ -2220641,7 +2220340,7 @@
         "team": "Cincinnati Bengals",
         "position": "LB",
         "athleteId": "3051746",
-        "fetchedAt": "2026-12-27T18:18:05.583Z",
+        "fetchedAt": "2026-12-31T02:06:42.741Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:05.583Z",
           "2023": "2026-12-27T22:38:41.181Z",
@@ -2220921,35 +2220620,6 @@
                 "tot": 1,
                 "solo": 0,
                 "ast": 1,
-                "sack": 0,
-                "stf": 0,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0,
-                "pd": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772964",
-            "date": "2026-01-04T18:00:00.000+00:00",
-            "opponent": "Cleveland Browns",
-            "gameResult": "L",
-            "categories": {
-              "tackles": {
-                "tot": 1,
-                "solo": 1,
-                "ast": 0,
                 "sack": 0,
                 "stf": 0,
                 "stfyds": 0
@@ -2246342,7 +2246012,7 @@
         "team": "Jacksonville Jaguars",
         "position": "DT",
         "athleteId": "3115383",
-        "fetchedAt": "2026-12-28T04:45:11.646Z",
+        "fetchedAt": "2026-12-31T02:06:42.862Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:05.992Z",
           "2023": "2026-12-27T22:38:42.075Z",
@@ -2248832,7 +2248502,7 @@
         "team": "Jacksonville Jaguars",
         "position": "P",
         "athleteId": "3115480",
-        "fetchedAt": "2026-12-28T04:45:11.714Z",
+        "fetchedAt": "2026-12-31T02:06:42.556Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T23:23:21.620Z",
           "2023": "2026-12-27T22:38:45.870Z",
@@ -2277087,7 +2276757,7 @@
         "team": "Dallas Cowboys",
         "position": "DT",
         "athleteId": "3122752",
-        "fetchedAt": "2026-12-27T18:18:04.981Z",
+        "fetchedAt": "2026-12-31T02:06:42.544Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:04.981Z",
           "2023": "2026-12-27T22:38:40.572Z",
@@ -2277096,6 +2276766,35 @@
           "2026": "2026-12-27T19:06:57.365Z"
         },
         "games": [
+          {
+            "eventId": "401873154",
+            "date": "2026-12-28T01:20:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 1,
+                "solo": 0,
+                "ast": 1,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 1
+              }
+            }
+          },
           {
             "eventId": "401873136",
             "date": "2026-12-20T21:25:00.000+00:00",
@@ -2277487,35 +2277186,6 @@
                 "ast": 1,
                 "sack": 0,
                 "stf": 1,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0,
-                "pd": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772963",
-            "date": "2026-01-04T18:00:00.000+00:00",
-            "opponent": "New York Giants",
-            "gameResult": "L",
-            "categories": {
-              "tackles": {
-                "tot": 1,
-                "solo": 1,
-                "ast": 0,
-                "sack": 0,
-                "stf": 0,
                 "stfyds": 0
               },
               "fumbles": {
@@ -2302724,7 +2302394,7 @@
         "team": "Kansas City Chiefs",
         "position": "LB",
         "athleteId": "3129310",
-        "fetchedAt": "2026-12-28T02:11:00.701Z",
+        "fetchedAt": "2026-12-31T02:06:42.861Z",
         "games": [
           {
             "eventId": "401873153",
@@ -2337974,7 +2337644,7 @@
         "team": "Jacksonville Jaguars",
         "position": "DE",
         "athleteId": "3915239",
-        "fetchedAt": "2026-12-28T04:45:11.645Z",
+        "fetchedAt": "2026-12-31T02:06:42.743Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:06.194Z",
           "2023": "2026-12-27T22:38:42.230Z",
@@ -2337994,7 +2337664,7 @@
                 "solo": 3,
                 "ast": 2,
                 "sack": 2,
-                "stf": 0,
+                "stf": 0.5,
                 "stfyds": 0
               },
               "fumbles": {
@@ -2354053,7 +2353723,7 @@
         "team": "Detroit Lions",
         "position": "P",
         "athleteId": "3916370",
-        "fetchedAt": "2026-12-27T21:35:44.109Z",
+        "fetchedAt": "2026-12-31T02:06:42.557Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T23:23:21.681Z",
           "2023": "2026-12-27T22:38:45.998Z",
@@ -2354061,6 +2353731,26 @@
           "2025": "2026-12-28T01:05:28.469Z"
         },
         "games": [
+          {
+            "eventId": "401873155",
+            "date": "2026-12-29T01:15:00.000+00:00",
+            "opponent": "New York Giants",
+            "gameResult": "W",
+            "categories": {
+              "punting": {
+                "punts": 5,
+                "avg": 0,
+                "lng": 60,
+                "yds": 0,
+                "tb": 1,
+                "tbpct": 20,
+                "in20": 2,
+                "in20pct": 40,
+                "att": 0,
+                "net": 49.4
+              }
+            }
+          },
           {
             "eventId": "401873138",
             "date": "2026-12-21T01:20:00.000+00:00",
@@ -2354338,26 +2354028,6 @@
                 "in20pct": 43,
                 "att": 4,
                 "net": 45
-              }
-            }
-          },
-          {
-            "eventId": "401772965",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "Chicago Bears",
-            "gameResult": "W",
-            "categories": {
-              "punting": {
-                "punts": 2,
-                "avg": 15,
-                "lng": 59,
-                "yds": 15,
-                "tb": 0,
-                "tbpct": 0,
-                "in20": 1,
-                "in20pct": 50,
-                "att": 1,
-                "net": 39
               }
             }
           },
@@ -2386682,7 +2386352,7 @@
         "team": "Dallas Cowboys",
         "position": "S",
         "athleteId": "3929850",
-        "fetchedAt": "2026-12-27T18:18:08.046Z",
+        "fetchedAt": "2026-12-31T02:06:42.859Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:08.046Z",
           "2023": "2026-12-27T22:38:43.295Z",
@@ -2386691,6 +2386361,35 @@
           "2026": "2026-12-27T19:06:57.855Z"
         },
         "games": [
+          {
+            "eventId": "401873154",
+            "date": "2026-12-28T01:20:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 2,
+                "solo": 1,
+                "ast": 1,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 1
+              }
+            }
+          },
           {
             "eventId": "401873136",
             "date": "2026-12-20T21:25:00.000+00:00",
@@ -2386864,93 +2386563,6 @@
                 "td": 0,
                 "lng": 0,
                 "pd": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772986",
-            "date": "2026-01-25T20:00:00.000+00:00",
-            "opponent": "New England Patriots",
-            "gameResult": "L",
-            "categories": {
-              "tackles": {
-                "tot": 3,
-                "solo": 0,
-                "ast": 3,
-                "sack": 0,
-                "stf": 0,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0,
-                "pd": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772982",
-            "date": "2026-01-17T21:30:00.000+00:00",
-            "opponent": "Buffalo Bills",
-            "gameResult": "W",
-            "categories": {
-              "tackles": {
-                "tot": 9,
-                "solo": 6,
-                "ast": 3,
-                "sack": 0,
-                "stf": 0.5,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 1,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 1,
-                "yds": 30,
-                "avg": 30,
-                "td": 0,
-                "lng": 0,
-                "pd": 1
-              }
-            }
-          },
-          {
-            "eventId": "401772956",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "Los Angeles Chargers",
-            "gameResult": "W",
-            "categories": {
-              "tackles": {
-                "tot": 0,
-                "solo": 0,
-                "ast": 0,
-                "sack": 0,
-                "stf": 0,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0,
-                "pd": 1
               }
             }
           },
@@ -2495800,7 +2495412,7 @@
         "team": "Dallas Cowboys",
         "position": "LB",
         "athleteId": "4046523",
-        "fetchedAt": "2026-12-27T18:18:06.434Z",
+        "fetchedAt": "2026-12-31T02:06:42.554Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:06.434Z",
           "2023": "2026-12-27T22:38:42.227Z",
@@ -2495809,6 +2495421,35 @@
           "2026": "2026-12-27T19:06:57.592Z"
         },
         "games": [
+          {
+            "eventId": "401873154",
+            "date": "2026-12-28T01:20:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 3,
+                "solo": 1,
+                "ast": 2,
+                "sack": 1,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
           {
             "eventId": "401873136",
             "date": "2026-12-20T21:25:00.000+00:00",
@@ -2496214,35 +2495855,6 @@
                 "td": 0,
                 "lng": 0,
                 "pd": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772981",
-            "date": "2026-01-11T01:00:00.000+00:00",
-            "opponent": "Chicago Bears",
-            "gameResult": "L",
-            "categories": {
-              "tackles": {
-                "tot": 1,
-                "solo": 1,
-                "ast": 0,
-                "sack": 0,
-                "stf": 0,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0,
-                "pd": 1
               }
             }
           },
@@ -2513542,13 +2513154,42 @@
         "team": "Las Vegas Raiders",
         "position": "DE",
         "athleteId": "4239719",
-        "fetchedAt": "2026-12-27T18:18:07.812Z",
+        "fetchedAt": "2026-12-31T02:06:42.860Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:07.812Z",
           "2025": "2026-12-27T20:37:39.341Z",
           "2026": "2026-12-27T19:06:57.785Z"
         },
         "games": [
+          {
+            "eventId": "401873152",
+            "date": "2026-12-27T21:05:00.000+00:00",
+            "opponent": "Tennessee Titans",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 1,
+                "solo": 1,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
           {
             "eventId": "401873137",
             "date": "2026-12-20T21:25:00.000+00:00",
@@ -2513946,35 +2513587,6 @@
                 "ast": 1,
                 "sack": 0,
                 "stf": 0,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0,
-                "pd": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772957",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "Kansas City Chiefs",
-            "gameResult": "W",
-            "categories": {
-              "tackles": {
-                "tot": 3,
-                "solo": 2,
-                "ast": 1,
-                "sack": 0.5,
-                "stf": 1,
                 "stfyds": 0
               },
               "fumbles": {
@@ -2522280,8 +2521892,66 @@
         "team": "New England Patriots",
         "position": "DT",
         "athleteId": "4240042",
-        "fetchedAt": "2026-12-21T17:26:21.678Z",
+        "fetchedAt": "2026-12-31T02:06:42.624Z",
         "games": [
+          {
+            "eventId": "401873151",
+            "date": "2026-12-27T18:00:00.000+00:00",
+            "opponent": "New York Jets",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 2,
+                "solo": 1,
+                "ast": 1,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873139",
+            "date": "2026-12-22T01:15:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 4,
+                "solo": 2,
+                "ast": 2,
+                "sack": 0,
+                "stf": 0.5,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
           {
             "eventId": "401873109",
             "date": "2026-12-11T01:15:00.000+00:00",
@@ -2522662,7 +2522332,11 @@
             }
           }
         ],
-        "error": null
+        "error": null,
+        "seasonFetchedAt": {
+          "2022": "2026-12-31T02:06:42.624Z"
+        },
+        "historyFailures": []
       },
       "4240071": {
         "playerName": "Russ Yeast",
@@ -2635922,7 +2635596,7 @@
         "team": "Atlanta Falcons",
         "position": "S",
         "athleteId": "4261606",
-        "fetchedAt": "2026-12-25T01:56:00.178Z",
+        "fetchedAt": "2026-12-31T02:06:42.740Z",
         "games": [
           {
             "eventId": "401872988",
@@ -2644776,8 +2644450,37 @@
         "team": "Atlanta Falcons",
         "position": "LB",
         "athleteId": "4360255",
-        "fetchedAt": "2026-12-22T00:27:20.411Z",
+        "fetchedAt": "2026-12-31T02:06:42.852Z",
         "games": [
+          {
+            "eventId": "401873146",
+            "date": "2026-12-27T18:00:00.000+00:00",
+            "opponent": "Tampa Bay Buccaneers",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 5,
+                "solo": 1,
+                "ast": 4,
+                "sack": 0,
+                "stf": 0.5,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
           {
             "eventId": "401873127",
             "date": "2026-12-20T18:00:00.000+00:00",
@@ -2645327,10 +2645030,538 @@
                 "pd": 0
               }
             }
+          },
+          {
+            "eventId": "401438001",
+            "date": "2023-01-15T21:50:00.000+00:00",
+            "opponent": "New York Giants",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 0,
+                "solo": 0,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437945",
+            "date": "2023-01-01T21:25:00.000+00:00",
+            "opponent": "Green Bay Packers",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 5,
+                "solo": 4,
+                "ast": 1,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437923",
+            "date": "2022-12-24T18:00:00.000+00:00",
+            "opponent": "New York Giants",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 1,
+                "solo": 1,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 1,
+                "fr": 1,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437904",
+            "date": "2022-12-17T18:00:00.000+00:00",
+            "opponent": "Indianapolis Colts",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 8,
+                "solo": 4,
+                "ast": 4,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437892",
+            "date": "2022-12-11T18:00:00.000+00:00",
+            "opponent": "Detroit Lions",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 0,
+                "solo": 0,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437879",
+            "date": "2022-12-04T18:00:00.000+00:00",
+            "opponent": "New York Jets",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 0,
+                "solo": 0,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437859",
+            "date": "2022-11-25T01:20:00.000+00:00",
+            "opponent": "New England Patriots",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 0,
+                "solo": 0,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437855",
+            "date": "2022-11-20T21:25:00.000+00:00",
+            "opponent": "Dallas Cowboys",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 1,
+                "solo": 0,
+                "ast": 1,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437833",
+            "date": "2022-11-13T18:00:00.000+00:00",
+            "opponent": "Buffalo Bills",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 0,
+                "solo": 0,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437827",
+            "date": "2022-11-06T18:00:00.000+00:00",
+            "opponent": "Washington Commanders",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 0,
+                "solo": 0,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437809",
+            "date": "2022-10-30T17:00:00.000+00:00",
+            "opponent": "Arizona Cardinals",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 0,
+                "solo": 0,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437782",
+            "date": "2022-10-16T17:00:00.000+00:00",
+            "opponent": "Miami Dolphins",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 1,
+                "solo": 1,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437766",
+            "date": "2022-10-09T17:00:00.000+00:00",
+            "opponent": "Chicago Bears",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 0,
+                "solo": 0,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401435639",
+            "date": "2022-10-02T13:30:00.000+00:00",
+            "opponent": "New Orleans Saints",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 0,
+                "solo": 0,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437739",
+            "date": "2022-09-25T17:00:00.000+00:00",
+            "opponent": "Detroit Lions",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 1,
+                "solo": 1,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401436832",
+            "date": "2022-09-20T00:30:00.000+00:00",
+            "opponent": "Philadelphia Eagles",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 0,
+                "solo": 0,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401437649",
+            "date": "2022-09-11T20:25:00.000+00:00",
+            "opponent": "Green Bay Packers",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 0,
+                "solo": 0,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
           }
         ],
         "error": null,
         "seasonFetchedAt": {
+          "2022": "2026-12-31T02:06:42.852Z",
           "2023": "2026-12-22T17:17:37.921Z"
         },
         "historyFailures": []
@@ -2717242,7 +2717473,7 @@
         "team": "Baltimore Ravens",
         "position": "DT",
         "athleteId": "4362139",
-        "fetchedAt": "2026-12-27T22:38:44.133Z",
+        "fetchedAt": "2026-12-31T02:06:42.745Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:08.234Z",
           "2023": "2026-12-27T22:38:44.133Z",
@@ -2756689,7 +2756920,7 @@
         "team": "Detroit Lions",
         "position": "CB",
         "athleteId": "4371973",
-        "fetchedAt": "2026-12-27T18:18:07.503Z",
+        "fetchedAt": "2026-12-31T02:06:42.745Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:07.503Z",
           "2023": "2026-12-27T22:38:42.373Z",
@@ -2756698,6 +2756929,35 @@
           "2026": "2026-12-27T19:06:57.713Z"
         },
         "games": [
+          {
+            "eventId": "401873155",
+            "date": "2026-12-29T01:15:00.000+00:00",
+            "opponent": "New York Giants",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 4,
+                "solo": 3,
+                "ast": 1,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 3
+              }
+            }
+          },
           {
             "eventId": "401873138",
             "date": "2026-12-21T01:20:00.000+00:00",
@@ -2757093,122 +2757353,6 @@
               },
               "fumbles": {
                 "ff": 1,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0,
-                "pd": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772987",
-            "date": "2026-01-25T23:30:00.000+00:00",
-            "opponent": "Seattle Seahawks",
-            "gameResult": "L",
-            "categories": {
-              "tackles": {
-                "tot": 6,
-                "solo": 3,
-                "ast": 3,
-                "sack": 0,
-                "stf": 0,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0,
-                "pd": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772985",
-            "date": "2026-01-18T23:30:00.000+00:00",
-            "opponent": "Chicago Bears",
-            "gameResult": "W",
-            "categories": {
-              "tackles": {
-                "tot": 1,
-                "solo": 1,
-                "ast": 0,
-                "sack": 0,
-                "stf": 0,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0,
-                "pd": 0
-              }
-            }
-          },
-          {
-            "eventId": "401772979",
-            "date": "2026-01-10T21:30:00.000+00:00",
-            "opponent": "Carolina Panthers",
-            "gameResult": "W",
-            "categories": {
-              "tackles": {
-                "tot": 1,
-                "solo": 1,
-                "ast": 0,
-                "sack": 0,
-                "stf": 0,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0,
-                "pd": 1
-              }
-            }
-          },
-          {
-            "eventId": "401772955",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "Arizona Cardinals",
-            "gameResult": "W",
-            "categories": {
-              "tackles": {
-                "tot": 3,
-                "solo": 2,
-                "ast": 1,
-                "sack": 0,
-                "stf": 0,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
                 "fr": 0,
                 "kb": 0
               },
@@ -2795308,7 +2795452,7 @@
         "team": "Jacksonville Jaguars",
         "position": "DT",
         "athleteId": "4381558",
-        "fetchedAt": "2026-12-28T04:45:11.644Z",
+        "fetchedAt": "2026-12-31T02:06:42.551Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:05.189Z",
           "2023": "2026-12-27T22:38:41.330Z",
@@ -2795317,6 +2795461,37 @@
           "2026": "2026-12-27T19:06:57.471Z"
         },
         "games": [
+          {
+            "eventId": "401873154",
+            "date": "2026-12-28T01:20:00.000+00:00",
+            "opponent": "Dallas Cowboys",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 0,
+                "solo": 0,
+                "ast": 0,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "fum": 0,
+                "lst": 0,
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
           {
             "eventId": "401873132",
             "date": "2026-12-20T18:00:00.000+00:00",
@@ -2804021,7 +2804196,7 @@
         "team": "Dallas Cowboys",
         "position": "CB",
         "athleteId": "4384549",
-        "fetchedAt": "2026-12-27T18:18:05.404Z",
+        "fetchedAt": "2026-12-31T02:06:42.555Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:05.404Z",
           "2023": "2026-12-27T22:38:41.328Z",
@@ -2804030,6 +2804205,35 @@
           "2026": "2026-12-27T19:06:57.482Z"
         },
         "games": [
+          {
+            "eventId": "401873154",
+            "date": "2026-12-28T01:20:00.000+00:00",
+            "opponent": "Jacksonville Jaguars",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 4,
+                "solo": 2,
+                "ast": 2,
+                "sack": 0,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 1
+              }
+            }
+          },
           {
             "eventId": "401873136",
             "date": "2026-12-20T21:25:00.000+00:00",
@@ -2804317,122 +2804521,6 @@
                 "td": 0,
                 "lng": 0,
                 "pd": 1
-              }
-            }
-          },
-          {
-            "eventId": "401772987",
-            "date": "2026-01-25T23:30:00.000+00:00",
-            "opponent": "Seattle Seahawks",
-            "gameResult": "L",
-            "categories": {
-              "tackles": {
-                "tot": 5,
-                "solo": 4,
-                "ast": 1,
-                "sack": 0,
-                "stf": 0,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0,
-                "pd": 2
-              }
-            }
-          },
-          {
-            "eventId": "401772985",
-            "date": "2026-01-18T23:30:00.000+00:00",
-            "opponent": "Chicago Bears",
-            "gameResult": "W",
-            "categories": {
-              "tackles": {
-                "tot": 2,
-                "solo": 1,
-                "ast": 1,
-                "sack": 0,
-                "stf": 0.5,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 2,
-                "yds": 14,
-                "avg": 7,
-                "td": 0,
-                "lng": 0,
-                "pd": 3
-              }
-            }
-          },
-          {
-            "eventId": "401772979",
-            "date": "2026-01-10T21:30:00.000+00:00",
-            "opponent": "Carolina Panthers",
-            "gameResult": "W",
-            "categories": {
-              "tackles": {
-                "tot": 1,
-                "solo": 1,
-                "ast": 0,
-                "sack": 0,
-                "stf": 0,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 1,
-                "yds": 11,
-                "avg": 11,
-                "td": 0,
-                "lng": 0,
-                "pd": 2
-              }
-            }
-          },
-          {
-            "eventId": "401772955",
-            "date": "2026-01-04T21:25:00.000+00:00",
-            "opponent": "Arizona Cardinals",
-            "gameResult": "W",
-            "categories": {
-              "tackles": {
-                "tot": 1,
-                "solo": 1,
-                "ast": 0,
-                "sack": 0,
-                "stf": 0,
-                "stfyds": 0
-              },
-              "fumbles": {
-                "ff": 0,
-                "fr": 0,
-                "kb": 0
-              },
-              "interceptions": {
-                "int": 0,
-                "yds": 0,
-                "avg": 0,
-                "td": 0,
-                "lng": 0,
-                "pd": 0
               }
             }
           },
@@ -2843045,7 +2843133,7 @@
         "team": "Kansas City Chiefs",
         "position": "DE",
         "athleteId": "4426659",
-        "fetchedAt": "2026-12-28T01:05:28.256Z",
+        "fetchedAt": "2026-12-31T02:06:42.548Z",
         "games": [
           {
             "eventId": "401873153",
@@ -3115192,8 +3115280,66 @@
         "team": "New England Patriots",
         "position": "LB",
         "athleteId": "4837244",
-        "fetchedAt": "2026-12-21T17:27:52.454Z",
+        "fetchedAt": "2026-12-31T02:06:42.801Z",
         "games": [
+          {
+            "eventId": "401873151",
+            "date": "2026-12-27T18:00:00.000+00:00",
+            "opponent": "New York Jets",
+            "gameResult": "L",
+            "categories": {
+              "tackles": {
+                "tot": 4,
+                "solo": 1,
+                "ast": 3,
+                "sack": 0,
+                "stf": 1,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
+          {
+            "eventId": "401873139",
+            "date": "2026-12-22T01:15:00.000+00:00",
+            "opponent": "Kansas City Chiefs",
+            "gameResult": "W",
+            "categories": {
+              "tackles": {
+                "tot": 4,
+                "solo": 3,
+                "ast": 1,
+                "sack": 1,
+                "stf": 0,
+                "stfyds": 0
+              },
+              "fumbles": {
+                "ff": 0,
+                "fr": 0,
+                "kb": 0
+              },
+              "interceptions": {
+                "int": 0,
+                "yds": 0,
+                "avg": 0,
+                "td": 0,
+                "lng": 0,
+                "pd": 0
+              }
+            }
+          },
           {
             "eventId": "401873109",
             "date": "2026-12-11T01:15:00.000+00:00",
@@ -3115572,7 +3115718,11 @@
             }
           }
         ],
-        "error": null
+        "error": null,
+        "seasonFetchedAt": {
+          "2022": "2026-12-31T02:06:42.801Z"
+        },
+        "historyFailures": []
       },
       "4837248": {
         "playerName": "Fernando Mendoza",
