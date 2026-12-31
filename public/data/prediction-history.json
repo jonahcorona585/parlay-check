@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2026-12-31T20:41:54.656Z",
+  "generatedAt": "2026-12-31T21:39:27.909Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -307954,11 +307954,68 @@
       "recordedAt": "2026-12-31T20:41:54.608Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "football_nfl:401873160:4879194:player_rec_yds:Over:11.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873160",
+      "player": "Josh Cameron",
+      "playerId": "espn:4879194",
+      "market": "player_rec_yds",
+      "side": "Over",
+      "line": 11.5,
+      "team": "Jacksonville Jaguars",
+      "opponentTeam": "Washington Commanders",
+      "predictedProbability": 0.6084,
+      "rawProbability": 0.6084,
+      "modelVersion": "walk-forward-v4",
+      "commenceTime": "2027-01-02T21:30Z",
+      "recordedAt": "2026-12-31T21:39:27.865Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "football_nfl:401873160:4879194:player_rec_yds:Under:42.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873160",
+      "player": "Josh Cameron",
+      "playerId": "espn:4879194",
+      "market": "player_rec_yds",
+      "side": "Under",
+      "line": 42.5,
+      "team": "Jacksonville Jaguars",
+      "opponentTeam": "Washington Commanders",
+      "predictedProbability": 0.5975,
+      "rawProbability": 0.5975,
+      "modelVersion": "walk-forward-v4",
+      "commenceTime": "2027-01-02T21:30Z",
+      "recordedAt": "2026-12-31T21:39:27.865Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "football_nfl:401873160:4879194:player_receptions:Over:1.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873160",
+      "player": "Josh Cameron",
+      "playerId": "espn:4879194",
+      "market": "player_receptions",
+      "side": "Over",
+      "line": 1.5,
+      "team": "Jacksonville Jaguars",
+      "opponentTeam": "Washington Commanders",
+      "predictedProbability": 0.5744,
+      "rawProbability": 0.5744,
+      "modelVersion": "walk-forward-v4",
+      "commenceTime": "2027-01-02T21:30Z",
+      "recordedAt": "2026-12-31T21:39:27.865Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2026-12-31T20:41:54.656Z",
-    "totalPredictions": 16236,
+    "generatedAt": "2026-12-31T21:39:27.909Z",
+    "totalPredictions": 16239,
     "sports": {
       "basketball_nba": {
         "graded": 7213,
@@ -307985,7 +308042,7 @@
         "wins": 1044,
         "losses": 368,
         "pushes": 0,
-        "pending": 2793,
+        "pending": 2796,
         "accuracy": 0.7394,
         "learning": {
           "sampleSize": 0,
