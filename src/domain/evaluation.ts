@@ -1,5 +1,7 @@
 import type { EvaluationSummary, Forecast, SourceStamp } from './contracts';
 
+export const MINIMUM_BRIER_INTERVAL_SAMPLE_SIZE = 30;
+
 export type OutcomeProvenance =
   | { kind: 'verified_source'; source: SourceStamp }
   | { kind: 'manual'; enteredAt: string; label: string };
@@ -21,6 +23,18 @@ function stableSnapshot(value: unknown): string {
   }
   if (value === undefined) return 'undefined';
   return JSON.stringify(value) ?? 'undefined';
+}
+
+function brierHoeffdingInterval(scores: Array<{ score: number }>): EvaluationSummary['interval'] {
+  if (scores.length < MINIMUM_BRIER_INTERVAL_SAMPLE_SIZE) return undefined;
+  const mean = scores.reduce((sum, item) => sum + item.score, 0) / scores.length;
+  // For independent observations in [0, 1], Hoeffding gives a conservative finite-sample bound.
+  const radius = Math.sqrt(Math.log(2 / 0.05) / (2 * scores.length));
+  return {
+    lower: Math.max(0, mean - radius),
+    upper: Math.min(1, mean + radius),
+    method: `95% two-sided Hoeffding bound for independent per-selection Brier scores in [0, 1]; omitted below ${MINIMUM_BRIER_INTERVAL_SAMPLE_SIZE} settled selections`,
+  };
 }
 
 function hasVerifiedOutcomeSource(row: SettledForecastObservation, eventStartedAt: number, evaluatedAt: number): boolean {
@@ -84,6 +98,7 @@ export function evaluateForecasts(rows: SettledForecastObservation[], evaluatedA
         predicted: inBucket.length ? inBucket.reduce((sum, item) => sum + item.probability, 0) / inBucket.length : 0,
         observed: inBucket.length ? inBucket.reduce((sum, item) => sum + item.observed, 0) / inBucket.length : 0 };
     }).filter(bucket => bucket.count > 0);
+    const interval = brierHoeffdingInterval(scores);
     return {
       marketKey,
       sampleSize: scores.length,
@@ -93,6 +108,7 @@ export function evaluateForecasts(rows: SettledForecastObservation[], evaluatedA
         brierScore: scores.reduce((sum, item) => sum + item.score, 0) / scores.length,
         baselineBrierScore: 0.25,
         calibration,
+        ...(interval ? { interval } : {}),
       } : {}),
       baselineLabel: scores.length
         ? '50/50 chance baseline, Brier 0.2500. Lower Brier scores are better.'

@@ -139,6 +139,28 @@ describe('frozen forecast evaluation and settlement', () => {
     expect(result[0].interval).toBeUndefined();
   });
 
+  it('reports a conservative Hoeffding Brier interval only after the minimum settled sample', () => {
+    const makeRows = (count: number) => Array.from({ length: count }, (_, index) => ({
+      forecast: { ...makeForecast(`forecast-${index}`, 0.2), selectionId: `selection-${index}` },
+      outcome: 'under' as const,
+      marketKey: 'receiving_yards',
+      eventStartedAtUtc: '2027-01-02T18:00:00.000Z',
+      outcomeProvenance: verifiedOutcome,
+    }));
+    const evaluatedAtUtc = '2027-01-02T19:10:00.000Z';
+    const small = evaluateForecasts(makeRows(29), evaluatedAtUtc)[0];
+    expect(small.sampleSize).toBe(29);
+    expect(small.interval).toBeUndefined();
+    const supported = evaluateForecasts(makeRows(30), evaluatedAtUtc)[0];
+    const radius = Math.sqrt(Math.log(40) / (2 * 30));
+    expect(supported.sampleSize).toBe(30);
+    expect(supported.brierScore).toBeCloseTo(0.04);
+    expect(supported.interval?.lower).toBe(0);
+    expect(supported.interval?.upper).toBeCloseTo(0.04 + radius);
+    expect(supported.interval?.method).toContain('95% two-sided Hoeffding bound');
+    expect(supported.interval?.method).toContain('independent per-selection Brier scores');
+  });
+
   it('excludes manual settlement and outcome rows without verified post-event provenance', () => {
     const rows = [
       { forecast: makeForecast('manual', 0.8), outcome: 'over' as const, marketKey: 'receiving_yards', eventStartedAtUtc: '2027-01-02T18:00:00.000Z',

@@ -19,15 +19,15 @@ The current user-side Quick Draw predictions/ledgers, virtual-wallet records, an
 | DraftKings Showdown | Roster/slot tool using a user-supplied salary/scoring sheet | No current DraftKings slate, salary, scoring, or payout feed; no scraping |
 | Quick Draw | Explain the 20-of-80 chance baseline, history import/manual verification, and official result link | Random draws are not forecast; automated result ingestion is not asserted |
 | Paper wallet | Simulated-only accounting, pending stake, realized P/L, exact leg snapshots, validated JSON export/import | No real-money transactions; legacy records require explicit import |
-| Evaluation | Chronological pre-event freeze checks, provider-verified outcome provenance, first eligible forecast per selection, baseline Brier score, calibration and pending count | No eligible forecast/outcome sample is currently available; manual wallet outcomes are excluded, confidence intervals are not implemented, and no accuracy claim is made |
+| Evaluation | Chronological pre-event freeze checks, provider-verified outcome provenance, first eligible forecast per selection, 50/50 Brier baseline, calibration, pending count, and conservative Brier uncertainty interval when sample size permits | No eligible forecast/outcome sample is currently available; manual wallet outcomes are excluded, intervals require 30 settled observations and assume independent per-selection scores, and no accuracy claim is made |
 
 ## Milestones
 
 1. Verify backup, clean branch, and preserve production. (Complete.)
 2. Replace the tracked application tree with new contracts, source documentation, CI, and architecture. (Implemented on the isolated branch.)
 3. Implement source adapters, validation, forecast and evaluation gates. (Implemented, with prediction and scoring unavailable until required evidence exists.)
-4. Build accessible responsive feature flows, ten-leg paper builder, Showdown manual worksheet, and wallet import/export. (Implemented; Playwright CI and manual preview remain to be verified.)
-5. Run adapter, domain, integration, end-to-end, accessibility, and production-build checks. Then provide a branch-only review preview if available. No production deployment is part of this work.
+4. Build accessible responsive feature flows, ten-leg paper builder, Showdown manual worksheet, wallet import/export, and sample-aware evaluation interval display. (Implemented on the isolated branch; full browser rerun and preview remain pending.)
+5. Run adapter, domain, integration, end-to-end, accessibility, dependency-audit, and production-build checks. Then provide a branch-only review preview if available. No production deployment is part of this work.
 
 ## Rollback
 
