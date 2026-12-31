@@ -1,7 +1,7 @@
 import ResearchLobby from "./ResearchLobby.jsx";
 import ResearchNav from "./ResearchNav.jsx";
 import { readSnapshot, feedErrorMessage, currentProjections } from "./data-feed.js";
-import { readRoute, routeHash } from "./navigation.js";
+import { readRoute, routeHash, isUpcomingGame } from "./navigation.js";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LiveGames from "./LiveGames.jsx";
 import ParlayAccuracy from "./ParlayAccuracy.jsx";
@@ -580,14 +580,7 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
 
   const researchReady=researchGames.filter(game=>(game.probabilityCombos??game.probabilityVariants??[]).length || (game.returnCombos??game.returnVariants??[]).length).length;
   const games = useMemo(() => (Array.isArray(events) ? events : [])
-    .filter(game => {
-      const start = Date.parse(game.commence_time ?? game.commenceTime ?? "");
-      if (!Number.isFinite(start)) return false;
-      const day = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
-      }).format(new Date(start));
-      return day === today && !/FINAL|CANCEL|POSTPONED/i.test(String(game.status ?? ""));
-    })
+    .filter(game => isUpcomingGame(game))
     .sort((a, b) => Date.parse(a.commence_time ?? a.commenceTime) - Date.parse(b.commence_time ?? b.commenceTime))
     .map(game => {
       const eventId = String(game.id ?? game.espnId ?? "");
@@ -676,18 +669,18 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
       <div><div className="eyebrow">DAILY PLAYER PROJECTIONS · EASTERN TIME</div><h1>{sportLabel} <em>Pregame</em></h1><p>Choose a game to see the model’s top six research combinations.</p></div>
       <button className="refresh iq-refresh" onClick={onRefresh} disabled={loading}>{loading?"Refreshing…":"↻ Refresh"}</button>
     </div>
-    <div className="iq-freshness-line"><span className="iq-published-label">{hourlyGames?"Hourly research":"Local model fallback"}</span><span>Updated <ForecastTime value={publishedTime}/></span></div>
+    <div className="iq-freshness-line"><span className="iq-published-label">{hourlyGames?"Hourly research":"Awaiting ranked snapshot"}</span><span>Updated <ForecastTime value={publishedTime}/></span></div>
     {snapshotOverdue?<p className="iq-stale-warning">Forecast source is overdue. Treat estimates as stale until a fresh snapshot arrives.</p>:null}
     <section className="iq-matchup-selector" aria-label="Choose a pregame matchup">
-      <div className="iq-matchup-label"><label htmlFor="iq-pregame-matchup">Today's upcoming games</label><span>{focusedOptions.length} available</span></div>
+      <div className="iq-matchup-label"><label htmlFor="iq-pregame-matchup">Upcoming games</label><span>{focusedOptions.length} available</span></div>
       <select id="iq-pregame-matchup" value={selectedGame?.id??""} onChange={chooseGame} disabled={!focusedOptions.length}>
-        {focusedOptions.length?focusedOptions.map(game=><option key={game.id} value={game.id}>{game.away} @ {game.home} · {new Intl.DateTimeFormat("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"}).format(new Date(game.start))}</option>):<option value="">{loading?"Loading today's games…":"No upcoming games today"}</option>}
+        {focusedOptions.length?focusedOptions.map(game=><option key={game.id} value={game.id}>{game.away} @ {game.home} · {new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/New_York"}).format(new Date(game.start))}</option>):<option value="">{loading?"Loading games…":"No upcoming games"}</option>}
       </select>
       {selectedGame?<div className="iq-matchup-meta"><span><ForecastTime value={selectedGame.start}/></span><span>{ready(selectedGame)?"Research available":"Waiting for combinations"}</span></div>:<p className="iq-secondary-intro">Only games that have not started are shown here. Switch to Live for games in progress.</p>}
     </section>
     {selectedGame?<section className="iq-feature-panel iq-focus-panel" aria-labelledby="iq-combo-heading">
       <div className="iq-feature-heading"><div><div className="eyebrow">10-LEG RESEARCH</div><h2 id="iq-combo-heading">Top combinations</h2></div><span className="iq-count-badge">3 + 3</span></div>
-      {selectedRanked?<GameResearchPanel key={selectedGame.id} game={selectedRanked}/>:<p className="empty compact">This game does not have a complete ten-player research combination yet.</p>}
+      {selectedRanked?<GameResearchPanel key={selectedGame.id} game={selectedRanked}/>:<p className="empty compact">Rankings are published for games on their Eastern calendar day when enough verified player data is available.</p>}
       <p className="featured-disclaimer">Estimates only. Modeled returns are illustrative, not live sportsbook payouts. A ticket may appear in both rankings. No wager is placed.</p>
     </section>:null}
     {selectedGame?<div className="iq-secondary-tools">
@@ -977,9 +970,7 @@ export default function App() {
     const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
     const upcoming = rows.flatMap(event => {
       const start = event.commence_time ?? event.commenceTime;
-      const time = Date.parse(start ?? "");
-      if (!Number.isFinite(time) || time <= Date.now() || time > Date.now() + 7 * 86400000 ||
-          /FINAL|CANCEL|POSTPONED/i.test(String(event.status ?? ""))) return [];
+      if (!isUpcomingGame(event)) return [];
       const id = String(event.id ?? event.espnId ?? "");
       if (!id) return [];
       const game = ranked.get(id);
