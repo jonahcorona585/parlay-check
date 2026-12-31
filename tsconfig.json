@@ -17,5 +17,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "tests/unit", "tests/integration"]
+  "include": ["api", "src", "tests/unit", "tests/integration"]
 }

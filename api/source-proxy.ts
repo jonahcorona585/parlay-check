@@ -1,28 +1,30 @@
 import { fetchAllowlistedSource } from '../src/adapters/source-proxy';
 
-interface ServerlessRequest { method?: string; url?: string }
-interface ServerlessResponse {
-  status(code: number): ServerlessResponse;
-  setHeader(name: string, value: string): ServerlessResponse;
-  send(body: string): void;
+const TEXT_HEADERS = {
+  'Content-Type': 'text/plain; charset=utf-8',
+  'Cache-Control': 'no-store',
+  'X-Content-Type-Options': 'nosniff',
+};
+
+export async function handleSourceProxyRequest(request: Request): Promise<Response> {
+  if (request.method !== 'GET') {
+    return new Response('Method not allowed.', { status: 405, headers: { ...TEXT_HEADERS, Allow: 'GET' } });
+  }
+
+  const sourceId = new URL(request.url).searchParams.get('source');
+  if (!sourceId) {
+    return new Response('A source identifier is required.', { status: 400, headers: TEXT_HEADERS });
+  }
+
+  const result = await fetchAllowlistedSource(sourceId);
+  const successful = result.status >= 200 && result.status < 400;
+  const headers = new Headers({
+    'Content-Type': result.contentType,
+    'Cache-Control': successful ? 'public, max-age=60, s-maxage=300, stale-while-revalidate=300' : 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+  });
+  const body = [204, 205, 304].includes(result.status) ? null : result.body;
+  return new Response(body, { status: result.status, headers });
 }
 
-export default async function handler(request: ServerlessRequest, response: ServerlessResponse): Promise<void> {
-  if (request.method !== 'GET') {
-    response.setHeader('Allow', 'GET').status(405).send('Method not allowed.');
-    return;
-  }
-  let sourceId: string | null = null;
-  try { sourceId = new URL(request.url ?? '/', 'https://parlayiq.local').searchParams.get('source'); }
-  catch { sourceId = null; }
-  if (!sourceId) {
-    response.status(400).setHeader('Content-Type', 'text/plain; charset=utf-8').send('A source identifier is required.');
-    return;
-  }
-  const result = await fetchAllowlistedSource(sourceId);
-  response.status(result.status)
-    .setHeader('Content-Type', result.contentType)
-    .setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=300')
-    .setHeader('X-Content-Type-Options', 'nosniff')
-    .send(result.body);
-}
+export default { fetch: handleSourceProxyRequest };
