@@ -296,7 +296,10 @@ export async function loadResearchSnapshot(options: ResearchLoaderOptions = {}):
     const evaluations = unavailable<EvaluationSummary[]>(EVALUATION_UNAVAILABLE, now);
     nflSport = { events: eventAvailability, athletes: athleteAvailability, selections, forecasts, evaluations };
   } else if (scheduleResult.status === 'error') {
-    nflSport = emptySport(scheduleResult.message, scheduleResult.checkedAt);
+    nflSport = {
+      ...emptySport(scheduleResult.message, scheduleResult.checkedAt),
+      events: { status: 'error', message: scheduleResult.message, checkedAt: scheduleResult.checkedAt, retryable: scheduleResult.retryable },
+    };
   } else {
     nflSport = emptySport(scheduleResult.reason, now);
   }

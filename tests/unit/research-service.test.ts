@@ -13,6 +13,19 @@ function csv(rows: Record<string, string>[], columns: string[]): string {
 }
 
 describe('research snapshot integration', () => {
+  it('keeps a failed NFL schedule retryable instead of reporting the source as unavailable', async () => {
+    clearNflverseResponseCache();
+    const fetcher = async () => new Response('upstream temporarily unavailable', { status: 503 });
+
+    const snapshot = await loadResearchSnapshot({ now, fetcher });
+
+    expect(snapshot.appData.sports.NFL.events).toMatchObject({
+      status: 'error',
+      retryable: true,
+      message: expect.stringContaining('503'),
+    });
+  });
+
   it('loads five seasons of supported NFL player history and keeps current-event and Quick Draw data separate', async () => {
     clearNflverseResponseCache();
     vi.spyOn(Date, 'now').mockImplementation(() => now.getTime());

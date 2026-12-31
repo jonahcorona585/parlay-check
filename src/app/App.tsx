@@ -95,7 +95,7 @@ export function App() {
   const sport: Sport | null = page === 'nba' ? 'NBA' : page === 'nfl' ? 'NFL' : null;
   return <div className={`app-shell appearance-${settings.appearance}`}>
     <header className="app-header">
-      <button type="button" className="brand" onClick={() => navigate('overview')} aria-label="ParlayIQ home">
+      <button type="button" className="brand" onClick={() => navigate('overview')}>
         <span className="brand-mark" aria-hidden="true">P</span>
         <span className="brand-copy">PARLAYIQ<small>NBA · NFL RESEARCH</small></span>
       </button>

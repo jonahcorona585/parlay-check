@@ -48,7 +48,7 @@ test('high-contrast keyboard focus and narrow-screen layout remain usable', asyn
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
   await page.keyboard.press('Tab');
-  expect(await page.evaluate(() => (document.activeElement as HTMLElement | null)?.getAttribute('aria-label'))).toBe('ParlayIQ home');
+  expect(await page.evaluate(() => (document.activeElement as HTMLElement | null)?.classList.contains('brand'))).toBe(true);
   expect(await page.evaluate(() => getComputedStyle(document.activeElement!).outlineColor)).toBe('rgb(255, 237, 0)');
 
   await page.getByLabel('Appearance').selectOption('light');
