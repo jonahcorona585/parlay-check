@@ -23,7 +23,8 @@ export default defineConfig({
         const result = await fetchAllowlistedSource(sourceId);
         response.statusCode = result.status;
         response.setHeader('Content-Type', result.contentType);
-        response.setHeader('Cache-Control', 'public, max-age=60');
+        response.setHeader('Cache-Control', result.status >= 200 && result.status < 400 ? 'public, max-age=60' : 'no-store');
+        if (result.contentEncoding) response.setHeader('Content-Encoding', result.contentEncoding);
         response.setHeader('X-Content-Type-Options', 'nosniff');
         response.end(result.body);
       });
