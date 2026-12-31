@@ -14,21 +14,21 @@ export function resolveAllowlistedSource(sourceId, currentYear = new Date().getU
   }
   if (parts[1] !== 'asset' || parts.length !== 4) return undefined;
   const [, , tag, filename] = parts;
-  if (tag === 'schedules' && filename === 'games.csv') return `${NFLVERSE_RELEASE_ROOT}/schedules/games.csv`;
+  if (tag === 'schedules' && filename === 'games.csv') return `${NFLVERSE_RELEASE_ROOT}/schedules/games.csv.gz`;
   const stats = /^stats_player_week_(\d{4})\.csv$/.exec(filename);
   if (tag === 'stats_player' && stats) {
     const year = Number(stats[1]);
-    return year >= currentYear - 5 && year <= currentYear ? `${NFLVERSE_RELEASE_ROOT}/stats_player/${filename}` : undefined;
+    return year >= currentYear - 5 && year <= currentYear ? `${NFLVERSE_RELEASE_ROOT}/stats_player/${filename}.gz` : undefined;
   }
   const roster = /^roster_weekly_(\d{4})\.csv$/.exec(filename);
   if (tag === 'weekly_rosters' && roster) {
     const year = Number(roster[1]);
-    return year >= currentYear - 1 && year <= currentYear ? `${NFLVERSE_RELEASE_ROOT}/weekly_rosters/${filename}` : undefined;
+    return year >= currentYear - 1 && year <= currentYear ? `${NFLVERSE_RELEASE_ROOT}/weekly_rosters/${filename}.gz` : undefined;
   }
   const injury = /^injuries_(\d{4})\.csv$/.exec(filename);
   if (tag === 'injuries' && injury) {
     const year = Number(injury[1]);
-    return year >= currentYear - 1 && year <= currentYear ? `${NFLVERSE_RELEASE_ROOT}/injuries/${filename}` : undefined;
+    return year >= currentYear - 1 && year <= currentYear ? `${NFLVERSE_RELEASE_ROOT}/injuries/${filename}.gz` : undefined;
   }
   return undefined;
 }
@@ -61,9 +61,15 @@ export async function fetchAllowlistedSource(sourceId, fetcher = fetch, timeoutM
       currentUrl = destination;
     }
     if (!upstream) return { status: 502, contentType: 'text/plain; charset=utf-8', body: 'Upstream source request failed.' };
-    const body = upstream.ok ? await upstream.text() : '';
-    const contentType = sourceId.endsWith('.json') ? 'application/json; charset=utf-8' : 'text/csv; charset=utf-8';
-    return { status: upstream.status, contentType, body };
+    const isCsvAsset = sourceId.startsWith('nflverse:asset:') && sourceId.endsWith('.csv');
+    const body = !upstream.ok ? '' : isCsvAsset
+      ? new Uint8Array(await upstream.arrayBuffer())
+      : await upstream.text();
+    const contentType = sourceId.endsWith('.json') ? 'application/json; charset=utf-8'
+      : sourceId.endsWith('.txt') ? 'text/plain; charset=utf-8'
+      : 'text/csv; charset=utf-8';
+    return { status: upstream.status, contentType, body,
+      ...(upstream.ok && isCsvAsset ? { contentEncoding: 'gzip' } : {}) };
   } catch {
     return { status: 502, contentType: 'text/plain; charset=utf-8', body: 'Upstream source request failed.' };
   } finally { clearTimeout(timer); }
