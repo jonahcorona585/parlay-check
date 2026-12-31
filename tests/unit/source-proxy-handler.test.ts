@@ -1,8 +1,8 @@
-import { gunzipSync, gzipSync } from 'node:zlib';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import sourceProxyHandler from '../../api/source-proxy';
 
 const originalFetch = globalThis.fetch;
+const gzipFixture = Uint8Array.from([0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00]);
 
 afterEach(() => {
   globalThis.fetch = originalFetch;
@@ -43,7 +43,7 @@ describe('Vercel Web source-proxy handler', () => {
       expect(init?.method).toBe('GET');
       expect(init?.credentials).toBe('omit');
       expect(init?.redirect).toBe('manual');
-      return new Response(gzipSync('game_id,season\n2026_01_BUF_MIA,2026\n'), { status: 200 });
+      return new Response(gzipFixture, { status: 200 });
     });
     globalThis.fetch = fetchSpy as typeof fetch;
     const response = await sourceProxyHandler.fetch(new Request('https://parlayiq.example/api/source-proxy?source=nflverse%3Aasset%3Aschedules%3Agames.csv'));
@@ -52,7 +52,7 @@ describe('Vercel Web source-proxy handler', () => {
     expect(response.headers.get('cache-control')).toBe('public, max-age=60, s-maxage=300, stale-while-revalidate=300');
     expect(response.headers.get('x-content-type-options')).toBe('nosniff');
     expect(response.headers.get('content-encoding')).toBe('gzip');
-    expect(gunzipSync(new Uint8Array(await response.arrayBuffer())).toString('utf8')).toContain('2026_01_BUF_MIA');
+    expect(new Uint8Array(await response.arrayBuffer())).toEqual(gzipFixture);
     expect(fetchSpy).toHaveBeenCalledTimes(1);
   });
 });
