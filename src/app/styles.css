@@ -223,8 +223,8 @@ th[scope="row"] { color: var(--text); text-transform: capitalize; }
 }
 .appearance-high-contrast .surface, .appearance-high-contrast .availability, .appearance-high-contrast .event-row,
 .appearance-high-contrast .athlete-card, .appearance-high-contrast .wallet-entry { background: #080808; border-width: 2px; }
-.appearance-high-contrast .primary-nav button, .appearance-high-contrast .button--secondary, .appearance-high-contrast .field-control { color: #fff; border-color: #fff; background: #000; }
-.appearance-high-contrast .primary-nav button[aria-current="page"], .appearance-high-contrast .button--primary { color: #000; background: #ffed00; border-color: #ffed00; }
+.appearance-high-contrast .primary-nav button, .appearance-high-contrast .button--secondary, .appearance-high-contrast .field-control { opacity: 1; color: #fff; border-color: #fff; background: #000; }
+.appearance-high-contrast .primary-nav button[aria-current="page"], .appearance-high-contrast .button--primary { opacity: 1; color: #000; background: #ffed00; border-color: #ffed00; }
 .appearance-high-contrast .eyebrow, .appearance-high-contrast a, .appearance-high-contrast .link-button, .appearance-high-contrast .source-details summary { color: #ffed00; }
 .appearance-high-contrast .notice { color: #fff; background: #000; border-color: #ffed00; }
 .appearance-high-contrast .notice strong, .appearance-high-contrast .probability, .appearance-high-contrast .freshness--fresh { color: #ffed00; }
