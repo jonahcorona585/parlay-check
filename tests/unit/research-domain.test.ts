@@ -217,6 +217,7 @@ describe('Quick Draw official archive results', () => {
 
   it('normalizes NY Open Data after-midnight times encoded above hour 24', async () => {
     clearNflverseResponseCache();
+    vi.spyOn(Date, 'now').mockReturnValue(Date.parse(now));
     const numbers = Array.from({ length: 20 }, (_, index) => index + 1).join(' ');
     const fetcher = async (input: RequestInfo | URL) => String(input).includes('/resource/7sqk-ycpk.json')
       ? new Response(JSON.stringify([{ draw_date: '2026-12-29T00:00:00.000', draw_time: '27:24', draw_number: '3046897', winning_numbers: numbers }]))
