@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { clearNflverseResponseCache } from '../../src/adapters/nflverse';
 import { resolveAllowlistedSource } from '../../src/adapters/source-proxy';
-import { loadResearchSnapshot } from '../../src/services/research';
+import { loadQuickDrawHistory, loadResearchSnapshot } from '../../src/services/research';
 
 const now = new Date('2026-12-30T18:00:00.000Z');
 const latestDraw = [{ draw_date: '2026-12-30T00:00:00.000', draw_time: '13:00', draw_number: '1000',
@@ -13,6 +13,24 @@ function csv(rows: Record<string, string>[], columns: string[]): string {
 }
 
 describe('research snapshot integration', () => {
+  it('withholds Quick Draw results when the provider update is stale', async () => {
+    clearNflverseResponseCache();
+    const checkedAt = new Date('2026-12-30T23:00:00.000Z');
+    vi.spyOn(Date, 'now').mockReturnValue(checkedAt.getTime());
+    const fetcher = async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('/resource/7sqk-ycpk.json')) return new Response(JSON.stringify(latestDraw));
+      if (url.includes('/api/views/7sqk-ycpk.json')) {
+        return new Response(JSON.stringify({ rowsUpdatedAt: Date.parse('2026-12-30T03:00:00.000Z') / 1000 }));
+      }
+      return new Response('', { status: 404 });
+    };
+
+    const result = await loadQuickDrawHistory(checkedAt, fetcher);
+    expect(result.status).toBe('unavailable');
+    if (result.status === 'unavailable') expect(result.reason).toContain('stale');
+  });
+
   it('keeps a failed NFL schedule retryable instead of reporting the source as unavailable', async () => {
     clearNflverseResponseCache();
     const fetcher = async () => new Response('upstream temporarily unavailable', { status: 503 });
