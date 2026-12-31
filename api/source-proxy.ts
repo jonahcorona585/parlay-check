@@ -1,4 +1,4 @@
-import { fetchAllowlistedSource } from '../src/adapters/source-proxy';
+import { fetchAllowlistedSource } from '../src/adapters/source-proxy.ts';
 
 const TEXT_HEADERS = {
   'Content-Type': 'text/plain; charset=utf-8',
