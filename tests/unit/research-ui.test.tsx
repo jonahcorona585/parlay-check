@@ -60,6 +60,14 @@ describe('research UI truth states', () => {
     expect(screen.queryByText(/accuracy: 0/i)).not.toBeInTheDocument();
   });
 
+  it('falls back to source team IDs when event display names are missing', () => {
+    const data = appData().sports.NBA;
+    data.events = ready([{ ...event, homeTeamName: undefined, awayTeamName: undefined }]);
+    render(<SportResearch sport="NBA" data={data} onNavigate={vi.fn()} onRetry={vi.fn()} />);
+    expect(screen.getByText('away-1 at home-1')).toBeInTheDocument();
+    expect(screen.queryByText('Team names unavailable')).not.toBeInTheDocument();
+  });
+
   it('shows a percentage only for the exact sourced selection forecast', () => {
     render(<SportResearch sport="NBA" data={appData().sports.NBA} onNavigate={vi.fn()} onRetry={vi.fn()} />);
     expect(screen.getByText('54.0% model estimate')).toBeInTheDocument();

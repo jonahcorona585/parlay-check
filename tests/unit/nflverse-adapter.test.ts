@@ -151,13 +151,14 @@ describe('nflverse CSV normalization', () => {
       startsAtUtc: '2027-01-01T01:15:00.000Z', status: 'scheduled', source: stamp };
     const schedules = [{ game_id: game.id, season: '2026', week: '17', game_type: 'REG' }];
     const rows = [
-      { season: '2026', week: '17', game_type: 'REG', team: 'BUF', gsis_id: 'p1', full_name: 'Player One', position: 'QB', status: 'ACT' },
+      { season: '2026', week: '17', game_type: 'REG', team: 'BUF', gsis_id: 'p1', full_name: 'Player One', football_name: 'Player', position: 'QB', status: 'ACT' },
       { season: '2026', week: '16', game_type: 'REG', team: 'BUF', gsis_id: 'p2', full_name: 'Wrong Week', position: 'QB', status: 'ACT' },
       { season: '2026', week: '17', game_type: 'REG', team: 'MIA', gsis_id: 'p3', full_name: 'Inactive Player', position: 'WR', status: 'INA' },
     ];
     const result = normalizeWeeklyRosterRows(rows, schedules, 2026, [game], stamp);
     expect(result.athletes).toHaveLength(2);
     expect(result.athletes.find(item => item.id === 'p1')?.participation).toBe('unknown');
+    expect(result.athletes.find(item => item.id === 'p1')?.displayName).toBe('Player One');
     expect(result.athletes.find(item => item.id === 'p3')?.participation).toBe('inactive');
     expect(result.athletes.some(item => item.id === 'p2')).toBe(false);
   });

@@ -329,7 +329,7 @@ export function normalizeWeeklyRosterRows(rows: CsvRow[], scheduleRows: CsvRow[]
   const athletes: Athlete[] = [...relevant.entries()].map(([key, item]) => {
     const row = item.row;
     const status = (nonempty(row, 'status') ?? '').toUpperCase();
-    return { id: key.split(':')[0], displayName: nonempty(row, 'football_name', 'full_name', 'player_name') ?? 'Name unavailable',
+    return { id: key.split(':')[0], displayName: nonempty(row, 'full_name', 'player_name', 'football_name') ?? 'Name unavailable',
       teamId: nonempty(row, 'team'), position: nonempty(row, 'position'),
       // ACT is active on a team roster, not confirmation that the player will participate in the game.
       participation: status === 'INA' ? 'inactive' : 'unknown', participationAsOf: source.providerUpdatedAt, source };

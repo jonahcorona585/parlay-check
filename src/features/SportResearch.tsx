@@ -7,7 +7,7 @@ import { Participation, ProbabilityLabel } from '../components/StatPill';
 function eventLabel(event: EventView): string {
   const away = event.awayTeamName;
   const home = event.homeTeamName;
-  return away && home ? `${away} at ${home}` : 'Team names unavailable';
+  return away && home ? `${away} at ${home}` : `${event.awayTeamId} at ${event.homeTeamId}`;
 }
 
 function forecastProbability(forecast: Forecast | undefined, side: 'over' | 'under' | 'unknown'): number | undefined {
@@ -43,7 +43,7 @@ export function SportResearch({ sport, data, history, onNavigate, onRetry }: {
         {items => items.length ? <div className="event-list">
           {items.slice(0, 100).map(event => <article className="event-row" key={event.id}>
             <div><strong>{eventLabel(event)}</strong>
-              <small>{event.awayTeamName && event.homeTeamName ? '' : `Team IDs ${event.awayTeamId} / ${event.homeTeamId} · `}{formatTime(event.startsAtUtc)}</small></div>
+              <small>{formatTime(event.startsAtUtc)}</small></div>
             <span className={`event-state event-state--${event.status}`}>{event.status}</span>
           </article>)}
           {!items.length && <p>No supported events were published.</p>}
