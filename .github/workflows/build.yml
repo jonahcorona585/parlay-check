@@ -46,6 +46,7 @@ jobs:
       - run: node scripts/quickdraw-personal-watch-test.mjs
       - run: node scripts/quickdraw-personal-watch-bundle-test.mjs
       - run: npm test
+      - run: node scripts/source-quality-test.mjs
       - run: node scripts/hourly-parlays-test.mjs
       - run: node scripts/live-parlay-test.mjs
       - run: node scripts/live-baselines-test.mjs

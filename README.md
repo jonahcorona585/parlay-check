@@ -1,5 +1,14 @@
 # ParlayIQ
 
+## Dashboard and data reliability
+
+The dashboard opens directly to NBA and NFL matchups. Choose a game to view its published rankings, or use Tools for the other research pages. Links and browser Back work for each matchup.
+
+The browser loads schedules, projections and ranked tickets independently. Historical line evidence loads only when the line checker is opened. The production build creates compact browser snapshots while preserving the original research archives. A failed or overdue projection feed pauses new picks. Rankings must match the current model timestamp and be less than two hours old.
+
+Forecasts remain estimates. The builder uses model-generated lines until actual lines are entered manually. Verify player availability and the exact line before relying on a forecast. No real wagers are placed.
+
+
 A research-driven NFL/NBA player-prop combo planner. The hourly main builder generates up to six ten-leg research combos for every upcoming game on the current Eastern calendar day: three ranked by modeled joint hit probability and three by illustrative return. It never fills missing legs with fabricated lines or duplicate players.
 
 ## Open the app

@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-client-data.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node scripts/parlay-engine-test.mjs && node scripts/quickdraw-model-test.mjs"
+    "test": "node scripts/parlay-engine-test.mjs && node scripts/quickdraw-model-test.mjs && node scripts/navigation-test.mjs && node scripts/data-feed-test.mjs && node scripts/ui-test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

@@ -1,5 +1,5 @@
 // Pure, dependency-free forecasting and calibration helpers.
-export const MODEL_VERSION = "walk-forward-v3";
+export const MODEL_VERSION = "walk-forward-v4";
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 const average = xs => xs.reduce((sum,x)=>sum+x,0)/xs.length;
 function weighted(values, decay, limit) {

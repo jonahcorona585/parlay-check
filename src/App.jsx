@@ -1,10 +1,13 @@
 import ResearchLobby from "./ResearchLobby.jsx";
+import ResearchNav from "./ResearchNav.jsx";
+import { readSnapshot, feedErrorMessage, currentProjections } from "./data-feed.js";
+import { readRoute, routeHash } from "./navigation.js";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LiveGames from "./LiveGames.jsx";
 import ParlayAccuracy from "./ParlayAccuracy.jsx";
 import QuickDrawLive from "./QuickDrawLive.jsx";
 import ShowdownOptimizer from "./ShowdownOptimizer.jsx";
-import { buildGameParlays, buildGameParlayVariants, compareManualLine, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG, COMBO_MODEL_VERSION, isZeroProjectedStat } from "./parlay-engine.js";
+import { compareManualLine, buildPrizePicksEntry, resolvePrizePicksEvents, summarizeParlay, simulateGameParlay, SPORT_CONFIG, COMBO_MODEL_VERSION, isZeroProjectedStat } from "./parlay-engine.js";
 
 const money = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value) || 0);
 const percent = value => Number.isFinite(Number(value)) ? (Number(value) * 100).toFixed(1) + "%" : "—";
@@ -265,7 +268,7 @@ function PrizePicksPage({ propsData, events = {} }) {
   const todaysGames = useMemo(() => (Array.isArray(leagueEvents) ? leagueEvents : [])
     .filter(game => {
       const start = Date.parse(game.commence_time ?? game.commenceTime ?? "");
-      if (!Number.isFinite(start)) return false;
+      if (!Number.isFinite(start) || start <= Date.now() || /FINAL|CANCEL|POSTPONED/i.test(String(game.status ?? ""))) return false;
       return new Intl.DateTimeFormat("en-CA", {
         timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
       }).format(new Date(start)) === easternToday;
@@ -284,7 +287,7 @@ function PrizePicksPage({ propsData, events = {} }) {
         return sameTeams && Number.isFinite(propStart) &&
           new Intl.DateTimeFormat("en-CA", {timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(propStart)) === easternToday;
       });
-      const entry = buildPrizePicksEntry(matchingRows, sport, gameStart - 1, 6);
+      const entry = buildPrizePicksEntry(matchingRows, sport, Date.now(), 6);
       return { id: gameId || String(gameStart), awayTeam: gameAway, homeTeam: gameHome,
         commenceTime: game.commence_time ?? game.commenceTime, entry };
     }), [leagueEvents, rows, sport, easternToday]);
@@ -320,7 +323,7 @@ function PrizePicksPage({ propsData, events = {} }) {
         {entry.legs.length ? <>
           <div className="game-stats">
             <div><span>Selections</span><b>{entry.legs.length}/6</b></div>
-            <div><span>Model combined estimate</span><b>{entry.complete ? percent(combinedEstimate) : "Incomplete"}</b></div>
+            <div><span>Independent estimate</span><b>{entry.complete ? percent(combinedEstimate) : "Incomplete"}</b></div>
           </div>
           <div className="forecast-list">{entry.legs.map((leg,index) => <div className="forecast-row" key={leg.id}>
             <div className="forecast-index">{String(index+1).padStart(2,"0")}</div>
@@ -376,11 +379,14 @@ function GameResearchPanel({ game }) {
   </div>;
 }
 function matchingHourlySnapshot(snapshot, propsData, localDate, sportKey) {
+  if (propsData?.sports?.[sportKey]?.status !== "history-estimated") return null;
   if (!snapshot || snapshot.localDate!==localDate || snapshot.status==="error" || snapshot.status==="stale") return null;
   const source=propsData?.modelGeneratedAt??propsData?.generatedAt;
   if (!source || !snapshot.sourceModelGeneratedAt || Date.parse(source)!==Date.parse(snapshot.sourceModelGeneratedAt)) return null;
   const generated=Date.parse(snapshot.generatedAt);
-  if(!Number.isFinite(generated)||Date.now()-generated>2*3600000)return null;
+  const sourceMs=Date.parse(source);
+  if(!Number.isFinite(generated)||generated>Date.now()+300000||Date.now()-generated>2*3600000||
+     !Number.isFinite(sourceMs)||sourceMs>Date.now()+300000||Date.now()-sourceMs>2*3600000)return null;
   const games=snapshot.sports?.[sportKey]?.games;
   if(!Array.isArray(games))return null;
   // Rebuild a full ten-leg ticket rather than hide an invalid leg in an older snapshot.
@@ -396,6 +402,19 @@ function ManualLinePanel({ sportLabel, rows, games, locked=false }) {
   const [platform,setPlatform]=useState("");
   const [side,setSide]=useState("Over");
   const [actualLine,setActualLine]=useState("");
+  const [evidence,setEvidence]=useState(null);
+  const [evidenceStatus,setEvidenceStatus]=useState("idle");
+  useEffect(() => {
+    // Older or local snapshots may already contain the historical values.
+    if (!rows.length || rows.some(row => Array.isArray(row.model?.lineCheckValues))) return;
+    const controller = new AbortController();
+    const sportKey = sportLabel === "NBA" ? "basketball_nba" : "football_nfl";
+    setEvidenceStatus("loading");
+    readSnapshot(import.meta.env.BASE_URL || "./", "client-evidence-" + sportKey + ".json", { signal: controller.signal })
+      .then(data => { setEvidence(data); setEvidenceStatus("ready"); })
+      .catch(() => { if (!controller.signal.aborted) setEvidenceStatus("unavailable"); });
+    return () => controller.abort();
+  }, [sportLabel, rows]);
   const playerId=row=>String(row.playerId??row.model?.playerId??row.player??row.id??"");
   const upcoming=games.filter(game=>Number.isFinite(Date.parse(game.start))&&Date.parse(game.start)>Date.now()&&rows.some(row=>String(row.eventId)===String(game.id)));
   const game=upcoming.find(item=>String(item.id)===gameKey)??upcoming[0];
@@ -409,7 +428,10 @@ function ManualLinePanel({ sportLabel, rows, games, locked=false }) {
   const entered=actualLine.trim()!==""&&Number.isFinite(Number(actualLine))&&Number(actualLine)>=0;
   const exact=entered?marketRows.find(row=>Number(row.point)===Number(actualLine)&&String(row.side??row.model?.side).toLowerCase()===side.toLowerCase()):null;
   const representative=exact??marketRows.find(row=>String(row.side??row.model?.side).toLowerCase()===side.toLowerCase())??marketRows[0];
-  const comparison=entered&&representative?compareManualLine(representative,Number(actualLine),side):null;
+  const comparisonRow=representative&&evidence?.[String(representative.id)]
+    ? {...representative,model:{...representative.model,lineCheckValues:evidence[String(representative.id)]}}
+    : representative;
+  const comparison=entered&&comparisonRow?compareManualLine(comparisonRow,Number(actualLine),side):null;
   const resultReady=comparison?.valid;
   const projection=Number.isFinite(comparison?.projectedStat)?comparison.projectedStat:null;
   const edge=Number.isFinite(comparison?.projectedEdge)?comparison.projectedEdge:null;
@@ -430,6 +452,8 @@ function ManualLinePanel({ sportLabel, rows, games, locked=false }) {
       <label><span>Line from your app</span><input type="number" inputMode="decimal" min="0" step="any" value={actualLine} onChange={event=>setActualLine(event.target.value)} placeholder="Enter actual line" disabled={!representative} /></label>
       <label><span>App (optional)</span><select value={platform} onChange={event=>setPlatform(event.target.value)}><option value="">Any app / offline</option><option value="PrizePicks">PrizePicks</option><option value="DraftKings">DraftKings</option><option value="Polymarket">Polymarket</option></select></label>
     </div>
+    {evidenceStatus==="loading"?<p className="iq-secondary-intro">Loading historical line results…</p>:null}
+    {evidenceStatus==="unavailable"?<p className="iq-secondary-intro">Historical line results are unavailable. Exact model projections can still be compared.</p>:null}
     <div className="iq-line-result" aria-live="polite">
       {!representative ? <p>No supported player-market forecast is available for this matchup yet. Unlisted markets cannot be compared.</p> : !entered ? <p>Enter the exact line shown in {platform||"your app"}. The model projection and historical comparison will appear here.</p> : !resultReady ? <p>This line or market is unavailable for comparison. Check the number and select a supported player market.</p> : <>
         <div className="iq-line-result-head"><div><span className="kicker">{isExact?"EXACT PUBLISHED MODEL MATCH":"ALTERNATE LINE · HISTORICAL RESEARCH"}</span><h3>{representative.player} · {marketName(selectedMarket)} · {side} {Number(actualLine)}</h3></div><span className="state settled">{platform||"MANUAL"}</span></div>
@@ -446,9 +470,10 @@ function ManualLinePanel({ sportLabel, rows, games, locked=false }) {
   </section>;
 }
 
-function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [], rosterData = {}, playerGameLogs = {}, loading, lastRefresh, onRefresh, walletSlips = [] }) {
+function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [], rosterData = {}, playerGameLogs = {}, loading, lastRefresh, onRefresh, walletSlips = [], initialGameId = "", onGameChange }) {
   const sportLabel = sportKey === "basketball_nba" ? "NBA" : "NFL";
-  const [pickedGameId,setPickedGameId]=useState("");
+  const [pickedGameId,setPickedGameId]=useState(initialGameId);
+  useEffect(() => { setPickedGameId(initialGameId); }, [initialGameId]);
   const [manualOpen,setManualOpen]=useState(false);
   const [playersOpen,setPlayersOpen]=useState(false);
   const rows = useMemo(()=>(propsData?.sports?.[sportKey]?.props??[]).filter(row=>!isZeroProjectedStat(row.model?.projectedStat)),[propsData,sportKey]);
@@ -549,13 +574,10 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
     timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
   }).format(new Date());
   const hourlyGames=matchingHourlySnapshot(hourlyParlays,propsData,today,sportKey);
-  const researchGames=useMemo(()=>{
-    if(hourlyGames)return hourlyGames;
-    const fmt=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"});
-    const todaysEvents=events.filter(event=>{const t=Date.parse(event.commence_time??event.commenceTime);return Number.isFinite(t)&&t>Date.now()&&fmt.format(new Date(t))===today&&!/FINAL|CANCEL|POSTPONED/i.test(String(event.status??""));});
-    const ids=new Set(todaysEvents.map(event=>String(event.id??event.espnId)));
-    return buildGameParlayVariants({events:todaysEvents,props:rows.filter(row=>ids.has(String(row.eventId))),sportKey});
-  },[hourlyGames,events,rows,sportKey,today]);
+  // Only show server-published, timestamp-matched rankings. Rebuilding
+  // combinations from stale lines in the browser can imply false freshness.
+  const researchGames = hourlyGames ?? [];
+
   const researchReady=researchGames.filter(game=>(game.probabilityCombos??game.probabilityVariants??[]).length || (game.returnCombos??game.returnVariants??[]).length).length;
   const games = useMemo(() => (Array.isArray(events) ? events : [])
     .filter(game => {
@@ -646,7 +668,7 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
   const selectedRanked=selectedGame?.ranked;
   const visiblePlayers=selectedRoster?.players??[];
   const visiblePlayerCount=visiblePlayers.filter(hasQualifyingLine).length;
-  const chooseGame=event=>{setPickedGameId(event.target.value);setManualOpen(false);setPlayersOpen(false);};
+  const chooseGame=event=>{setPickedGameId(event.target.value);onGameChange?.(event.target.value);setManualOpen(false);setPlayersOpen(false);};
   const publishedTime=hourlyGames?hourlyParlays.generatedAt:propsData?.modelGeneratedAt??propsData?.generatedAt;
   const snapshotOverdue=Date.now()-Date.parse(propsData?.modelGeneratedAt??propsData?.generatedAt)>2*3600000;
   return <section className="daily-projections-page iq-game-first">
@@ -674,7 +696,7 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
       </section>
       <section className="iq-secondary-panel"><button type="button" className="iq-secondary-toggle" aria-expanded={playersOpen} aria-controls="iq-player-content" onClick={()=>setPlayersOpen(open=>!open)}><span><b>Player projections</b><small>{visiblePlayerCount} qualifying players · Up to two stat lines each</small></span><span aria-hidden="true">{playersOpen?"−":"+"}</span></button>
       {playersOpen?<div id="iq-player-content" className="iq-player-content">
-        <p className="iq-secondary-intro">Every current roster player is researched. Only positive projections above 60% model probability are shown.</p>
+        <p className="iq-secondary-intro">Only players with a verified recent role and a positive projection above 60% model probability are shown.</p>
         <div className="iq-player-counts"><span>ROSTER PLAYERS <b>{visiblePlayers.length}</b></span><span>WITH PROJECTIONS <b>{visiblePlayerCount}</b></span></div>
     {loading && !propsData ? <div className="empty">Loading today's {sportLabel} schedule and player projections…</div> :
       selectedRoster ? <div className="projection-games">{[selectedRoster].map(game => <article className="projection-game" key={game.id}>
@@ -713,6 +735,7 @@ function DailyProjectionsPage({ sportKey, propsData, hourlyParlays, events = [],
     <ParlayAccuracy learning={hourlyParlays?.learning?.sports?.[sportKey]} mode="pregame"/>
     <details className="iq-source-details"><summary>Research data &amp; forecast accuracy</summary>
       <p>Browser checks every five minutes · Last checked <ForecastTime value={lastRefresh} />. ESPN public player game logs; estimates are not sportsbook lines.</p>
+      {propsData?.sports?.[sportKey]?.sourceQuality ? <p>Schedule checked <ForecastTime value={propsData.sports[sportKey].sourceQuality.schedule?.fetchedAt}/> · Injuries checked <ForecastTime value={propsData.sports[sportKey].sourceQuality.injuries?.fetchedAt}/>. Source: ESPN public feeds.</p> : <p>Schedule and injury verification is pending.</p>}
       {propsData?.sports?.[sportKey]?.calibration?.learning?<p>Model learning: {propsData.sports[sportKey].calibration.learning.sampleSize} unique settled forecasts · Brier score {propsData.sports[sportKey].calibration.learning.forecastBrier==null?"awaiting outcomes":propsData.sports[sportKey].calibration.learning.forecastBrier.toFixed(3)} (lower is better).</p>:null}
     </details>
   </section>;
@@ -771,61 +794,65 @@ function VirtualWalletPage({ wallet, onReset }) {
 
 export default function App() {
   const [sport, setSport] = useState("NFL");
-  const [page, setPage] = useState("home");
+  const [route, setRoute] = useState(() => readRoute(window.location.hash));
+  const page = route.page;
   const [sportModes,setSportModes]=useState({nba:"pregame",nfl:"pregame"});
   const [wallet, setWallet] = useState(readWallet);
   const [propsData, setPropsData] = useState(null);
   const [hourlyParlays,setHourlyParlays]=useState(null);
   const [scheduleData, setScheduleData] = useState(null);
   const [playerGameLogs, setPlayerGameLogs] = useState(null);
-  const archiveRequested=useRef(false);
   const [quickDraw, setQuickDraw] = useState(null);
-  const [statpad, setStatpad] = useState(null);
   const [predictionHistory, setPredictionHistory] = useState(null);
   const [loading, setLoading] = useState(true);
   const [feedErrors, setFeedErrors] = useState([]);
   const [lastRefresh, setLastRefresh] = useState(null);
 
-  const load = useCallback(async () => {
+  const loadInFlight = useRef(null);
+  const load = useCallback(() => {
+    if (loadInFlight.current) return loadInFlight.current;
     setLoading(true);
     const base = import.meta.env.BASE_URL || "./";
-    const read = async file => {
-      const response = await fetch(base + "data/" + file + "?v=" + Date.now(), { cache: "no-store" });
-      if (!response.ok) throw new Error(file + " returned HTTP " + response.status);
-      return response.json();
-    };
-    const [props, schedule, draw, liveFeed, history, hourly] = await Promise.allSettled([
-      read("player-props.json"), read("dfs-projections.json"), read("quickdraw.json"), read("statpad-live.json"), read("prediction-history.json"), read("hourly-parlays.json")
-    ]);
-    // Published prop rows already carry projections and learning metadata. Load the
-    // large raw history archive only on demand, once per tab, for legacy incomplete rows.
-    if (props.status==="fulfilled"&&!archiveRequested.current&&Object.values(props.value?.sports??{}).some(league=>(league?.props??[]).some(row=>Number(row.model?.probability??row.probability)>.60&&!Number.isFinite(row.model?.projectedStat)))) {
-      archiveRequested.current=true;
-      read("player-game-logs.json").then(archive=>{
-        if(archive?.players&&typeof archive.players==="object")setPlayerGameLogs(archive);
-      }).catch(()=>{});
-    }
-    if(hourly.status==="fulfilled")setHourlyParlays(hourly.value);
-    else setHourlyParlays(null);
     const errors = [];
-    if (props.status === "fulfilled") setPropsData(props.value);
-    else errors.push("Player projections: " + props.reason.message);
-    if (schedule.status === "fulfilled") setScheduleData(schedule.value);
-    else errors.push("Schedules: " + schedule.reason.message);
-    if (draw.status === "fulfilled") setQuickDraw(draw.value);
-    else errors.push("Quick Draw: " + draw.reason.message);
-    if (liveFeed.status === "fulfilled") setStatpad(liveFeed.value);
-    if (history.status === "fulfilled") setPredictionHistory(history.value);
-    else errors.push("Prediction history: " + history.reason.message);
-    setFeedErrors(errors);
-    setLastRefresh(new Date().toISOString());
-    setLoading(false);
+    const task = (async () => {
+      const run = (label, file, fallback, success, failure) =>
+        readSnapshot(base, file, { fallback }).then(success).catch(error => {
+          errors.push(feedErrorMessage(label, error));
+          failure?.();
+        });
+      // Each core feed renders as soon as it arrives. Optional archives never
+      // block the board, and a failed request cannot leave an endless spinner.
+      await Promise.all([
+        run("Projections", "client-props.json", "player-props.json", data => {
+          const checked = currentProjections(data);
+          setPropsData(checked.data);
+          if (!checked.fresh) errors.push("Projections are overdue. New picks are paused until a fresh model is published.");
+          if (checked.fresh && checked.unverified.length) errors.push("Schedule or injury sources are unverified for " + checked.unverified.map(key => key === "basketball_nba" ? "NBA" : "NFL").join(" and ") + ". Picks are paused for those leagues.");
+        }, () => setPropsData(null)),
+        run("Schedule", "client-schedule.json", "dfs-projections.json", setScheduleData, () => setScheduleData(null)),
+        run("Ranked combinations", "hourly-parlays.json", null, setHourlyParlays, () => setHourlyParlays(null))
+      ]);
+      setFeedErrors([...errors]);
+      setLastRefresh(new Date().toISOString());
+      setLoading(false);
+      // Settlements are useful for the wallet, but are not needed to browse.
+      readSnapshot(base, "client-history.json", { fallback: "prediction-history.json" })
+        .then(setPredictionHistory).catch(() => {});
+    })().finally(() => { loadInFlight.current = null; setLoading(false); });
+    loadInFlight.current = task;
+    return task;
   }, []);
 
   useEffect(() => {
-    document.body.classList.toggle("parlay-home", page === "home");
-    return () => document.body.classList.remove("parlay-home");
-  }, [page]);
+    const syncRoute = () => {
+      const next = readRoute(window.location.hash);
+      setRoute(next);
+      if (next.page === "nba" || next.page === "nfl") setSport(next.page.toUpperCase());
+    };
+    syncRoute();
+    window.addEventListener("hashchange", syncRoute);
+    return () => window.removeEventListener("hashchange", syncRoute);
+  }, []);
 
   useEffect(() => {
     try { localStorage.setItem(WALLET_KEY, JSON.stringify(wallet)); } catch { /* Browser storage may be disabled. */ }
@@ -883,47 +910,22 @@ export default function App() {
     });
   }, [predictionHistory]);
 
-  const config = SPORT_CONFIG[sport];
-  const sportData = propsData?.sports?.[config.key] ?? {};
-  const calibration = predictionHistory?.summary?.sports?.[config.key] ?? {};
-  const events = scheduleData?.research?.sports?.[config.key]?.events ?? [];
-  const allGames = useMemo(() => buildGameParlays({
-    events, props: sportData.props ?? [], sportKey: config.key
-  }), [events, sportData.props, config.key]);
   const easternToday = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
   }).format(new Date());
-  const dailyGames = allGames.filter(game => {
-    const start = new Date(game.commenceTime ?? "");
-    return Number.isFinite(start.getTime()) && new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
-    }).format(start) === easternToday;
-  });
-  const games = dailyGames.filter(game => game.complete)
-    .sort((a, b) => summarizeParlay(b.legs, AUTO_STAKE).probability - summarizeParlay(a.legs, AUTO_STAKE).probability)
-    .slice(0, 5);
 
-  // Generate both leagues' daily sets independently so the algorithm can
-  // paper-bet every complete parlay without requiring the user to open each tab.
-  const allDailyParlays = useMemo(() => ["NFL", "NBA"].flatMap(sportName => {
+  // Use the same published, pregame-ranked tickets shown on the board.
+  // This avoids running a second expensive model while the page is loading.
+  const allDailyParlays = useMemo(() => ["NBA", "NFL"].flatMap(sportName => {
     const sportKey = SPORT_CONFIG[sportName].key;
-    const leagueEvents = scheduleData?.research?.sports?.[sportKey]?.events ?? [];
-    const leagueProps = propsData?.sports?.[sportKey]?.props ?? [];
-    return buildGameParlays({ events: leagueEvents, props: leagueProps, sportKey })
-      .filter(game => {
-        const start = new Date(game.commenceTime ?? "");
-        return game.complete && Number.isFinite(start.getTime()) &&
-          new Intl.DateTimeFormat("en-CA", {
-            timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
-          }).format(start) === easternToday;
-      })
-      .sort((a, b) =>
-        summarizeParlay(b.legs, AUTO_STAKE).probability -
-        summarizeParlay(a.legs, AUTO_STAKE).probability
-      )
-      .slice(0, 5)
-      .map(game => ({ ...game, sportName }));
-  }), [scheduleData, propsData, easternToday]);
+    const published = matchingHourlySnapshot(hourlyParlays, propsData, easternToday, sportKey) ?? [];
+    return published.flatMap(game => {
+      const combo = (game.probabilityCombos ?? [])[0];
+      if (!combo || combo.legs?.length !== 10 || !Number.isFinite(combo.probability) ||
+          !Number.isFinite(combo.modeledReturn) || combo.modeledReturn <= 0) return [];
+      return [{ ...game, sportName, legs: combo.legs, comboProbability: combo.probability, comboReturn: combo.modeledReturn }];
+    }).sort((a, b) => b.comboProbability - a.comboProbability).slice(0, 5);
+  }), [hourlyParlays, propsData, easternToday]);
 
   useEffect(() => {
     if (loading || !allDailyParlays.length) return;
@@ -934,7 +936,7 @@ export default function App() {
       for (const { sportName, ...game } of allDailyParlays) {
         const key = `${sportName}:${game.id}`;
         if (knownGames.has(key) || balance < AUTO_STAKE) continue;
-        const summary = summarizeParlay(game.legs, AUTO_STAKE);
+        const summary = { probability: game.comboProbability, payout: game.comboReturn };
         newSlips.push({
           id: key, gameId: game.id, sport: sportName, awayTeam: game.awayTeam, homeTeam: game.homeTeam,
           commenceTime: game.commenceTime, createdAt: new Date().toISOString(), stake: AUTO_STAKE,
@@ -953,14 +955,6 @@ export default function App() {
     });
   }, [allDailyParlays, loading]);
 
-  const completeCount = games.length;
-  const totalLegs = games.reduce((sum, game) => sum + game.legs.length, 0);
-
-  const walletSettled = wallet.slips.filter(slip => slip.status === "won" || slip.status === "lost");
-  const walletWins = walletSettled.filter(slip => slip.status === "won").length;
-  const walletLosses = walletSettled.filter(slip => slip.status === "lost").length;
-  const walletAccuracy = walletSettled.length ? (walletWins / walletSettled.length) * 100 : 0;
-
   const pageSportKey = page === "nba" ? "basketball_nba" : "football_nfl";
   const activeMode=sportModes[page]??"pregame";
   const setActiveMode=mode=>setSportModes(current=>({...current,[page]:mode}));
@@ -975,32 +969,60 @@ export default function App() {
     {key:"showdown",badge:"DK",label:"DraftKings Showdown"},
     {key:"wallet",badge:"PW",label:"Paper wallet"}
   ];
-  const homeSports=["NBA","NFL"].map(sportName=>{
-    const sportKey=SPORT_CONFIG[sportName].key;
-    const rows=scheduleData?.research?.sports?.[sportKey]?.events??[];
-    const props=sportDataFor(sportKey,propsData);
-    const upcoming=buildGameParlays({events:rows,props,sportKey,now:Date.now()});
-    const todays=upcoming.filter(game=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(game.commenceTime))===easternToday);
-    const selected=todays.length?todays:upcoming;
-    return {sport:sportName,total:selected.length,scope:todays.length?"Today":"Next up",games:selected.slice(0,3).map(game=>({id:game.id,awayTeam:game.awayTeam,homeTeam:game.homeTeam,commenceTime:game.commenceTime,legs:game.legs,availableCount:game.availableCount}))};
-  });
-  const navigate = target => { if(target==="nba"||target==="nfl")setSport(target.toUpperCase()); setPage(target); window.scrollTo({ top:0, behavior:"auto" }); };
+  const homeSports = useMemo(() => ["NBA", "NFL"].map(sportName => {
+    const sportKey = SPORT_CONFIG[sportName].key;
+    const rows = scheduleData?.research?.sports?.[sportKey]?.events ?? [];
+    const snapshot = matchingHourlySnapshot(hourlyParlays, propsData, easternToday, sportKey) ?? [];
+    const ranked = new Map(snapshot.map(game => [String(game.id ?? game.eventId), game]));
+    const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
+    const upcoming = rows.flatMap(event => {
+      const start = event.commence_time ?? event.commenceTime;
+      const time = Date.parse(start ?? "");
+      if (!Number.isFinite(time) || time <= Date.now() || time > Date.now() + 7 * 86400000 ||
+          /FINAL|CANCEL|POSTPONED/i.test(String(event.status ?? ""))) return [];
+      const id = String(event.id ?? event.espnId ?? "");
+      if (!id) return [];
+      const game = ranked.get(id);
+      const combo = (game?.probabilityCombos ?? game?.probabilityVariants ?? [])[0] ??
+        (game?.returnCombos ?? game?.returnVariants ?? [])[0];
+      return [{ id, awayTeam: event.away_team ?? event.awayTeam ?? "Away",
+        homeTeam: event.home_team ?? event.homeTeam ?? "Home", commenceTime: start,
+        legs: combo?.legs ?? [] }];
+    }).sort((a, b) => Date.parse(a.commenceTime) - Date.parse(b.commenceTime));
+    const today = upcoming.filter(game => fmt.format(new Date(game.commenceTime)) === easternToday);
+    const selected = today.length ? today : upcoming;
+    return { sport: sportName, total: selected.length, scope: today.length ? "Today" : "Next up", games: selected };
+  }), [scheduleData, hourlyParlays, propsData, easternToday]);
+  const navigate = (target, game = "") => {
+    const hash = routeHash(target, game);
+    const next = readRoute(hash);
+    if (next.page === "nba" || next.page === "nfl") {
+      setSport(next.page.toUpperCase());
+      setSportModes(current => ({ ...current, [next.page]: "pregame" }));
+    }
+    setRoute(next);
+    if (window.location.hash !== hash) window.location.hash = hash;
+    window.scrollTo({ top:0, behavior:"auto" });
+  };
+  const changeGame = game => {
+    const next = { page, game };
+    setRoute(next);
+    window.history.replaceState(null, "", routeHash(page, game));
+  };
   return <main className="app-shell parlayiq-v3">
     <header className="header">
       <a className="wordmark" href="./" onClick={event => { event.preventDefault(); navigate("home"); }}><span className="logo-mark" aria-hidden="true">P<span>·</span></span><span>PARLAY<span>IQ</span><small>NBA · NFL</small></span></a>
       <div className="header-right"><span className="live-indicator" aria-hidden="true"></span><b>PAPER MODE · NO REAL WAGERS</b></div>
     </header>
-    {page === "home" ? <ResearchLobby items={homeNav} onNavigate={navigate} sports={homeSports} forecast={<ForecastTime value={homeTime}/>} checkedAt={lastRefresh} refreshing={loading} onRefresh={load}/> : <>
-      <nav className="subpage-topbar" aria-label="Research navigation">
-        <button className="refresh iq-back" aria-label="MAIN MENU" onClick={() => navigate("home")}>← Overview</button>
-        <div className="iq-nav-tabs">{homeNav.map(item=><button key={item.key} onClick={()=>navigate(item.key)} className={page===item.key?"active":""} aria-current={page===item.key?"page":undefined}>{item.badge==="QD"?"Quick Draw":item.label}</button>)}</div>
-      </nav>
+    {page === "home" ? <ResearchLobby items={homeNav} onNavigate={navigate} sports={homeSports} sourceTime={publishedSource} checkedAt={lastRefresh} refreshing={loading} onRefresh={load} feedErrors={feedErrors} hasData={Boolean(propsData && scheduleData)}/> : <>
+      <ResearchNav items={homeNav} page={page} onNavigate={navigate}/>
+
       {["nba","nfl"].includes(page) ? <>
         <div className="iq-sport-mode" role="group" aria-label="Game mode">
           <button type="button" aria-pressed={activeMode==="pregame"} className={activeMode==="pregame"?"active":""} onClick={()=>setActiveMode("pregame")}>Pregame</button>
           <button type="button" aria-pressed={activeMode==="live"} className={activeMode==="live"?"active":""} onClick={()=>setActiveMode("live")}><span className="iq-mode-live-dot" aria-hidden="true"/>Live games</button>
         </div>
-        {activeMode==="live"?<LiveGames key={pageSportKey} sportKey={pageSportKey} propsData={propsData} scheduleData={scheduleData} learning={hourlyParlays?.learning?.sports?.[pageSportKey]}/>:<DailyProjectionsPage key={pageSportKey} sportKey={pageSportKey} propsData={propsData} hourlyParlays={hourlyParlays} events={pageEvents} rosterData={scheduleData?.research?.sports?.[pageSportKey] ?? {}} playerGameLogs={playerGameLogs} walletSlips={wallet.slips} loading={loading} lastRefresh={lastRefresh} onRefresh={load}/>}
+        {activeMode==="live"?<LiveGames key={pageSportKey} sportKey={pageSportKey} propsData={propsData} scheduleData={scheduleData} learning={hourlyParlays?.learning?.sports?.[pageSportKey]}/>:<DailyProjectionsPage key={pageSportKey} initialGameId={route.game} onGameChange={changeGame} sportKey={pageSportKey} propsData={propsData} hourlyParlays={hourlyParlays} events={pageEvents} rosterData={scheduleData?.research?.sports?.[pageSportKey] ?? {}} playerGameLogs={playerGameLogs} walletSlips={wallet.slips} loading={loading} lastRefresh={lastRefresh} onRefresh={load}/>}
       </> : null}
     </>}
 

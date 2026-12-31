@@ -46,7 +46,7 @@ assert.equal(new Set(games[0].legs.map(p => normalizePlayerName(p.player))).size
 const tooFew = buildGameParlays({
   sportKey: "basketball_nba", now,
   events: [{ id: "game-2", home_team: "A", away_team: "B", commence_time: "2026-12-22T01:00:00Z" }],
-  props: props.slice(0, 4).map(p => ({ ...p, eventId: "game-2" }))
+  props: props.slice(0, 4).map(p => ({ ...p, eventId: "game-2", homeTeam: "A", awayTeam: "B" }))
 });
 assert.equal(tooFew[0].complete, false, "incomplete games must be reported, never padded");
 assert.equal(tooFew[0].legs.length, 2, "duplicate players must not be used to pad an incomplete parlay");

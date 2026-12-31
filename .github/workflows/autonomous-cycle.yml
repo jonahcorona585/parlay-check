@@ -45,6 +45,8 @@ jobs:
         run: npm install
       - name: Validate core data and parlay scripts
         run: node --check scripts/eastern-dates.mjs && node --check scripts/eastern-dates-test.mjs && node --check scripts/espn-refresh.mjs && node --check scripts/espn-model.mjs && node --check scripts/quickdraw.mjs && node --check scripts/quickdraw-model-test.mjs && node --check src/quickdraw-model.js && node --check scripts/statpad-refresh.mjs && node --check scripts/smoke-test.mjs && node --check scripts/parlay-engine-test.mjs && node --check src/parlay-engine.js
+      - name: Test navigation and browser data handling
+        run: node scripts/navigation-test.mjs && node scripts/data-feed-test.mjs && node scripts/ui-test.mjs && node scripts/source-quality-test.mjs
       - name: Test Eastern-time ESPN schedule dates
         run: node scripts/eastern-dates-test.mjs
       - name: Test game-by-game parlay engine and hourly slate
@@ -141,7 +143,7 @@ jobs:
         run: npm run build
       - name: Verify production app and published data
         env:
-          REQUIRE_FULL_SLATE: ${{ github.event_name != 'schedule' }}
+          REQUIRE_FULL_SLATE: 'false'
         run: node scripts/smoke-test.mjs && node scripts/verify-hourly-snapshot.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { eligibleHistory, rosterEligible, validPregameEvent, uniqueCurrentRosters, teamKey } from "./source-quality.mjs";
 import { MODEL_VERSION, prequentialProfile, estimatePropProbability, modelLines, needsCurrentLogRefresh, calibrationRows, calibrateProbability, calibrationMetrics } from "./prediction-learning.mjs";
 
 // One-time validation path refreshes cached athlete logs to verify the split passing/rushing/receiving parser against live ESPN data.
@@ -128,6 +129,31 @@ export function statFor(game,sportKey,marketRaw,position="",strictCombined=false
  if(market==="player_longest_rec")return get(receiving,"LONG","LNG","LONG REC","LONGEST","LONGEST RECEPTION");
  return null;
 }
+// A recent role check removes reserve-only and long-absent players whose
+// low-count unders can otherwise look artificially attractive. Preserve
+// zero-stat games in the actual forecasting sample after this check.
+export function hasRecentRole(games,sportKey,position=""){
+ const recent=games.slice(0,10);
+ if(recent.length<6)return false;
+ if(sportKey==="basketball_nba"){
+  const minutes=recent.map(game=>{
+   const stats=Object.assign({},...Object.values(game.categories??{}));
+   return stats.min??stats.minutes;
+  }).filter(Number.isFinite);
+  return minutes.length>=6&&minutes.reduce((a,b)=>a+b,0)/minutes.length>=12;
+ }
+ if(sportKey==="football_nfl"){
+  const get=(stats,...keys)=>{for(const key of keys){const value=stats[norm(key)];if(Number.isFinite(value))return value;}return 0;};
+  const relevant=recent.slice(0,5).filter(game=>{
+   const passing=category(game,"passing"),rushing=category(game,"rushing"),receiving=category(game,"receiving");
+   if(String(position).toUpperCase()==="QB")return get(passing,"ATT","ATTEMPTS")>=10;
+   if(!["RB","WR","TE","FB"].includes(String(position).toUpperCase()))return false;
+   return get(rushing,"CAR","ATT")+get(receiving,"TGT","TGTS","TARGETS","REC","RECEPTIONS")>=3;
+  });
+  return relevant.length>=3;
+ }
+ return false;
+}
 function weightedMean(values){
  let sum=0,weight=0;
  values.forEach((value,index)=>{const w=Math.pow(.90,index);sum+=value*w;weight+=w;});
@@ -152,13 +178,14 @@ function dkFantasyPoints(game,sportKey){
 function buildDkHistoryProjections(bucket,sportKey,rosters,events){
  const rosterById=new Map(rosters.filter(p=>p.espn_athlete_id).map(p=>[String(p.espn_athlete_id),p]));
  return Object.entries(bucket).flatMap(([id,saved])=>{
-  const games=(saved.games??[]).map(game=>({game,value:dkFantasyPoints(game,sportKey)})).filter(row=>Number.isFinite(row.value));
+  const roster=rosterById.get(String(id));
+  if(!roster)return [];
+  const games=eligibleHistory(saved,sportKey).map(game=>({game,value:dkFantasyPoints(game,sportKey)})).filter(row=>Number.isFinite(row.value));
   if(games.length<6)return [];
   const values=games.map(row=>row.value),last5=weightedMean(values.slice(0,5)),last10=weightedMean(values.slice(0,10)),last20=weightedMean(values.slice(0,20));
   if(last5===null||last10===null||last20===null)return [];
-  const roster=rosterById.get(String(id));
-  const team=roster?.team??saved.team??"";
-  const event=events.find(item=>norm(item.home_team)===norm(team)||norm(item.away_team)===norm(team));
+  const team=roster.team;
+  const event=events.find(item=>validPregameEvent(item)&&(norm(item.home_team)===norm(team)||norm(item.away_team)===norm(team)));
   const opponent=event?(norm(event.home_team)===norm(team)?event.away_team:event.home_team):"";
   return [{name:roster?.name??saved.playerName,team,opponent,projection:Number((.5*last5+.3*last10+.2*last20).toFixed(2)),last5:Number(last5.toFixed(2)),last10:Number(last10.toFixed(2)),last20:Number(last20.toFixed(2)),sampleSize:values.length,confidence:values.length>=15?"medium":"low",updatedAt:now(),method:"ESPN recent game logs with DraftKings fantasy scoring",espnAthleteId:String(id),position:roster?.position??saved.position??""}];
  });
@@ -226,8 +253,8 @@ function gradePendingPredictions(history,cache){
   const athleteId=String(prediction.playerId).replace(/^espn:/,"");
   const saved=cache.players?.[prediction.sportKey]?.[athleteId];
   const game=(saved?.games??[]).find(item=>String(item.eventId)===String(prediction.eventId));
-  if(!game)continue;
-  const actual=statFor(game,prediction.sportKey,prediction.market);
+  if(!game||!/^[WLT]$/i.test(String(game.gameResult??""))||!Number.isFinite(Date.parse(game.date))||Date.parse(game.date)>=Date.now())continue;
+  const actual=statFor(game,prediction.sportKey,prediction.market,"",true);
   if(!Number.isFinite(actual))continue;
   const line=Number(prediction.line);
   prediction.actual=actual;
@@ -268,8 +295,8 @@ function summarizePredictionHistory(history){
  }
  return {generatedAt:now(),totalPredictions:(history.predictions??[]).length,sports};
 }
-function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
- const nowMs=Date.now(),upcoming=events.filter(e=>{const t=Date.parse(e.commence_time);return t>nowMs&&t<=nowMs+7*24*60*60*1000;});
+function buildHistoryProps(bucket,sportKey,rosters,events,quality){
+ const nowMs=Date.now(),upcoming=events.filter(e=>validPregameEvent(e,nowMs));
  const teamEvents=new Map();
  for(const event of upcoming){
   for(const team of [event.home_team,event.away_team]){
@@ -279,18 +306,17 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
   }
  }
  const output=[];
- const unavailable=new Set(injuries.filter(item=>["out","ir","injuredreserve","suspended","inactive"].includes(norm(item.status_code??item.status))).map(item=>norm(item.player_name??item.playerName??item.name)));
- for(const roster of rosters){
-  if(roster.status&&norm(roster.status)!=="active")continue;
-  if(unavailable.has(norm(roster.name)))continue;
+ for(const roster of uniqueCurrentRosters(rosters)){
+  if(!rosterEligible(roster,quality,nowMs))continue;
   const rosterEvents=teamEvents.get(norm(roster.team))??[];
   if(!rosterEvents.length||!roster.espn_athlete_id)continue;
   const saved=bucket[String(roster.espn_athlete_id)];
-  const games=(saved?.games??[]).filter(game=>Number.isFinite(Date.parse(game.date))&&Date.parse(game.date)<nowMs).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+  const games=eligibleHistory(saved,sportKey,nowMs);
   const playedGames=sportKey==="basketball_nba"?games.filter(game=>{const stats=Object.assign({},...Object.values(game.categories??{}));const minutes=stats.min??stats.minutes;return minutes==null||minutes>0;}):games;
   const historicalSeasonsChecked=Object.keys(saved?.seasonFetchedAt??{}).length;
   if(playedGames.length<6)continue;
   const position=String(roster.position??"").toUpperCase();
+  if(!hasRecentRole(playedGames,sportKey,position))continue;
   const profileCache=new Map();
   // A team can play more than once in the seven-day window. Generate a fresh
   // set of event-specific props for every scheduled matchup instead of
@@ -307,14 +333,14 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
    for(const market of PROP_MARKETS[sportKey]){
    if(sportKey==="football_nfl"&&((market.startsWith("player_pass_")||market==="player_interceptions")&&position!=="QB"||(market==="player_rec_yds"||market==="player_receptions")&&!["WR","TE","RB","FB"].includes(position)||(["player_rush_yds","player_rush_attempts"].includes(market))&&!["RB","QB","WR","FB"].includes(position)))continue;
    if(!profileCache.has(market)){
-    const values=playedGames.map(g=>statFor(g,sportKey,market,roster.position)).filter(Number.isFinite);
+    const values=playedGames.map(g=>statFor(g,sportKey,market,roster.position,true)).filter(Number.isFinite);
     const learned=prequentialProfile(values,market==="player_anytime_td");
     profileCache.set(market,{values,learned});
    }
    const {values,learned}=profileCache.get(market);
    if(!learned||values.length<6)continue;
    const recent5=weightedMean(values.slice(0,5)),recent10=weightedMean(values.slice(0,10)),recent20=weightedMean(values.slice(0,20));
-   const opponentValues=opponentGames.map(game=>statFor(game,sportKey,market,roster.position)).filter(Number.isFinite);
+   const opponentValues=opponentGames.map(game=>statFor(game,sportKey,market,roster.position,true)).filter(Number.isFinite);
    const opponentMean=opponentValues.length>=4?weightedMean(opponentValues.slice(0,10)):null;
    const baseProjection=learned.projection;
    const matchupWeight=opponentMean===null?0:Math.min(.15,opponentValues.length/(opponentValues.length+30));
@@ -353,10 +379,12 @@ function buildHistoryProps(bucket,sportKey,rosters,events,injuries=[]){
       lineCheckValues:values.slice(0,60).filter(Number.isFinite),
       // Compact pregame outcome history enables same-event dependency estimates.
       dependencyOutcomes:playedGames.slice(0,60).flatMap(game=>{
-       const actual=statFor(game,sportKey,market,roster.position);
+       const actual=statFor(game,sportKey,market,roster.position,true);
        return game.eventId&&Number.isFinite(actual)&&actual!==line?[[String(game.eventId),side==="Over"?Number(actual>line):Number(actual<line)]]:[];
       }),
       playerId:"espn:"+roster.espn_athlete_id,gameLogFetchedAt:saved.fetchedAt,
+      rosterFetchedAt:roster.rosterFetchedAt,injuryFetchedAt:quality.injuries.fetchedAt,
+      scheduleFetchedAt:quality.schedule.fetchedAt,lastCompletedGameAt:games[0].date,
       source:"ESPN public athlete gamelog",estimatedLine:true
      }
     });
@@ -383,18 +411,18 @@ async function main(){
  cache.players??={basketball_nba:{},football_nfl:{}};
  const modelSummary={};
  for(const sportKey of Object.keys(sportConfig)){
-  const rosters=dfs.research?.sports?.[sportKey]?.rosters??[];
+  const source=dfs.research?.sports?.[sportKey]??{};
+  const quality=source.sourceQuality;
+  const rosters=uniqueCurrentRosters(source.rosters??[]).filter(roster=>rosterEligible(roster,quality));
   // Never seed player selection from sportsbook or imported prop feeds. Rank only ESPN roster players
   // using cached recent-game fantasy history, then derive every prop line and fair price from game logs.
-  const upcomingTeams=new Set((dfs.research?.sports?.[sportKey]?.events??[]).filter(event=>{
-   const start=Date.parse(event.commence_time);return Number.isFinite(start)&&start>Date.now()&&start<=Date.now()+7*24*60*60*1000;
-  }).flatMap(event=>[norm(event.home_team),norm(event.away_team)]));
+  const upcomingTeams=new Set((source.events??[]).filter(event=>validPregameEvent(event)).flatMap(event=>[teamKey(event.home_team),teamKey(event.away_team)]));
   const historyProjection=new Map((dfs.sports?.[sportKey]??[]).map(row=>[norm(row.name),Number(row.projection)||0]));
   // Balance the cached-history sample across every upcoming team. A single global
   // projection ranking previously over-selected a few NFL teams and left other
   // matchups with zero props, so no ten-leg game builder could appear for them.
   const byTeam=new Map();
-  for(const roster of rosters.filter(p=>p.espn_athlete_id&&(!p.status||norm(p.status)==="active")&&(!upcomingTeams.size||upcomingTeams.has(norm(p.team))))){
+  for(const roster of rosters.filter(p=>upcomingTeams.has(teamKey(p.team)))){
    const key=String(roster.espn_athlete_id),team=norm(roster.team);
    const saved=cache.players?.[sportKey]?.[key];
    const historyScore=historyProjection.get(norm(roster.name))??(saved?.games?.length??0)*0.01;
@@ -481,7 +509,7 @@ async function main(){
    batch.forEach(result=>{if(result.status==="fulfilled"){fetched++;}else{failed++;}});
   }
   const historyProjections=buildDkHistoryProjections(bucket,sportKey,rosters,dfs.research?.sports?.[sportKey]?.events??[]);
-  const historyProps=buildHistoryProps(bucket,sportKey,rosters,dfs.research?.sports?.[sportKey]?.events??[],dfs.research?.sports?.[sportKey]?.injuries??[]);
+  const historyProps=buildHistoryProps(bucket,sportKey,rosters,source.events??[],quality);
   const historySeasons=Array.from({length:5},(_,index)=>new Date().getFullYear()-index);
   const playersWithAllFiveSeasons=selected.filter(({roster})=>{
    const years=bucket[String(roster.espn_athlete_id)]?.seasonFetchedAt??{};
@@ -492,7 +520,7 @@ async function main(){
   ).length;
   const historyCoverage={seasons:historySeasons,playersWithAllFiveSeasons,playersWithAnyHistoricalSeason,selectedPlayers:selected.length,completePercent:selected.length?Number((playersWithAllFiveSeasons/selected.length*100).toFixed(1)):0,backfillStatus:playersWithAllFiveSeasons===selected.length?"complete":"in-progress"};
   propsData.sports??={};
-  propsData.sports[sportKey]={status:"history-estimated",source:"ESPN five-season player game logs",props:historyProps,qualifiedProps:historyProps.length,estimatedLines:true,historyCoverage};
+  propsData.sports[sportKey]={status:quality?.schedule?.status==="fresh"&&quality?.injuries?.status==="fresh"?"history-estimated":"source-unavailable",source:"ESPN public player game logs, rosters and injury reports",props:historyProps,qualifiedProps:historyProps.length,estimatedLines:true,historyCoverage,sourceQuality:{schedule:quality?.schedule??{status:"unavailable"},injuries:{status:quality?.injuries?.status??"unavailable",fetchedAt:quality?.injuries?.fetchedAt??null,upstreamAt:quality?.injuries?.upstreamAt??null},rosters:quality?.rosters??{status:"unavailable"}}};
 
   dfs.sports??={};dfs.sports[sportKey]=historyProjections;
   modelSummary[sportKey]={rosterMatchedPlayers:rosters.length,selectedPlayers:selected.length,selectedTeams:teamGroups.length,fetched,failed,historyProjectionPlayers:historyProjections.length,historyEstimatedProps:historyProps.length,playersWithAllFiveSeasons,playersWithAnyHistoricalSeason,historySeasons,cacheEntries:Object.keys(bucket).length};

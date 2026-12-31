@@ -15,15 +15,46 @@ export function isZeroProjectedStat(value) {
   return Number(Number(value).toFixed(1))===0;
 }
 
+const normalizeTeam = value => String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+function freshSourceTime(value,now,maxAge) {
+  const time=Date.parse(value??"");
+  return Number.isFinite(time)&&time<=now+60000&&now-time<=maxAge;
+}
 function validProp(prop, now) {
   const start = Date.parse(prop?.commenceTime ?? "");
   const probability = Number(prop?.model?.probability ?? prop?.probability);
-  return Number.isFinite(start) && start > now && start<=now+7*86400000 &&
-    Number.isFinite(probability) && probability >= 0.5 && probability <= 0.95 &&
-    !isZeroProjectedStat(prop?.model?.projectedStat) &&
-    Number.isFinite(Number(prop?.point)) &&
-    Number.isFinite(Number(prop?.model?.price ?? prop?.price)) &&
-    Boolean(prop?.player) && Boolean(prop?.id);
+  const point=prop?.point, price=prop?.model?.price??prop?.price;
+  if (!Number.isFinite(start)||start<=now||start>now+7*86400000||
+      !Number.isFinite(probability)||probability<.5||probability>.95||
+      point==null||point===""||!Number.isFinite(Number(point))||
+      price==null||price===""||!Number.isFinite(Number(price))||Number(price)===0||
+      isZeroProjectedStat(prop?.model?.projectedStat)||!prop?.player||!prop?.id) return false;
+  // Version 4 forecasts must carry the source evidence used to construct them.
+  // A new snapshot timestamp alone cannot make stale inputs trustworthy.
+  if (prop?.model?.modelVersion==="walk-forward-v4") {
+    const m=prop.model;
+    if (!prop.eventId||!prop.team||!prop.opponentTeam||!m.playerId||
+        !["Over","Under"].includes(prop.side)||m.side!==prop.side||
+        !Number.isFinite(m.projectedStat)||!Number.isFinite(m.sampleSize)||m.sampleSize<6||
+        !freshSourceTime(m.scheduleFetchedAt,now,2*3600000)||
+        !freshSourceTime(m.rosterFetchedAt,now,2*3600000)||
+        !freshSourceTime(m.injuryFetchedAt,now,2*3600000)||
+        !freshSourceTime(m.gameLogFetchedAt,now,24*3600000)) return false;
+  }
+  return true;
+}
+function matchesEvent(prop,event) {
+  const start=Date.parse(event?.commence_time??event?.commenceTime??"");
+  if (!Number.isFinite(start)||Date.parse(prop.commenceTime)!==start) return false;
+  const home=normalizeTeam(event.home_team??event.homeTeam),away=normalizeTeam(event.away_team??event.awayTeam);
+  if (!home||!away) return !prop.model?.modelVersion?.includes("v4");
+  if (prop.homeTeam&&normalizeTeam(prop.homeTeam)!==home) return false;
+  if (prop.awayTeam&&normalizeTeam(prop.awayTeam)!==away) return false;
+  const team=normalizeTeam(prop.team),opponent=normalizeTeam(prop.opponentTeam);
+  if (team&&team!==home&&team!==away) return false;
+  if (opponent&&opponent!==home&&opponent!==away) return false;
+  if (team&&opponent&&team===opponent) return false;
+  return true;
 }
 
 // Same-game dependence is estimated only from matched, completed historical
@@ -189,27 +220,21 @@ export function buildGameParlays({ events = [], props = [], sportKey, now = Date
   const upcomingEvents = (Array.isArray(events) ? events : [])
     .filter(event => {
       const start = Date.parse(event.commence_time ?? event.commenceTime ?? "");
-      return Number.isFinite(start) && start > now && start <= now + 7 * 86400000;
+      const status=String(event.status??"").toUpperCase();
+      return Number.isFinite(start) && start > now && start <= now + 7 * 86400000 &&
+        (!status||["STATUS_SCHEDULED","SCHEDULED"].includes(status)) &&
+        (!event.statusState||event.statusState==="pre") && Boolean(event.id??event.espnId);
     });
-
+  const eventMap = new Map(upcomingEvents.map(event => [String(event.id ?? event.espnId), event]));
   const propGroups = new Map();
   for (const prop of (Array.isArray(props) ? props : [])) {
     if (prop.sportKey && prop.sportKey !== sportKey) continue;
     if (!validProp(prop, now)) continue;
-    const key = String(prop.eventId ?? [prop.awayTeam, prop.homeTeam, prop.commenceTime].join("|"));
+    const key=String(prop.eventId??"");
+    const event=eventMap.get(key);
+    if (!event||!matchesEvent(prop,event)) continue;
     if (!propGroups.has(key)) propGroups.set(key, []);
     propGroups.get(key).push(prop);
-  }
-
-  const eventMap = new Map(upcomingEvents.map(event => [String(event.id ?? event.espnId), event]));
-  for (const [eventId, group] of propGroups) {
-    if (!eventMap.has(eventId)) {
-      const first = group[0];
-      eventMap.set(eventId, {
-        id: eventId, home_team: first.homeTeam, away_team: first.awayTeam,
-        commence_time: first.commenceTime, source: "Player-history projection feed"
-      });
-    }
   }
 
   return [...eventMap.values()].map(event => {
@@ -308,11 +333,13 @@ export function buildParlayVariants(props,now=Date.now(),stake=5){
   return {eligiblePlayers:groups.length,probabilityCombos,returnCombos};
 }
 export function buildGameParlayVariants({events=[],props=[],sportKey,now=Date.now()}){
+  const eventMap=new Map((events??[]).map(event=>[String(event.id??event.espnId),event]));
   const rowsByEvent=new Map();
   for(const p of props??[]){
     if(p.sportKey&&p.sportKey!==sportKey)continue;
     if(!validProp(p,now))continue;
-    const id=String(p.eventId??[p.awayTeam,p.homeTeam,p.commenceTime].join("|"));
+    const id=String(p.eventId??""),event=eventMap.get(id);
+    if(!event||!matchesEvent(p,event))continue;
     if(!rowsByEvent.has(id))rowsByEvent.set(id,[]);rowsByEvent.get(id).push(p);
   }
   return buildGameParlays({events,props,sportKey,now}).map(game=>({
