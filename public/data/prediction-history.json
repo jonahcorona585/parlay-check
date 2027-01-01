@@ -1,6 +1,6 @@
 {
   "provider": "ESPN settled player-prop outcome tracker",
-  "generatedAt": "2027-01-01T21:38:25.906Z",
+  "generatedAt": "2027-01-01T22:38:31.335Z",
   "predictions": [
     {
       "id": "basketball_nba:401910186:3448:player_points:Under:19.5",
@@ -325637,11 +325637,68 @@
       "recordedAt": "2027-01-01T21:38:25.870Z",
       "result": null,
       "actual": null
+    },
+    {
+      "id": "football_nfl:401873167:4426385:player_rush_yds:Over:36.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873167",
+      "player": "Zach Charbonnet",
+      "playerId": "espn:4426385",
+      "market": "player_rush_yds",
+      "side": "Over",
+      "line": 36.5,
+      "team": "Seattle Seahawks",
+      "opponentTeam": "Carolina Panthers",
+      "predictedProbability": 0.6973,
+      "rawProbability": 0.6973,
+      "modelVersion": "walk-forward-v4",
+      "commenceTime": "2027-01-03T18:00Z",
+      "recordedAt": "2027-01-01T22:38:31.277Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "football_nfl:401873167:4426385:player_rush_attempts:Over:10.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873167",
+      "player": "Zach Charbonnet",
+      "playerId": "espn:4426385",
+      "market": "player_rush_attempts",
+      "side": "Over",
+      "line": 10.5,
+      "team": "Seattle Seahawks",
+      "opponentTeam": "Carolina Panthers",
+      "predictedProbability": 0.6757,
+      "rawProbability": 0.6757,
+      "modelVersion": "walk-forward-v4",
+      "commenceTime": "2027-01-03T18:00Z",
+      "recordedAt": "2027-01-01T22:38:31.277Z",
+      "result": null,
+      "actual": null
+    },
+    {
+      "id": "football_nfl:401873167:4426385:player_rec_yds:Over:6.5",
+      "sportKey": "football_nfl",
+      "eventId": "401873167",
+      "player": "Zach Charbonnet",
+      "playerId": "espn:4426385",
+      "market": "player_rec_yds",
+      "side": "Over",
+      "line": 6.5,
+      "team": "Seattle Seahawks",
+      "opponentTeam": "Carolina Panthers",
+      "predictedProbability": 0.6118,
+      "rawProbability": 0.6118,
+      "modelVersion": "walk-forward-v4",
+      "commenceTime": "2027-01-03T18:00Z",
+      "recordedAt": "2027-01-01T22:38:31.277Z",
+      "result": null,
+      "actual": null
     }
   ],
   "summary": {
-    "generatedAt": "2027-01-01T21:38:25.906Z",
-    "totalPredictions": 17102,
+    "generatedAt": "2027-01-01T22:38:31.335Z",
+    "totalPredictions": 17105,
     "sports": {
       "basketball_nba": {
         "graded": 8428,
@@ -325668,7 +325725,7 @@
         "wins": 1058,
         "losses": 368,
         "pushes": 0,
-        "pending": 2811,
+        "pending": 2814,
         "accuracy": 0.7419,
         "learning": {
           "sampleSize": 0,
