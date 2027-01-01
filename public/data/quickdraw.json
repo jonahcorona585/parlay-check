@@ -5,8 +5,8 @@
   "officialBoardUrl": "https://nylottery.ny.gov/live-drawings/quickdraw/",
   "publicationCadence": "daily",
   "sourceStatus": "delayed-archive",
-  "updatedAt": "2027-01-01T03:56:28.627Z",
-  "checkedAt": "2027-01-01T05:00:08.004Z",
+  "updatedAt": "2027-01-01T05:58:16.853Z",
+  "checkedAt": "2027-01-01T05:58:16.853Z",
   "latestDrawDate": "2026-12-31T08:24:00.000Z",
   "latestDraws": [
     {
@@ -14360,407 +14360,6 @@
   },
   "serverLedger": {
     "predictions": [
-      {
-        "id": "qd-1798443120000",
-        "bucket": 1798443120000,
-        "createdAt": "2026-12-28T07:26:57.579Z",
-        "targetTimestamp": "2026-12-28T07:32:00.000Z",
-        "targetDrawId": null,
-        "numbers": [
-          1,
-          26,
-          36,
-          49,
-          73
-        ],
-        "basedOnDraws": 500,
-        "model": "held-out-chance-gated-v4-uniform",
-        "selectedModel": "uniform",
-        "researchModel": "uniform",
-        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
-        "variation": null,
-        "resultDrawId": "2026-12-28T07:32:00.000Z-3046182",
-        "matchedNumbers": [
-          49,
-          73
-        ],
-        "publication": "scheduled research",
-        "resultDrawNumber": "3046182",
-        "resultDrawAt": "2026-12-28T07:32:00.000Z",
-        "settledAt": "2026-12-28T09:02:14.821Z"
-      },
-      {
-        "id": "qd-1798443360000",
-        "bucket": 1798443360000,
-        "createdAt": "2026-12-28T07:26:57.579Z",
-        "targetTimestamp": "2026-12-28T07:36:00.000Z",
-        "targetDrawId": null,
-        "numbers": [
-          21,
-          31,
-          43,
-          47,
-          55
-        ],
-        "basedOnDraws": 500,
-        "model": "held-out-chance-gated-v4-uniform",
-        "selectedModel": "uniform",
-        "researchModel": "uniform",
-        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
-        "variation": null,
-        "resultDrawId": "2026-12-28T07:36:00.000Z-3046183",
-        "matchedNumbers": [
-          43
-        ],
-        "publication": "scheduled research",
-        "resultDrawNumber": "3046183",
-        "resultDrawAt": "2026-12-28T07:36:00.000Z",
-        "settledAt": "2026-12-28T09:02:14.821Z"
-      },
-      {
-        "id": "qd-1798443600000",
-        "bucket": 1798443600000,
-        "createdAt": "2026-12-28T07:26:57.579Z",
-        "targetTimestamp": "2026-12-28T07:40:00.000Z",
-        "targetDrawId": null,
-        "numbers": [
-          10,
-          25,
-          28,
-          37,
-          57
-        ],
-        "basedOnDraws": 500,
-        "model": "held-out-chance-gated-v4-uniform",
-        "selectedModel": "uniform",
-        "researchModel": "uniform",
-        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
-        "variation": null,
-        "resultDrawId": "2026-12-28T07:40:00.000Z-3046184",
-        "matchedNumbers": [
-          25,
-          28,
-          57
-        ],
-        "publication": "scheduled research",
-        "resultDrawNumber": "3046184",
-        "resultDrawAt": "2026-12-28T07:40:00.000Z",
-        "settledAt": "2026-12-28T09:02:14.821Z"
-      },
-      {
-        "id": "qd-1798443840000",
-        "bucket": 1798443840000,
-        "createdAt": "2026-12-28T07:26:57.579Z",
-        "targetTimestamp": "2026-12-28T07:44:00.000Z",
-        "targetDrawId": null,
-        "numbers": [
-          24,
-          36,
-          49,
-          65,
-          79
-        ],
-        "basedOnDraws": 500,
-        "model": "held-out-chance-gated-v4-uniform",
-        "selectedModel": "uniform",
-        "researchModel": "uniform",
-        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
-        "variation": null,
-        "resultDrawId": "2026-12-28T07:44:00.000Z-3046185",
-        "matchedNumbers": [
-          24,
-          65,
-          79
-        ],
-        "publication": "scheduled research",
-        "resultDrawNumber": "3046185",
-        "resultDrawAt": "2026-12-28T07:44:00.000Z",
-        "settledAt": "2026-12-28T09:02:14.821Z"
-      },
-      {
-        "id": "qd-1798444080000",
-        "bucket": 1798444080000,
-        "createdAt": "2026-12-28T07:26:57.579Z",
-        "targetTimestamp": "2026-12-28T07:48:00.000Z",
-        "targetDrawId": null,
-        "numbers": [
-          40,
-          54,
-          68,
-          74,
-          76
-        ],
-        "basedOnDraws": 500,
-        "model": "held-out-chance-gated-v4-uniform",
-        "selectedModel": "uniform",
-        "researchModel": "uniform",
-        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
-        "variation": null,
-        "resultDrawId": "2026-12-28T07:48:00.000Z-3046186",
-        "matchedNumbers": [
-          76
-        ],
-        "publication": "scheduled research",
-        "resultDrawNumber": "3046186",
-        "resultDrawAt": "2026-12-28T07:48:00.000Z",
-        "settledAt": "2026-12-28T09:02:14.821Z"
-      },
-      {
-        "id": "qd-1798444320000",
-        "bucket": 1798444320000,
-        "createdAt": "2026-12-28T07:26:57.579Z",
-        "targetTimestamp": "2026-12-28T07:52:00.000Z",
-        "targetDrawId": null,
-        "numbers": [
-          5,
-          17,
-          22,
-          62,
-          80
-        ],
-        "basedOnDraws": 500,
-        "model": "held-out-chance-gated-v4-uniform",
-        "selectedModel": "uniform",
-        "researchModel": "uniform",
-        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
-        "variation": null,
-        "resultDrawId": "2026-12-28T07:52:00.000Z-3046187",
-        "matchedNumbers": [
-          5,
-          62
-        ],
-        "publication": "scheduled research",
-        "resultDrawNumber": "3046187",
-        "resultDrawAt": "2026-12-28T07:52:00.000Z",
-        "settledAt": "2026-12-28T09:02:14.821Z"
-      },
-      {
-        "id": "qd-1798444560000",
-        "bucket": 1798444560000,
-        "createdAt": "2026-12-28T07:26:57.579Z",
-        "targetTimestamp": "2026-12-28T07:56:00.000Z",
-        "targetDrawId": null,
-        "numbers": [
-          7,
-          10,
-          40,
-          57,
-          59
-        ],
-        "basedOnDraws": 500,
-        "model": "held-out-chance-gated-v4-uniform",
-        "selectedModel": "uniform",
-        "researchModel": "uniform",
-        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
-        "variation": null,
-        "resultDrawId": "2026-12-28T07:56:00.000Z-3046188",
-        "matchedNumbers": [
-          7
-        ],
-        "publication": "scheduled research",
-        "resultDrawNumber": "3046188",
-        "resultDrawAt": "2026-12-28T07:56:00.000Z",
-        "settledAt": "2026-12-28T09:02:14.821Z"
-      },
-      {
-        "id": "qd-1798444800000",
-        "bucket": 1798444800000,
-        "createdAt": "2026-12-28T07:26:57.579Z",
-        "targetTimestamp": "2026-12-28T08:00:00.000Z",
-        "targetDrawId": null,
-        "numbers": [
-          3,
-          29,
-          42,
-          68,
-          75
-        ],
-        "basedOnDraws": 500,
-        "model": "held-out-chance-gated-v4-uniform",
-        "selectedModel": "uniform",
-        "researchModel": "uniform",
-        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
-        "variation": null,
-        "resultDrawId": "2026-12-28T08:00:00.000Z-3046189",
-        "matchedNumbers": [
-          42
-        ],
-        "publication": "scheduled research",
-        "resultDrawNumber": "3046189",
-        "resultDrawAt": "2026-12-28T08:00:00.000Z",
-        "settledAt": "2026-12-28T09:02:14.821Z"
-      },
-      {
-        "id": "qd-1798445040000",
-        "bucket": 1798445040000,
-        "createdAt": "2026-12-28T07:26:57.579Z",
-        "targetTimestamp": "2026-12-28T08:04:00.000Z",
-        "targetDrawId": null,
-        "numbers": [
-          41,
-          50,
-          65,
-          71,
-          75
-        ],
-        "basedOnDraws": 500,
-        "model": "held-out-chance-gated-v4-uniform",
-        "selectedModel": "uniform",
-        "researchModel": "uniform",
-        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
-        "variation": null,
-        "resultDrawId": "2026-12-28T08:04:00.000Z-3046190",
-        "matchedNumbers": [
-          71
-        ],
-        "publication": "scheduled research",
-        "resultDrawNumber": "3046190",
-        "resultDrawAt": "2026-12-28T08:04:00.000Z",
-        "settledAt": "2026-12-28T09:02:14.821Z"
-      },
-      {
-        "id": "qd-1798445280000",
-        "bucket": 1798445280000,
-        "createdAt": "2026-12-28T07:26:57.579Z",
-        "targetTimestamp": "2026-12-28T08:08:00.000Z",
-        "targetDrawId": null,
-        "numbers": [
-          1,
-          49,
-          56,
-          68,
-          71
-        ],
-        "basedOnDraws": 500,
-        "model": "held-out-chance-gated-v4-uniform",
-        "selectedModel": "uniform",
-        "researchModel": "uniform",
-        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
-        "variation": null,
-        "resultDrawId": "2026-12-28T08:08:00.000Z-3046191",
-        "matchedNumbers": [
-          71
-        ],
-        "publication": "scheduled research",
-        "resultDrawNumber": "3046191",
-        "resultDrawAt": "2026-12-28T08:08:00.000Z",
-        "settledAt": "2026-12-28T09:02:14.821Z"
-      },
-      {
-        "id": "qd-1798445520000",
-        "bucket": 1798445520000,
-        "createdAt": "2026-12-28T07:26:57.579Z",
-        "targetTimestamp": "2026-12-28T08:12:00.000Z",
-        "targetDrawId": null,
-        "numbers": [
-          9,
-          33,
-          46,
-          71,
-          73
-        ],
-        "basedOnDraws": 500,
-        "model": "held-out-chance-gated-v4-uniform",
-        "selectedModel": "uniform",
-        "researchModel": "uniform",
-        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
-        "variation": null,
-        "resultDrawId": "2026-12-28T08:12:00.000Z-3046192",
-        "matchedNumbers": [
-          9
-        ],
-        "publication": "scheduled research",
-        "resultDrawNumber": "3046192",
-        "resultDrawAt": "2026-12-28T08:12:00.000Z",
-        "settledAt": "2026-12-28T09:02:14.821Z"
-      },
-      {
-        "id": "qd-1798445760000",
-        "bucket": 1798445760000,
-        "createdAt": "2026-12-28T07:26:57.579Z",
-        "targetTimestamp": "2026-12-28T08:16:00.000Z",
-        "targetDrawId": null,
-        "numbers": [
-          4,
-          19,
-          27,
-          60,
-          76
-        ],
-        "basedOnDraws": 500,
-        "model": "held-out-chance-gated-v4-uniform",
-        "selectedModel": "uniform",
-        "researchModel": "uniform",
-        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
-        "variation": null,
-        "resultDrawId": "2026-12-28T08:16:00.000Z-3046193",
-        "matchedNumbers": [
-          27,
-          76
-        ],
-        "publication": "scheduled research",
-        "resultDrawNumber": "3046193",
-        "resultDrawAt": "2026-12-28T08:16:00.000Z",
-        "settledAt": "2026-12-28T09:02:14.821Z"
-      },
-      {
-        "id": "qd-1798446000000",
-        "bucket": 1798446000000,
-        "createdAt": "2026-12-28T07:26:57.579Z",
-        "targetTimestamp": "2026-12-28T08:20:00.000Z",
-        "targetDrawId": null,
-        "numbers": [
-          1,
-          47,
-          54,
-          71,
-          72
-        ],
-        "basedOnDraws": 500,
-        "model": "held-out-chance-gated-v4-uniform",
-        "selectedModel": "uniform",
-        "researchModel": "uniform",
-        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
-        "variation": null,
-        "resultDrawId": "2026-12-28T08:20:00.000Z-3046194",
-        "matchedNumbers": [
-          47,
-          54,
-          72
-        ],
-        "publication": "scheduled research",
-        "resultDrawNumber": "3046194",
-        "resultDrawAt": "2026-12-28T08:20:00.000Z",
-        "settledAt": "2026-12-28T09:02:14.821Z"
-      },
-      {
-        "id": "qd-1798446240000",
-        "bucket": 1798446240000,
-        "createdAt": "2026-12-28T07:26:57.579Z",
-        "targetTimestamp": "2026-12-28T08:24:00.000Z",
-        "targetDrawId": null,
-        "numbers": [
-          5,
-          27,
-          37,
-          59,
-          69
-        ],
-        "basedOnDraws": 500,
-        "model": "held-out-chance-gated-v4-uniform",
-        "selectedModel": "uniform",
-        "researchModel": "uniform",
-        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
-        "variation": null,
-        "resultDrawId": "2026-12-28T08:24:00.000Z-3046195",
-        "matchedNumbers": [
-          27
-        ],
-        "publication": "scheduled research",
-        "resultDrawNumber": "3046195",
-        "resultDrawAt": "2026-12-28T08:24:00.000Z",
-        "settledAt": "2026-12-28T09:02:14.821Z"
-      },
       {
         "id": "qd-1798446480000",
         "bucket": 1798446480000,
@@ -51892,14 +51491,335 @@
         "resultDrawId": null,
         "matchedNumbers": null,
         "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798787040000",
+        "bucket": 1798787040000,
+        "createdAt": "2027-01-01T05:58:16.885Z",
+        "targetTimestamp": "2027-01-01T07:04:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          22,
+          44,
+          64,
+          65,
+          71
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798787280000",
+        "bucket": 1798787280000,
+        "createdAt": "2027-01-01T05:58:16.885Z",
+        "targetTimestamp": "2027-01-01T07:08:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          12,
+          51,
+          52,
+          59,
+          78
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798787520000",
+        "bucket": 1798787520000,
+        "createdAt": "2027-01-01T05:58:16.885Z",
+        "targetTimestamp": "2027-01-01T07:12:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          5,
+          19,
+          41,
+          54,
+          57
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798787760000",
+        "bucket": 1798787760000,
+        "createdAt": "2027-01-01T05:58:16.885Z",
+        "targetTimestamp": "2027-01-01T07:16:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          10,
+          12,
+          16,
+          28,
+          37
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798788000000",
+        "bucket": 1798788000000,
+        "createdAt": "2027-01-01T05:58:16.885Z",
+        "targetTimestamp": "2027-01-01T07:20:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          6,
+          19,
+          30,
+          41,
+          63
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798788240000",
+        "bucket": 1798788240000,
+        "createdAt": "2027-01-01T05:58:16.885Z",
+        "targetTimestamp": "2027-01-01T07:24:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          10,
+          21,
+          32,
+          41,
+          71
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798788480000",
+        "bucket": 1798788480000,
+        "createdAt": "2027-01-01T05:58:16.885Z",
+        "targetTimestamp": "2027-01-01T07:28:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          9,
+          26,
+          37,
+          53,
+          61
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798788720000",
+        "bucket": 1798788720000,
+        "createdAt": "2027-01-01T05:58:16.885Z",
+        "targetTimestamp": "2027-01-01T07:32:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          3,
+          5,
+          33,
+          50,
+          71
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798788960000",
+        "bucket": 1798788960000,
+        "createdAt": "2027-01-01T05:58:16.885Z",
+        "targetTimestamp": "2027-01-01T07:36:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          11,
+          14,
+          63,
+          67,
+          72
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798789200000",
+        "bucket": 1798789200000,
+        "createdAt": "2027-01-01T05:58:16.885Z",
+        "targetTimestamp": "2027-01-01T07:40:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          5,
+          10,
+          32,
+          67,
+          76
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798789440000",
+        "bucket": 1798789440000,
+        "createdAt": "2027-01-01T05:58:16.885Z",
+        "targetTimestamp": "2027-01-01T07:44:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          5,
+          54,
+          55,
+          57,
+          73
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798789680000",
+        "bucket": 1798789680000,
+        "createdAt": "2027-01-01T05:58:16.885Z",
+        "targetTimestamp": "2027-01-01T07:48:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          11,
+          24,
+          50,
+          53,
+          80
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798789920000",
+        "bucket": 1798789920000,
+        "createdAt": "2027-01-01T05:58:16.885Z",
+        "targetTimestamp": "2027-01-01T07:52:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          1,
+          11,
+          27,
+          34,
+          80
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
+      },
+      {
+        "id": "qd-1798790160000",
+        "bucket": 1798790160000,
+        "createdAt": "2027-01-01T05:58:16.885Z",
+        "targetTimestamp": "2027-01-01T07:56:00.000Z",
+        "targetDrawId": null,
+        "numbers": [
+          8,
+          17,
+          21,
+          37,
+          71
+        ],
+        "basedOnDraws": 500,
+        "model": "held-out-chance-gated-v4-uniform",
+        "selectedModel": "uniform",
+        "researchModel": "uniform",
+        "modelEvidence": "Candidate did not clear the separate holdout chance gate",
+        "variation": null,
+        "resultDrawId": null,
+        "matchedNumbers": null,
+        "publication": "scheduled research"
       }
     ],
-    "generatedAt": "2027-01-01T05:00:08.004Z",
-    "newPredictions": 16,
-    "settledCount": 1062,
-    "meanMatches": 1.256120527306968,
+    "generatedAt": "2027-01-01T05:58:16.885Z",
+    "newPredictions": 14,
+    "settledCount": 1048,
+    "meanMatches": 1.2509541984732824,
     "expectedRandomMatches": 1.25,
-    "coverageThrough": "2027-01-01T07:00:00.000Z"
-  },
-  "lastError": "NY Open Data returned HTTP 500"
+    "coverageThrough": "2027-01-01T07:56:00.000Z"
+  }
 }
