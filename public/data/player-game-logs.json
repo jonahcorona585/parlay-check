@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T02:49:10.863Z",
+  "generatedAt": "2027-01-02T03:47:30.580Z",
   "provider": "ESPN public athlete gamelog API",
   "players": {
     "basketball_nba": {
@@ -40589,8 +40589,32 @@
         "team": "LA Clippers",
         "position": "C",
         "athleteId": "3448",
-        "fetchedAt": "2027-01-01T23:36:26.868Z",
+        "fetchedAt": "2027-01-02T03:47:18.466Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 20,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 5,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 2,
+                "pts": 0
+              }
+            }
+          },
           {
             "eventId": "401910228",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -129029,8 +129053,32 @@
         "team": "Orlando Magic",
         "position": "C",
         "athleteId": "6478",
-        "fetchedAt": "2027-01-01T23:36:27.021Z",
+        "fetchedAt": "2027-01-02T03:47:18.525Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 27,
+                "fg": 6,
+                "fgpct": 60,
+                "3pt": 1,
+                "3ppct": 33.3,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 6,
+                "ast": 4,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 15
+              }
+            }
+          },
           {
             "eventId": "401910229",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -265843,8 +265891,32 @@
         "team": "Detroit Pistons",
         "position": "G",
         "athleteId": "2596112",
-        "fetchedAt": "2027-01-01T03:56:10.182Z",
+        "fetchedAt": "2027-01-02T03:47:18.608Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Orlando Magic",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 7,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 1,
+                "3ppct": 100,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 3
+              }
+            }
+          },
           {
             "eventId": "401910220",
             "date": "2026-12-31T00:00:00.000+00:00",
@@ -344223,8 +344295,32 @@
         "team": "Toronto Raptors",
         "position": "F",
         "athleteId": "2993874",
-        "fetchedAt": "2027-01-01T22:38:14.732Z",
+        "fetchedAt": "2027-01-02T03:47:18.634Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 4,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 0
+              }
+            }
+          },
           {
             "eventId": "401910207",
             "date": "2026-12-29T00:30:00.000+00:00",
@@ -404998,8 +405094,32 @@
         "team": "LA Clippers",
         "position": "F",
         "athleteId": "3064290",
-        "fetchedAt": "2027-01-01T23:36:26.838Z",
+        "fetchedAt": "2027-01-02T03:47:18.419Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 20,
+                "fg": 2,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 5,
+                "ftpct": 83.3,
+                "reb": 9,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 2,
+                "pts": 9
+              }
+            }
+          },
           {
             "eventId": "401910228",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -506307,7 +506427,7 @@
         "team": "Orlando Magic",
         "position": "G",
         "athleteId": "3133635",
-        "fetchedAt": "2027-01-01T23:36:27.246Z",
+        "fetchedAt": "2027-01-02T03:47:18.638Z",
         "seasonFetchedAt": {
           "2022": "2026-12-31T07:08:18.946Z",
           "2023": "2026-12-31T11:45:38.394Z",
@@ -506317,6 +506437,30 @@
           "2027": "2027-01-01T04:59:55.093Z"
         },
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 8,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
           {
             "eventId": "401910229",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -553687,7 +553831,7 @@
         "fetchedAt": "2027-01-02T02:49:00.929Z",
         "seasonFetchedAt": {
           "2023": "2026-12-24T04:45:35.188Z",
-          "2024": "2026-12-24T03:43:00.937Z",
+          "2024": "2027-01-02T03:47:18.646Z",
           "2025": "2026-12-31T04:57:15.554Z",
           "2026": "2026-12-31T03:53:20.863Z"
         },
@@ -558188,10 +558332,12 @@
             "categories": {
               "march": {
                 "min": 31,
-                "fg": 45.5,
+                "fg": 5,
+                "fgpct": 45.5,
                 "3pt": 3,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 8,
                 "blk": 0,
@@ -558210,10 +558356,12 @@
             "categories": {
               "march": {
                 "min": 34,
-                "fg": 11.1,
+                "fg": 1,
+                "fgpct": 11.1,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 0,
                 "ast": 9,
                 "blk": 0,
@@ -558232,10 +558380,12 @@
             "categories": {
               "march": {
                 "min": 38,
-                "fg": 55.6,
+                "fg": 5,
+                "fgpct": 55.6,
                 "3pt": 2,
-                "3p": 40,
+                "3ppct": 40,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 16,
                 "blk": 0,
@@ -558254,10 +558404,12 @@
             "categories": {
               "march": {
                 "min": 22,
-                "fg": 42.9,
+                "fg": 3,
+                "fgpct": 42.9,
                 "3pt": 1,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 4,
                 "blk": 1,
@@ -558276,10 +558428,12 @@
             "categories": {
               "march": {
                 "min": 27,
-                "fg": 37.5,
+                "fg": 3,
+                "fgpct": 37.5,
                 "3pt": 1,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 6,
                 "blk": 1,
@@ -558298,10 +558452,12 @@
             "categories": {
               "march": {
                 "min": 30,
-                "fg": 72.7,
+                "fg": 8,
+                "fgpct": 72.7,
                 "3pt": 5,
-                "3p": 62.5,
+                "3ppct": 62.5,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 6,
                 "blk": 0,
@@ -558320,10 +558476,12 @@
             "categories": {
               "march": {
                 "min": 23,
-                "fg": 14.3,
+                "fg": 1,
+                "fgpct": 14.3,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 9,
                 "blk": 0,
@@ -558342,10 +558500,12 @@
             "categories": {
               "february": {
                 "min": 37,
-                "fg": 42.9,
+                "fg": 3,
+                "fgpct": 42.9,
                 "3pt": 1,
-                "3p": 33.3,
-                "ft": 100,
+                "3ppct": 33.3,
+                "ft": 1,
+                "ftpct": 100,
                 "reb": 1,
                 "ast": 11,
                 "blk": 0,
@@ -558364,10 +558524,12 @@
             "categories": {
               "february": {
                 "min": 36,
-                "fg": 54.5,
+                "fg": 6,
+                "fgpct": 54.5,
                 "3pt": 1,
-                "3p": 25,
-                "ft": 100,
+                "3ppct": 25,
+                "ft": 1,
+                "ftpct": 100,
                 "reb": 6,
                 "ast": 17,
                 "blk": 0,
@@ -558386,10 +558548,12 @@
             "categories": {
               "february": {
                 "min": 35,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 1,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 11,
                 "blk": 0,
@@ -558408,10 +558572,12 @@
             "categories": {
               "february": {
                 "min": 23,
-                "fg": 25,
+                "fg": 2,
+                "fgpct": 25,
                 "3pt": 1,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 6,
                 "blk": 0,
@@ -558430,10 +558596,12 @@
             "categories": {
               "february": {
                 "min": 31,
-                "fg": 62.5,
+                "fg": 5,
+                "fgpct": 62.5,
                 "3pt": 3,
-                "3p": 60,
+                "3ppct": 60,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 14,
                 "blk": 0,
@@ -558452,10 +558620,12 @@
             "categories": {
               "february": {
                 "min": 40,
-                "fg": 71.4,
+                "fg": 5,
+                "fgpct": 71.4,
                 "3pt": 4,
-                "3p": 66.7,
+                "3ppct": 66.7,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 15,
                 "blk": 0,
@@ -558474,10 +558644,12 @@
             "categories": {
               "february": {
                 "min": 33,
-                "fg": 46.2,
+                "fg": 6,
+                "fgpct": 46.2,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 3,
                 "ast": 16,
                 "blk": 0,
@@ -558496,10 +558668,12 @@
             "categories": {
               "february": {
                 "min": 31,
-                "fg": 64.3,
+                "fg": 9,
+                "fgpct": 64.3,
                 "3pt": 6,
-                "3p": 75,
-                "ft": 100,
+                "3ppct": 75,
+                "ft": 1,
+                "ftpct": 100,
                 "reb": 3,
                 "ast": 9,
                 "blk": 0,
@@ -558518,10 +558692,12 @@
             "categories": {
               "february": {
                 "min": 37,
-                "fg": 53.8,
+                "fg": 7,
+                "fgpct": 53.8,
                 "3pt": 3,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 9,
                 "blk": 1,
@@ -558540,10 +558716,12 @@
             "categories": {
               "february": {
                 "min": 29,
-                "fg": 60,
+                "fg": 6,
+                "fgpct": 60,
                 "3pt": 3,
-                "3p": 75,
+                "3ppct": 75,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 8,
                 "blk": 0,
@@ -558562,10 +558740,12 @@
             "categories": {
               "february": {
                 "min": 24,
-                "fg": 46.7,
+                "fg": 7,
+                "fgpct": 46.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 8,
                 "blk": 0,
@@ -558584,10 +558764,12 @@
             "categories": {
               "february": {
                 "min": 26,
-                "fg": 28.6,
+                "fg": 2,
+                "fgpct": 28.6,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 1,
                 "ast": 6,
                 "blk": 0,
@@ -558606,10 +558788,12 @@
             "categories": {
               "january": {
                 "min": 29,
-                "fg": 22.2,
+                "fg": 2,
+                "fgpct": 22.2,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 7,
                 "blk": 0,
@@ -558628,10 +558812,12 @@
             "categories": {
               "january": {
                 "min": 32,
-                "fg": 43.8,
+                "fg": 7,
+                "fgpct": 43.8,
                 "3pt": 1,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 9,
                 "blk": 1,
@@ -558650,10 +558836,12 @@
             "categories": {
               "january": {
                 "min": 30,
-                "fg": 41.7,
+                "fg": 5,
+                "fgpct": 41.7,
                 "3pt": 1,
-                "3p": 25,
-                "ft": 100,
+                "3ppct": 25,
+                "ft": 1,
+                "ftpct": 100,
                 "reb": 1,
                 "ast": 9,
                 "blk": 1,
@@ -558672,10 +558860,12 @@
             "categories": {
               "january": {
                 "min": 34,
-                "fg": 41.7,
+                "fg": 5,
+                "fgpct": 41.7,
                 "3pt": 2,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 14,
                 "blk": 0,
@@ -558694,10 +558884,12 @@
             "categories": {
               "january": {
                 "min": 32,
-                "fg": 28.6,
+                "fg": 2,
+                "fgpct": 28.6,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 2,
                 "ast": 6,
                 "blk": 0,
@@ -558716,10 +558908,12 @@
             "categories": {
               "january": {
                 "min": 31,
-                "fg": 42.9,
+                "fg": 6,
+                "fgpct": 42.9,
                 "3pt": 3,
-                "3p": 75,
+                "3ppct": 75,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 13,
                 "blk": 0,
@@ -558738,10 +558932,12 @@
             "categories": {
               "january": {
                 "min": 28,
-                "fg": 41.7,
+                "fg": 5,
+                "fgpct": 41.7,
                 "3pt": 1,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 2,
                 "ast": 6,
                 "blk": 0,
@@ -558760,10 +558956,12 @@
             "categories": {
               "january": {
                 "min": 37,
-                "fg": 16.7,
+                "fg": 1,
+                "fgpct": 16.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 15,
                 "blk": 0,
@@ -558782,10 +558980,12 @@
             "categories": {
               "january": {
                 "min": 31,
-                "fg": 47.4,
+                "fg": 9,
+                "fgpct": 47.4,
                 "3pt": 4,
-                "3p": 40,
+                "3ppct": 40,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 7,
                 "blk": 0,
@@ -558804,10 +559004,12 @@
             "categories": {
               "january": {
                 "min": 26,
-                "fg": 44.4,
+                "fg": 4,
+                "fgpct": 44.4,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 7,
                 "blk": 1,
@@ -558826,10 +559028,12 @@
             "categories": {
               "january": {
                 "min": 34,
-                "fg": 41.7,
+                "fg": 5,
+                "fgpct": 41.7,
                 "3pt": 1,
-                "3p": 20,
+                "3ppct": 20,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 4,
                 "blk": 1,
@@ -558848,10 +559052,12 @@
             "categories": {
               "january": {
                 "min": 31,
-                "fg": 70,
+                "fg": 7,
+                "fgpct": 70,
                 "3pt": 3,
-                "3p": 60,
-                "ft": 50,
+                "3ppct": 60,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 0,
                 "ast": 9,
                 "blk": 0,
@@ -558870,10 +559076,12 @@
             "categories": {
               "january": {
                 "min": 28,
-                "fg": 30.8,
+                "fg": 4,
+                "fgpct": 30.8,
                 "3pt": 2,
-                "3p": 33.3,
-                "ft": 50,
+                "3ppct": 33.3,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 1,
                 "ast": 8,
                 "blk": 0,
@@ -558892,10 +559100,12 @@
             "categories": {
               "january": {
                 "min": 26,
-                "fg": 60,
+                "fg": 6,
+                "fgpct": 60,
                 "3pt": 4,
-                "3p": 66.7,
+                "3ppct": 66.7,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 5,
                 "blk": 0,
@@ -558914,10 +559124,12 @@
             "categories": {
               "january": {
                 "min": 21,
-                "fg": 36.4,
+                "fg": 4,
+                "fgpct": 36.4,
                 "3pt": 1,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 2,
                 "blk": 1,
@@ -558936,10 +559148,12 @@
             "categories": {
               "december": {
                 "min": 27,
-                "fg": 45.5,
+                "fg": 5,
+                "fgpct": 45.5,
                 "3pt": 3,
-                "3p": 42.9,
-                "ft": 100,
+                "3ppct": 42.9,
+                "ft": 1,
+                "ftpct": 100,
                 "reb": 0,
                 "ast": 8,
                 "blk": 1,
@@ -558958,10 +559172,12 @@
             "categories": {
               "december": {
                 "min": 31,
-                "fg": 66.7,
+                "fg": 6,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 6,
                 "blk": 0,
@@ -558980,10 +559196,12 @@
             "categories": {
               "december": {
                 "min": 31,
-                "fg": 41.7,
+                "fg": 5,
+                "fgpct": 41.7,
                 "3pt": 1,
-                "3p": 16.7,
+                "3ppct": 16.7,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 5,
                 "blk": 0,
@@ -559002,10 +559220,12 @@
             "categories": {
               "december": {
                 "min": 34,
-                "fg": 61.5,
+                "fg": 8,
+                "fgpct": 61.5,
                 "3pt": 4,
-                "3p": 66.7,
-                "ft": 100,
+                "3ppct": 66.7,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 6,
                 "ast": 6,
                 "blk": 1,
@@ -559024,10 +559244,12 @@
             "categories": {
               "december": {
                 "min": 25,
-                "fg": 75,
+                "fg": 6,
+                "fgpct": 75,
                 "3pt": 2,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 6,
                 "blk": 0,
@@ -559046,10 +559268,12 @@
             "categories": {
               "december": {
                 "min": 36,
-                "fg": 60,
+                "fg": 9,
+                "fgpct": 60,
                 "3pt": 5,
-                "3p": 71.4,
-                "ft": 50,
+                "3ppct": 71.4,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 3,
                 "ast": 3,
                 "blk": 0,
@@ -559068,10 +559292,12 @@
             "categories": {
               "december": {
                 "min": 28,
-                "fg": 70,
+                "fg": 7,
+                "fgpct": 70,
                 "3pt": 2,
-                "3p": 100,
+                "3ppct": 100,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 9,
                 "blk": 0,
@@ -559090,10 +559316,12 @@
             "categories": {
               "december": {
                 "min": 39,
-                "fg": 60,
+                "fg": 9,
+                "fgpct": 60,
                 "3pt": 4,
-                "3p": 66.7,
+                "3ppct": 66.7,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 11,
                 "blk": 1,
@@ -559112,10 +559340,12 @@
             "categories": {
               "december": {
                 "min": 29,
-                "fg": 85.7,
+                "fg": 6,
+                "fgpct": 85.7,
                 "3pt": 1,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 10,
                 "ast": 11,
                 "blk": 2,
@@ -559134,10 +559364,12 @@
             "categories": {
               "december": {
                 "min": 26,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 2,
-                "3p": 40,
+                "3ppct": 40,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 0,
                 "ast": 4,
                 "blk": 0,
@@ -559156,10 +559388,12 @@
             "categories": {
               "december": {
                 "min": 21,
-                "fg": 44.4,
+                "fg": 4,
+                "fgpct": 44.4,
                 "3pt": 1,
-                "3p": 20,
+                "3ppct": 20,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 5,
                 "ast": 3,
                 "blk": 0,
@@ -559178,10 +559412,12 @@
             "categories": {
               "december": {
                 "min": 28,
-                "fg": 60,
+                "fg": 6,
+                "fgpct": 60,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 2,
                 "ast": 3,
                 "blk": 1,
@@ -559200,10 +559436,12 @@
             "categories": {
               "december": {
                 "min": 31,
-                "fg": 72.7,
+                "fg": 8,
+                "fgpct": 72.7,
                 "3pt": 2,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 3,
                 "ast": 8,
                 "blk": 2,
@@ -559222,10 +559460,12 @@
             "categories": {
               "december": {
                 "min": 26,
-                "fg": 50,
+                "fg": 5,
+                "fgpct": 50,
                 "3pt": 3,
-                "3p": 60,
+                "3ppct": 60,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 6,
                 "blk": 0,
@@ -559244,10 +559484,12 @@
             "categories": {
               "november": {
                 "min": 21,
-                "fg": 30,
+                "fg": 3,
+                "fgpct": 30,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 3,
                 "ast": 4,
                 "blk": 0,
@@ -559266,10 +559508,12 @@
             "categories": {
               "november": {
                 "min": 26,
-                "fg": 55.6,
+                "fg": 5,
+                "fgpct": 55.6,
                 "3pt": 1,
-                "3p": 33.3,
-                "ft": 50,
+                "3ppct": 33.3,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 3,
                 "ast": 4,
                 "blk": 0,
@@ -559288,10 +559532,12 @@
             "categories": {
               "november": {
                 "min": 24,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 4,
                 "blk": 0,
@@ -559310,10 +559556,12 @@
             "categories": {
               "november": {
                 "min": 31,
-                "fg": 64.3,
+                "fg": 9,
+                "fgpct": 64.3,
                 "3pt": 1,
-                "3p": 25,
-                "ft": 100,
+                "3ppct": 25,
+                "ft": 3,
+                "ftpct": 100,
                 "reb": 7,
                 "ast": 7,
                 "blk": 0,
@@ -559332,10 +559580,12 @@
             "categories": {
               "november": {
                 "min": 35,
-                "fg": 50,
+                "fg": 6,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 7,
                 "blk": 0,
@@ -559354,10 +559604,12 @@
             "categories": {
               "november": {
                 "min": 26,
-                "fg": 69.2,
+                "fg": 9,
+                "fgpct": 69.2,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 3,
                 "blk": 0,
@@ -559376,10 +559628,12 @@
             "categories": {
               "november": {
                 "min": 30,
-                "fg": 57.1,
+                "fg": 4,
+                "fgpct": 57.1,
                 "3pt": 1,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 3,
                 "ast": 5,
                 "blk": 0,
@@ -559398,10 +559652,12 @@
             "categories": {
               "november": {
                 "min": 22,
-                "fg": 85.7,
+                "fg": 6,
+                "fgpct": 85.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 2,
                 "blk": 0,
@@ -559420,10 +559676,12 @@
             "categories": {
               "november": {
                 "min": 31,
-                "fg": 36.4,
+                "fg": 4,
+                "fgpct": 36.4,
                 "3pt": 2,
-                "3p": 40,
+                "3ppct": 40,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 8,
                 "blk": 0,
@@ -559443,9 +559701,11 @@
               "november": {
                 "min": 23,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 1,
                 "blk": 0,
@@ -559464,10 +559724,12 @@
             "categories": {
               "november": {
                 "min": 34,
-                "fg": 50,
+                "fg": 6,
+                "fgpct": 50,
                 "3pt": 2,
-                "3p": 50,
-                "ft": 66.7,
+                "3ppct": 50,
+                "ft": 2,
+                "ftpct": 66.7,
                 "reb": 4,
                 "ast": 4,
                 "blk": 1,
@@ -559486,10 +559748,12 @@
             "categories": {
               "november": {
                 "min": 19,
-                "fg": 16.7,
+                "fg": 1,
+                "fgpct": 16.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 4,
                 "blk": 0,
@@ -559508,10 +559772,12 @@
             "categories": {
               "november": {
                 "min": 33,
-                "fg": 38.5,
+                "fg": 5,
+                "fgpct": 38.5,
                 "3pt": 2,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 6,
                 "blk": 0,
@@ -559530,10 +559796,12 @@
             "categories": {
               "november": {
                 "min": 24,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 1,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 5,
                 "blk": 0,
@@ -559552,10 +559820,12 @@
             "categories": {
               "november": {
                 "min": 22,
-                "fg": 50,
+                "fg": 3,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 3,
                 "blk": 0,
@@ -559574,10 +559844,12 @@
             "categories": {
               "october": {
                 "min": 27,
-                "fg": 55.6,
+                "fg": 5,
+                "fgpct": 55.6,
                 "3pt": 1,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 7,
                 "blk": 0,
@@ -559596,10 +559868,12 @@
             "categories": {
               "october": {
                 "min": 28,
-                "fg": 41.7,
+                "fg": 5,
+                "fgpct": 41.7,
                 "3pt": 4,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 7,
                 "blk": 0,
@@ -559618,10 +559892,12 @@
             "categories": {
               "october": {
                 "min": 28,
-                "fg": 58.3,
+                "fg": 7,
+                "fgpct": 58.3,
                 "3pt": 2,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 6,
                 "blk": 1,
@@ -559640,10 +559916,12 @@
             "categories": {
               "preseason": {
                 "min": 24,
-                "fg": 45.5,
+                "fg": 5,
+                "fgpct": 45.5,
                 "3pt": 1,
-                "3p": 25,
+                "3ppct": 25,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 3,
                 "ast": 3,
                 "blk": 0,
@@ -559662,10 +559940,12 @@
             "categories": {
               "preseason": {
                 "min": 26,
-                "fg": 50,
+                "fg": 6,
+                "fgpct": 50,
                 "3pt": 1,
-                "3p": 50,
+                "3ppct": 50,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 7,
                 "blk": 0,
@@ -559685,9 +559965,11 @@
               "preseason": {
                 "min": 23,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 7,
                 "ast": 2,
                 "blk": 2,
@@ -559706,10 +559988,12 @@
             "categories": {
               "preseason": {
                 "min": 19,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 1,
-                "3p": 50,
-                "ft": 100,
+                "3ppct": 50,
+                "ft": 4,
+                "ftpct": 100,
                 "reb": 2,
                 "ast": 5,
                 "blk": 0,
@@ -733603,8 +733887,32 @@
         "team": "LA Clippers",
         "position": "F",
         "athleteId": "3913176",
-        "fetchedAt": "2027-01-01T23:36:27.002Z",
+        "fetchedAt": "2027-01-02T03:47:18.500Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 21,
+                "fg": 4,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 0,
+                "blk": 0,
+                "stl": 1,
+                "pf": 0,
+                "to": 3,
+                "pts": 8
+              }
+            }
+          },
           {
             "eventId": "401910228",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -862733,8 +863041,32 @@
         "team": "LA Clippers",
         "position": "G",
         "athleteId": "4065778",
-        "fetchedAt": "2027-01-01T23:36:26.922Z",
+        "fetchedAt": "2027-01-02T03:47:18.507Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 27,
+                "fg": 4,
+                "fgpct": 33.3,
+                "3pt": 1,
+                "3ppct": 16.7,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 7,
+                "ast": 4,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 3,
+                "pts": 9
+              }
+            }
+          },
           {
             "eventId": "401910228",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -917576,8 +917908,32 @@
         "team": "Orlando Magic",
         "position": "G",
         "athleteId": "4066320",
-        "fetchedAt": "2027-01-01T23:36:26.960Z",
+        "fetchedAt": "2027-01-02T03:47:18.536Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 31,
+                "fg": 6,
+                "fgpct": 37.5,
+                "3pt": 1,
+                "3ppct": 11.1,
+                "ft": 7,
+                "ftpct": 77.8,
+                "reb": 7,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 5,
+                "to": 4,
+                "pts": 20
+              }
+            }
+          },
           {
             "eventId": "401910229",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -953940,8 +954296,32 @@
         "team": "Detroit Pistons",
         "position": "G",
         "athleteId": "4066372",
-        "fetchedAt": "2027-01-01T03:56:10.076Z",
+        "fetchedAt": "2027-01-02T03:47:18.570Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Orlando Magic",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 29,
+                "fg": 6,
+                "fgpct": 66.7,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 1,
+                "ftpct": 100,
+                "reb": 1,
+                "ast": 5,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 14
+              }
+            }
+          },
           {
             "eventId": "401910220",
             "date": "2026-12-31T00:00:00.000+00:00",
@@ -1032047,8 +1032427,32 @@
         "team": "Orlando Magic",
         "position": "C",
         "athleteId": "4277847",
-        "fetchedAt": "2027-01-01T23:36:27.092Z",
+        "fetchedAt": "2027-01-02T03:47:18.576Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 35,
+                "fg": 7,
+                "fgpct": 58.3,
+                "3pt": 4,
+                "3ppct": 66.7,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 6,
+                "ast": 3,
+                "blk": 2,
+                "stl": 0,
+                "pf": 5,
+                "to": 1,
+                "pts": 20
+              }
+            }
+          },
           {
             "eventId": "401910229",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -1128850,10 +1129254,10 @@
         "team": "Miami Heat",
         "position": "C",
         "athleteId": "4278076",
-        "fetchedAt": "2027-01-01T23:36:27.286Z",
+        "fetchedAt": "2027-01-02T03:47:18.652Z",
         "seasonFetchedAt": {
           "2023": "2027-01-01T23:36:27.286Z",
-          "2024": "2026-12-24T03:43:00.880Z",
+          "2024": "2027-01-02T03:47:18.651Z",
           "2025": "2026-12-31T04:57:15.601Z",
           "2026": "2026-12-31T03:53:20.912Z",
           "2027": "2027-01-02T00:57:15.546Z"
@@ -1131963,10 +1132367,12 @@
             "categories": {
               "april": {
                 "min": 19,
-                "fg": 75,
+                "fg": 3,
+                "fgpct": 75,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 100,
                 "reb": 2,
                 "ast": 1,
                 "blk": 0,
@@ -1131985,10 +1132391,12 @@
             "categories": {
               "april": {
                 "min": 20,
-                "fg": 100,
+                "fg": 4,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 7,
                 "ast": 1,
                 "blk": 0,
@@ -1132007,10 +1132415,12 @@
             "categories": {
               "april": {
                 "min": 18,
-                "fg": 66.7,
+                "fg": 4,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 4,
                 "ast": 1,
                 "blk": 0,
@@ -1132029,10 +1132439,12 @@
             "categories": {
               "march": {
                 "min": 25,
-                "fg": 66.7,
+                "fg": 4,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 0,
                 "blk": 1,
@@ -1132051,10 +1132463,12 @@
             "categories": {
               "march": {
                 "min": 31,
-                "fg": 85.7,
+                "fg": 6,
+                "fgpct": 85.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 8,
                 "ast": 0,
                 "blk": 0,
@@ -1132073,10 +1132487,12 @@
             "categories": {
               "march": {
                 "min": 22,
-                "fg": 100,
+                "fg": 4,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 75,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 75,
                 "reb": 10,
                 "ast": 0,
                 "blk": 0,
@@ -1132095,10 +1132511,12 @@
             "categories": {
               "march": {
                 "min": 23,
-                "fg": 50,
+                "fg": 3,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 5,
+                "ftpct": 100,
                 "reb": 3,
                 "ast": 1,
                 "blk": 2,
@@ -1132117,10 +1132535,12 @@
             "categories": {
               "march": {
                 "min": 31,
-                "fg": 71.4,
+                "fg": 5,
+                "fgpct": 71.4,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 16,
                 "ast": 1,
                 "blk": 0,
@@ -1132139,10 +1132559,12 @@
             "categories": {
               "march": {
                 "min": 28,
-                "fg": 50,
+                "fg": 2,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 6,
                 "ast": 3,
                 "blk": 0,
@@ -1132161,10 +1132583,12 @@
             "categories": {
               "march": {
                 "min": 30,
-                "fg": 80,
+                "fg": 4,
+                "fgpct": 80,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 100,
                 "reb": 11,
                 "ast": 0,
                 "blk": 1,
@@ -1132183,10 +1132607,12 @@
             "categories": {
               "march": {
                 "min": 28,
-                "fg": 20,
+                "fg": 1,
+                "fgpct": 20,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 15,
                 "ast": 0,
                 "blk": 0,
@@ -1132205,10 +1132631,12 @@
             "categories": {
               "march": {
                 "min": 29,
-                "fg": 75,
+                "fg": 3,
+                "fgpct": 75,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 50,
                 "reb": 5,
                 "ast": 1,
                 "blk": 2,
@@ -1132227,10 +1132655,12 @@
             "categories": {
               "march": {
                 "min": 36,
-                "fg": 71.4,
+                "fg": 5,
+                "fgpct": 71.4,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 13,
                 "ast": 2,
                 "blk": 0,
@@ -1132249,10 +1132679,12 @@
             "categories": {
               "march": {
                 "min": 31,
-                "fg": 60,
+                "fg": 6,
+                "fgpct": 60,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 100,
                 "reb": 11,
                 "ast": 0,
                 "blk": 1,
@@ -1132271,10 +1132703,12 @@
             "categories": {
               "march": {
                 "min": 30,
-                "fg": 83.3,
+                "fg": 5,
+                "fgpct": 83.3,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 13,
                 "ast": 0,
                 "blk": 1,
@@ -1132293,10 +1132727,12 @@
             "categories": {
               "march": {
                 "min": 27,
-                "fg": 50,
+                "fg": 1,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 0,
                 "blk": 1,
@@ -1132315,10 +1132751,12 @@
             "categories": {
               "march": {
                 "min": 30,
-                "fg": 88.9,
+                "fg": 8,
+                "fgpct": 88.9,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 75,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 75,
                 "reb": 4,
                 "ast": 1,
                 "blk": 2,
@@ -1132337,10 +1132775,12 @@
             "categories": {
               "february": {
                 "min": 27,
-                "fg": 75,
+                "fg": 3,
+                "fgpct": 75,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 75,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 75,
                 "reb": 8,
                 "ast": 0,
                 "blk": 0,
@@ -1132359,10 +1132799,12 @@
             "categories": {
               "february": {
                 "min": 20,
-                "fg": 42.9,
+                "fg": 3,
+                "fgpct": 42.9,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 7,
                 "ast": 0,
                 "blk": 0,
@@ -1132381,10 +1132823,12 @@
             "categories": {
               "february": {
                 "min": 33,
-                "fg": 72.7,
+                "fg": 8,
+                "fgpct": 72.7,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 71.4,
+                "3ppct": 0,
+                "ft": 5,
+                "ftpct": 71.4,
                 "reb": 10,
                 "ast": 0,
                 "blk": 3,
@@ -1132403,10 +1132847,12 @@
             "categories": {
               "february": {
                 "min": 29,
-                "fg": 66.7,
+                "fg": 4,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 100,
                 "reb": 13,
                 "ast": 1,
                 "blk": 1,
@@ -1132425,10 +1132871,12 @@
             "categories": {
               "february": {
                 "min": 28,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 50,
                 "reb": 10,
                 "ast": 3,
                 "blk": 2,
@@ -1132447,10 +1132895,12 @@
             "categories": {
               "february": {
                 "min": 29,
-                "fg": 100,
+                "fg": 5,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 66.7,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 66.7,
                 "reb": 7,
                 "ast": 0,
                 "blk": 0,
@@ -1132469,10 +1132919,12 @@
             "categories": {
               "february": {
                 "min": 26,
-                "fg": 100,
+                "fg": 6,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 33.3,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 33.3,
                 "reb": 9,
                 "ast": 1,
                 "blk": 1,
@@ -1132491,10 +1132943,12 @@
             "categories": {
               "february": {
                 "min": 25,
-                "fg": 60,
+                "fg": 6,
+                "fgpct": 60,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 7,
                 "ast": 1,
                 "blk": 2,
@@ -1132513,10 +1132967,12 @@
             "categories": {
               "february": {
                 "min": 30,
-                "fg": 77.8,
+                "fg": 7,
+                "fgpct": 77.8,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 66.7,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 66.7,
                 "reb": 11,
                 "ast": 0,
                 "blk": 1,
@@ -1132535,10 +1132991,12 @@
             "categories": {
               "february": {
                 "min": 28,
-                "fg": 50,
+                "fg": 1,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 75,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 75,
                 "reb": 6,
                 "ast": 1,
                 "blk": 0,
@@ -1132557,10 +1133015,12 @@
             "categories": {
               "february": {
                 "min": 32,
-                "fg": 25,
+                "fg": 1,
+                "fgpct": 25,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 9,
                 "ast": 1,
                 "blk": 1,
@@ -1132579,10 +1133039,12 @@
             "categories": {
               "february": {
                 "min": 33,
-                "fg": 71.4,
+                "fg": 5,
+                "fgpct": 71.4,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 10,
                 "ast": 2,
                 "blk": 0,
@@ -1132601,10 +1133063,12 @@
             "categories": {
               "february": {
                 "min": 31,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 50,
                 "reb": 11,
                 "ast": 1,
                 "blk": 1,
@@ -1132623,10 +1133087,12 @@
             "categories": {
               "january": {
                 "min": 25,
-                "fg": 75,
+                "fg": 3,
+                "fgpct": 75,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 4,
+                "ftpct": 100,
                 "reb": 6,
                 "ast": 1,
                 "blk": 1,
@@ -1132645,10 +1133111,12 @@
             "categories": {
               "january": {
                 "min": 37,
-                "fg": 100,
+                "fg": 2,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 25,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 25,
                 "reb": 8,
                 "ast": 1,
                 "blk": 2,
@@ -1132667,10 +1133135,12 @@
             "categories": {
               "january": {
                 "min": 36,
-                "fg": 90.9,
+                "fg": 10,
+                "fgpct": 90.9,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 75,
+                "3ppct": 0,
+                "ft": 6,
+                "ftpct": 75,
                 "reb": 13,
                 "ast": 1,
                 "blk": 4,
@@ -1132689,10 +1133159,12 @@
             "categories": {
               "january": {
                 "min": 27,
-                "fg": 50,
+                "fg": 3,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 72.7,
+                "3ppct": 0,
+                "ft": 8,
+                "ftpct": 72.7,
                 "reb": 7,
                 "ast": 1,
                 "blk": 3,
@@ -1132711,10 +1133183,12 @@
             "categories": {
               "january": {
                 "min": 27,
-                "fg": 69.2,
+                "fg": 9,
+                "fgpct": 69.2,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 75,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 75,
                 "reb": 10,
                 "ast": 0,
                 "blk": 1,
@@ -1132733,10 +1133207,12 @@
             "categories": {
               "january": {
                 "min": 31,
-                "fg": 80,
+                "fg": 4,
+                "fgpct": 80,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 12,
                 "ast": 2,
                 "blk": 2,
@@ -1132755,10 +1133231,12 @@
             "categories": {
               "january": {
                 "min": 27,
-                "fg": 20,
+                "fg": 1,
+                "fgpct": 20,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 8,
                 "ast": 0,
                 "blk": 0,
@@ -1132777,10 +1133255,12 @@
             "categories": {
               "january": {
                 "min": 22,
-                "fg": 62.5,
+                "fg": 5,
+                "fgpct": 62.5,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 8,
                 "ast": 1,
                 "blk": 1,
@@ -1132799,10 +1133279,12 @@
             "categories": {
               "january": {
                 "min": 26,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 9,
                 "ast": 3,
                 "blk": 1,
@@ -1132821,10 +1133303,12 @@
             "categories": {
               "january": {
                 "min": 39,
-                "fg": 83.3,
+                "fg": 5,
+                "fgpct": 83.3,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 8,
                 "ast": 1,
                 "blk": 3,
@@ -1132843,10 +1133327,12 @@
             "categories": {
               "january": {
                 "min": 27,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 12,
                 "ast": 1,
                 "blk": 0,
@@ -1132865,10 +1133351,12 @@
             "categories": {
               "january": {
                 "min": 26,
-                "fg": 75,
+                "fg": 3,
+                "fgpct": 75,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 10,
                 "ast": 1,
                 "blk": 2,
@@ -1132887,10 +1133375,12 @@
             "categories": {
               "january": {
                 "min": 30,
-                "fg": 58.3,
+                "fg": 7,
+                "fgpct": 58.3,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
                 "reb": 8,
                 "ast": 1,
                 "blk": 1,
@@ -1132909,10 +1133399,12 @@
             "categories": {
               "december": {
                 "min": 31,
-                "fg": 75,
+                "fg": 3,
+                "fgpct": 75,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 0,
                 "blk": 0,
@@ -1132931,10 +1133423,12 @@
             "categories": {
               "december": {
                 "min": 26,
-                "fg": 100,
+                "fg": 5,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 33.3,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 33.3,
                 "reb": 10,
                 "ast": 1,
                 "blk": 2,
@@ -1132953,10 +1133447,12 @@
             "categories": {
               "december": {
                 "min": 33,
-                "fg": 83.3,
+                "fg": 5,
+                "fgpct": 83.3,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 75,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 75,
                 "reb": 10,
                 "ast": 2,
                 "blk": 1,
@@ -1132975,10 +1133471,12 @@
             "categories": {
               "december": {
                 "min": 38,
-                "fg": 50,
+                "fg": 4,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 66.7,
+                "3ppct": 0,
+                "ft": 4,
+                "ftpct": 66.7,
                 "reb": 15,
                 "ast": 3,
                 "blk": 3,
@@ -1132997,10 +1133495,12 @@
             "categories": {
               "december": {
                 "min": 19,
-                "fg": 50,
+                "fg": 2,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 8,
                 "ast": 0,
                 "blk": 0,
@@ -1133019,10 +1133519,12 @@
             "categories": {
               "december": {
                 "min": 32,
-                "fg": 80,
+                "fg": 4,
+                "fgpct": 80,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 10,
                 "ast": 3,
                 "blk": 0,
@@ -1133041,10 +1133543,12 @@
             "categories": {
               "december": {
                 "min": 19,
-                "fg": 66.7,
+                "fg": 4,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 4,
                 "ast": 1,
                 "blk": 2,
@@ -1133063,10 +1133567,12 @@
             "categories": {
               "december": {
                 "min": 30,
-                "fg": 100,
+                "fg": 7,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 6,
                 "ast": 1,
                 "blk": 1,
@@ -1133085,10 +1133591,12 @@
             "categories": {
               "december": {
                 "min": 40,
-                "fg": 60,
+                "fg": 3,
+                "fgpct": 60,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 10,
                 "ast": 0,
                 "blk": 4,
@@ -1133107,10 +1133615,12 @@
             "categories": {
               "december": {
                 "min": 26,
-                "fg": 33.3,
+                "fg": 2,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 6,
                 "ast": 1,
                 "blk": 0,
@@ -1133129,10 +1133639,12 @@
             "categories": {
               "december": {
                 "min": 26,
-                "fg": 71.4,
+                "fg": 5,
+                "fgpct": 71.4,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 83.3,
+                "3ppct": 0,
+                "ft": 5,
+                "ftpct": 83.3,
                 "reb": 8,
                 "ast": 0,
                 "blk": 0,
@@ -1133151,10 +1133663,12 @@
             "categories": {
               "december": {
                 "min": 28,
-                "fg": 50,
+                "fg": 2,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 11,
                 "ast": 0,
                 "blk": 3,
@@ -1133173,10 +1133687,12 @@
             "categories": {
               "december": {
                 "min": 9,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 3,
                 "ast": 1,
                 "blk": 1,
@@ -1133195,10 +1133711,12 @@
             "categories": {
               "november": {
                 "min": 7,
-                "fg": 50,
+                "fg": 1,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 1,
                 "ast": 0,
                 "blk": 0,
@@ -1133217,10 +1133735,12 @@
             "categories": {
               "november": {
                 "min": 25,
-                "fg": 100,
+                "fg": 2,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 6,
+                "ftpct": 100,
                 "reb": 12,
                 "ast": 1,
                 "blk": 0,
@@ -1133239,10 +1133759,12 @@
             "categories": {
               "november": {
                 "min": 22,
-                "fg": 77.8,
+                "fg": 7,
+                "fgpct": 77.8,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 4,
                 "ast": 0,
                 "blk": 0,
@@ -1133261,10 +1133783,12 @@
             "categories": {
               "november": {
                 "min": 18,
-                "fg": 100,
+                "fg": 5,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 62.5,
+                "3ppct": 0,
+                "ft": 5,
+                "ftpct": 62.5,
                 "reb": 7,
                 "ast": 0,
                 "blk": 1,
@@ -1133283,10 +1133807,12 @@
             "categories": {
               "november": {
                 "min": 16,
-                "fg": 66.7,
+                "fg": 2,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 75,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 75,
                 "reb": 6,
                 "ast": 0,
                 "blk": 0,
@@ -1133305,10 +1133831,12 @@
             "categories": {
               "november": {
                 "min": 21,
-                "fg": 85.7,
+                "fg": 6,
+                "fgpct": 85.7,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 9,
                 "ast": 1,
                 "blk": 1,
@@ -1133327,10 +1133855,12 @@
             "categories": {
               "november": {
                 "min": 18,
-                "fg": 100,
+                "fg": 4,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 10,
                 "ast": 0,
                 "blk": 2,
@@ -1133349,10 +1133879,12 @@
             "categories": {
               "november": {
                 "min": 19,
-                "fg": 50,
+                "fg": 3,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 4,
+                "ftpct": 100,
                 "reb": 8,
                 "ast": 0,
                 "blk": 4,
@@ -1133371,10 +1133903,12 @@
             "categories": {
               "october": {
                 "min": 13,
-                "fg": 100,
+                "fg": 1,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 100,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
                 "reb": 2,
                 "ast": 1,
                 "blk": 2,
@@ -1133394,9 +1133928,11 @@
               "october": {
                 "min": 16,
                 "fg": 0,
+                "fgpct": 0,
                 "3pt": 0,
-                "3p": 0,
+                "3ppct": 0,
                 "ft": 0,
+                "ftpct": 0,
                 "reb": 2,
                 "ast": 0,
                 "blk": 2,
@@ -1133415,10 +1133951,12 @@
             "categories": {
               "october": {
                 "min": 18,
-                "fg": 100,
+                "fg": 2,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 75,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 75,
                 "reb": 4,
                 "ast": 1,
                 "blk": 1,
@@ -1133437,10 +1133975,12 @@
             "categories": {
               "preseason": {
                 "min": 21,
-                "fg": 100,
+                "fg": 4,
+                "fgpct": 100,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 70,
+                "3ppct": 0,
+                "ft": 7,
+                "ftpct": 70,
                 "reb": 4,
                 "ast": 1,
                 "blk": 1,
@@ -1133459,10 +1133999,12 @@
             "categories": {
               "preseason": {
                 "min": 24,
-                "fg": 66.7,
+                "fg": 2,
+                "fgpct": 66.7,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 50,
+                "3ppct": 0,
+                "ft": 4,
+                "ftpct": 50,
                 "reb": 7,
                 "ast": 1,
                 "blk": 0,
@@ -1133481,10 +1134023,12 @@
             "categories": {
               "preseason": {
                 "min": 19,
-                "fg": 50,
+                "fg": 3,
+                "fgpct": 50,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 60,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 60,
                 "reb": 12,
                 "ast": 0,
                 "blk": 1,
@@ -1133503,10 +1134047,12 @@
             "categories": {
               "preseason": {
                 "min": 22,
-                "fg": 33.3,
+                "fg": 1,
+                "fgpct": 33.3,
                 "3pt": 0,
-                "3p": 0,
-                "ft": 83.3,
+                "3ppct": 0,
+                "ft": 5,
+                "ftpct": 83.3,
                 "reb": 10,
                 "ast": 0,
                 "blk": 1,
@@ -1191637,8 +1192183,32 @@
         "team": "Orlando Magic",
         "position": "F",
         "athleteId": "4278572",
-        "fetchedAt": "2027-01-01T23:36:27.150Z",
+        "fetchedAt": "2027-01-02T03:47:18.610Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 13,
+                "fg": 2,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 4
+              }
+            }
+          },
           {
             "eventId": "401910229",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -1254719,8 +1255289,32 @@
         "team": "Toronto Raptors",
         "position": "F",
         "athleteId": "4395625",
-        "fetchedAt": "2027-01-01T03:56:09.944Z",
+        "fetchedAt": "2027-01-02T03:47:18.512Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 26,
+                "fg": 9,
+                "fgpct": 56.3,
+                "3pt": 1,
+                "3ppct": 25,
+                "ft": 6,
+                "ftpct": 66.7,
+                "reb": 5,
+                "ast": 5,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 0,
+                "pts": 25
+              }
+            }
+          },
           {
             "eventId": "401910221",
             "date": "2026-12-31T00:30:00.000+00:00",
@@ -1293230,8 +1293824,32 @@
         "team": "Detroit Pistons",
         "position": "G",
         "athleteId": "4395702",
-        "fetchedAt": "2027-01-01T03:56:09.975Z",
+        "fetchedAt": "2027-01-02T03:47:18.451Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Orlando Magic",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 28,
+                "fg": 4,
+                "fgpct": 44.4,
+                "3pt": 1,
+                "3ppct": 20,
+                "ft": 5,
+                "ftpct": 100,
+                "reb": 6,
+                "ast": 6,
+                "blk": 0,
+                "stl": 1,
+                "pf": 3,
+                "to": 1,
+                "pts": 14
+              }
+            }
+          },
           {
             "eventId": "401910220",
             "date": "2026-12-31T00:00:00.000+00:00",
@@ -1318246,8 +1318864,32 @@
         "team": "Toronto Raptors",
         "position": "G",
         "athleteId": "4395724",
-        "fetchedAt": "2027-01-01T23:36:27.164Z",
+        "fetchedAt": "2027-01-02T03:47:18.462Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 29,
+                "fg": 5,
+                "fgpct": 38.5,
+                "3pt": 3,
+                "3ppct": 33.3,
+                "ft": 6,
+                "ftpct": 100,
+                "reb": 3,
+                "ast": 8,
+                "blk": 0,
+                "stl": 3,
+                "pf": 1,
+                "to": 1,
+                "pts": 19
+              }
+            }
+          },
           {
             "eventId": "401910207",
             "date": "2026-12-29T00:30:00.000+00:00",
@@ -1326665,8 +1327307,32 @@
         "team": "Milwaukee Bucks",
         "position": "G",
         "athleteId": "4395725",
-        "fetchedAt": "2027-01-01T23:36:26.946Z",
+        "fetchedAt": "2027-01-02T03:47:18.520Z",
         "games": [
+          {
+            "eventId": "401910238",
+            "date": "2027-01-02T01:00:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 37,
+                "fg": 13,
+                "fgpct": 68.4,
+                "3pt": 6,
+                "3ppct": 66.7,
+                "ft": 3,
+                "ftpct": 75,
+                "reb": 4,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 3,
+                "pts": 35
+              }
+            }
+          },
           {
             "eventId": "401910227",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -1411837,7 +1412503,7 @@
         "team": "Milwaukee Bucks",
         "position": "G",
         "athleteId": "4397114",
-        "fetchedAt": "2027-01-01T23:36:27.236Z",
+        "fetchedAt": "2027-01-02T03:47:18.631Z",
         "seasonFetchedAt": {
           "2022": "2026-12-31T07:08:18.610Z",
           "2023": "2026-12-31T11:45:38.367Z",
@@ -1419747,8 +1420413,32 @@
         "team": "Orlando Magic",
         "position": "G",
         "athleteId": "4397140",
-        "fetchedAt": "2027-01-01T23:36:27.015Z",
+        "fetchedAt": "2027-01-02T03:47:18.560Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 29,
+                "fg": 7,
+                "fgpct": 53.8,
+                "3pt": 4,
+                "3ppct": 80,
+                "ft": 2,
+                "ftpct": 33.3,
+                "reb": 2,
+                "ast": 5,
+                "blk": 0,
+                "stl": 3,
+                "pf": 5,
+                "to": 2,
+                "pts": 20
+              }
+            }
+          },
           {
             "eventId": "401910229",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -1425694,7 +1426384,7 @@
         "team": "Orlando Magic",
         "position": "C",
         "athleteId": "4397204",
-        "fetchedAt": "2027-01-01T23:36:27.241Z",
+        "fetchedAt": "2027-01-02T03:47:18.599Z",
         "seasonFetchedAt": {
           "2022": "2026-12-31T02:02:24.505Z",
           "2023": "2026-12-31T11:45:38.215Z",
@@ -1425704,6 +1426394,30 @@
           "2027": "2027-01-01T04:59:54.942Z"
         },
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 2,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 1,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
           {
             "eventId": "401910229",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -1427369,7 +1428083,7 @@
         "team": "Milwaukee Bucks",
         "position": "F",
         "athleteId": "4397233",
-        "fetchedAt": "2027-01-01T23:36:27.144Z",
+        "fetchedAt": "2027-01-02T03:47:18.603Z",
         "seasonFetchedAt": {
           "2022": "2026-12-31T02:02:25.390Z",
           "2023": "2026-12-31T11:45:38.143Z",
@@ -1427379,6 +1428093,30 @@
           "2027": "2027-01-01T04:59:54.746Z"
         },
         "games": [
+          {
+            "eventId": "401910238",
+            "date": "2027-01-02T01:00:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 9,
+                "fg": 1,
+                "fgpct": 33.3,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
           {
             "eventId": "401910227",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -1435757,7 +1436495,7 @@
         "team": "Detroit Pistons",
         "position": "G",
         "athleteId": "4397449",
-        "fetchedAt": "2027-01-01T22:38:14.737Z",
+        "fetchedAt": "2027-01-02T03:47:18.595Z",
         "games": [
           {
             "eventId": "401910172",
@@ -1436664,8 +1437402,32 @@
         "team": "Milwaukee Bucks",
         "position": "G",
         "athleteId": "4397475",
-        "fetchedAt": "2027-01-01T23:36:27.097Z",
+        "fetchedAt": "2027-01-02T03:47:18.616Z",
         "games": [
+          {
+            "eventId": "401910238",
+            "date": "2027-01-02T01:00:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 36,
+                "fg": 4,
+                "fgpct": 33.3,
+                "3pt": 3,
+                "3ppct": 27.3,
+                "ft": 1,
+                "ftpct": 100,
+                "reb": 2,
+                "ast": 4,
+                "blk": 0,
+                "stl": 1,
+                "pf": 3,
+                "to": 1,
+                "pts": 12
+              }
+            }
+          },
           {
             "eventId": "401910227",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -1508293,6 +1509055,7 @@
         "athleteId": "4431690",
         "fetchedAt": "2027-01-02T02:49:00.884Z",
         "seasonFetchedAt": {
+          "2024": "2027-01-02T03:47:18.642Z",
           "2025": "2026-12-31T04:57:15.550Z",
           "2026": "2026-12-31T03:53:20.857Z"
         },
@@ -1511630,6 +1512393,1590 @@
                 "pf": 1,
                 "to": 1,
                 "pts": 10
+              }
+            }
+          },
+          {
+            "eventId": "401657187",
+            "date": "2024-05-17T00:30:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "conferencequarterfinals": {
+                "min": 5,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401657184",
+            "date": "2024-05-11T01:30:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "W",
+            "categories": {
+              "conferencequarterfinals": {
+                "min": 5,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 1,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401657183",
+            "date": "2024-05-07T02:00:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "conferencequarterfinals": {
+                "min": 3,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 1,
+                "ast": 0,
+                "blk": 1,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 1
+              }
+            }
+          },
+          {
+            "eventId": "401585821",
+            "date": "2024-04-14T19:30:00.000+00:00",
+            "opponent": "Memphis Grizzlies",
+            "gameResult": "W",
+            "categories": {
+              "april": {
+                "min": 17,
+                "fg": 3,
+                "fgpct": 60,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 4,
+                "ast": 0,
+                "blk": 0,
+                "stl": 1,
+                "pf": 3,
+                "to": 0,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401585808",
+            "date": "2024-04-13T00:00:00.000+00:00",
+            "opponent": "San Antonio Spurs",
+            "gameResult": "L",
+            "categories": {
+              "april": {
+                "min": 9,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401585792",
+            "date": "2024-04-11T02:00:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "W",
+            "categories": {
+              "april": {
+                "min": 2,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401585782",
+            "date": "2024-04-10T01:00:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "april": {
+                "min": 12,
+                "fg": 3,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 0,
+                "blk": 1,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401585758",
+            "date": "2024-04-07T01:00:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "W",
+            "categories": {
+              "april": {
+                "min": 14,
+                "fg": 2,
+                "fgpct": 66.7,
+                "3pt": 1,
+                "3ppct": 100,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 5,
+                "ast": 1,
+                "blk": 0,
+                "stl": 1,
+                "pf": 2,
+                "to": 0,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401585606",
+            "date": "2024-03-17T19:30:00.000+00:00",
+            "opponent": "Dallas Mavericks",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 9,
+                "fg": 2,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401585593",
+            "date": "2024-03-16T00:30:00.000+00:00",
+            "opponent": "San Antonio Spurs",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 16,
+                "fg": 2,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 4,
+                "ast": 2,
+                "blk": 3,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401585577",
+            "date": "2024-03-13T23:30:00.000+00:00",
+            "opponent": "Miami Heat",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 5,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401585565",
+            "date": "2024-03-12T01:00:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 9,
+                "fg": 1,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 1,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401585550",
+            "date": "2024-03-10T02:00:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 15,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 2,
+                "ast": 2,
+                "blk": 2,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 1
+              }
+            }
+          },
+          {
+            "eventId": "401585534",
+            "date": "2024-03-08T03:00:00.000+00:00",
+            "opponent": "Boston Celtics",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 8,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 2,
+                "ast": 0,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 0,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401585521",
+            "date": "2024-03-06T03:00:00.000+00:00",
+            "opponent": "Phoenix Suns",
+            "gameResult": "L",
+            "categories": {
+              "march": {
+                "min": 9,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 3,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401585497",
+            "date": "2024-03-03T01:30:00.000+00:00",
+            "opponent": "Los Angeles Lakers",
+            "gameResult": "W",
+            "categories": {
+              "march": {
+                "min": 9,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 1,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401585483",
+            "date": "2024-03-01T03:00:00.000+00:00",
+            "opponent": "Miami Heat",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 6,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 1,
+                "ast": 0,
+                "blk": 1,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 1
+              }
+            }
+          },
+          {
+            "eventId": "401585475",
+            "date": "2024-02-29T02:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 14,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 0,
+                "blk": 3,
+                "stl": 1,
+                "pf": 2,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401585452",
+            "date": "2024-02-26T00:00:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 12,
+                "fg": 1,
+                "fgpct": 33.3,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 4,
+                "ftpct": 100,
+                "reb": 3,
+                "ast": 1,
+                "blk": 1,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401585440",
+            "date": "2024-02-24T03:00:00.000+00:00",
+            "opponent": "Portland Trail Blazers",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 11,
+                "fg": 3,
+                "fgpct": 75,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 1,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 0,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401585428",
+            "date": "2024-02-23T02:00:00.000+00:00",
+            "opponent": "Washington Wizards",
+            "gameResult": "W",
+            "categories": {
+              "february": {
+                "min": 17,
+                "fg": 4,
+                "fgpct": 80,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 1,
+                "blk": 4,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401585414",
+            "date": "2024-02-15T02:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 9,
+                "fg": 2,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 4,
+                "ftpct": 100,
+                "reb": 2,
+                "ast": 0,
+                "blk": 2,
+                "stl": 0,
+                "pf": 1,
+                "to": 1,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401585395",
+            "date": "2024-02-13T01:00:00.000+00:00",
+            "opponent": "Milwaukee Bucks",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 8,
+                "fg": 1,
+                "fgpct": 20,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 0,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401585374",
+            "date": "2024-02-10T03:00:00.000+00:00",
+            "opponent": "Sacramento Kings",
+            "gameResult": "L",
+            "categories": {
+              "february": {
+                "min": 18,
+                "fg": 2,
+                "fgpct": 33.3,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 75,
+                "reb": 2,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401585310",
+            "date": "2024-02-01T01:00:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 9,
+                "fg": 1,
+                "fgpct": 25,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 1,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401585259",
+            "date": "2024-01-26T00:30:00.000+00:00",
+            "opponent": "New York Knicks",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 5,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401585230",
+            "date": "2024-01-21T23:00:00.000+00:00",
+            "opponent": "Washington Wizards",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 5,
+                "fg": 1,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 1,
+                "ast": 2,
+                "blk": 0,
+                "stl": 1,
+                "pf": 3,
+                "to": 2,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401585167",
+            "date": "2024-01-13T03:00:00.000+00:00",
+            "opponent": "New Orleans Pelicans",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 2,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401585152",
+            "date": "2024-01-11T03:00:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 6,
+                "fg": 1,
+                "fgpct": 50,
+                "3pt": 1,
+                "3ppct": 100,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 0,
+                "ast": 1,
+                "blk": 0,
+                "stl": 1,
+                "pf": 2,
+                "to": 0,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401585130",
+            "date": "2024-01-08T01:00:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 2,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401585116",
+            "date": "2024-01-06T02:00:00.000+00:00",
+            "opponent": "Orlando Magic",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 11,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 2,
+                "ast": 0,
+                "blk": 0,
+                "stl": 1,
+                "pf": 4,
+                "to": 2,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401585106",
+            "date": "2024-01-05T03:00:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 6,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401585083",
+            "date": "2024-01-02T02:00:00.000+00:00",
+            "opponent": "Charlotte Hornets",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 21,
+                "fg": 1,
+                "fgpct": 20,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 1,
+                "blk": 3,
+                "stl": 0,
+                "pf": 2,
+                "to": 2,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401585063",
+            "date": "2023-12-30T02:00:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "L",
+            "categories": {
+              "december": {
+                "min": 3,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401585053",
+            "date": "2023-12-29T02:00:00.000+00:00",
+            "opponent": "Memphis Grizzlies",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 6,
+                "fg": 2,
+                "fgpct": 66.7,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 1,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401585030",
+            "date": "2023-12-25T19:30:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 5,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401585018",
+            "date": "2023-12-24T00:00:00.000+00:00",
+            "opponent": "Charlotte Hornets",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 12,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 1,
+                "blk": 2,
+                "stl": 0,
+                "pf": 4,
+                "to": 2,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401585011",
+            "date": "2023-12-23T00:30:00.000+00:00",
+            "opponent": "Brooklyn Nets",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 7,
+                "fg": 1,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401584997",
+            "date": "2023-12-21T00:30:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 10,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 1,
+                "blk": 2,
+                "stl": 1,
+                "pf": 1,
+                "to": 2,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401584984",
+            "date": "2023-12-19T02:00:00.000+00:00",
+            "opponent": "Dallas Mavericks",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 20,
+                "fg": 5,
+                "fgpct": 62.5,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 4,
+                "ftpct": 100,
+                "reb": 4,
+                "ast": 2,
+                "blk": 1,
+                "stl": 1,
+                "pf": 4,
+                "to": 1,
+                "pts": 14
+              }
+            }
+          },
+          {
+            "eventId": "401584950",
+            "date": "2023-12-15T02:00:00.000+00:00",
+            "opponent": "Brooklyn Nets",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 6,
+                "fg": 2,
+                "fgpct": 100,
+                "3pt": 1,
+                "3ppct": 100,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 5
+              }
+            }
+          },
+          {
+            "eventId": "401584924",
+            "date": "2023-12-12T00:30:00.000+00:00",
+            "opponent": "Atlanta Hawks",
+            "gameResult": "W",
+            "categories": {
+              "december": {
+                "min": 12,
+                "fg": 1,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 100,
+                "reb": 4,
+                "ast": 1,
+                "blk": 2,
+                "stl": 0,
+                "pf": 3,
+                "to": 1,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401584891",
+            "date": "2023-11-30T02:00:00.000+00:00",
+            "opponent": "Houston Rockets",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 18,
+                "fg": 2,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 75,
+                "reb": 3,
+                "ast": 0,
+                "blk": 1,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401584885",
+            "date": "2023-11-28T03:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 12,
+                "fg": 3,
+                "fgpct": 37.5,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 40,
+                "reb": 7,
+                "ast": 0,
+                "blk": 3,
+                "stl": 0,
+                "pf": 2,
+                "to": 1,
+                "pts": 8
+              }
+            }
+          },
+          {
+            "eventId": "401584880",
+            "date": "2023-11-27T01:00:00.000+00:00",
+            "opponent": "San Antonio Spurs",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 1,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401584136",
+            "date": "2023-11-25T01:00:00.000+00:00",
+            "opponent": "Houston Rockets",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 4,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401584854",
+            "date": "2023-11-23T00:00:00.000+00:00",
+            "opponent": "Orlando Magic",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 12,
+                "fg": 1,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 1,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401584846",
+            "date": "2023-11-21T00:00:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 14,
+                "fg": 2,
+                "fgpct": 66.7,
+                "3pt": 1,
+                "3ppct": 100,
+                "ft": 2,
+                "ftpct": 66.7,
+                "reb": 1,
+                "ast": 0,
+                "blk": 1,
+                "stl": 1,
+                "pf": 3,
+                "to": 1,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401584838",
+            "date": "2023-11-19T23:00:00.000+00:00",
+            "opponent": "Cleveland Cavaliers",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 14,
+                "fg": 3,
+                "fgpct": 75,
+                "3pt": 1,
+                "3ppct": 100,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 4,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 1,
+                "pts": 9
+              }
+            }
+          },
+          {
+            "eventId": "401584122",
+            "date": "2023-11-18T01:00:00.000+00:00",
+            "opponent": "New Orleans Pelicans",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 4,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 2,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401584112",
+            "date": "2023-11-15T03:00:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 12,
+                "fg": 1,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 3,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401584810",
+            "date": "2023-11-13T00:00:00.000+00:00",
+            "opponent": "Houston Rockets",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 11,
+                "fg": 1,
+                "fgpct": 25,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 4,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401584797",
+            "date": "2023-11-09T03:00:00.000+00:00",
+            "opponent": "Golden State Warriors",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 6,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401584784",
+            "date": "2023-11-07T02:00:00.000+00:00",
+            "opponent": "New Orleans Pelicans",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 6,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 1,
+                "blk": 1,
+                "stl": 0,
+                "pf": 2,
+                "to": 1,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401584767",
+            "date": "2023-11-05T01:00:00.000+00:00",
+            "opponent": "Chicago Bulls",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 2,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 1,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 1
+              }
+            }
+          },
+          {
+            "eventId": "401584094",
+            "date": "2023-11-04T02:00:00.000+00:00",
+            "opponent": "Dallas Mavericks",
+            "gameResult": "W",
+            "categories": {
+              "november": {
+                "min": 12,
+                "fg": 2,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 4,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 1,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401584751",
+            "date": "2023-11-02T00:00:00.000+00:00",
+            "opponent": "Minnesota Timberwolves",
+            "gameResult": "L",
+            "categories": {
+              "november": {
+                "min": 18,
+                "fg": 4,
+                "fgpct": 44.4,
+                "3pt": 1,
+                "3ppct": 33.3,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 5,
+                "ast": 0,
+                "blk": 2,
+                "stl": 0,
+                "pf": 3,
+                "to": 0,
+                "pts": 9
+              }
+            }
+          },
+          {
+            "eventId": "401584738",
+            "date": "2023-10-31T01:00:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 13,
+                "fg": 2,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 66.7,
+                "reb": 3,
+                "ast": 0,
+                "blk": 0,
+                "stl": 2,
+                "pf": 0,
+                "to": 0,
+                "pts": 6
+              }
+            }
+          },
+          {
+            "eventId": "401584723",
+            "date": "2023-10-29T19:30:00.000+00:00",
+            "opponent": "Oklahoma City Thunder",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 15,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 0
+              }
+            }
+          },
+          {
+            "eventId": "401584706",
+            "date": "2023-10-27T23:00:00.000+00:00",
+            "opponent": "Memphis Grizzlies",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 13,
+                "fg": 3,
+                "fgpct": 75,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 0,
+                "ast": 0,
+                "blk": 2,
+                "stl": 0,
+                "pf": 1,
+                "to": 1,
+                "pts": 7
+              }
+            }
+          },
+          {
+            "eventId": "401584689",
+            "date": "2023-10-24T23:30:00.000+00:00",
+            "opponent": "Los Angeles Lakers",
+            "gameResult": "W",
+            "categories": {
+              "october": {
+                "min": 12,
+                "fg": 1,
+                "fgpct": 33.3,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 0,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 1,
+                "pts": 4
+              }
+            }
+          },
+          {
+            "eventId": "401591932",
+            "date": "2023-10-20T02:00:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "preseason": {
+                "min": 20,
+                "fg": 3,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 7,
+                "ftpct": 87.5,
+                "reb": 6,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 0,
+                "pts": 13
+              }
+            }
+          },
+          {
+            "eventId": "401591923",
+            "date": "2023-10-18T02:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "L",
+            "categories": {
+              "preseason": {
+                "min": 22,
+                "fg": 3,
+                "fgpct": 33.3,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 5,
+                "ftpct": 100,
+                "reb": 5,
+                "ast": 2,
+                "blk": 0,
+                "stl": 2,
+                "pf": 0,
+                "to": 0,
+                "pts": 11
+              }
+            }
+          },
+          {
+            "eventId": "401591910",
+            "date": "2023-10-16T01:00:00.000+00:00",
+            "opponent": "Chicago Bulls",
+            "gameResult": "W",
+            "categories": {
+              "preseason": {
+                "min": 18,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 50,
+                "reb": 5,
+                "ast": 3,
+                "blk": 4,
+                "stl": 0,
+                "pf": 1,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
+          {
+            "eventId": "401591898",
+            "date": "2023-10-13T00:00:00.000+00:00",
+            "opponent": "Chicago Bulls",
+            "gameResult": "L",
+            "categories": {
+              "preseason": {
+                "min": 14,
+                "fg": 0,
+                "fgpct": 0,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 75,
+                "reb": 2,
+                "ast": 1,
+                "blk": 1,
+                "stl": 1,
+                "pf": 5,
+                "to": 2,
+                "pts": 3
+              }
+            }
+          },
+          {
+            "eventId": "401591889",
+            "date": "2023-10-11T02:00:00.000+00:00",
+            "opponent": "Phoenix Suns",
+            "gameResult": "W",
+            "categories": {
+              "preseason": {
+                "min": 21,
+                "fg": 5,
+                "fgpct": 62.5,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 6,
+                "ftpct": 85.7,
+                "reb": 6,
+                "ast": 1,
+                "blk": 1,
+                "stl": 1,
+                "pf": 1,
+                "to": 1,
+                "pts": 17
               }
             }
           }
@@ -1542294,8 +1544641,32 @@
         "team": "Toronto Raptors",
         "position": "F",
         "athleteId": "4431893",
-        "fetchedAt": "2027-01-01T03:56:09.983Z",
+        "fetchedAt": "2027-01-02T03:47:18.528Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 24,
+                "fg": 4,
+                "fgpct": 40,
+                "3pt": 1,
+                "3ppct": 20,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 6,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 4,
+                "to": 2,
+                "pts": 9
+              }
+            }
+          },
           {
             "eventId": "401910221",
             "date": "2026-12-31T00:30:00.000+00:00",
@@ -1559050,8 +1561421,32 @@
         "team": "Orlando Magic",
         "position": "G",
         "athleteId": "4432165",
-        "fetchedAt": "2027-01-01T23:36:26.920Z",
+        "fetchedAt": "2027-01-02T03:47:18.473Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 24,
+                "fg": 3,
+                "fgpct": 33.3,
+                "3pt": 2,
+                "3ppct": 50,
+                "ft": 4,
+                "ftpct": 100,
+                "reb": 4,
+                "ast": 6,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 2,
+                "pts": 12
+              }
+            }
+          },
           {
             "eventId": "401910229",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -1621539,8 +1623934,32 @@
         "team": "Toronto Raptors",
         "position": "C",
         "athleteId": "4432586",
-        "fetchedAt": "2027-01-01T03:56:10.056Z",
+        "fetchedAt": "2027-01-02T03:47:18.559Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 19,
+                "fg": 1,
+                "fgpct": 20,
+                "3pt": 1,
+                "3ppct": 25,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 5,
+                "ast": 4,
+                "blk": 5,
+                "stl": 0,
+                "pf": 2,
+                "to": 2,
+                "pts": 5
+              }
+            }
+          },
           {
             "eventId": "401910221",
             "date": "2026-12-31T00:30:00.000+00:00",
@@ -1628921,8 +1631340,32 @@
         "team": "Toronto Raptors",
         "position": "G",
         "athleteId": "4432737",
-        "fetchedAt": "2027-01-01T03:56:10.122Z",
+        "fetchedAt": "2027-01-02T03:47:18.602Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 4,
+                "fg": 1,
+                "fgpct": 100,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 0,
+                "ast": 0,
+                "blk": 0,
+                "stl": 1,
+                "pf": 3,
+                "to": 0,
+                "pts": 2
+              }
+            }
+          },
           {
             "eventId": "401910221",
             "date": "2026-12-31T00:30:00.000+00:00",
@@ -1746492,8 +1748935,32 @@
         "team": "Detroit Pistons",
         "position": "C",
         "athleteId": "4433621",
-        "fetchedAt": "2027-01-01T03:56:09.936Z",
+        "fetchedAt": "2027-01-02T03:47:18.491Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Orlando Magic",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 17,
+                "fg": 6,
+                "fgpct": 54.5,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 7,
+                "ast": 3,
+                "blk": 4,
+                "stl": 0,
+                "pf": 3,
+                "to": 1,
+                "pts": 13
+              }
+            }
+          },
           {
             "eventId": "401910220",
             "date": "2026-12-31T00:00:00.000+00:00",
@@ -1914018,8 +1916485,32 @@
         "team": "Detroit Pistons",
         "position": "F",
         "athleteId": "4683771",
-        "fetchedAt": "2027-01-01T03:56:10.102Z",
+        "fetchedAt": "2027-01-02T03:47:18.572Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Orlando Magic",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 19,
+                "fg": 4,
+                "fgpct": 50,
+                "3pt": 2,
+                "3ppct": 66.7,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 3,
+                "ast": 6,
+                "blk": 0,
+                "stl": 1,
+                "pf": 0,
+                "to": 1,
+                "pts": 11
+              }
+            }
+          },
           {
             "eventId": "401910220",
             "date": "2026-12-31T00:00:00.000+00:00",
@@ -1934123,8 +1936614,32 @@
         "team": "Detroit Pistons",
         "position": "G",
         "athleteId": "4684742",
-        "fetchedAt": "2027-01-01T03:56:09.838Z",
+        "fetchedAt": "2027-01-02T03:47:18.429Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Orlando Magic",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 31,
+                "fg": 6,
+                "fgpct": 75,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 50,
+                "reb": 10,
+                "ast": 6,
+                "blk": 1,
+                "stl": 1,
+                "pf": 1,
+                "to": 1,
+                "pts": 14
+              }
+            }
+          },
           {
             "eventId": "401910220",
             "date": "2026-12-31T00:00:00.000+00:00",
@@ -1971470,8 +1973985,32 @@
         "team": "LA Clippers",
         "position": "G",
         "athleteId": "4702352",
-        "fetchedAt": "2027-01-01T23:36:27.162Z",
+        "fetchedAt": "2027-01-02T03:47:18.605Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 29,
+                "fg": 1,
+                "fgpct": 20,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 4,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 2,
+                "pts": 2
+              }
+            }
+          },
           {
             "eventId": "401910228",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -1972905,8 +1975444,32 @@
         "team": "Orlando Magic",
         "position": "F",
         "athleteId": "4702382",
-        "fetchedAt": "2027-01-01T23:36:27.158Z",
+        "fetchedAt": "2027-01-02T03:47:18.614Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 34,
+                "fg": 3,
+                "fgpct": 37.5,
+                "3pt": 1,
+                "3ppct": 20,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 2,
+                "blk": 1,
+                "stl": 1,
+                "pf": 1,
+                "to": 1,
+                "pts": 7
+              }
+            }
+          },
           {
             "eventId": "401910229",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -2000204,8 +2002767,32 @@
         "team": "Orlando Magic",
         "position": "G",
         "athleteId": "4712849",
-        "fetchedAt": "2027-01-01T23:36:26.835Z",
+        "fetchedAt": "2027-01-02T03:47:18.440Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Detroit Pistons",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 34,
+                "fg": 2,
+                "fgpct": 22.2,
+                "3pt": 1,
+                "3ppct": 20,
+                "ft": 1,
+                "ftpct": 100,
+                "reb": 6,
+                "ast": 4,
+                "blk": 0,
+                "stl": 0,
+                "pf": 0,
+                "to": 0,
+                "pts": 6
+              }
+            }
+          },
           {
             "eventId": "401910229",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -2010027,7 +2012614,7 @@
         "team": "San Antonio Spurs",
         "position": "F",
         "athleteId": "4713010",
-        "fetchedAt": "2027-01-01T23:36:27.244Z",
+        "fetchedAt": "2027-01-02T03:47:18.635Z",
         "seasonFetchedAt": {
           "2022": "2026-12-24T00:00:43.769Z",
           "2023": "2027-01-01T18:47:53.389Z",
@@ -2010037,6 +2012624,30 @@
           "2027": "2027-01-01T19:46:02.773Z"
         },
         "games": [
+          {
+            "eventId": "401910235",
+            "date": "2027-01-01T22:00:00.000+00:00",
+            "opponent": "Washington Wizards",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 16,
+                "fg": 2,
+                "fgpct": 28.6,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 4,
+                "ast": 2,
+                "blk": 0,
+                "stl": 2,
+                "pf": 2,
+                "to": 0,
+                "pts": 5
+              }
+            }
+          },
           {
             "eventId": "401910202",
             "date": "2026-12-28T00:00:00.000+00:00",
@@ -2011223,8 +2013834,32 @@
         "team": "LA Clippers",
         "position": "G",
         "athleteId": "4845363",
-        "fetchedAt": "2027-01-01T18:47:53.356Z",
+        "fetchedAt": "2027-01-02T03:47:18.600Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 15,
+                "fg": 1,
+                "fgpct": 20,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 100,
+                "reb": 1,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 1,
+                "pts": 3
+              }
+            }
+          },
           {
             "eventId": "401910228",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -2085770,8 +2088405,32 @@
         "team": "Milwaukee Bucks",
         "position": "F",
         "athleteId": "4997526",
-        "fetchedAt": "2027-01-01T23:36:27.008Z",
+        "fetchedAt": "2027-01-02T03:47:18.516Z",
         "games": [
+          {
+            "eventId": "401910238",
+            "date": "2027-01-02T01:00:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 24,
+                "fg": 3,
+                "fgpct": 42.9,
+                "3pt": 1,
+                "3ppct": 25,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 4,
+                "ast": 3,
+                "blk": 1,
+                "stl": 0,
+                "pf": 1,
+                "to": 2,
+                "pts": 7
+              }
+            }
+          },
           {
             "eventId": "401910227",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -2094935,7 +2097594,7 @@
         "seasonFetchedAt": {
           "2022": "2026-12-22T13:00:19.709Z",
           "2023": "2026-12-22T12:00:28.082Z",
-          "2024": "2026-12-22T11:31:12.343Z",
+          "2024": "2027-01-02T03:47:18.629Z",
           "2025": "2026-12-31T04:57:15.543Z",
           "2026": "2026-12-31T03:53:20.840Z"
         },
@@ -2120977,8 +2123636,32 @@
         "team": "Milwaukee Bucks",
         "position": "G",
         "athleteId": "5082206",
-        "fetchedAt": "2027-01-01T23:36:26.951Z",
+        "fetchedAt": "2027-01-02T03:47:18.469Z",
         "games": [
+          {
+            "eventId": "401910238",
+            "date": "2027-01-02T01:00:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 36,
+                "fg": 2,
+                "fgpct": 20,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 4,
+                "ftpct": 57.1,
+                "reb": 9,
+                "ast": 2,
+                "blk": 0,
+                "stl": 2,
+                "pf": 1,
+                "to": 1,
+                "pts": 8
+              }
+            }
+          },
           {
             "eventId": "401910227",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -2121932,8 +2124615,32 @@
         "team": "Toronto Raptors",
         "position": "F",
         "athleteId": "5093267",
-        "fetchedAt": "2027-01-01T03:56:09.903Z",
+        "fetchedAt": "2027-01-02T03:47:18.475Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 29,
+                "fg": 11,
+                "fgpct": 73.3,
+                "3pt": 2,
+                "3ppct": 100,
+                "ft": 4,
+                "ftpct": 100,
+                "reb": 5,
+                "ast": 2,
+                "blk": 0,
+                "stl": 9,
+                "pf": 3,
+                "to": 0,
+                "pts": 28
+              }
+            }
+          },
           {
             "eventId": "401910221",
             "date": "2026-12-31T00:30:00.000+00:00",
@@ -2150978,8 +2153685,32 @@
         "team": "Milwaukee Bucks",
         "position": "C",
         "athleteId": "5105623",
-        "fetchedAt": "2027-01-01T23:36:26.855Z",
+        "fetchedAt": "2027-01-02T03:47:18.449Z",
         "games": [
+          {
+            "eventId": "401910238",
+            "date": "2027-01-02T01:00:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 29,
+                "fg": 7,
+                "fgpct": 50,
+                "3pt": 1,
+                "3ppct": 25,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 11,
+                "ast": 1,
+                "blk": 1,
+                "stl": 1,
+                "pf": 4,
+                "to": 0,
+                "pts": 17
+              }
+            }
+          },
           {
             "eventId": "401910227",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -2173087,8 +2175818,32 @@
         "team": "LA Clippers",
         "position": "G",
         "athleteId": "5106258",
-        "fetchedAt": "2027-01-01T23:36:27.084Z",
+        "fetchedAt": "2027-01-02T03:47:18.565Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 23,
+                "fg": 2,
+                "fgpct": 33.3,
+                "3pt": 1,
+                "3ppct": 50,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 2,
+                "ast": 3,
+                "blk": 1,
+                "stl": 2,
+                "pf": 3,
+                "to": 0,
+                "pts": 7
+              }
+            }
+          },
           {
             "eventId": "401910228",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -2181073,8 +2183828,32 @@
         "team": "Detroit Pistons",
         "position": "G",
         "athleteId": "5107199",
-        "fetchedAt": "2027-01-01T03:56:10.000Z",
+        "fetchedAt": "2027-01-02T03:47:18.540Z",
         "games": [
+          {
+            "eventId": "401910236",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Orlando Magic",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 34,
+                "fg": 10,
+                "fgpct": 62.5,
+                "3pt": 5,
+                "3ppct": 55.6,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 2,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 1,
+                "to": 1,
+                "pts": 25
+              }
+            }
+          },
           {
             "eventId": "401910220",
             "date": "2026-12-31T00:00:00.000+00:00",
@@ -2182992,7 +2185771,7 @@
         "seasonFetchedAt": {
           "2022": "2026-12-24T05:44:14.160Z",
           "2023": "2026-12-24T09:44:12.501Z",
-          "2024": "2026-12-24T08:54:11.051Z",
+          "2024": "2027-01-02T03:47:18.629Z",
           "2025": "2027-01-02T02:49:00.918Z",
           "2026": "2027-01-02T01:56:48.036Z"
         },
@@ -2187352,7 +2190131,7 @@
         "team": "LA Clippers",
         "position": "C",
         "athleteId": "5108024",
-        "fetchedAt": "2027-01-01T23:36:27.012Z",
+        "fetchedAt": "2027-01-02T03:47:18.557Z",
         "seasonFetchedAt": {
           "2022": "2026-12-31T07:08:17.859Z",
           "2023": "2026-12-31T11:45:37.799Z",
@@ -2187362,6 +2190141,30 @@
           "2027": "2027-01-01T04:59:54.412Z"
         },
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "Toronto Raptors",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 18,
+                "fg": 3,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 3,
+                "ftpct": 60,
+                "reb": 7,
+                "ast": 0,
+                "blk": 1,
+                "stl": 0,
+                "pf": 4,
+                "to": 2,
+                "pts": 9
+              }
+            }
+          },
           {
             "eventId": "401910228",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -2199716,8 +2202519,32 @@
         "team": "Toronto Raptors",
         "position": "F",
         "athleteId": "5149115",
-        "fetchedAt": "2027-01-01T03:56:10.032Z",
+        "fetchedAt": "2027-01-02T03:47:18.574Z",
         "games": [
+          {
+            "eventId": "401910237",
+            "date": "2027-01-02T00:30:00.000+00:00",
+            "opponent": "LA Clippers",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 31,
+                "fg": 3,
+                "fgpct": 20,
+                "3pt": 1,
+                "3ppct": 12.5,
+                "ft": 1,
+                "ftpct": 100,
+                "reb": 14,
+                "ast": 4,
+                "blk": 0,
+                "stl": 1,
+                "pf": 1,
+                "to": 0,
+                "pts": 8
+              }
+            }
+          },
           {
             "eventId": "401910221",
             "date": "2026-12-31T00:30:00.000+00:00",
@@ -2207183,8 +2210010,32 @@
         "team": "Milwaukee Bucks",
         "position": "F",
         "athleteId": "5164559",
-        "fetchedAt": "2027-01-01T23:36:27.086Z",
+        "fetchedAt": "2027-01-02T03:47:18.567Z",
         "games": [
+          {
+            "eventId": "401910238",
+            "date": "2027-01-02T01:00:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 28,
+                "fg": 5,
+                "fgpct": 50,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 3,
+                "ast": 1,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 1,
+                "pts": 11
+              }
+            }
+          },
           {
             "eventId": "401910227",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -2226511,8 +2229362,32 @@
         "team": "Milwaukee Bucks",
         "position": "G",
         "athleteId": "5214640",
-        "fetchedAt": "2027-01-01T23:36:27.017Z",
+        "fetchedAt": "2027-01-02T03:47:18.563Z",
         "games": [
+          {
+            "eventId": "401910238",
+            "date": "2027-01-02T01:00:00.000+00:00",
+            "opponent": "Philadelphia 76ers",
+            "gameResult": "L",
+            "categories": {
+              "january": {
+                "min": 19,
+                "fg": 1,
+                "fgpct": 16.7,
+                "3pt": 1,
+                "3ppct": 25,
+                "ft": 6,
+                "ftpct": 100,
+                "reb": 3,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 5,
+                "to": 2,
+                "pts": 9
+              }
+            }
+          },
           {
             "eventId": "401910227",
             "date": "2026-12-31T20:00:00.000+00:00",
@@ -2280393,11 +2283268,11 @@
         "team": "New York Giants",
         "position": "TE",
         "athleteId": "2531358",
-        "fetchedAt": "2027-01-01T02:09:11.707Z",
+        "fetchedAt": "2027-01-02T03:47:27.619Z",
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.385Z",
           "2023": "2026-12-25T20:29:44.012Z",
-          "2024": "2026-12-25T19:37:58.318Z",
+          "2024": "2027-01-02T03:47:27.619Z",
           "2025": "2027-01-01T21:38:18.504Z",
           "2026": "2026-12-25T22:01:07.980Z",
           "2027": "2027-01-01T09:50:58.430Z"
@@ -2292289,7 +2295164,7 @@
         "seasonFetchedAt": {
           "2022": "2026-12-31T02:02:37.307Z",
           "2023": "2026-12-31T11:45:51.493Z",
-          "2024": "2026-12-26T00:42:09.771Z",
+          "2024": "2027-01-02T03:47:27.676Z",
           "2025": "2027-01-02T02:49:08.421Z",
           "2026": "2027-01-02T01:56:55.559Z",
           "2027": "2027-01-01T09:50:59.013Z"
@@ -2591803,7 +2594678,7 @@
         "team": "San Francisco 49ers",
         "position": "DT",
         "athleteId": "4035840",
-        "fetchedAt": "2027-01-01T02:09:11.801Z",
+        "fetchedAt": "2027-01-02T03:47:27.611Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:25:04.319Z",
           "2024": "2027-01-01T02:09:11.801Z",
@@ -2657583,7 +2660458,7 @@
         "seasonFetchedAt": {
           "2022": "2026-12-26T02:39:50.167Z",
           "2023": "2026-12-26T01:50:37.993Z",
-          "2024": "2026-12-26T00:42:09.825Z",
+          "2024": "2027-01-02T03:47:27.695Z",
           "2025": "2027-01-02T02:49:08.507Z",
           "2026": "2027-01-02T01:56:55.566Z",
           "2027": "2027-01-02T00:57:28.048Z"
@@ -2841055,7 +2843930,7 @@
         "seasonFetchedAt": {
           "2022": "2026-12-26T02:39:50.050Z",
           "2023": "2026-12-26T01:50:37.835Z",
-          "2024": "2026-12-26T00:42:09.759Z",
+          "2024": "2027-01-02T03:47:27.705Z",
           "2025": "2027-01-02T02:49:08.422Z",
           "2026": "2027-01-02T01:56:55.565Z",
           "2027": "2027-01-01T09:50:58.431Z"
@@ -2881974,7 +2884849,7 @@
         "seasonFetchedAt": {
           "2022": "2026-12-26T02:39:50.103Z",
           "2023": "2026-12-26T01:50:38.111Z",
-          "2024": "2026-12-26T00:42:09.955Z",
+          "2024": "2027-01-02T03:47:27.806Z",
           "2025": "2027-01-02T02:49:08.524Z",
           "2026": "2027-01-02T01:56:55.561Z",
           "2027": "2027-01-01T09:50:58.571Z"
@@ -2944705,7 +2947580,7 @@
         "seasonFetchedAt": {
           "2022": "2026-12-26T02:39:50.330Z",
           "2023": "2026-12-26T01:50:38.273Z",
-          "2024": "2026-12-26T00:42:09.961Z",
+          "2024": "2027-01-02T03:47:27.825Z",
           "2025": "2027-01-02T02:49:08.524Z",
           "2026": "2027-01-02T01:56:55.565Z",
           "2027": "2027-01-01T09:50:59.258Z"
@@ -3056742,7 +3059617,7 @@
         "team": "Las Vegas Raiders",
         "position": "DT",
         "athleteId": "4429109",
-        "fetchedAt": "2027-01-01T02:09:12.087Z",
+        "fetchedAt": "2027-01-02T03:47:27.607Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:07.028Z",
           "2024": "2027-01-01T02:09:12.087Z",
@@ -3058761,7 +3061636,7 @@
         "team": "Jacksonville Jaguars",
         "position": "S",
         "athleteId": "4429168",
-        "fetchedAt": "2027-01-01T02:09:11.693Z",
+        "fetchedAt": "2027-01-02T03:47:27.608Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:06.760Z",
           "2023": "2026-12-27T22:38:42.374Z",
@@ -3137283,7 +3140158,7 @@
         "seasonFetchedAt": {
           "2022": "2026-12-25T21:10:17.693Z",
           "2023": "2026-12-26T01:50:37.895Z",
-          "2024": "2026-12-26T00:42:09.720Z",
+          "2024": "2027-01-02T03:47:27.661Z",
           "2025": "2027-01-02T02:49:08.392Z",
           "2026": "2027-01-02T01:56:55.544Z",
           "2027": "2027-01-01T09:50:58.111Z"
@@ -3147664,7 +3150539,7 @@
         "seasonFetchedAt": {
           "2022": "2026-12-26T02:39:50.103Z",
           "2023": "2026-12-26T01:50:37.929Z",
-          "2024": "2026-12-26T00:42:09.792Z",
+          "2024": "2027-01-02T03:47:27.769Z",
           "2025": "2027-01-02T02:49:08.420Z",
           "2026": "2027-01-02T01:56:55.563Z",
           "2027": "2027-01-01T09:50:58.573Z"
@@ -3149338,7 +3152213,7 @@
         "team": "Tennessee Titans",
         "position": "DE",
         "athleteId": "4567962",
-        "fetchedAt": "2027-01-01T02:09:11.902Z",
+        "fetchedAt": "2027-01-02T03:47:27.610Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:08.050Z",
           "2024": "2027-01-01T02:09:11.902Z",
@@ -3221539,7 +3224414,7 @@
         "seasonFetchedAt": {
           "2022": "2026-12-26T02:39:50.267Z",
           "2023": "2026-12-26T01:50:38.068Z",
-          "2024": "2026-12-26T00:42:09.996Z",
+          "2024": "2027-01-02T03:47:27.678Z",
           "2025": "2027-01-02T02:49:08.420Z",
           "2026": "2027-01-02T01:56:55.562Z",
           "2027": "2027-01-01T09:50:58.382Z"
@@ -3320725,7 +3323600,7 @@
         "team": "Detroit Lions",
         "position": "CB",
         "athleteId": "5093004",
-        "fetchedAt": "2027-01-01T02:09:11.717Z",
+        "fetchedAt": "2027-01-02T03:47:27.605Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:03.841Z",
           "2023": "2026-12-27T22:38:40.322Z",
@@ -3327957,7 +3330832,7 @@
         "seasonFetchedAt": {
           "2022": "2026-12-26T02:39:50.257Z",
           "2023": "2026-12-26T01:50:38.065Z",
-          "2024": "2026-12-26T00:42:09.952Z",
+          "2024": "2027-01-02T03:47:27.769Z",
           "2025": "2027-01-02T02:49:08.582Z",
           "2026": "2027-01-02T01:56:55.571Z",
           "2027": "2027-01-01T09:50:59.228Z"
