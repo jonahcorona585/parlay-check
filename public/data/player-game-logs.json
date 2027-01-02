@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T08:44:59.587Z",
+  "generatedAt": "2027-01-02T09:40:22.983Z",
   "provider": "ESPN public athlete gamelog API",
   "players": {
     "basketball_nba": {
@@ -448465,8 +448465,32 @@
         "team": "Boston Celtics",
         "position": "G",
         "athleteId": "3078576",
-        "fetchedAt": "2027-01-02T04:48:02.018Z",
+        "fetchedAt": "2027-01-02T09:40:07.033Z",
         "games": [
+          {
+            "eventId": "401910240",
+            "date": "2027-01-02T02:30:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 37,
+                "fg": 9,
+                "fgpct": 45,
+                "3pt": 3,
+                "3ppct": 33.3,
+                "ft": 7,
+                "ftpct": 100,
+                "reb": 9,
+                "ast": 7,
+                "blk": 1,
+                "stl": 1,
+                "pf": 2,
+                "to": 4,
+                "pts": 28
+              }
+            }
+          },
           {
             "eventId": "401910222",
             "date": "2026-12-31T01:00:00.000+00:00",
@@ -459620,7 +459644,7 @@
         "team": "Houston Rockets",
         "position": "C",
         "athleteId": "3102529",
-        "fetchedAt": "2027-01-02T04:48:02.193Z",
+        "fetchedAt": "2027-01-02T09:40:07.071Z",
         "games": [
           {
             "eventId": "401910225",
@@ -943158,7 +943182,7 @@
         "team": "Boston Celtics",
         "position": "G",
         "athleteId": "4066354",
-        "fetchedAt": "2027-01-02T04:48:02.061Z",
+        "fetchedAt": "2027-01-02T09:40:07.029Z",
         "seasonFetchedAt": {
           "2022": "2026-12-31T02:02:23.635Z",
           "2023": "2026-12-31T11:45:37.709Z",
@@ -943168,6 +943192,30 @@
           "2027": "2027-01-01T04:59:53.809Z"
         },
         "games": [
+          {
+            "eventId": "401910240",
+            "date": "2027-01-02T02:30:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 31,
+                "fg": 4,
+                "fgpct": 36.4,
+                "3pt": 2,
+                "3ppct": 28.6,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 4,
+                "ast": 6,
+                "blk": 1,
+                "stl": 0,
+                "pf": 0,
+                "to": 2,
+                "pts": 10
+              }
+            }
+          },
           {
             "eventId": "401910222",
             "date": "2026-12-31T01:00:00.000+00:00",
@@ -1069547,8 +1069595,32 @@
         "team": "Boston Celtics",
         "position": "C",
         "athleteId": "4277951",
-        "fetchedAt": "2027-01-02T04:48:02.201Z",
+        "fetchedAt": "2027-01-02T09:40:07.131Z",
         "games": [
+          {
+            "eventId": "401910240",
+            "date": "2027-01-02T02:30:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 14,
+                "fg": 4,
+                "fgpct": 66.7,
+                "3pt": 2,
+                "3ppct": 50,
+                "ft": 1,
+                "ftpct": 50,
+                "reb": 4,
+                "ast": 2,
+                "blk": 0,
+                "stl": 0,
+                "pf": 3,
+                "to": 0,
+                "pts": 11
+              }
+            }
+          },
           {
             "eventId": "401910222",
             "date": "2026-12-31T01:00:00.000+00:00",
@@ -1431141,7 +1431213,7 @@
         "team": "Boston Celtics",
         "position": "C",
         "athleteId": "4397424",
-        "fetchedAt": "2027-01-02T04:48:02.124Z",
+        "fetchedAt": "2027-01-02T09:40:07.042Z",
         "seasonFetchedAt": {
           "2022": "2026-12-31T02:02:23.578Z",
           "2023": "2026-12-31T11:45:37.742Z",
@@ -1431151,6 +1431223,30 @@
           "2027": "2027-01-01T04:59:54.005Z"
         },
         "games": [
+          {
+            "eventId": "401910240",
+            "date": "2027-01-02T02:30:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 19,
+                "fg": 1,
+                "fgpct": 20,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 5,
+                "ast": 1,
+                "blk": 2,
+                "stl": 1,
+                "pf": 4,
+                "to": 1,
+                "pts": 4
+              }
+            }
+          },
           {
             "eventId": "401910222",
             "date": "2026-12-31T01:00:00.000+00:00",
@@ -1818602,7 +1818698,7 @@
         "team": "Houston Rockets",
         "position": "F",
         "athleteId": "4592857",
-        "fetchedAt": "2027-01-02T04:48:02.236Z",
+        "fetchedAt": "2027-01-02T09:40:07.128Z",
         "games": [
           {
             "eventId": "401910225",
@@ -1835463,7 +1835559,7 @@
         "team": "Boston Celtics",
         "position": "G",
         "athleteId": "4593841",
-        "fetchedAt": "2027-01-02T04:48:02.174Z",
+        "fetchedAt": "2027-01-02T09:40:07.046Z",
         "seasonFetchedAt": {
           "2022": "2026-12-31T07:08:18.331Z",
           "2023": "2026-12-31T11:45:37.867Z",
@@ -1835473,6 +1835569,30 @@
           "2027": "2027-01-01T04:59:54.209Z"
         },
         "games": [
+          {
+            "eventId": "401910240",
+            "date": "2027-01-02T02:30:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 31,
+                "fg": 1,
+                "fgpct": 25,
+                "3pt": 0,
+                "3ppct": 0,
+                "ft": 2,
+                "ftpct": 100,
+                "reb": 5,
+                "ast": 3,
+                "blk": 0,
+                "stl": 0,
+                "pf": 2,
+                "to": 2,
+                "pts": 4
+              }
+            }
+          },
           {
             "eventId": "401910222",
             "date": "2026-12-31T01:00:00.000+00:00",
@@ -1900037,7 +1900157,7 @@
         "team": "Boston Celtics",
         "position": "G",
         "athleteId": "4683689",
-        "fetchedAt": "2027-01-02T04:48:02.176Z",
+        "fetchedAt": "2027-01-02T09:40:07.063Z",
         "seasonFetchedAt": {
           "2022": "2026-12-31T07:08:18.364Z",
           "2023": "2026-12-31T11:45:37.940Z",
@@ -1900047,6 +1900167,30 @@
           "2027": "2027-01-01T04:59:54.366Z"
         },
         "games": [
+          {
+            "eventId": "401910240",
+            "date": "2027-01-02T02:30:00.000+00:00",
+            "opponent": "Utah Jazz",
+            "gameResult": "W",
+            "categories": {
+              "january": {
+                "min": 17,
+                "fg": 5,
+                "fgpct": 55.6,
+                "3pt": 2,
+                "3ppct": 50,
+                "ft": 0,
+                "ftpct": 0,
+                "reb": 3,
+                "ast": 0,
+                "blk": 0,
+                "stl": 0,
+                "pf": 4,
+                "to": 0,
+                "pts": 12
+              }
+            }
+          },
           {
             "eventId": "401910222",
             "date": "2026-12-31T01:00:00.000+00:00",
@@ -2363881,7 +2364025,7 @@
         "team": "Jacksonville Jaguars",
         "position": "CB",
         "athleteId": "3045207",
-        "fetchedAt": "2027-01-01T05:58:12.166Z",
+        "fetchedAt": "2027-01-02T09:40:19.197Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:07.705Z",
           "2023": "2026-12-27T22:38:43.085Z",
@@ -2626631,7 +2626775,7 @@
         "team": "San Francisco 49ers",
         "position": "DE",
         "athleteId": "4039029",
-        "fetchedAt": "2027-01-01T08:52:44.687Z",
+        "fetchedAt": "2027-01-02T09:40:19.195Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:08.148Z",
           "2023": "2027-01-01T08:52:44.687Z",
@@ -2742627,7 +2742771,7 @@
         "team": "Jacksonville Jaguars",
         "position": "CB",
         "athleteId": "4242149",
-        "fetchedAt": "2027-01-01T07:12:07.138Z",
+        "fetchedAt": "2027-01-02T09:40:19.198Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:04.766Z",
           "2023": "2026-12-27T22:38:41.096Z",
@@ -3277878,7 +3278022,7 @@
         "team": "Dallas Cowboys",
         "position": "LB",
         "athleteId": "4710067",
-        "fetchedAt": "2027-01-01T07:12:06.703Z",
+        "fetchedAt": "2027-01-02T09:40:19.194Z",
         "seasonFetchedAt": {
           "2022": "2026-12-27T18:18:07.637Z",
           "2023": "2026-12-27T22:38:42.961Z",
